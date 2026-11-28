@@ -45,7 +45,8 @@ def load_meetings(now: datetime) -> list[dict]:
             continue
         out.append({"id": str(m["id"]), "name": m.get("name", m["id"]), "full": m.get("full", ""), "start": start.isoformat(),
                     "end": end.isoformat(), "place": m.get("place", ""), "url": m.get("url", ""),
-                    "off": bool(m.get("muted")), "_re": pat})
+                    "off": bool(m.get("muted")), "_re": pat,
+                    "journals": [str(j)[:80] for j in (m.get("journals") or []) if isinstance(j, str)][:12]})
     return sorted(out, key=lambda m: m["start"])
 
 

@@ -906,7 +906,53 @@ function meetingStories(id, mute = mutedRe()) {
     && !mutedHit(n, mute) && !hiddenByTaste({ ...n, type: "news" }))
     .map((n) => ({ ...n, type: "news", kind: kindOf(n) }));
 }
-const meetingList = (id, mute) => meetingStories(id, mute);
+// papers from your areas in the meeting's own journals (config/meetings.yaml → journals), from a week before it
+// to a week after: what the society published around it
+function meetingPapers(m, mute = mutedRe()) {
+  const js = new Set(m?.journals || []);
+  if (!js.size) return [];
+  const from = localDay(new Date(dayNo(m.start) * 864e5 - 7 * 864e5)), to = localDay(new Date(dayNo(m.end) * 864e5 + 7 * 864e5));
+  return (S.feed?.items || []).filter((p) => js.has(p.journal) && homeArea(p) && !mutedHit(p, mute) && !hiddenByTaste({ ...p, type: "paper" })
+      && (p.added || p.epub || "") >= from && (p.added || p.epub || "") <= to)
+    .map((p) => ({ ...p, type: "paper" })).sort((a, b) => paperScore(b) - paperScore(a));
+}
+// the meeting's chip: its stories and its journals' papers, taking turns
+function meetingList(id, mute) {
+  const m = (S.news?.meetings || []).find((x) => x.id === id);
+  const papers = meetingPapers(m, mute), stories = meetingStories(id, mute);
+  return papers.length ? interleave({ paper: papers, news: stories }, { paper: 1, news: 1 }) : stories;
+}
+// Today, for a week after a meeting: what it brought, in one card
+function meetingDigestItems() {
+  return (S.news?.meetings || []).filter((m) => {
+    if (!meetingOn(m)) return false;
+    const p = meetingPhase(m);
+    return p.phase === "after" && p.days >= 1 && p.days <= 7 && !(typeof isCleared === "function" && isCleared(`meeting:${m.id}:digest`));
+  }).map((m) => {
+    const stories = meetingStories(m.id), papers = meetingPapers(m);
+    const tagged = new Set(stories.map((s) => s.id));
+    const tops = Object.values(S.news?.top_stories || {}).flat().filter((st) => st.items?.some((i) => tagged.has(i)))
+      .sort((a, b) => (b.n || b.sources?.length || 0) - (a.n || a.sources?.length || 0)).slice(0, 3);
+    return { type: "brief-meeting", key: `meeting:${m.id}:digest`, sig: `${stories.length}|${papers.length}`, m, stories, papers, tops };
+  }).filter((x) => x.stories.length || x.papers.length);
+}
+function meetingDigestEl(it) {
+  const { m, stories, papers, tops } = it;
+  const byId = Object.fromEntries((S.news?.items || []).map((i) => [i.id, i]));
+  return el("article", { class: "card brief-card meet-card", "data-key": it.key },
+    el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, m.name), el("span", {}, "in review")),
+    el("p", { class: "meet-sum" }, [stories.length ? plural(stories.length, "story", "stories") : null,
+      papers.length ? `${plural(papers.length, "paper")} from your areas in ${m.name.replace(/\s*\d{4}$/, "")}’s journals` : null].filter(Boolean).join(" · ")),
+    tops.length ? el("ul", { class: "rows" }, tops.map((st) => el("li", { class: "news-item" }, el("button", { class: "w-row", onclick: () => openStory(st, byId) },
+      el("span", { class: "news-src" }, el("b", {}, coverageText(st))), el("span", { class: "news-title" }, st.title)))))
+      : stories.length ? el("ul", { class: "rows" }, [...stories].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3).map((n) => el("li", { class: "news-item" },
+        el("a", { class: "w-row", href: safeUrl(n.link), target: "_blank", rel: "noopener", onclick: () => bump("open", n) },
+          el("span", { class: "news-src" }, el("b", {}, srcName(n.source)), el("span", {}, agoShort(n.date))), el("span", { class: "news-title" }, n.title))))) : null,
+    papers.length ? el("ul", { class: "rows" }, papers.slice(0, 2).map((p) => el("li", { class: "news-item" }, el("button", { class: "w-row", onclick: () => openAbstract(p) },
+      el("span", { class: "news-src" }, el("b", {}, p.journal), el("span", {}, metaDate(p.epub || p.added))), el("span", { class: "news-title" }, p.title))))) : null,
+    footEl(null, txtBtn(`All of ${m.name}`, { onclick: () => { S.kind = `meeting:${m.id}`; S.topic = null; refreshFeed(); } }),
+      icBtn(ICONS.close, "Dismiss", { onclick: (e) => clearCard(e.currentTarget.closest(".card"), it) })));
+}
 function fmtRange(a, b) {
   const [ya, ma, da] = a.split("-").map(Number), [yb, mb, db] = b.split("-").map(Number);
   if (ma === mb && ya === yb) return `${MON[ma - 1]} ${da}–${db}`;
@@ -973,9 +1019,10 @@ function openMeeting(m) {
     el("dl", { class: "facts" },
       el("dt", {}, "When"), el("dd", {}, `${longDate(m.start)} to ${longDate(m.end)}`),
       m.place ? [el("dt", {}, "Where"), el("dd", {}, m.place)] : null,
-      el("dt", {}, "Stories"), el("dd", {}, stories.length ? `${plural(stories.length, "story", "stories")} so far` : "None yet")),
-    el("p", { class: "fine" }, chip ? "A chip for the meeting is in the feed now, with every story that mentions it."
-      : "A week before it opens, a chip in the feed gathers every story that mentions it."),
+      el("dt", {}, "Stories"), el("dd", {}, stories.length ? `${plural(stories.length, "story", "stories")} so far` : "None yet"),
+      (m.journals || []).length ? [el("dt", {}, "Papers"), el("dd", {}, `${plural(meetingPapers(m).length, "paper")} from your areas in ${m.journals.join(", ")}, a week either side`)] : null),
+    el("p", { class: "fine" }, chip ? "A chip for the meeting is in the feed now, with every story that mentions it and the papers from its journals; a week after it ends, Today sums it up."
+      : "A week before it opens, a chip in the feed gathers every story that mentions it and the papers its society’s journals publish around it."),
     el("div", { class: "link-row" },
       chip ? el("button", { class: "act", onclick: () => { closeSheet(); S.kind = `meeting:${m.id}`; S.topic = null; refreshFeed(); } }, "Show the coverage") : null,
       /^https:\/\//.test(m.url || "") ? el("a", { class: "act", href: m.url, target: "_blank", rel: "noopener" }, "Meeting website") : null,
@@ -1215,6 +1262,7 @@ function briefList() {
   const ct = typeof citeCardItem === "function" ? citeCardItem() : null;
   const wk = typeof weekCardItem === "function" ? weekCardItem() : null;
   if (nc && !T.brief.order) out.push(nc);       // Near Reno right after the cover
+  out.push(...meetingDigestItems());             // a meeting that just ended: what it brought
   if (wk) out.push(wk);
   const storiesCard = { type: "brief-stories", key: "brief:stories", sig: stories.map((s) => s.title).join("|"), stories };
   if (T.brief.order) {                       // your order: each part whole, one after another
@@ -1255,6 +1303,7 @@ function briefCardEl(it) {
   if (it.type === "brief-cover") return briefCoverEl(it);
   if (it.type === "brief-stories") return briefStoriesEl(it);
   if (it.type === "fd-next") return fdNextEl(it);
+  if (it.type === "brief-meeting") return meetingDigestEl(it);
   return briefEndEl(it);
 }
 // the Deals chip's first card: sales and flights ahead (Coming up), and the deal pages, which Readout only links to

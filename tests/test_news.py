@@ -773,3 +773,12 @@ def test_black_friday_alone_does_not_make_two_posts_one_deal():
              {"id": "b", "title": "Black Friday drone deals worth grabbing", "source": "Gadget Site", "date": iso(3), "kind": "deals"},
              {"id": "c", "title": "Black Friday deals and sales hit a record, retailers say", "source": "Wire", "date": iso(4), "kind": "business"}]
     assert [i["id"] for i in d.keep(items, now, {}, frozenset())] == ["c"]
+
+
+def test_meetings_carry_their_journals(monkeypatch):
+    monkeypatch.setattr(build_news, "load_yaml", lambda name: {"meetings": [
+        {"id": "rsna", "name": "RSNA", "start": "2026-11-29", "end": "2026-12-03", "match": "RSNA",
+         "journals": ["Radiology", "Radiographics", 7]},
+        {"id": "old", "name": "Old", "start": "2024-01-01", "end": "2024-01-02", "match": "Old"}]})
+    got = build_news.load_meetings(NOW)
+    assert [m["id"] for m in got] == ["rsna"] and got[0]["journals"] == ["Radiology", "Radiographics"]

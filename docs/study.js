@@ -184,3 +184,54 @@ function openReadingLog() {
       : el("p", { class: "nothing" }, "Nothing yet. Papers you open, save or review from now on are logged here."),
     el("p", { class: "fine" }, "Kept on this phone for 400 days, and in backups. Readout doesn’t time your reading, so the log has no minutes; add those yourself if a report asks for them."));
 }
+
+// ── reference shelf: the systems and guidance you use at the workstation ──
+// Links only: each opens its owner's page or the published paper (no content is copied or fetched). The
+// guideline alerts (Tune → Today → Alerts) watch PubMed for new versions of these: Fleischner, SNMMI/EANM,
+// SCCT, ACR white papers and the reporting systems. The newest of those show at the top here for a month.
+const ACR_CTR = "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference";
+const REF_SHELF = [
+  ["Body", [
+    ["LI-RADS", "CT/MRI, US and CEUS liver observations in patients at risk for HCC (ACR)", `${ACR_CTR}/Reporting-and-Data-Systems/LI-RADS`],
+    ["O-RADS", "Ovarian-adnexal lesions on US and MRI (ACR)", `${ACR_CTR}/Reporting-and-Data-Systems/O-RADS`],
+    ["Bosniak v2019", "Cystic renal masses at CT and MRI (Radiology 2019)", "https://doi.org/10.1148/radiol.2019182646"],
+    ["Incidental findings", "ACR white papers: liver, pancreas, adrenal, kidney, adnexa, thyroid and more", `${ACR_CTR}/Incidental-Findings`],
+    ["All ACR RADS", "PI-RADS, TI-RADS, Lung-RADS, BI-RADS, CAD-RADS and the rest", `${ACR_CTR}/Reporting-and-Data-Systems`],
+    ["Appropriateness Criteria", "Which exam, for which clinical scenario (ACR)", `${ACR_CTR}/Appropriateness-Criteria`],
+    ["Manual on Contrast Media", "Reactions, kidney function, metformin, pregnancy (ACR, PDF)", "https://www.acr.org/-/media/ACR/Files/Clinical-Resources/Contrast_Media.pdf"]]],
+  ["Chest", [
+    ["Fleischner 2017", "Incidental pulmonary nodules on CT (Radiology 2017)", "https://doi.org/10.1148/radiol.2017161659"]]],
+  ["Cardiac CT", [
+    ["SCCT TAVI/TAVR CT", "Expert consensus on CT before TAVR (JCCT 2019)", "https://doi.org/10.1016/j.jcct.2018.11.008"],
+    ["CAD-RADS 2.0", "Coronary CTA reporting, with plaque burden and modifiers (JCCT 2022)", "https://doi.org/10.1016/j.jcct.2022.07.002"]]],
+  ["Nuclear medicine", [
+    ["SNMMI procedure standards", "How each study is done, with EANM where joint", "https://snmmi.org/Web/Clinical-Practice/Procedure-Standards/Procedure-Standards.aspx"],
+    ["Procedure standards in JNM", "The newest SNMMI/EANM standards as published", "https://jnm.snmjournals.org/content/by/section/Procedure%20Standard"],
+    ["Therapy guidelines", "Radiopharmaceutical therapy guidance collected by SNMMI", "https://sites.snmmi.org/Therapy/SNMMI-THERAPY/Therapy_Guidelines.aspx"]]],
+];
+const REF_RULES = new Set(["fleischner", "snmmi", "scct", "acr", "reporting"]);
+// the guideline alerts from those societies in the last 30 days, newest first (from the papers job's alerts)
+function refNews() {
+  const cut = localDay(daysAgo(30));
+  return (S.feed?.alerts || []).filter((a) => a?.via === "pubmed" && REF_RULES.has(a.rule) && (a.date || "") >= cut && a.title)
+    .sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 5);
+}
+function refEntryEl() {
+  const n = refNews().length;
+  return el("button", { class: "fd-entry ref-entry", onclick: openReference },
+    el("span", { class: "fd-entry-h" }, el("b", {}, "Reference"), el("span", {}, n ? `${plural(n, "new guideline")} this month` : `${REF_SHELF.reduce((a, [, l]) => a + l.length, 0)} links`)),
+    el("span", { class: "fd-entry-next" }, "LI-RADS, O-RADS, Bosniak, incidental findings, Fleischner, SNMMI standards, SCCT TAVR CT, CAD-RADS"));
+}
+function openReference() {
+  const fresh = refNews();
+  openSheet(
+    el("h2", { id: "sheet-title" }, "Reference"),
+    fresh.length ? el("section", {}, el("div", { class: "ctl-label" }, "New lately"),
+      el("ul", { class: "rows" }, fresh.map((a) => el("li", { class: "news-item" }, el("button", { class: "w-row", onclick: () => { closeSheet(); alertOpen(a); } },
+        el("span", { class: "news-src" }, el("b", {}, a.label), el("span", {}, fmtDate(a.date))), el("span", { class: "news-title" }, a.title)))))) : null,
+    REF_SHELF.map(([group, list]) => el("section", {}, el("div", { class: "ctl-label" }, group),
+      el("ul", { class: "rows" }, list.map(([name, what, url]) => el("li", { class: "news-item" },
+        el("a", { class: "w-row", href: url, target: "_blank", rel: "noopener" },
+          el("span", { class: "news-title" }, name), el("span", { class: "fine" }, what))))))),
+    el("p", { class: "fine" }, "Links to each owner’s own page or the published paper. When PubMed lists a new version of one of these, it shows here and as an alert (Tune → Today → Alerts → Societies)."));
+}

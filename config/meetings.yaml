@@ -2,6 +2,8 @@
 # Readout — meetings. Four months before each one starts, the app shows a banner you
 # can close; from a week before until a week after, a chip gathers the news stories
 # that mention it (`match`, a regular expression on headlines and summaries).
+# `journals`: the society's own journals (PubMed's abbreviations); from a week before to a week after,
+# papers from your areas in them join the chip, and a digest card follows in Today for a week.
 # Add next year's meetings as their dates are announced. Past meetings can stay:
 # they drop out on their own two weeks after they end. `muted: true` starts one switched off.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -15,6 +17,7 @@ meetings:
     place: McCormick Place, Chicago
     url: https://www.rsna.org/annual-meeting
     match: '\bRSNA\b|Radiological Society of North America|RSNA 2026|#RSNA26'
+    journals: ["Radiology", "Radiographics", "Radiol Cardiothorac Imaging", "Radiol Imaging Cancer", "Radiol Artif Intell"]
 
   - id: sar2027
     name: SAR 2027
@@ -24,6 +27,7 @@ meetings:
     place: Omni La Costa, Carlsbad, California
     url: https://abdominalradiology.org/
     match: '\bSAR 2027\b|Society of Abdominal Radiology'
+    journals: ["Abdom Radiol (NY)"]
 
   - id: ecr2027
     name: ECR 2027
@@ -33,6 +37,7 @@ meetings:
     place: Austria Center Vienna
     url: https://www.myesr.org/congress/
     match: '\bECR(?: 2027)?\b|European Congress of Radiology'
+    journals: ["Eur Radiol", "Insights Imaging", "Eur Radiol Exp"]
 
   - id: arrs2027
     name: ARRS 2027
@@ -42,6 +47,7 @@ meetings:
     place: Sheraton Denver Downtown, Denver
     url: https://www.arrs.org/am27/
     match: '\bARRS\b|American Roentgen Ray Society'
+    journals: ["AJR Am J Roentgenol"]
 
   - id: ismrm2027
     name: ISMRM 2027
@@ -51,6 +57,7 @@ meetings:
     place: Vancouver
     url: https://www.ismrm.org/27/
     match: '\bISMRM\b|International Society for Magnetic Resonance in Medicine'
+    journals: ["J Magn Reson Imaging", "Magn Reson Med"]
     muted: true      # no banner or chip unless you turn it on in Tune
 
   - id: snmmi2027
@@ -61,6 +68,7 @@ meetings:
     place: Walter E. Washington Convention Center, Washington, DC
     url: https://snmmi.org/AM
     match: '\bSNMMI\b|Society of Nuclear Medicine and Molecular Imaging'
+    journals: ["J Nucl Med"]
 
   - id: esgar2027
     name: ESGAR 2027
@@ -70,6 +78,7 @@ meetings:
     place: Edinburgh International Conference Centre
     url: https://esgar.org/annual-meeting
     match: '\bESGAR\b|European Society of Gastrointestinal and Abdominal Radiology'
+    journals: ["Eur Radiol", "Abdom Radiol (NY)"]
 
   - id: scct2027
     name: SCCT 2027
@@ -79,6 +88,7 @@ meetings:
     place: Gaylord National Resort, National Harbor, Maryland
     url: https://scct.org/
     match: '\bSCCT\b|Society of Cardiovascular Computed Tomography'
+    journals: ["J Cardiovasc Comput Tomogr"]
 
   - id: rsna2027
     name: RSNA 2027
@@ -88,3 +98,4 @@ meetings:
     place: McCormick Place, Chicago
     url: https://www.rsna.org/annual-meeting
     match: '\bRSNA\b|Radiological Society of North America|#RSNA27'
+    journals: ["Radiology", "Radiographics", "Radiol Cardiothorac Imaging", "Radiol Imaging Cancer", "Radiol Artif Intell"]

@@ -173,7 +173,7 @@ const ALERT_GROUPS = {
   rules: ["Federal rules", "Final Medicare payment rules (physician fee schedule, hospital outpatient) and NRC rules on medical use of radioactive material."],
   uspstf: ["USPSTF", "New and draft recommendations from the U.S. Preventive Services Task Force."],
   acs: ["American Cancer Society", "Changes to its screening and other guidelines."],
-  societies: ["Societies", "Guidelines and consensus statements: ACR, SAR, SNMMI, EANM, SCCT, Fleischner, ACC/AHA, ESC, AASLD."],
+  societies: ["Societies", "Guidelines and consensus statements: ACR, SAR, SNMMI, EANM, SCCT, Fleischner, ACC/AHA, ESC, AASLD, and new versions of the reporting systems (LI-RADS, O-RADS, PI-RADS, TI-RADS, Lung-RADS, CAD-RADS, Bosniak)."],
 };
 
 // ── tuning: the settings that drive the feed, kept on this phone (Tune tab) ──
@@ -339,7 +339,7 @@ const itemKind = (it) => (it.pmid ? "paper" : (it.kind || "industry"));
 let statsTimer;
 let seenRecent = store.get("seenRecent", null);
 if (!seenRecent || typeof seenRecent !== "object" || Array.isArray(seenRecent)) seenRecent = {};   // card → the day it was read
-const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head"]);
+const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head", "brief-meeting"]);
 function bump(type, it) {
   if (!it || SPECIAL.has(it.type)) return;
   const d = localDay();
@@ -2119,6 +2119,7 @@ function renderExplore(force) {
 
   const wrap = el("div", { class: "explore" },
     fdEntryEl(),
+    typeof refEntryEl === "function" ? refEntryEl() : null,
     typeof hzEntryEl === "function" ? hzEntryEl() : null,
     typeof radarEntryEl === "function" ? radarEntryEl() : null,
     typeof watchEntryEl === "function" ? watchEntryEl() : null,

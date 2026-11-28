@@ -148,6 +148,13 @@ alerts:
       group: societies
       label: ACR / SAR
       query: '("white paper"[ti] OR "consensus guideline"[ti] OR "consensus statement"[ti] OR "practice parameter"[ti]) AND (ACR[ti] OR "American College of Radiology"[ti] OR "Society of Abdominal Radiology"[ti] OR SAR[ti]) NOT (Comment[pt] OR "Published Erratum"[pt] OR Letter[pt])'
+    # a new version of a reporting system you use (LI-RADS, O-RADS, PI-RADS, TI-RADS, Lung-RADS, CAD-RADS,
+    # Bosniak): the committee's own paper, which says so in its title (consensus, white paper, committee,
+    # lexicon, proposal, management recommendations), not the many studies that only apply a system
+    - id: reporting
+      group: societies
+      label: Reporting systems
+      query: '("LI-RADS"[ti] OR "O-RADS"[ti] OR "PI-RADS"[ti] OR "TI-RADS"[ti] OR "Lung-RADS"[ti] OR "CAD-RADS"[ti] OR Bosniak[ti] OR "Reporting and Data System"[ti]) AND (consensus[ti] OR "white paper"[ti] OR committee[ti] OR "expert panel"[ti] OR lexicon[ti] OR proposal[ti] OR "management recommendations"[ti] OR "assessment categories"[ti] OR ("Reporting and Data System"[ti] AND update[ti])) NOT (Comment[pt] OR "Published Erratum"[pt] OR Letter[pt] OR "consensus reading"[ti] OR "reader"[ti])'
     - id: acc_aha
       group: societies
       label: ACC/AHA

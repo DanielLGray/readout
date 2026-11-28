@@ -1257,3 +1257,8 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .note-add::after { content: ""; position: absolute; inset: -6px -4px; }
 .note-in { width: 100%; resize: vertical; min-height: 64px; font: 400 15px/1.45 var(--sans); }
 .saved-tools { flex-wrap: wrap; }
+
+/* a meeting that just ended, summed up in Today */
+.meet-sum { margin: 0; font: 500 calc(15px * var(--ts, 1))/1.4 var(--sans); }
+.meet-card .w-row { width: 100%; text-align: left; }
+.ref-entry .fd-entry-next { color: var(--muted); }

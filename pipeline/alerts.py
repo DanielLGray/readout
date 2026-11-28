@@ -7,7 +7,7 @@ once) or a primary source does (the FDA itself, a society's own feed).
 
 Papers (the papers job): the guideline itself in PubMed: USPSTF recommendation statements,
 American Cancer Society guidelines in CA, Fleischner, SNMMI and EANM, SCCT, ACR and SAR, ACC/AHA,
-ESC and AASLD. A published statement is its own primary source.
+ESC and AASLD, and the committees' new versions of the reporting systems (LI-RADS, O-RADS, Bosniak…). A published statement is its own primary source.
 """
 from __future__ import annotations
 
