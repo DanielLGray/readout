@@ -495,7 +495,7 @@ function todaySection() {
     segPick("New papers in Today", [[3, "3"], [5, "5"], [8, "8"]], b.papers, (v) => setB("papers", Number(v))),
     segPick("Stories in Today", [[0, "None"], [2, "2"], [3, "3"]], b.stories, (v) => setB("stories", Number(v))),
     segPick("Reviews in Today", [[0, "Off"], [1, "1"], [2, "2"], [3, "3"]], b.review ?? 2, (v) => setB("review", Number(v)),
-      `Papers you saved or guessed on come back as guess cards after 3, 10 and 30 days; “No” starts one again at 3 days. ${typeof reviewCount === "function" ? `${plural(reviewCount(), "paper")} in the queue.` : ""}`),
+      `Papers you saved, or guessed wrong or only partly, come back as guess cards after 3, 10 and 30 days; “No” starts one again at 3 days, and swiping one away brings it back in 3. ${typeof reviewCount === "function" ? `${plural(reviewCount(), "paper")} in the queue.` : ""}`),
     switchRow("Classic of the day", "A highly cited paper at least five years old from your areas: in Today, and a few cards into Field.", b.classic, (on) => setB("classic", on)),
     switchRow("Outside your areas", "One paper a day from NEJM, The Lancet, JAMA, BMJ and other big general journals that your areas wouldn’t find: recent, and already being cited. Chosen weekly with the Most important lists.", b.wide, (on) => setB("wide", on)),
     switchRow("Next Foundations paper", "Your next unread paper from the reading path in Explore.", b.foundations, (on) => setB("foundations", on)),

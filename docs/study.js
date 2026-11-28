@@ -2,9 +2,10 @@
 // All of it stays on this phone (and in backups), like the rest of your reading.
 
 // ── spaced review ──────────────────────────────────────────────────────────
-// A paper you save, or guess on, comes back to Today as a guess card after 3, 10 and 30 days: the study's
-// question and methods first (or only its title, when PubMed's abstract has no labeled parts), then the
-// authors' own conclusion, word for word. "No" starts it again at 3 days; after the 30-day one it's done.
+// A paper you save, or guess wrong or only partly, comes back to Today as a guess card after 3, 10 and 30 days:
+// the study's question and methods first (or only its title, when PubMed's abstract has no labeled parts), then
+// the authors' own conclusion, word for word. "No" starts it again at 3 days; after the 30-day one it's done.
+// Swiping one away brings it back in 3 days. A guess left more than 45 days overdue is let go.
 const REVIEW_STEPS = [3, 10, 30];
 let review = store.get("review", null);
 if (!review || typeof review !== "object" || Array.isArray(review)) review = {};
@@ -14,8 +15,9 @@ function reviewSave() {
   if (keys.length > 600) keys.sort((a, b) => (review[a].due < review[b].due ? 1 : -1)).slice(600).forEach((k) => delete review[k]);
   store.set("review", review);
 }
-function reviewEnroll(pmid, from) {
+function reviewEnroll(pmid, from, how = null) {
   if (!pmid || !/^\d{1,9}$/.test(String(pmid)) || review[pmid]) return;
+  if (from === "guess" && how === "r") return;           // one you called: no need to drill it
   review[pmid] = { s: 0, due: dayIn(REVIEW_STEPS[0]), from: from === "guess" ? "guess" : "save" };
   reviewSave();
 }
@@ -24,7 +26,7 @@ function reviewDrop(pmid) { if (review[pmid]) { delete review[pmid]; reviewSave(
 (() => {
   if (store.get("reviewInit", "")) return;
   const saved = Object.values(S.saved || {}).filter((p) => p.pmid).sort((a, b) => (a.savedAt || 0) - (b.savedAt || 0)).map((p) => [String(p.pmid), "save"]);
-  const guessed = Object.keys(QUIZ?.by || {}).map((p) => [p, "guess"]);
+  const guessed = Object.entries(QUIZ?.by || {}).filter(([, how]) => how !== "r").map(([p]) => [p, "guess"]);
   let i = 0;
   for (const [pmid, from] of saved.concat(guessed)) {
     if (review[pmid] || !/^\d{1,9}$/.test(pmid)) continue;
@@ -33,6 +35,23 @@ function reviewDrop(pmid) { if (review[pmid]) { delete review[pmid]; reviewSave(
   reviewSave();
   store.set("reviewInit", localDay());
 })();
+// v2 of the queue: guesses you called right leave it (they joined in the first version), unless reviewed already
+(() => {
+  if (store.get("reviewV", 0) >= 2) return;
+  for (const [p, r] of Object.entries(review)) if (r.from === "guess" && r.s === 0 && QUIZ?.by?.[p] === "r") delete review[p];
+  reviewSave();
+  store.set("reviewV", 2);
+})();
+// a review swiped away comes back in 3 days, at the same step; Undo puts it back
+function reviewSnooze(pmid) {
+  const r = review[pmid];
+  if (!r) return null;
+  const was = r.due;
+  r.due = dayIn(3);
+  reviewSave();
+  return { was, when: new Date(`${r.due}T12:00`).toLocaleDateString("en-US", { weekday: "long" }) };
+}
+function reviewUnsnooze(pmid, was) { if (review[pmid] && was) { review[pmid].due = was; reviewSave(); } }
 // a paper by its PMID, wherever this phone has it
 function paperById(pmid) {
   const k = String(pmid);
@@ -49,8 +68,10 @@ function reviewDue(skip = new Set()) {
   for (const [pmid, r] of Object.entries(review).sort((a, b) => (a[1].due < b[1].due ? -1 : 1))) {
     if (r.due > today || out.length >= n) break;
     const p = paperById(pmid);
-    if (!p?.conclusion?.text || (typeof isCleared === "function" && isCleared(pmid))) { delete review[pmid]; changed = true; continue; }   // nothing to review it with
-    if (skip.has(pmid)) continue;
+    const allLoaded = !!(S.feed && S.important && S.library && S.explore);
+    const late = dayNo(today) - dayNo(r.due);
+    if ((!p && allLoaded) || (p && !p.conclusion?.text) || (r.from === "guess" && late > 45)) { delete review[pmid]; changed = true; continue; }
+    if (!p || skip.has(pmid)) continue;                  // still loading, or already on today's list
     out.push({ ...p, pmid: String(p.pmid), type: "paper", _guess: true, _review: { step: r.s, of: REVIEW_STEPS.length } });
   }
   if (changed) reviewSave();
@@ -153,7 +174,7 @@ function risOf(it) {
 function exportRis() {
   const items = Object.values(S.saved).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
   if (!items.length) { toast("Nothing saved yet"); return; }
-  shareFile(`readout-saved-${localDay()}.ris`, items.map(risOf).join("\r\n"), "application/x-research-info-systems", "Saved papers (RIS)");
+  shareFile(`readout-saved-${localDay()}.ris`, items.map(risOf).join("\r\n"), "text/plain", "Saved papers (RIS)");     // text/plain: the share sheet takes it everywhere; Zotero goes by the .ris name and contents
 }
 // the reading log for one month, as a spreadsheet (CSV)
 const csvCell = (v) => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };

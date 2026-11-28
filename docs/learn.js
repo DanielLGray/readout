@@ -1042,7 +1042,7 @@ const quizTotals = (days = null) => {
 function recordGuess(pmid, how) {
   if (QUIZ.by[pmid]) return;
   QUIZ.by[pmid] = how;
-  if (typeof reviewEnroll === "function") reviewEnroll(pmid, "guess");      // study.js: back in 3, 10 and 30 days
+  if (typeof reviewEnroll === "function") reviewEnroll(pmid, "guess", how);      // study.js: a miss comes back in 3, 10 and 30 days
   const d = localDay();
   const v = QUIZ.days[d] || (QUIZ.days[d] = [0, 0, 0]);
   v[{ r: 0, p: 1, w: 2 }[how]]++;

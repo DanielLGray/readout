@@ -655,7 +655,7 @@ const kindGroup = (k) => (k === "paper" || FIELD_KINDS.has(k) ? "field" : "world
 const GROUP_NAME = { field: "Field", world: "World" };
 
 // Today and the meeting chips are fixed lists: a filter (organ system, topic, strong evidence) means Everything
-const leaveFixed = () => { if (S.kind === "today" || String(S.kind).startsWith("meeting:")) S.kind = "all"; };
+const leaveFixed = () => { if (S.kind === "today" || S.kind === "world" || String(S.kind).startsWith("meeting:")) S.kind = "all"; };
 function renderChips() {
   const box = $("#chips");
   box.replaceChildren();
@@ -854,7 +854,7 @@ function outletLimit(name, caps = new Map((S.news?.sources || []).filter((s) => 
 const tooOld = (i) => !!T.maxAge[i.kind] && Date.now() - (Date.parse(i.date) || Date.now()) > T.maxAge[i.kind] * 864e5;
 
 let feedObserver, seenObserver;
-const listKey = (it) => (it.type === "top" ? `top:${it.only || ""}` : it.key && SPECIAL.has(it.type) ? it.key : saveKey(it));
+const listKey = (it) => (it.type === "top" ? `top:${it.only || ""}` : it.key && SPECIAL.has(it.type) ? it.key : it._review ? `review:${it.pmid}` : saveKey(it));
 // Phones show cards compact (as tall as what they hold) unless you chose one per screen; iPads and
 // computers always do, in as many columns as fit.
 const WIDE = matchMedia("(min-width: 700px)");
@@ -2558,9 +2558,12 @@ function clearCard(card, it) {
   const view = $("#view-feed");
   const key = listKey(it);
   const idx = S.list.indexOf(it);
-  setCleared(key, true);
-  bump("seen", it);
-  bump("clear", it);                  // counted for Tune's suggestions; it doesn't teach the feed anything
+  const snoozed = it._review && typeof reviewSnooze === "function" ? reviewSnooze(it.pmid) : null;   // study.js: back in 3 days
+  if (!snoozed) {
+    setCleared(key, true);
+    bump("seen", it);
+    bump("clear", it);                // counted for Tune's suggestions; it doesn't teach the feed anything
+  }
   seenObserver?.unobserve(card);
   gridRO?.unobserve(card);
   const top = card.offsetTop, keep = view.scrollTop;
@@ -2570,6 +2573,10 @@ function clearCard(card, it) {
   view.scrollTop = Math.min(keep, top);     // the next card where this one was (the browser would snap back a card)
   updateHeadNote();
   const listNow = S.list;
+  if (snoozed) {                      // a review: it comes back in a few days, and the paper stays in your lists
+    toastAction(`Review moved to ${snoozed.when}`, "Undo", () => { reviewUnsnooze(it.pmid, snoozed.was); S.feedDirty = true; if (S.tab === "feed" && S.list === listNow) refreshFeed(); });
+    return;
+  }
   if (it.type === "alert") {          // an alert isn't a story to learn from: dismiss it, nothing more
     const undo = () => { setCleared(key, false); S.feedDirty = true; if (S.tab === "feed" && S.list === listNow) refreshFeed(); };
     toastAction("Alert dismissed", "Undo", undo);
