@@ -6,16 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:nyse-2026-11-26@readout
-DTSTAMP:20261126T000000Z
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261127
-SUMMARY:Stock market closed
-DESCRIPTION:Thanksgiving Source: NYSE holiday rules.
-URL:https://www.nyse.com/markets/hours-calendars
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:sale-blackfriday-2026@readout
 DTSTAMP:20261127T000000Z
 DTSTART;VALUE=DATE:20261127
@@ -191,6 +181,30 @@ URL:https://press.oscars.org/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:rno-jfk-jetblue-2026-holidays@readout
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270105
+SUMMARY:JetBlue nonstop to New York (JFK)
+DESCRIPTION:Seasonal\, over the holidays Reno–New York JFK on JetBlue fo
+ r the holidays. It has also come back each February and March. Source: Re
+ no-Tahoe airport's holiday schedule\, as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rno-iah-united-2026-holidays@readout
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270105
+SUMMARY:United nonstop to Houston (IAH)
+DESCRIPTION:Seasonal\, over the holidays Reno–Houston Intercontinental o
+ n United for the holidays. Source: Reno-Tahoe airport's holiday schedule\
+ , as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:movie-1003596@readout
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -215,6 +229,18 @@ DESCRIPTION:Science Fiction\, Adventure Nearly two decades after he seized
  ons of Imperial collapse and the reappearance of his long-lost love\, Pau
  l is drawn into a sweeping… Source: TMDB.
 URL:https://www.imdb.com/title/tt31378509/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rno-dal-southwest-2026-holidays@readout
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270104
+SUMMARY:Southwest nonstop to Dallas Love Field
+DESCRIPTION:Seasonal\, over the holidays (it also flew Nov 21–30) Reno
+ –Dallas Love Field on Southwest for the holidays. Source: Reno-Tahoe ai
+ rport's holiday schedule\, as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -281,17 +307,6 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:Stock market closed
 DESCRIPTION:Christmas Source: NYSE holiday rules.
 URL:https://www.nyse.com/markets/hours-calendars
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1421903@readout
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Werwulf
-DESCRIPTION:Horror\, Fantasy A harrowing tale of devotion\, damnation and 
- the devil within. Source: TMDB.
-URL:https://www.imdb.com/title/tt35514120/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -761,6 +776,21 @@ URL:https://www.bls.gov/schedule/news_release/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bc-semi-annual-winter-2027@readout
+DTSTAMP:20270212T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270301
+SUMMARY:Backcountry Winter Semi-Annual Sale
+DESCRIPTION:Up to about half off last season's gear and clothing Backcount
+ ry's twice-a-year clearance. Its winter edition ran through Feb 28 in 202
+ 5 and 2026\, starting mid-February\; Backcountry sets the dates each year
+ . Presidents' Day (Feb 15) brings REI's winter sale too. (about this date
+ ) Source: Backcountry's sale page\; 2025 and 2026 dates as reported.
+URL:https://www.backcountry.com/rc/semi-annual-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:movie-1147572@readout
 DTSTAMP:20270212T000000Z
 DTSTART;VALUE=DATE:20270212
@@ -939,6 +969,20 @@ SUMMARY:The Oscars
 DESCRIPTION:99th Academy Awards\, 4 pm PT on ABC Source: The Academy.
 LOCATION:Dolby Theatre\, Hollywood
 URL:https://press.oscars.org/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ski-end-of-season-2027@readout
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270501
+SUMMARY:End-of-season ski and snowboard sales
+DESCRIPTION:Skis\, boards\, boots and outerwear\, as shops clear the seaso
+ n Usually the year's lowest prices on winter gear\, from mid-March as the
+  season winds down\; popular sizes go first. (about this date) Source: Th
+ e usual pattern\, in my words.
+URL:https://www.backcountry.com/rc/ski-snowboard-on-sale
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1211,6 +1255,19 @@ URL:https://www.irs.gov/newsroom/tax-calendars
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:movie-1718699@readout
+DTSTAMP:20270416T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Not Alone
+DESCRIPTION:Animation\, Comedy\, Family While preparing for a revolutionar
+ y space launch\, an introverted rocket mechanic and a brilliant astro-bot
+ anist spark an unexpected romance—only for three runaway aliens to cras
+ h-land in his home\, looking for a ride back to the stars. Source: TMDB.
+URL:https://www.imdb.com/title/tt43609247/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:moon-full-2027-04-20@readout
 DTSTAMP:20270420T222730Z
 DTSTART:20270420T222730Z
@@ -1388,6 +1445,33 @@ SUMMARY:Full moon
 DESCRIPTION:Exactly full at 3:59 AM Reno time Rises around sunset and is u
  p all night. The bright nights around it wash out faint stars and meteors
  . Source: Readout (Meeus's lunar phase method).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rei-anniversary-2027@readout
+DTSTAMP:20270521T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270601
+SUMMARY:REI Anniversary Sale
+DESCRIPTION:REI's biggest sale\; members get 20% off one full-price item a
+ nd one REI Outlet item It ends on Memorial Day: May 16–26 in 2025 and M
+ ay 15–25 in 2026\, so about May 21–31 in 2027. REI says it returns in
+  May 2027 and announces the dates in early May. (about this date) Source:
+  REI newsroom (2025\, 2026) and REI's sale page.
+URL:https://www.rei.com/anniversary-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rno-lax-american-2027@readout
+DTSTAMP:20270527T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:American starts a nonstop to Los Angeles (LAX)
+DESCRIPTION:New\, year-round American Airlines' new year-round nonstop bet
+ ween Reno and Los Angeles International begins. Source: Reno-Tahoe airpor
+ t\, as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1803,6 +1887,19 @@ URL:https://www.bea.gov/news/schedule
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bc-semi-annual-summer-2027@readout
+DTSTAMP:20270730T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270822
+SUMMARY:Backcountry Summer Semi-Annual Sale
+DESCRIPTION:Up to about half off last season's gear and clothing The summe
+ r edition of Backcountry's clearance: July 31 to Aug 22 in 2026. (about t
+ his date) Source: Backcountry's offer terms\, 2026.
+URL:https://www.backcountry.com/rc/semi-annual-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:buys-2027-08@readout
 DTSTAMP:20270801T000000Z
 DTSTART;VALUE=DATE:20270801
@@ -1917,6 +2014,19 @@ SUMMARY:PCE inflation report
 DESCRIPTION:July 2027 numbers Personal income and spending\, with the PCE 
  price index the Fed watches most closely. Source: BEA.
 URL:https://www.bea.gov/news/schedule
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rei-labor-day-2027@readout
+DTSTAMP:20270827T000000Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270907
+SUMMARY:REI Labor Day Sale
+DESCRIPTION:Up to about 25% off seasonal gear\, plus REI Outlet flash deal
+ s It ends on Labor Day: Aug 22–Sep 1 in 2025 and Aug 28–Sep 7 in 2026
+ . (about this date) Source: REI newsroom\, 2025 and 2026.
+URL:https://www.rei.com/h/labor-day-sale
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2405,6 +2515,31 @@ SUMMARY:CPI inflation report
 DESCRIPTION:November 2027 numbers Consumer prices\, from the Bureau of Lab
  or Statistics. Source: BLS.
 URL:https://www.bls.gov/schedule/news_release/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:meteors-2027-12-13@readout
+DTSTAMP:20271213T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Geminids meteor shower peaks
+DESCRIPTION:Night of Dec 13–14 · Moon 98% lit: only the brighter meteor
+ s Up to about 150 an hour under ideal dark skies\; fewer from town. The y
+ ear's richest shower\, and good from mid-evening\, not just before dawn. 
+ (about this date) Source: Readout (yearly peaks\; the Moon worked out).
+URL:https://www.imo.net/resources/calendar/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:moon-full-2027-12-13@readout
+DTSTAMP:20271213T160916Z
+DTSTART:20271213T160916Z
+DTEND:20271213T170916Z
+SUMMARY:Full moon
+DESCRIPTION:Exactly full at 8:09 AM Reno time Rises around sunset and is u
+ p all night. The bright nights around it wash out faint stars and meteors
+ . Source: Readout (Meeus's lunar phase method).
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

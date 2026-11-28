@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Backcountry Summer Semi-Annual Sale
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bc-semi-annual-summer-2027@readout
+DTSTAMP:20270730T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270822
+SUMMARY:Backcountry Summer Semi-Annual Sale
+DESCRIPTION:Up to about half off last season's gear and clothing The summe
+ r edition of Backcountry's clearance: July 31 to Aug 22 in 2026. (about t
+ his date) Source: Backcountry's offer terms\, 2026.
+URL:https://www.backcountry.com/rc/semi-annual-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Geminids meteor shower peaks
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:meteors-2027-12-13@readout
+DTSTAMP:20271213T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Geminids meteor shower peaks
+DESCRIPTION:Night of Dec 13–14 · Moon 98% lit: only the brighter meteor
+ s Up to about 150 an hour under ideal dark skies\; fewer from town. The y
+ ear's richest shower\, and good from mid-evening\, not just before dawn. 
+ (about this date) Source: Readout (yearly peaks\; the Moon worked out).
+URL:https://www.imo.net/resources/calendar/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

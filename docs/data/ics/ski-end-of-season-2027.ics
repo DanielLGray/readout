@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:End-of-season ski and snowboard sales
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ski-end-of-season-2027@readout
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270501
+SUMMARY:End-of-season ski and snowboard sales
+DESCRIPTION:Skis\, boards\, boots and outerwear\, as shops clear the seaso
+ n Usually the year's lowest prices on winter gear\, from mid-March as the
+  season winds down\; popular sizes go first. (about this date) Source: Th
+ e usual pattern\, in my words.
+URL:https://www.backcountry.com/rc/ski-snowboard-on-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

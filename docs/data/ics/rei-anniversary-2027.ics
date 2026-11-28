@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:REI Anniversary Sale
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:rei-anniversary-2027@readout
+DTSTAMP:20270521T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270601
+SUMMARY:REI Anniversary Sale
+DESCRIPTION:REI's biggest sale\; members get 20% off one full-price item a
+ nd one REI Outlet item It ends on Memorial Day: May 16–26 in 2025 and M
+ ay 15–25 in 2026\, so about May 21–31 in 2027. REI says it returns in
+  May 2027 and announces the dates in early May. (about this date) Source:
+  REI newsroom (2025\, 2026) and REI's sale page.
+URL:https://www.rei.com/anniversary-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

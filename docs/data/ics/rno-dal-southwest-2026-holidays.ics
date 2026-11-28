@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Southwest nonstop to Dallas Love Field
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:rno-dal-southwest-2026-holidays@readout
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270104
+SUMMARY:Southwest nonstop to Dallas Love Field
+DESCRIPTION:Seasonal\, over the holidays (it also flew Nov 21–30) Reno
+ –Dallas Love Field on Southwest for the holidays. Source: Reno-Tahoe ai
+ rport's holiday schedule\, as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

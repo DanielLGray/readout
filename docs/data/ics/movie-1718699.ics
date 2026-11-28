@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Not Alone
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1718699@readout
+DTSTAMP:20270416T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Not Alone
+DESCRIPTION:Animation\, Comedy\, Family While preparing for a revolutionar
+ y space launch\, an introverted rocket mechanic and a brilliant astro-bot
+ anist spark an unexpected romance—only for three runaway aliens to cras
+ h-land in his home\, looking for a ride back to the stars. Source: TMDB.
+URL:https://www.imdb.com/title/tt43609247/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

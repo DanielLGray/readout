@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:JetBlue nonstop to New York (JFK)
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:rno-jfk-jetblue-2026-holidays@readout
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270105
+SUMMARY:JetBlue nonstop to New York (JFK)
+DESCRIPTION:Seasonal\, over the holidays Reno–New York JFK on JetBlue fo
+ r the holidays. It has also come back each February and March. Source: Re
+ no-Tahoe airport's holiday schedule\, as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

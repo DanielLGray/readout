@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Backcountry Winter Semi-Annual Sale
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bc-semi-annual-winter-2027@readout
+DTSTAMP:20270212T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270301
+SUMMARY:Backcountry Winter Semi-Annual Sale
+DESCRIPTION:Up to about half off last season's gear and clothing Backcount
+ ry's twice-a-year clearance. Its winter edition ran through Feb 28 in 202
+ 5 and 2026\, starting mid-February\; Backcountry sets the dates each year
+ . Presidents' Day (Feb 15) brings REI's winter sale too. (about this date
+ ) Source: Backcountry's sale page\; 2025 and 2026 dates as reported.
+URL:https://www.backcountry.com/rc/semi-annual-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

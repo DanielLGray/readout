@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:United nonstop to Houston (IAH)
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:rno-iah-united-2026-holidays@readout
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270105
+SUMMARY:United nonstop to Houston (IAH)
+DESCRIPTION:Seasonal\, over the holidays Reno–Houston Intercontinental o
+ n United for the holidays. Source: Reno-Tahoe airport's holiday schedule\
+ , as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

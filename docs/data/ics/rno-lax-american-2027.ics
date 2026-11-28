@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:American starts a nonstop to Los Angeles (LAX)
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:rno-lax-american-2027@readout
+DTSTAMP:20270527T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:American starts a nonstop to Los Angeles (LAX)
+DESCRIPTION:New\, year-round American Airlines' new year-round nonstop bet
+ ween Reno and Los Angeles International begins. Source: Reno-Tahoe airpor
+ t\, as reported Nov 24\, 2026.
+URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:REI Labor Day Sale
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:rei-labor-day-2027@readout
+DTSTAMP:20270827T000000Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270907
+SUMMARY:REI Labor Day Sale
+DESCRIPTION:Up to about 25% off seasonal gear\, plus REI Outlet flash deal
+ s It ends on Labor Day: Aug 22–Sep 1 in 2025 and Aug 28–Sep 7 in 2026
+ . (about this date) Source: REI newsroom\, 2025 and 2026.
+URL:https://www.rei.com/h/labor-day-sale
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
