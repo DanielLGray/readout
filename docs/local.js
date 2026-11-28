@@ -65,7 +65,7 @@ function localSection() {
     el("p", { class: "fine" }, `Last 7 days: ${plural(week.length, "story", "stories")}; ${reno} about Reno and northern Nevada, ${nv} elsewhere in Nevada, ${week.length - reno - nv} naming neither.`),
     segPick("Which stories", LOCAL_SCOPES, T.local.scope, (v) => { setTune({ local: { ...T.local, scope: v } }); rerender(); },
       "Reno area: stories naming Reno, Washoe, Tahoe, Carson City, the Truckee Meadows and nearby. Nevada: also Las Vegas and the rest of the state. Everything: also the outlets’ stories that name neither."),
-    stepRow("Turns in Everything", "Per round, like the other kinds (Tune → Feed → Feed mix). 0 keeps local news to its own chip and Today’s card.",
+    stepRow("Turns in World", "Per round, like the other kinds (Tune → Feed → Feed mix). 0 keeps local news to its own chip and Today’s card.",
       T.mix.local ?? 1, { min: 0, max: 6 }, (v) => { setTune({ mix: { ...T.mix, local: v } }); rerender(); }),
     stepRow("Stories on Today’s card", "New ones since the card last showed, best-rated first. 0 turns the card off.",
       T.brief.local, { min: 0, max: 8 }, (v) => { setTune({ brief: { ...T.brief, local: v } }); rerender(); }),

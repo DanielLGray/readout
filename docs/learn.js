@@ -237,8 +237,8 @@ function openFeedback(it, picked = null) {
                 setTune({ areas: next }); redraw();
               } }, l)))) : null,
         kind ? el("div", { class: "fb-row" },
-          el("div", { class: "fb-name" }, el("b", {}, newsKinds()[kind] || kind), el("span", {}, "Turns in Everything")),
-          el("div", { class: "seg fb-seg", role: "group", "aria-label": "Turns in Everything" },
+          el("div", { class: "fb-name" }, el("b", {}, newsKinds()[kind] || kind), el("span", {}, "Turns per round")),
+          el("div", { class: "seg fb-seg", role: "group", "aria-label": "Turns per round in the feed" },
             [[0, "Off"], [1, "1"], [2, "2"], [3, "3"]].map(([x, l]) => el("button", { "aria-pressed": String((T.mix[kind] ?? 1) === x),
               onclick: () => { setTune({ mix: { ...T.mix, [kind]: x } }); redraw(); } }, l)))) : null),
       bylines.length ? el("section", { class: "fb-sect fb-by" },
@@ -335,14 +335,14 @@ function whyParts(it) {
     const a = homeArea(it);
     if (a) {
       const label = (areaList().find(([k]) => k === a)?.[1]?.label) || areaShort(a);
-      out.push({ s: areaShort(a), l: `Your ${label} area, set to ${AREA_LEVEL[T.areas[a] ?? 2]}. In Everything and Papers the areas take turns by these settings.` });
+      out.push({ s: areaShort(a), l: `Your ${label} area, set to ${AREA_LEVEL[T.areas[a] ?? 2]}. In Field and Papers the areas take turns by these settings.` });
     }
     const d = designOf(it);
     if (d && (it.design?.strength || 0) >= 3) out.push({ s: d, l: `${d}: a strong study design, which counts for more in the score.` });
   } else {
     const k = it.kind || kindOf(it);
     const label = newsKinds()[k] || "News";
-    out.push({ s: label, l: `${label}, from ${srcName(it.source)}. In Everything it gets ${plural(T.mix[k] ?? 1, "turn")} per round${T.cap && k !== "industry" ? `, and at most ${T.cap} a day from one outlet` : ""}.` });
+    out.push({ s: label, l: `${label}, from ${srcName(it.source)}. In ${GROUP_NAME[kindGroup(k)]} it gets ${plural(T.mix[k] ?? 1, "turn")} per round${T.cap && k !== "industry" ? `, and at most ${T.cap} a day from one outlet` : ""}.` });
     const many = topStoryLists(null, true).some(([, l]) => l.some((st) => (st.items || []).includes(it.id)));
     if (many) out.push({ s: "Several outlets", l: "Other outlets covered this story too: it’s in Top stories." });
   }
@@ -1315,7 +1315,7 @@ function briefEndEl(it) {
       el("p", {}, it.plan.papers.length ? `${read} of ${plural(it.plan.papers.length, "paper")} read` : "Nothing new in your areas today",
         tried ? ` · called ${q.r}${q.p ? ` (nearly ${q.p})` : ""} of ${tried}` : ""),
       el("div", { class: "link-row", style: "justify-content:center" },
-        el("button", { class: "act", onclick: () => { S.kind = "all"; S.topic = null; refreshFeed(); } }, "Keep reading: Everything"),
+        el("button", { class: "act", onclick: () => { S.kind = "all"; S.topic = null; refreshFeed(); } }, "Keep reading: Field"),
         fdState() ? el("button", { class: "act", onclick: openFoundations }, "Foundations") : null),
       readingHints().length ? el("p", { class: "fine" }, "Readout noticed something in your reading. ",
         el("button", { class: "inline-link", onclick: () => { switchTab("tune"); setPane("reading", "tune-hints"); } }, "See the suggestion")) : null));

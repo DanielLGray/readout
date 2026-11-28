@@ -648,6 +648,10 @@ function newsKinds() {
   return kindsMemo[1];
 }
 const kindOf = (n) => n.kind || "industry";
+// Field (internally "all", the old Everything): papers and the news about your work. World: the rest.
+const FIELD_KINDS = new Set(["industry", "societies", "health"]);
+const kindGroup = (k) => (k === "paper" || FIELD_KINDS.has(k) ? "field" : "world");
+const GROUP_NAME = { field: "Field", world: "World" };
 
 // Today and the meeting chips are fixed lists: a filter (organ system, topic, strong evidence) means Everything
 const leaveFixed = () => { if (S.kind === "today" || String(S.kind).startsWith("meeting:")) S.kind = "all"; };
@@ -663,7 +667,7 @@ function renderChips() {
     onclick: () => { S.kind = k; S.topic = null; if (!["papers", "all", "important"].includes(k)) S.strong = false; if (k === "today") S.system = "all"; refreshFeed(); } }, label);
   const sep = () => el("span", { class: "chip-sep", "aria-hidden": "true" });
   // papers first, with their sub-filters right beside them; then news
-  box.append(...[["today", "Today"], ["all", "Everything"], ["papers", "Papers"], ...(S.important ? [["important", "Most important"]] : []),
+  box.append(...[["today", "Today"], ["all", "Field"], ["world", "World"], ["papers", "Papers"], ...(S.important ? [["important", "Most important"]] : []),
     ...(followRe() ? [["following", "Following"]] : [])].map(kindChip));
   const mc = meetingChips();
   if (mc.length) box.append(sep(), ...mc.map((m) => kindChip([`meeting:${m.id}`, m.name])));
@@ -781,6 +785,7 @@ function buildList(f = {}, report = null) {
     for (const p of papers) if (--gap <= 0 && guessable(p)) { p._guess = true; gap = 6; }
   }
   if (topic || strong || kind === "papers") return papers;
+  const group = kind === "all" ? "field" : kind === "world" ? "world" : null;     // Field or World: takes turns by the mix
   // news
   let news = (S.news?.items || []).map((i) => ({ ...i, type: "news", kind: kindOf(i) }));
   news = news.filter((i) => (!mutedSrc.has(i.source) && !mutedHit(i, mute)) || (drop("muted"), false));
@@ -790,22 +795,23 @@ function buildList(f = {}, report = null) {
   if (taste) news = byTaste(news.filter((i) => (i._t = tasteOf(i)) > -Infinity || (drop("taste"), false)),
     (n) => Date.parse(n.date) || 0, 6 * 36e5);                       // an outlet you like: its stories a few hours higher
   if (system !== "all") news = news.filter((i) => (i.systems || []).includes(system));
-  const only = kind === "all" ? null : kind;
+  const only = group || kind;
   const tops = T.topCard && system === "all" && store.get("topOff", "") !== localDay() && topStoryLists(only).length ? [{ type: "top", key: "top", only }] : [];
   const sameTitle = new Set();               // one press release (or wire story) under two names: one card
   const once = (i) => { const k = i.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); if (sameTitle.has(k)) { drop("dupes"); return false; } sameTitle.add(k); return true; };
   const story = new Set();                   // a deal several outlets ran: one card (the newest)
   const oneDeal = (i) => { if (i.kind !== "deals" || !i.story) return true; if (story.has(i.story)) { drop("dupes"); return false; } story.add(i.story); return true; };
   if (kind === "deals") return [{ type: "deals-head", key: "deals:head" }].concat(spreadOut(news.filter((i) => i.kind === "deals" && once(i) && oneDeal(i)), outletClash(1)));
-  if (kind !== "all") return tops.concat(spreadOut(news.filter((i) => (i.kind === kind || (i.also || []).includes(kind)) && once(i)), outletClash(1)));
+  if (!group) return tops.concat(spreadOut(news.filter((i) => (i.kind === kind || (i.also || []).includes(kind)) && once(i)), outletClash(1)));
   // Everything: take turns by weight, each stream newest first (or ranked, for papers), so the
   // newest papers sit at the top even though news arrives hours sooner than PubMed records
   const perSource = new Map();
   const outletCap = new Map((S.news?.sources || []).filter((s) => Number.isInteger(s.feed_cap)).map((s) => [s.name, s.feed_cap]));
   const byTime = taste ? () => 0 : (a, b) => (a.date < b.date ? 1 : -1);      // already in order, rated outlets shifted
-  const queues = { paper: papers };
+  const queues = group === "field" ? { paper: papers } : {};
   const dealsOn = new Map();
   for (const n of news.sort(byTime)) {
+    if (kindGroup(n.kind) !== group) continue;
     if (n.kind === "deals") {                       // deals: sparingly, one card a story and a few a day (Tune → Feed → Feed mix)
       if (!oneDeal(n)) continue;
       const d = dayOf(n), c = dealsOn.get(d) || 0;
@@ -834,9 +840,9 @@ function buildList(f = {}, report = null) {
     said.add(key);
     return true;
   });
-  const classic = system === "all" && T.brief.classic ? classicToday() : null;   // today's classic, a few cards in
+  const classic = group === "field" && system === "all" && T.brief.classic ? classicToday() : null;   // today's classic, a few cards in
   if (classic) mixed.splice(Math.min(2, mixed.length), 0, classic);
-  return (system === "all" ? alertCards() : []).concat(tops, mixed);
+  return (group === "field" && system === "all" ? alertCards() : []).concat(tops, mixed);
 }
 
 // an outlet's own setting moves it up or down from your limit (NYT Health +1, BBC Health −1 at the default 2), and so does Rate
@@ -903,7 +909,7 @@ function refreshFeed(keepKey, keepIdx) {
   S.shownDay = localDay();
   const meeting = String(S.kind).startsWith("meeting:");
   if ((S.kind === "following" && !followRe()) || (meeting && !meetingChips().some((m) => `meeting:${m.id}` === S.kind))
-      || (!meeting && !["all", "papers", "important", "following", "today"].includes(S.kind) && S.news && !newsKinds()[S.kind])) S.kind = "all";
+      || (!meeting && !["all", "world", "papers", "important", "following", "today"].includes(S.kind) && S.news && !newsKinds()[S.kind])) S.kind = "all";
   if (S.area && S.area !== "all" && (T.areas[S.area] ?? 2) <= 0) S.area = "all";
   renderChips();
   const view = $("#view-feed");
@@ -1122,16 +1128,21 @@ function teaserTap(p, it) {
     if (card) fitCard(card);
     return;
   }
-  if (p.classList.contains("cut") || p.scrollHeight > p.clientHeight + 1) {
+  const paper = it.type === "paper" || !!it.pmid;
+  if ((isFlow() || !paper) && (p.classList.contains("cut") || p.scrollHeight > p.clientHeight + 1)) {     // one card per screen: a paper's rest is in its abstract
     p.classList.add("open"); p.setAttribute("aria-expanded", "true");
     p.style.webkitLineClamp = p.style.lineClamp = "none";
     if (p._t) p._t.data = p._full;
     card?.classList.add("sum-open");
     return;
   }
+  if (paper) { openAbstract(it); return; }       // a paper's conclusion already whole: its abstract
   bump("open", it);
   window.open(safeUrl(it.link), "_blank", "noopener");
 }
+const tapMore = (it, label) => ({ role: "button", tabindex: "0", "aria-expanded": "false", "aria-label": `${label} (tap for the rest)`,
+  onclick: (e) => teaserTap(e.currentTarget, it),
+  onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); teaserTap(e.currentTarget, it); } } });
 function newsCardEl(it) {
   const isNew = S.newsNew.has(it.id);
   const cats = (it.categories || []).map(catLabel).filter(Boolean);
@@ -1224,7 +1235,9 @@ function topStoryLists(only, withDeals = false) {
     && st.sources.some((x) => !mutedSrc.has(x))
     && !obitHidden(byId.get(st.items?.[0])));
   if (Array.isArray(t)) return keep(t).length ? [["Industry news", keep(t)]] : [];
-  return Object.entries(newsKinds()).filter(([k]) => (only ? k === only : withDeals || k !== "deals"))
+  const inOnly = (k) => (only === "field" || only === "world" ? kindGroup(k) === only && (withDeals || k !== "deals")
+    : only ? k === only : withDeals || k !== "deals");
+  return Object.entries(newsKinds()).filter(([k]) => inOnly(k))
     .map(([k, label]) => [label, keep(t[k] || []), k]).filter(([, l]) => l.length);
 }
 
@@ -1362,7 +1375,7 @@ function paperCardEl(it) {
       c.kind === "none"
         ? el("p", { class: "concl-text none" }, old ? "PubMed has no abstract for this paper. Abstract and PubMed open what there is."
           : "PubMed doesn’t have this abstract yet. It usually appears within a few days.")
-        : el("p", { class: `concl-text ${lenClass(c.text)}` }, runinEl(c), c.text),
+        : el("p", { class: `concl-text tap-more ${lenClass(c.text)}`, ...tapMore(it, `${runinEl(c).textContent}: ${c.text}`) }, runinEl(c), c.text),
       extra ? el("div", { class: "extra" },
         el("div", { class: "extra-label" }, extra.label),
         el("p", { class: "extra-text" }, extra.text)) : null))),
@@ -1467,11 +1480,9 @@ function fitFlow(card) {
   const news = card.classList.contains("news-card");
   p.style.webkitLineClamp = p.style.lineClamp = "";
   const lead = p.closest(".lead");
-  const cut = lead ? cutLines(p, news ? 3 : 9) : ((p.style.webkitLineClamp = p.style.lineClamp = news ? "3" : "9"), p.scrollHeight > p.clientHeight + 1);
-  if (!news && cut) {
-    p.parentElement.append(el("button", { class: "concl-label more-note",
-      onclick: () => openAbstract(card._it || S.list.find((i) => i.pmid === card.dataset.pmid)) }, "Continues in the abstract"));
-  }
+  // a story's summary 3 lines, a paper's conclusion 5; tap the text for the rest (teaserTap)
+  if (lead) cutLines(p, news ? 3 : 5);
+  else p.style.webkitLineClamp = p.style.lineClamp = news ? "3" : "5";
 }
 // the top line's lesser items (a byline, the outlet's sections, Seen) move down to the left of the buttons
 // when the line can't hold them at full width, the least needed first; they come back up when there's room
@@ -1495,7 +1506,7 @@ function fitCard(card) {
   // the top line: when even a cut-short why leaves no room, the journal's or outlet's name gives way too
   const meta = card.querySelector(":scope > .card-meta");
   if (meta) { spillMeta(card, meta); meta.classList.remove("tight"); if (meta.scrollWidth > meta.clientWidth + 1) meta.classList.add("tight"); }
-  const open = card.querySelector(".news-teaser.open");
+  const open = card.querySelector(".concl-text.open");
   if (open) { open.style.webkitLineClamp = open.style.lineClamp = "none"; return; }     // a summary you opened stays whole
   if (isFlow()) return fitFlow(card);
   if (card.classList.contains("top-card")) return fitTop(card);
@@ -1573,7 +1584,7 @@ function fitCard(card) {
   p.style.webkitLineClamp = lines;
   p.style.lineClamp = lines;
 }
-function fitAll() { document.querySelectorAll("#view-feed .card").forEach(fitCard); }
+function fitAll() { document.querySelectorAll("#view-feed .card").forEach(fitCard); footRaf ||= requestAnimationFrame(markFloatingFoot); }
 
 function toggleSave(it, btn) {
   const key = saveKey(it);
@@ -1904,7 +1915,7 @@ function openInfo() {
     el("h3", {}, "Explore"),
     el("p", {}, "Topic trends compare paper counts in PubMed for the last 1, 2 or 5 years with the same span before, adjusted for how fast imaging research grew overall. Citation figures come from NIH iCite; new trial counts from ClinicalTrials.gov. Citations take a year or two to build up, so the 1-year view leans on paper counts."),
     el("h3", {}, "News in the feed"),
-    el("p", {}, "The feed mixes papers with news of several kinds: radiology industry (AuntMinnie, Radiology Business, ITN, The Imaging Wire…), ACR & societies, health & medicine (STAT, KFF Health News, NPR Health, MedPage Today…), science (NPR Short Wave and Science, Science Friday, Radiolab, Quanta, Live Science, NASA…), Reno & Nevada (the Nevada Current, the Sierra Nevada Ally, Renown Health…), U.S. & world news (NPR, The New York Times, The Wall Street Journal, BBC), business & markets (WSJ, MarketWatch, NYT Business, NPR, Planet Money) and sci-fi & fantasy (Reactor, Locus, File 770, Strange Horizons…), plus Deals: a sale or fare deal two or more independent outlets reported (one site’s shopping roundup never shows), at most one a day in Everything and all on the Deals chip, which opens with the gear sales and Reno flights ahead and links to the stores’ deal pages. The full list is in config/news.yaml. In Everything they take turns with papers (papers get two turns per round, each news kind one, in an order that changes from round to round and day to day), each busy outlet adds at most two stories a day, and a kind’s outlets, like the papers’ journals and organ systems, take turns rather than coming in runs; tap a chip to see one kind in full. You can change the mix, the outlet limit and the paper order in the Tune tab. Cards show the outlet, its section and why the card is there on one line, the picture the outlet supplies (small, beside the headline), the headline and the outlet’s own short summary; the writers are named only where an outlet’s terms ask for it, unless you turn on Every byline in Tune → Today → Display. Outlets and sections go by their usual short names (NYT, WSJ, Health & Med). Read or the headline opens the article (tapping the summary shows the whole of it first), and podcast episodes have Listen, which keeps playing while you scroll. The first card lists stories more than one independent source covered this week (✕ hides one for two weeks; tap one to rate it): sister outlets of one publisher (NPR’s feeds, The New York Times’s sections), copies of one press release (ScienceDaily, Medical Xpress, Phys.org), wire copies and articles republished from another outlet count once, and a story’s page says which were counted together. Alerts and the Radar count the same way."),
+    el("p", {}, "The feed mixes papers with news of several kinds: radiology industry (AuntMinnie, Radiology Business, ITN, The Imaging Wire…), ACR & societies, health & medicine (STAT, KFF Health News, NPR Health, MedPage Today…), science (NPR Short Wave and Science, Science Friday, Radiolab, Quanta, Live Science, NASA…), Reno & Nevada (the Nevada Current, the Sierra Nevada Ally, Renown Health…), U.S. & world news (NPR, The New York Times, The Wall Street Journal, BBC), business & markets (WSJ, MarketWatch, NYT Business, NPR, Planet Money) and sci-fi & fantasy (Reactor, Locus, File 770, Strange Horizons…), plus Deals: a sale or fare deal two or more independent outlets reported (one site’s shopping roundup never shows), at most one a day in World and all on the Deals chip, which opens with the gear sales and Reno flights ahead and links to the stores’ deal pages. The full list is in config/news.yaml. Field has the papers and the news about your work (industry, societies, health and medicine); World has the rest. In each they take turns (papers get four turns per round, each news kind one, in an order that changes from round to round and day to day), each busy outlet adds at most two stories a day, and a kind’s outlets, like the papers’ journals and organ systems, take turns rather than coming in runs; tap a chip to see one kind in full. You can change the mix, the outlet limit and the paper order in the Tune tab. Cards show the outlet, its section and why the card is there on one line, the picture the outlet supplies (small, beside the headline), the headline and the outlet’s own short summary; the writers are named only where an outlet’s terms ask for it, unless you turn on Every byline in Tune → Today → Display. Outlets and sections go by their usual short names (NYT, WSJ, Health & Med). Read or the headline opens the article (tapping the summary shows the whole of it first), and podcast episodes have Listen, which keeps playing while you scroll. The first card lists stories more than one independent source covered this week (✕ hides one for two weeks; tap one to rate it): sister outlets of one publisher (NPR’s feeds, The New York Times’s sections), copies of one press release (ScienceDaily, Medical Xpress, Phys.org), wire copies and articles republished from another outlet count once, and a story’s page says which were counted together. Alerts and the Radar count the same way."),
     el("h3", {}, "Your interests"),
     el("p", {}, "Papers come from four areas: nuclear medicine (every paper in the NM journals), body imaging, cardiac & vascular CT (TAVR planning, CCTA, CT-FFR, calcium), and general radiology (Radiology, AJR, RadioGraphics, JACR). In Tune → Feed you turn areas on or off, set how much of the feed each gets, follow words like “TAVR” (they get their own chip), and pick which organ-system chips show. ACR, SNMMI, RSNA and SCCT news arrive as “ACR & societies”, along with industry stories that mention them."),
     el("h3", {}, "Radar"),
@@ -1914,7 +1925,7 @@ function openInfo() {
     el("h3", {}, "Death notices"),
     el("p", {}, "Obituaries show only when at least 3 news organizations reported the death within 3 days, or the person held high office (a president, prime minister, pope or chief justice), so a head of state's death always shows and a less-known person's doesn't. Tune → Feed → Feed mix → Death notices can show all or none. Industry and society news always keep theirs."),
     el("h3", {}, "Alerts"),
-    el("p", {}, "Rare cards pinned at the top of Everything and Today for a week: FDA approvals and safety warnings for radiopharmaceuticals and imaging agents, and guideline changes from the USPSTF, the American Cancer Society and the imaging and cardiac societies. A news story makes one only when two different publishers carry it, or when the FDA or the society says it itself; new guidelines also come straight from PubMed (USPSTF statements in JAMA, American Cancer Society guidelines in CA, and the ACR, SAR, SNMMI, EANM, SCCT, Fleischner, ACC/AHA, ESC and AASLD). Dismiss one and it’s gone; Tune → Today → Alerts turns each kind off."),
+    el("p", {}, "Rare cards pinned at the top of Field and Today for a week: FDA approvals and safety warnings for radiopharmaceuticals and imaging agents, and guideline changes from the USPSTF, the American Cancer Society and the imaging and cardiac societies. A news story makes one only when two different publishers carry it, or when the FDA or the society says it itself; new guidelines also come straight from PubMed (USPSTF statements in JAMA, American Cancer Society guidelines in CA, and the ACR, SAR, SNMMI, EANM, SCCT, Fleischner, ACC/AHA, ESC and AASLD). Dismiss one and it’s gone; Tune → Today → Alerts turns each kind off."),
     el("h3", {}, "Outside your areas"),
     el("p", {}, "One paper a day in Today from NEJM, The Lancet, JAMA, BMJ, Nature Medicine, Annals and the big oncology and cardiology journals: papers from the last six months that none of your area searches found, ranked weekly by early citations (NIH iCite) and study design, so a large trial beats a cohort study cited as often. Imaging papers are left out because your areas already have them. Each paper shows once."),
     el("h3", {}, "Most important"),
@@ -1924,7 +1935,7 @@ function openInfo() {
     el("h3", {}, "Today"),
     el("p", {}, "Readout opens on Today: a short stack with the best new papers for your areas, the stories most outlets covered, the classic of the day and your next Foundations paper, with Coming up, the Radar, Watch and Reno & Nevada cards spread between the papers, ending with “You’re caught up.” Two of the papers are Guess the result: the card shows the question and methods, and the authors’ conclusion appears when you tap. The classic of the day is a highly cited paper at least five years old from your areas (NIH iCite), different each day. Foundations, under Explore, is a reading path of the guidelines and landmark studies of body imaging, with your progress."),
     el("h3", {}, "General and business news"),
-    el("p", {}, "U.S. & world news is the day’s top and national stories from NPR, The New York Times, The Wall Street Journal and the BBC; Business & markets comes from WSJ, MarketWatch, NYT Business and NPR. AP and Reuters no longer publish feeds Readout may use. Each has its own chip, takes one turn per round in Everything, and can be turned up, down or off in Tune → Feed → Feed mix."),
+    el("p", {}, "U.S. & world news is the day’s top and national stories from NPR, The New York Times, The Wall Street Journal and the BBC; Business & markets comes from WSJ, MarketWatch, NYT Business and NPR. AP and Reuters no longer publish feeds Readout may use. Each has its own chip, takes one turn per round in Field or World, and can be turned up, down or off in Tune → Feed → Feed mix."),
     el("h3", {}, "Pictures"),
     el("p", {}, "News cards show the picture the outlet puts in its own feed, loaded from the outlet’s servers (Readout tells them nothing about where you came from). Papers that are open access under a Creative Commons license show one figure, chosen to be an image (CT, MRI, ultrasound, PET) rather than a chart or flowchart. It comes from NLM’s PMC Open Access dataset, resized for a phone, and is credited with the figure number, the license and a link to the article. Turn pictures off in Tune → Today → Display."),
     el("h3", {}, "Telling Readout what you like"),
@@ -1944,7 +1955,7 @@ function openInfo() {
     el("h3", {}, "Moving around"),
     el("p", {}, "Cards are compact: each is as tall as what it holds, so the next one starts right below, and very long conclusions continue in the abstract. One line on top says where a card is from and why it’s here; a picture sits at the right of the headline, and when the headline is short the summary comes up beside it. Tune → Today → Display → Cards switches a phone back to one card per screen. On an iPad or a computer, Readout lays the feed out in columns by itself, with the tabs down the left side on wide screens; with a mouse, a small ✕ on the card you point at clears it."),
     el("p", {}, "Swipe a card left to save it, right to clear it: the next card takes its place, and Undo brings it back. Why? after a clear lets you say why: Already know it, Not for me (fewer like this, the same as Less in Rate), Weak study, or Not now (back in 3 days); only Not for me changes what you see (Tune → Feed → Feed mix can bring back every card you cleared). Tap a headline to open it: a story opens the article, a paper its abstract. Pull the feed down from the first card to check for new papers and news; with a GitHub token in Tune → You, that also runs the news update on GitHub (about 2 minutes). Cards you’ve already seen go to the end of each list, marked Seen, whenever a list starts fresh (opening the app, a chip, a refresh); turn that off in Tune → Feed → Feed mix."),
-    el("p", {}, "Reno & Nevada is local news from the Nevada Current, the Sierra Nevada Ally and High Country News (its stories about Nevada and the Sierra). Each story is tagged with where it is and what it’s about; Tune → Today → Reno & Nevada keeps to the Reno area or all of Nevada, sets its turns in Everything and Today’s card, and moves each topic and outlet up, down or out."),
+    el("p", {}, "Reno & Nevada is local news from the Nevada Current, the Sierra Nevada Ally and High Country News (its stories about Nevada and the Sierra). Each story is tagged with where it is and what it’s about; Tune → Today → Reno & Nevada keeps to the Reno area or all of Nevada, sets its turns in World and Today’s card, and moves each topic and outlet up, down or out."),
     el("p", {}, "Tune has two levels. Each section’s main switches are up front; Advanced, under them, holds exact numbers: how many papers and stories Today holds and the order of its parts, each outlet’s stories a day and rating, the oldest story shown per kind, how long alerts stay pinned, how far Coming up looks. What the jobs on GitHub do (outlets, what counts as a top story or an alert, Watch’s trial topics, the Radar’s topics, including ones of your own) is in Tune → You → each job → Change settings; changes are sent to GitHub, checked, and used from each job’s next run."),
     el("h3", {}, "Full text, citations and notifications"),
     el("p", {}, "Full text on a paper opens a free copy when there is one (PubMed Central, the journal’s own free version, or a repository copy Unpaywall knows, found nightly through Europe PMC and marked Free full text), else your library’s link (Tune → You), else PubMed. Saved papers are watched for new papers citing them: once a day your phone asks NIH iCite (PubMed’s links if iCite doesn’t answer), sending only their PubMed IDs, and new ones show in Today and at the top of Saved. Alerts can also arrive as notifications on this phone: turn them on in Tune → Today → Alerts and paste the setup into GitHub once. Tune → Feed → Topic filters hides a subject everywhere unless it mentions what you choose (Heart valves, unless CT or radiology, comes on): no AI, just lists of the words, abbreviations and device names each subject goes by. Tune → Feed → What your filters hid lists what each filter, mute, Hide rating and death-notice setting kept out in the last week, with a one-tap undo."),

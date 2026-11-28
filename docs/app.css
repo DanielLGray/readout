@@ -1046,8 +1046,8 @@ span.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
 .top-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
 .story-acts { margin: 6px 0 10px; }
 /* a story's summary: tap for the whole of it */
-.news-card .news-teaser.tap-more { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.news-card .news-teaser.tap-more:active { opacity: .7; }
+.concl-text.tap-more { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.concl-text.tap-more:active { opacity: .7; }
 .news-card .news-teaser.open { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
 /* one card per screen: an opened summary scrolls inside the card, and the picture makes room */
 .news-card.sum-open .concl { overflow-y: auto; overscroll-behavior: contain; }
@@ -1231,3 +1231,19 @@ details.tfold, .tune-search { scroll-margin-top: 64px; }
 .lean { font-weight: 700; }
 .lean.up { color: inherit; }
 .lean.down { color: var(--faint); }
+
+/* Tune → You: each kind's opened share beside its turns */
+.use-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.use-row .stepper { grid-template-columns: 36px 44px 36px; }
+.use-row .stepper button { height: 34px; }
+
+/* Tune: the sections you rarely change, folded together under More */
+details.tmore { margin-top: 18px; }
+details.tmore > summary { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; align-items: baseline; gap: 10px;
+  padding: 12px 0; cursor: pointer; list-style: none; color: var(--muted); }
+details.tmore > summary::-webkit-details-marker { display: none; }
+details.tmore > summary .tf-title { font: 600 15px/1.3 var(--sans); color: var(--muted); }
+details.tmore > summary .tf-sum { font-size: 13px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details.tmore > summary::after { content: "›"; color: var(--muted); font-size: 20px; line-height: 1; transition: transform .15s; }
+details.tmore[open] > summary::after { transform: rotate(90deg); }
+details.tmore > details.tfold:first-of-type { margin-top: 0; }
