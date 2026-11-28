@@ -980,7 +980,7 @@ function mixSection() {
           el("output", {}, w ? `${w}×` : "0"),
           el("button", { "aria-label": "More", disabled: w >= 6, onclick: () => setW(k, w + 1) }, "+")));
     })),
-    presentKinds().includes("deals") ? segPick("Deals in Everything", [[0, "None"], [1, "1 a day"], [2, "2 a day"], [3, "3 a day"]], T.dealsDay,
+    "deals" in newsKinds() ? segPick("Deals in Everything", [[0, "None"], [1, "1 a day"], [2, "2 a day"], [3, "3 a day"]], T.dealsDay,
       (v) => { setTune({ dealsDay: Number(v) }); rerender(); },
       "Only deals that two or more independent outlets reported, one card each. The Deals chip has them all, with sales and flights from Reno ahead.") : null,
     segPick("Most stories from one outlet per day", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [0, "No limit"]], T.cap,

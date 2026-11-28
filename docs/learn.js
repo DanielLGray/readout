@@ -1132,7 +1132,9 @@ function dealsHeadEl() {
     evs.length ? el("ol", { class: "hz-list" }, evs.map((e) => hzRowEl(e))) : el("p", { class: "nothing" }, "No sales or new flights from Reno in the next five months."),
     links.length ? el("div", { class: "deal-links" }, links.map((l) => el("a", { class: "chip", href: l.url, target: "_blank", rel: "noopener",
       ...(l.note ? { title: l.note } : {}) }, l.label))) : null,
-    el("p", { class: "fine", style: "margin:0" }, `Below: deals ${min} or more independent outlets reported, one card each. The links open each store’s own site.`));
+    el("p", { class: "fine", style: "margin:0" }, (S.news?.items || []).some((i) => i.kind === "deals")
+      ? `Below: deals ${min} or more independent outlets reported, one card each. The links open each store’s own site.`
+      : `No deal has ${min} or more independent outlets reporting it this week; one shows up here when it does. The links open each store’s own site.`));
 }
 function briefCoverEl(it) {
   const now = new Date();

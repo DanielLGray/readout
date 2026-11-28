@@ -226,26 +226,34 @@ class Deals:
                     and not (self.never and self.never.search(title or "")))
 
     def keep(self, items: list[dict], now: datetime, group_of: dict, releases: frozenset) -> list[dict]:
-        """Every other story as it was; a deal only when its story has enough independent outlets. Each deal
+        """Every other story as it was; a deal only when enough independent outlets ran it: other outlets'
+        shopping posts or their news (a fare sale one outlet lists and another reports both count). Each deal
         kept carries its story's key (story: its first headline's id), so the app shows one card per deal."""
         for it in items:
             it.pop("story", None)
         deals = [i for i in items if i.get("kind") == "deals"]
         if not deals:
             return items
-        stories = news.top_stories(deals, now, days=self.days, limit=500, group_of=group_of,
-                                   min_outlets=self.min_outlets, releases=releases)
-        log(f"Deals: {len(deals)} shopping posts from {len({i['source'] for i in deals})} outlets; "
-            f"{len(stories)} deals {self.min_outlets}+ independent outlets reported")
-        for i in sorted(deals, key=lambda i: i["date"], reverse=True)[:40]:          # what was weighed, for tuning `match`
-            log(f"    {i['date'][:10]} {i['source']}: {i['title'][:110]}")
+        cutoff = news._utc(now - timedelta(days=self.days))
+        words = [news._words(d["title"]) for d in deals]
+        recent = [i for i in items if i.get("kind") not in ("deals", "industry") and i["date"] >= cutoff
+                  and any(len(news._words(i["title"]) & w) >= 2 for w in words)]       # only headlines that could be the same deal
+        stories = [st for st in news.top_stories(deals + recent, now, days=self.days, limit=5000, group_of=group_of,
+                                                 min_outlets=self.min_outlets, releases=releases)
+                   if any(i in {d["id"] for d in deals} for i in st["items"])]
+        is_deal = {d["id"] for d in deals}
         key = {}
         for st in stories:
-            for i in st["items"]:
-                key[i] = st["items"][-1]
+            own = [i for i in st["items"] if i in is_deal]
+            for i in own:
+                key[i] = own[-1]
         for it in deals:
             if it["id"] in key:
                 it["story"] = key[it["id"]]
+        log(f"Deals: {len(deals)} shopping posts from {len({i['source'] for i in deals})} outlets; "
+            f"{len({key[k] for k in key})} reported by {self.min_outlets}+ independent outlets")
+        for i in sorted(deals, key=lambda i: i["date"], reverse=True)[:40]:          # what was weighed, for tuning `match`
+            log(f"    {'kept ' if i['id'] in key else '     '}{i['date'][:10]} {i['source']}: {i['title'][:110]}")
         return [i for i in items if i.get("kind") != "deals" or i["id"] in key]
 
 

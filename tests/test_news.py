@@ -740,3 +740,26 @@ def test_deals_need_two_independent_outlets(tmp_path, monkeypatch):
     assert by["Retailers brace for Black Friday deals as shoppers pull back"]["kind"] == "business"
     assert by["Webb spots a new exoplanet"]["kind"] == "science" and "story" not in by["Webb spots a new exoplanet"]
     assert out["deals"]["links"] == [{"label": "REI deals", "url": "https://www.rei.com/h/deals"}]
+
+
+def test_a_deal_counts_when_another_outlet_reports_it_as_news(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(build_news, "load_yaml", lambda name: {
+        "settings": {"keep_days": 120},
+        "kinds": {"general": "U.S. & world news", "deals": "Deals"},
+        "exclude": r"\bon sale\b|% off|black friday",
+        "deals": {"match": r"\bon sale\b|% off|\bfare sale\b", "days": 10, "min_outlets": 2},
+        "sources": [
+            {"name": "Daily", "kind": "general", "home": "https://daily.test", "urls": ["https://daily.test/feed"]},
+            {"name": "Wire", "kind": "general", "home": "https://wire.test", "urls": ["https://wire.test/feed"]},
+        ],
+    })
+    pages = {"https://daily.test/feed": _rss([("Southwest fare sale: one-way fares from $49 through February", "https://daily.test/a")]),
+             "https://wire.test/feed": _rss([("Southwest cuts one-way fares to $49 through February", "https://wire.test/a")])}
+    http = Http(transport=lambda m, u, p: (200, pages[u]) if u in pages else (404, ""), sleep=lambda s: None, retries=1)
+    out = build_news.run(http, NOW)
+    by = {i["title"]: i for i in out["items"]}
+    deal = by["Southwest fare sale: one-way fares from $49 through February"]
+    assert deal["kind"] == "deals" and deal["story"] == deal["id"]
+    assert by["Southwest cuts one-way fares to $49 through February"]["kind"] == "general"      # the news stays news
