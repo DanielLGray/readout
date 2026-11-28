@@ -1262,3 +1262,19 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .meet-sum { margin: 0; font: 500 calc(15px * var(--ts, 1))/1.4 var(--sans); }
 .meet-card .w-row { width: 100%; text-align: left; }
 .ref-entry .fd-entry-next { color: var(--muted); }
+
+/* a story card's buttons beside the summary's last line (placeActs in app.js): the text wraps around them */
+.feed.flow .lead .concl-text.inline-sum { display: inline; }
+.feed.flow .news-card .sum-wrap { font: 400 calc(15px * var(--ts, 1))/1.45 var(--serif); }     /* the lines' spacing is the summary's own */
+.sum-wrap > .foot-acts.in-text { float: right; margin: -7px -9px -6px 4px; }
+.sum-wrap > .foot-acts.in-text .act.ic { height: 36px; }
+
+/* changed my practice: the chip under a saved paper, the tag on its card, the filter in Saved */
+.saved-marks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.practice-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: var(--muted); background: var(--panel); }
+.practice-chip svg { width: 16px; height: 16px; }
+.practice-chip[aria-pressed="true"] { color: var(--focus); border-color: var(--focus); }
+.lang.practice { border-color: var(--focus); color: var(--focus); }
+.saved-filter { padding: 10px 16px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.sheet-acts.tiles .act { white-space: normal; line-height: 1.1; text-align: center; }

@@ -53,6 +53,8 @@ function weekLines(w) {
     out.push(["Citations", `${plural(w.miles.length, "paper")} from your areas passed a citation milestone, the biggest ${m.mark} (${S.important.papers[m.pmid].journal})`]);
   }
   if (w.stories.length) out.push(["Biggest story", `${w.stories[0].title} (${coverageText(w.stories[0])})`]);
+  const pr = typeof practiceList === "function" ? practiceList(localDay(daysAgo(7))) : [];
+  if (pr.length) out.push(["Practice", `${plural(pr.length, "paper")} changed your practice: ${pr[0].title}`]);
   if (w.reading[0]) out.push(["You", `saw ${plural(w.reading[0], "card")}, opened ${w.reading[1]} and saved ${w.reading[2]}`]);
   if (w.filters?.hidden) out.push(["Filters", `kept out ${plural(w.filters.hidden, "card")}${w.filters.list[0] ? `, most by ${w.filters.list[0].label.replace(/^Muted /, "")}` : ""}`]);
   return out;

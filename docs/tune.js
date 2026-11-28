@@ -138,6 +138,7 @@ const TUNE_INDEX = [
   ["tune-near", "today", "Near Reno", "quakes earthquakes fires smoke roads chains snow tahoe air quality aqi weather alerts"],
   ["tune-meetings", "today", "Meetings", "rsna snmmi conference banner chip"],
   ["tune-stats", "you", "Your reading", "stats history opened read clear"],
+  ["tune-practice", "you", "Changed your practice", "practice changed outcome teaching point reading pays off"],
   ["tune-x-your-feed-right-now", "you", "Your feed right now", "cards held back kinds"],
   ["tune-library", "you", "Library access", "ezproxy openathens institution full text"],
   ["tune-backup", "you", "Back up and restore", "backup restore export new phone"],
@@ -191,6 +192,7 @@ const TUNE_SUM = {
   "tune-local": () => ({ reno: "Reno area", nevada: "Nevada", all: "All" }[T.local.scope] || ""),
   "tune-near": () => ["alerts", "roads", "air", "quakes", "fires"].filter((k) => T.near[k]).map((k) => ({ alerts: "alerts", roads: "roads", air: "air", quakes: "quakes", fires: "fires" }[k])).join(", ") || "Off",
   "tune-meetings": () => `${(S.news?.meetings || []).filter((m) => meetingOn(m)).length} on`,
+  "tune-practice": () => (typeof practiceList === "function" ? `${practiceList(localDay(daysAgo(30))).length} this month` : ""),
   "tune-stats": () => { const a = statsFor(7); let n = 0; Object.values(a.k).forEach((v) => { n += v[0] || 0; }); return `${plural(n, "card")} this week`; },
   "tune-library": () => (T.library ? "Set" : "Not set"),
   "tune-backup": () => plural(Object.keys(S.saved).length, "saved item"),
@@ -208,7 +210,7 @@ const TUNE_SUM = {
 // A short Tune: up front, the sections most people change (TUNE_CORE) and any you've opened in the last 60
 // days; the rest wait under More, which opens by itself when you go to one of them (search, a link).
 const TUNE_CORE = new Set(["tune-areas", "tune-follow", "tune-taste", "tune-mute", "tune-x-feed-mix", "tune-today", "tune-display",
-  "tune-alerts", "tune-horizon", "tune-stats", "tune-backup"]);
+  "tune-alerts", "tune-horizon", "tune-stats", "tune-practice", "tune-backup"]);
 let tuneUsed = store.get("tuneUsed", null);
 if (!tuneUsed || typeof tuneUsed !== "object" || Array.isArray(tuneUsed)) tuneUsed = {};
 const tuneUp = (id) => TUNE_CORE.has(id) || (typeof tuneUsed[id] === "string" && tuneUsed[id] >= localDay(daysAgo(60)));
@@ -375,7 +377,7 @@ function todayPane() {
 }
 // You: your reading, your copy, and the jobs that build Readout
 function youPane() {
-  return [statsSection(), feedNowSection(), librarySection(), backupSection(), pipelinePane()];
+  return [statsSection(), typeof practiceSection === "function" ? practiceSection() : null, feedNowSection(), librarySection(), backupSection(), pipelinePane()];
 }
 
 // ── reading comfort, library access, your data ─────────────────────────────

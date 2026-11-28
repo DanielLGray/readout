@@ -43,6 +43,7 @@ const ICONS = {
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3"/></svg>',
   journal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2zM12 6.5v14"/></svg>',
+  practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.4"/></svg>',
   locate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 3.5 3.5 10.8l7.2 2.5 2.5 7.2z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 };
@@ -1090,7 +1091,8 @@ function runinEl(c) {
 }
 // a summary that flows around a picture can't be clamped by CSS (a clamped box won't wrap around it): cut it at a
 // word to so many lines, with "…". The whole text is kept (p._full) for when you open it. True when it was cut.
-function cutLines(p, lines) {
+// With `tail` (the card's buttons, floating at the end of the text), the last line keeps room for them.
+function cutLines(p, lines, tail = null) {
   if (!p._t) {
     p._t = [...p.childNodes].reverse().find((n) => n.nodeType === 3);
     if (!p._t) return false;
@@ -1098,22 +1100,30 @@ function cutLines(p, lines) {
   }
   const t = p._t, full = p._full;
   t.data = full;
-  const cs = getComputedStyle(p), lh = parseFloat(cs.lineHeight) || 22;
-  const top = p.getBoundingClientRect().top + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0);
-  const limit = top + lines * lh + 1;
+  const cs = getComputedStyle(p);
+  let lh = parseFloat(cs.lineHeight) || 22;
+  if (!p.getClientRects().length) { p.classList.remove("cut"); return false; }
+  if (tail) { const rs = p.getClientRects(); if (rs.length > 1) lh = rs[1].top - rs[0].top; }     // inline: the lines' real spacing
+  const top = tail ? p.getClientRects()[0].top : p.getBoundingClientRect().top + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0);
+  const textLimit = top + lines * lh + 1;
   const bottom = () => p.getBoundingClientRect().bottom - (parseFloat(cs.paddingBottom) || 0) - (parseFloat(cs.borderBottomWidth) || 0);
-  if (!p.getClientRects().length || bottom() <= limit) { p.classList.remove("cut"); return false; }
+  // fits: the text within its lines; with buttons, they too sit on one of those lines (a float rides a few
+  // pixels above its line's top, and a whole line lower when it doesn't fit beside the text)
+  const fits = tail ? () => p.getClientRects().length <= lines && tail.getBoundingClientRect().top < top + (lines - 1) * lh + lh / 3
+    : () => bottom() <= textLimit;
+  if (fits()) { p.classList.remove("cut"); return false; }
   // the last word that ends above the limit (the text's words go down the lines in order)
   const words = [...full.matchAll(/\S+/g)], r = document.createRange();
   let lo = 0, hi = words.length - 1, best = -1;
   while (lo <= hi) {
     const mid = (lo + hi) >> 1, w = words[mid];
     r.setStart(t, w.index); r.setEnd(t, w.index + w[0].length);
-    if (r.getBoundingClientRect().bottom <= limit) { best = mid; lo = mid + 1; } else hi = mid - 1;
+    const wr = r.getBoundingClientRect();
+    if (tail ? wr.top < top + (lines - 1) * lh + lh / 2 : wr.bottom <= textLimit) { best = mid; lo = mid + 1; } else hi = mid - 1;     // inline text: by its line, not its glyphs' height
   }
-  for (let n = best; n >= Math.max(0, best - 4); n--) {        // the "…" can push the last word down a line
+  for (let n = best; n >= Math.max(0, best - (tail ? 14 : 4)); n--) {        // the "…" (and the buttons) can push the last word down a line
     t.data = full.slice(0, words[n].index + words[n][0].length).replace(/[\s,;:.—–-]+$/, "") + "…";
-    if (bottom() <= limit) break;
+    if (fits()) break;
   }
   if (best < 0) t.data = "…";
   p.classList.add("cut");
@@ -1362,6 +1372,7 @@ function paperCardEl(it) {
       it.translated ? el("span", { class: "lang", title: "PubMed’s English translation of the title", "data-spill": "1" }, it.language ? `In ${it.language}` : "Translated") : null,
       followHit(it) ? el("span", { class: "lang follow", "data-spill": "2" }, "Following") : null,
       isRead(it) ? el("span", { class: "lang seen", "data-spill": "4" }, "Seen") : null,
+      practiceOf(it) ? el("span", { class: "lang practice", title: `Changed your practice (${fmtDate(practiceOf(it))})`, "data-spill": "3" }, "Changed practice") : null,
       it.classic ? el("span", { class: "lang classic", title: "Classic of the day" }, "Classic") : null,
       it._wide ? el("span", { class: "lang wide", title: "Outside your areas" }, "Outside areas") : null,
       fullTextOf(it)?.free ? el("span", { class: "lang free", title: "Free full text", "data-spill": "3" }, "Free text") : null,
@@ -1403,7 +1414,7 @@ function footEl(left, ...btns) {
 }
 function saveBtnEl(it, label = false) {
   const on = !!S.saved[saveKey(it)];
-  const b = el("button", { class: "act save-btn" + (label ? "" : " ic"), "aria-pressed": String(on), onclick: () => toggleSave(it, b) });
+  const b = el("button", { class: "act save-btn" + (label ? "" : " ic"), "data-save": saveKey(it), "aria-pressed": String(on), onclick: () => toggleSave(it, b) });
   setSaveBtn(b, on);
   return b;
 }
@@ -1482,8 +1493,29 @@ function fitFlow(card) {
   p.style.webkitLineClamp = p.style.lineClamp = "";
   const lead = p.closest(".lead");
   // a story's summary 3 lines, a paper's conclusion 5; tap the text for the rest (teaserTap)
-  if (lead) cutLines(p, news ? 3 : 5);
+  if (lead) cutLines(p, news ? 3 : 5, news ? card.querySelector(".foot-acts.in-text") : null);
   else p.style.webkitLineClamp = p.style.lineClamp = news ? "3" : "5";
+}
+// A story card whose bottom row would hold only its buttons (no byline or sections came down): the buttons
+// float at the end of the summary instead, beside its last line, and that row goes. The summary stays the
+// tap target; the buttons sit next to it (in .sum-wrap), not inside it.
+function placeActs(card) {
+  const foot = card.querySelector(":scope > .card-foot");
+  if (!foot || !card.classList.contains("news-card")) return null;
+  const acts = card._acts || (card._acts = foot.querySelector(".foot-acts"));
+  const meta = foot.querySelector(".foot-meta");
+  const p = card.querySelector(".news-teaser");
+  const alone = meta && ![...meta.children].some((x) => !x.classList.contains("spilled") || x.children.length);
+  if (isFlow() && p && alone) {
+    let wrap = p.parentElement;
+    if (!wrap.classList.contains("sum-wrap")) { wrap = el("div", { class: "sum-wrap" }); p.before(wrap); wrap.append(p); }
+    if (acts.parentElement !== wrap) wrap.append(acts);
+    acts.classList.add("in-text"); p.classList.add("inline-sum"); foot.hidden = true;
+    return acts;
+  }
+  if (acts.parentElement !== foot) foot.append(acts);
+  acts.classList.remove("in-text"); p?.classList.remove("inline-sum"); foot.hidden = false;
+  return null;
 }
 // the top line's lesser items (a byline, the outlet's sections, Seen) move down to the left of the buttons
 // when the line can't hold them at full width, the least needed first; they come back up when there's room
@@ -1507,6 +1539,7 @@ function fitCard(card) {
   // the top line: when even a cut-short why leaves no room, the journal's or outlet's name gives way too
   const meta = card.querySelector(":scope > .card-meta");
   if (meta) { spillMeta(card, meta); meta.classList.remove("tight"); if (meta.scrollWidth > meta.clientWidth + 1) meta.classList.add("tight"); }
+  placeActs(card);
   const open = card.querySelector(".concl-text.open");
   if (open) { open.style.webkitLineClamp = open.style.lineClamp = "none"; return; }     // a summary you opened stays whole
   if (isFlow()) return fitFlow(card);
@@ -1617,7 +1650,7 @@ function toggleSave(it, btn) {
     } else toast("Couldn’t update Saved: this phone’s storage is full.");
   }
   const on = !!S.saved[key];
-  document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .act.save-btn`).forEach((b) => setSaveBtn(b, on));   // not the Rate button
+  document.querySelectorAll(`.act.save-btn[data-save="${CSS.escape(key)}"]`).forEach((b) => setSaveBtn(b, on));   // every copy: cards, sheets, Saved
   if (btn) setSaveBtn(btn, on);
   if (S.tab === "saved") renderSaved();
 }
@@ -1883,7 +1916,7 @@ async function openAbstract(it) {
     it.retracted ? el("div", { class: "warn", style: "margin-bottom:14px" }, "Retracted. Check the retraction notice on PubMed.") : null,
     evidenceEl(it.design),
     it.sample ? el("p", { class: "sample", style: "margin:6px 0 0;font-size:14px" }, `Sample: ${it.sample} (read from the abstract)`) : null,
-    S.saved[saveKey(it)] ? noteEl(it) : null,
+    S.saved[saveKey(it)] ? noteEl(it) : el("div", { class: "note-slot" }),
     it.impact ? el("p", { class: "imp-detail" }, it.impact.age >= 4
       ? `${plural(it.impact.cites, "citation")}${it.impact.age >= 12 ? ` (${it.impact.cpy} a year)` : ""}${it.impact.rcr != null ? `, Relative Citation Ratio ${it.impact.rcr}` : ""}. Cited more than ${Math.floor(it.impact.pct)}% of ${it.impact.area ? (S.feed?.areas?.[it.impact.area]?.label || areaShort(it.impact.area)).toLowerCase().replace(/\bct\b/g, "CT") : "radiology"} papers that came out in ${it.impact.q}.${it.impact.clin ? ` Cited in ${plural(it.impact.clin, "clinical paper")} (trials, guidelines).` : ""} Source: NIH iCite.`
       : `Too new to judge by citations (${Math.round(it.impact.age)} months old). Papers in ${it.journal} from the last few years average the ${Math.round(it.impact.jpct)}th percentile for citations.`) : null,
@@ -1898,7 +1931,12 @@ async function openAbstract(it) {
       : el("p", { class: "sample" }, missing ? "Couldn’t load the abstract (you may be offline). Open it on PubMed instead."
         : it.abs ? "This abstract is no longer stored in Readout (the paper has left the feed). Open it on PubMed."
         : "PubMed has no abstract for this paper. Open it on PubMed or the journal’s site to read it."),
-    el("div", { class: "sheet-acts tiles" }, saveBtnEl(it, true), links));
+    el("div", { class: "sheet-acts tiles" }, saveBtnEl(it, true), practiceBtnEl(it, false, () => {      // marked: what will you do differently?
+      const card = $("#sheet-card"), slot = card.querySelector(".note-slot, .note-box");
+      const box = noteEl(it, { edit: true });
+      if (slot) slot.replaceWith(box); else card.querySelector(".sheet-acts")?.before(box);
+      box.scrollIntoView({ block: "center" });
+    }), links));
 }
 
 function openInfo() {
@@ -2325,7 +2363,10 @@ function savedNewsEl(it) {
 // ── saved ──────────────────────────────────────────────────────────────────
 function renderSaved() {
   const view = $("#view-saved");
-  const items = Object.values(S.saved).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  const every = Object.values(S.saved).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  const nPractice = every.filter((i) => i.practice).length;
+  if (!nPractice) S.savedFilter = "";
+  const items = S.savedFilter === "practice" ? every.filter((i) => i.practice) : every;
   const keep = view.scrollTop;
   view.replaceChildren();
   if (!items.length) {
@@ -2340,12 +2381,17 @@ function renderSaved() {
     el("div", { class: "saved-tools" }, el("button", { class: "act", style: "padding:0 14px", onclick: copy }, "Copy list"),
       el("button", { class: "act", style: "padding:0 14px", onclick: exportRis, "aria-label": "Export for Zotero or EndNote (RIS file)" }, "Export (RIS)"),
       el("button", { class: "act", style: "padding:0 14px", onclick: openReadingLog }, "Reading log")),
+    nPractice ? el("div", { class: "chips saved-filter", role: "group", "aria-label": "Show" },
+      el("button", { class: "chip", "aria-pressed": String(S.savedFilter !== "practice"), onclick: () => { S.savedFilter = ""; renderSaved(); } }, `All ${every.length}`),
+      el("button", { class: "chip", "aria-pressed": String(S.savedFilter === "practice"), onclick: () => { S.savedFilter = "practice"; renderSaved(); } }, `Changed my practice ${nPractice}`)) : null,
     typeof citeSavedEl === "function" ? citeSavedEl() : null,
     el("div", { class: "saved-list" }, items.map((i) => {
       const e = paperEl(i);
       const line = typeof citeLineEl === "function" ? citeLineEl(i) : null;
       if (line) e.append(line);
-      e.append(noteEl(i));
+      const note = noteEl(i);
+      if (i.pmid) e.append(el("div", { class: "saved-marks" }, practiceBtnEl(i, true, () => note._edit())));
+      e.append(note);
       return e;
     }))].filter(Boolean));
   view.scrollTop = keep;

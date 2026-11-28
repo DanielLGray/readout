@@ -103,7 +103,7 @@ function setNote(it, text) {
   return true;
 }
 // the note line under a saved item: the note (tap to change it), or a quiet "Add a teaching point"
-function noteEl(it) {
+function noteEl(it, { edit: startEdit = false, prompt = "" } = {}) {
   const box = el("div", { class: "note-box" });
   const show = () => {
     const n = noteOf(it);
@@ -112,7 +112,7 @@ function noteEl(it) {
       : el("button", { class: "note-add", onclick: edit }, "+ Add a teaching point"));
   };
   const edit = () => {
-    const input = el("textarea", { class: "text-in note-in", rows: "2", maxlength: "280", placeholder: "In your own words: what to remember",
+    const input = el("textarea", { class: "text-in note-in", rows: "2", maxlength: "280", placeholder: prompt || (practiceOf(it) ? "What will you do differently?" : "In your own words: what to remember"),
       "aria-label": "Teaching point", enterkeyhint: "done" });
     input.value = noteOf(it);
     const done = () => { if (setNote(it, input.value)) { if (input.value.trim()) toast("Teaching point saved"); } show(); };
@@ -121,7 +121,8 @@ function noteEl(it) {
     box.replaceChildren(input);
     input.focus();
   };
-  show();
+  box._edit = edit;
+  if (startEdit) requestAnimationFrame(edit); else show();
   return box;
 }
 
@@ -129,7 +130,7 @@ function noteEl(it) {
 // For your own records (self-reported CME, a teaching file): kept for 400 days, from when this started.
 let readLog = store.get("readLog", null);
 if (!Array.isArray(readLog)) readLog = [];
-const LOG_ACT = { open: "Opened", save: "Saved", listen: "Listened", review: "Reviewed" };
+const LOG_ACT = { open: "Opened", save: "Saved", listen: "Listened", review: "Reviewed", practice: "Changed practice" };
 function logRead(type, it) {
   if (!it?.pmid || !LOG_ACT[type]) return;
   const d = localDay(), pmid = String(it.pmid);
@@ -165,7 +166,7 @@ function risOf(it) {
   const au = c.au?.length ? c.au : String(it.authors || "").replace(/,?\s*et al\.?$/, "").split(/,\s*/).filter(Boolean);
   const [sp, ep] = String(c.pg ? (typeof fullPages === "function" ? fullPages(c.pg) : c.pg) : "").split("-");
   const date = String(it.ppub || it.epub || it.added || "").slice(0, 10);
-  return "TY  - JOUR\r\n" + risLine("TI", String(it.title || "").replace(/\.$/, "")) + au.map((a) => risLine("AU", a)).join("")
+  return "TY  - JOUR\r\n" + risLine("TI", String(it.title || "").replace(/\.$/, "")) + au.map((a) => risLine("AU", a)).join("") + risLine("KW", it.practice ? "Changed my practice" : "")
     + risLine("JO", it.journal_full || it.journal) + risLine("J2", it.journal) + risLine("PY", date.slice(0, 4)) + risLine("DA", date.replace(/-/g, "/"))
     + risLine("VL", c.vol) + risLine("IS", c.iss) + risLine("SP", sp) + risLine("EP", ep)
     + risLine("DO", it.doi) + risLine("AN", `PMID: ${it.pmid}`) + risLine("UR", pubmedUrl(it.pmid))
@@ -255,4 +256,52 @@ function openReference() {
         el("a", { class: "w-row", href: url, target: "_blank", rel: "noopener" },
           el("span", { class: "news-title" }, name), el("span", { class: "fine" }, what))))))),
     el("p", { class: "fine" }, "Links to each owner’s own page or the published paper. When PubMed lists a new version of one of these, it shows here and as an alert (Tune → Today → Alerts → Societies)."));
+}
+
+// ── changed my practice ────────────────────────────────────────────────────
+// The honest measure of whether reading pays off: a paper that changed how you read, protocol or report.
+// Marking one saves it (with its review schedule), asks what you'll do differently (its teaching point), and
+// counts it: Tune → You → Your reading, Your week, the reading log and the exports. Kept with the saved paper.
+const practiceOf = (it) => (it?.pmid ? S.saved[String(it.pmid)]?.practice || "" : "");
+function setPractice(it, on) {
+  if (!it?.pmid) return false;
+  const k = String(it.pmid);
+  if (on && !S.saved[k]) toggleSave({ ...it, type: "paper" });       // saving it first (and its reviews)
+  if (!S.saved[k]) return false;
+  if (on) S.saved[k].practice = localDay(); else delete S.saved[k].practice;
+  if (!store.set("saved", S.saved)) { toast("Couldn’t mark it: this phone’s storage is full."); return false; }
+  if (on) logRead("practice", S.saved[k]);
+  document.querySelectorAll(`.act.save-btn[data-save="${CSS.escape(k)}"]`).forEach((b) => setSaveBtn(b, true));
+  document.querySelectorAll(`.practice-btn[data-pmid="${CSS.escape(k)}"]`).forEach((b) => setPracticeBtn(b, on));
+  toast(on ? "Changed your practice: saved, with a line on what you’ll do differently" : "No longer marked as changing your practice");
+  S.feedDirty = true;
+  return true;
+}
+function setPracticeBtn(b, on) {
+  b.setAttribute("aria-pressed", String(on));
+  b.title = on ? "Changed my practice (tap to unmark)" : "Changed my practice";
+}
+// the button: a tile in the abstract's bar, or a chip under a saved paper; marking opens its teaching point
+function practiceBtnEl(it, chip = false, onNote = null) {
+  const b = el("button", { class: (chip ? "practice-chip" : "act") + " practice-btn", "data-pmid": String(it.pmid), "aria-label": "Changed my practice",
+    onclick: () => {
+      const on = !practiceOf(it);
+      if (!setPractice(it, on)) return;
+      if (on && !noteOf(it) && onNote) onNote();
+    } }, icon(ICONS.practice), chip ? "Changed my practice" : "Changed practice");
+  setPracticeBtn(b, !!practiceOf(it));
+  return b;
+}
+// papers that changed your practice, newest first
+const practiceList = (sinceDay = "") => Object.values(S.saved).filter((p) => p.pmid && p.practice && p.practice >= sinceDay)
+  .sort((a, b) => (a.practice < b.practice ? 1 : -1));
+function practiceSection() {
+  const month = practiceList(localDay(daysAgo(30))), all = practiceList();
+  return el("section", { class: "sect", id: "tune-practice" }, el("h2", {}, "Changed your practice"),
+    all.length ? el("p", { class: "lede" }, `${plural(month.length, "paper")} in the last 30 days`, all.length > month.length ? `, ${all.length} in all` : "", ".")
+      : el("p", { class: "sub" }, "When a paper changes how you read, protocol or report, open its abstract and tap Changed practice. It’s saved with a line on what you’ll do differently, and counted here: the best sign that the reading is paying off."),
+    all.length ? el("ul", { class: "rows" }, all.slice(0, 6).map((p) => el("li", { class: "news-item" }, el("button", { class: "w-row", onclick: () => openAbstract(p) },
+      el("span", { class: "news-src" }, el("b", {}, p.journal), el("span", {}, fmtDate(p.practice))), el("span", { class: "news-title" }, p.title),
+      p.note ? el("span", { class: "fine" }, p.note) : null)))) : null,
+    all.length > 6 ? el("div", { class: "link-row" }, el("button", { class: "act", onclick: () => { S.savedFilter = "practice"; switchTab("saved"); } }, `All ${all.length} in Saved`)) : null);
 }
