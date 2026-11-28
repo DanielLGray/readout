@@ -337,8 +337,9 @@ a { color: inherit; }
 }
 .sheet.open { opacity: 1; pointer-events: auto; }
 .sheet-card {
+  --sp-t: 8px; --sp-x: 18px; --sp-b: calc(var(--bottom) + 20px);
   background: var(--panel); border-radius: 16px 16px 0 0; max-height: 92dvh; overflow-y: auto;
-  padding: 8px 18px calc(var(--bottom) + 20px); transform: translateY(24px); transition: transform .22s;
+  padding: var(--sp-t) var(--sp-x) var(--sp-b); transform: translateY(24px); transition: transform .22s;
   border-top: 1px solid var(--line);
 }
 .sheet.open .sheet-card { transform: none; }
@@ -499,7 +500,7 @@ a { color: inherit; }
 .switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--bg); }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 0; flex: none; }
 .sw.round { border-radius: 50%; }
-.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
+span.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
 .hbar { flex: 1; height: 8px; border-radius: 2px; background: var(--h0); overflow: hidden; display: block; min-width: 40px; }
 .hbar i { display: block; height: 100%; }
 .rung .hbar { grid-column: 1 / -1; }
@@ -824,7 +825,7 @@ a { color: inherit; }
   .head:has(> .wx[hidden]) > .banner { grid-column: 1 / -1; margin-left: -16px; border-left: 0; }
   /* sheets open as a centred window */
   .sheet { align-items: center; justify-items: center; padding: 24px; }
-  .sheet-card { width: min(700px, 100%); border-radius: 16px; max-height: 86dvh; border: 1px solid var(--line); padding: 14px 28px 26px; }
+  .sheet-card { width: min(700px, 100%); border-radius: 16px; max-height: 86dvh; border: 1px solid var(--line); --sp-t: 14px; --sp-x: 28px; --sp-b: 26px; }
   .grab { display: none; }
 }
 @media (min-width: 1000px) {
@@ -1201,3 +1202,32 @@ details.tfold, .tune-search { scroll-margin-top: 64px; }
 .wx-main.tighter .wx-day + .wx-day .wx-lo { display: none; }
 .wx-main.tightest .wx-pop { display: none; }
 .wx-q-label { display: block; margin-top: 14px; }
+
+/* sheets: the bar along the top (the ✕, and the title once it has scrolled up under it) and the buttons
+   along the bottom stay in reach however far down you read */
+.sheet-top { position: sticky; top: calc(-1 * var(--sp-t)); z-index: 4; margin: calc(-1 * var(--sp-t)) calc(-1 * var(--sp-x)) 4px;
+  padding: calc(var(--sp-t) + 6px) var(--sp-x) 6px; background: var(--panel); grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px;
+  border-radius: inherit; transition: box-shadow .15s; }
+.sheet-top > .grab { position: absolute; grid-column: 1 / -1; top: 6px; left: 50%; transform: translateX(-50%); }
+.sheet-top > .sheet-mini { grid-column: 1; grid-row: 1; min-width: 0; font: 600 14.5px/1.3 var(--sans); color: var(--ink);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; opacity: 0; transition: opacity .15s; }
+.sheet-top.titled > .sheet-mini { opacity: 1; }
+.sheet-top.under { box-shadow: 0 1px 0 var(--line); }
+.sheet-top > .sheet-top-btns { grid-column: 2; grid-row: 1; }
+.sheet-acts { position: sticky; bottom: calc(-1 * var(--sp-b)); z-index: 3; display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 16px calc(-1 * var(--sp-x)) calc(-1 * var(--sp-b)); padding: 10px var(--sp-x) calc(10px + var(--bottom));
+  background: var(--panel); border-top: 1px solid var(--line); }
+.sheet-acts .act { padding: 0 14px; }
+.sheet-acts.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.sheet-acts.tiles .act { flex-direction: column; gap: 2px; height: 50px; padding: 0 2px; font-size: 11.5px; }
+.sheet-acts.tiles .act svg { width: 19px; height: 19px; }
+
+/* a card taller than what's left of the screen keeps its buttons at the bottom of the screen until its end */
+.feed.flow .card { overflow: clip; }
+.feed.flow .card > .card-foot { position: sticky; bottom: 0; z-index: 2; background: var(--bg); margin-inline: -16px; padding-inline: 16px; }
+.feed.flow .card > .card-foot.floating { box-shadow: 0 -1px 0 var(--line); }
+
+/* the outlet or journal you lean toward or away from: an arrow on its name, not the name again */
+.lean { font-weight: 700; }
+.lean.up { color: inherit; }
+.lean.down { color: var(--faint); }

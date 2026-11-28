@@ -41,6 +41,8 @@ const ICONS = {
   react: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7"/></svg>',
   reacted: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7z"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3"/></svg>',
+  journal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2zM12 6.5v14"/></svg>',
   locate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 3.5 3.5 10.8l7.2 2.5 2.5 7.2z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 };
@@ -176,7 +178,7 @@ const ALERT_GROUPS = {
 
 // ── tuning: the settings that drive the feed, kept on this phone (Tune tab) ──
 const TUNE_DEFAULTS = {
-  mix: { paper: 2, industry: 1, societies: 1, science: 1, health: 1, general: 1, local: 1, business: 1, sff: 1, deals: 1 },   // turns per round in Everything
+  mix: { paper: 4, industry: 1, societies: 1, science: 1, health: 1, general: 1, local: 1, business: 1, sff: 1, deals: 1 },   // turns per round in Everything
   dealsDay: 1,          // Deals in Everything: at most this many a day (the Deals chip has them all)
   areas: { body: 3, nm: 2, cardiac: 2, general: 1 },   // interest areas: 0 off, 1 less, 2 normal, 3 more
   follow: [],           // words and phrases you follow (the Following chip)
@@ -227,7 +229,7 @@ const TUNE_DEFAULTS = {
   learnRate: 1,         // how much: 1 a little, 2 twice that
   fade: 120,            // learned leanings halve over this many days (30, 120 or 365); 0: they don't fade
   reacts: {},           // card → 1 (more like this) or -1 (less like this)
-  v: 2,
+  v: 3,
 };
 // stored settings are checked field by field, so an old or damaged copy can't break the app
 function loadTune() {
@@ -237,6 +239,7 @@ function loadTune() {
   const t = obj(store.get("tune", {}));
   const mix = {};
   for (const [k, v] of Object.entries({ ...TUNE_DEFAULTS.mix, ...obj(t.mix) })) if (k in TUNE_DEFAULTS.mix) mix[k] = Math.max(0, Math.min(6, Math.round(num(v, 1))));
+  if ((t.v ?? 1) < 3 && mix.paper === 2) mix.paper = TUNE_DEFAULTS.mix.paper;      // v3: papers' share of Everything doubled
   const ints = (v, lo, hi) => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => typeof k === "string" && k.length <= 120 && Number.isInteger(x) && x >= lo && x <= hi).slice(0, 300));
   const within = (v, lo, hi, d) => (Number.isInteger(v) && v >= lo && v <= hi ? v : d);
   const areas = {};
@@ -287,7 +290,7 @@ function loadTune() {
     textSize: TEXT_SIZES.includes(t.textSize) ? t.textSize : 1,
     library: typeof t.library === "string" && /^https?:\/\/\S{4,300}$/i.test(t.library.trim()) ? t.library.trim() : "",
     // Today came in with v2: a phone that opened on Everything only because that was the default now opens on Today
-    startOn: t.v !== 2 && startOn === "all" ? "today" : startOn,
+    startOn: (t.v ?? 1) < 2 && startOn === "all" ? "today" : startOn,
     brief: { papers: within(b.papers, 1, 12, 5), stories: within(b.stories, 0, 8, 2), watchRows: within(b.watchRows, 1, 12, 4), local: within(b.local, 0, 8, 3),
       // your order of Today's parts; a part that no longer exists (Something lighter) just leaves it
       order: (() => { const o = Array.isArray(b.order) ? [...new Set(b.order.filter((x) => typeof x === "string" && BRIEF_PARTS[x]))] : []; return o.length ? o : null; })(),
@@ -311,7 +314,7 @@ function loadTune() {
     learnImplicit: t.learnImplicit !== false,
     learnRate: t.learnRate === 2 ? 2 : 1,
     fade: [0, 30, 120, 365].includes(t.fade) ? t.fade : 120,
-    v: 2,
+    v: 3,
   };
 }
 let T = loadTune();
@@ -1139,7 +1142,7 @@ function newsCardEl(it) {
     onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); teaserTap(e.currentTarget, it); } } }, it.summary) : null;
   return el("article", { class: "card news-card", "data-key": saveKey(it) },
     el("div", { class: "card-meta" },
-      el("span", { class: "card-journal" }, srcName(it.source)),
+      el("span", { class: "card-journal" }, srcName(it.source), leanEl(it)),
       el("span", {}, agoShort(it.date)),
       whyInline(it, newsKinds()[it.kind] || "News", it.kind),
       it.audio ? el("span", { class: "pod", "data-spill": "1" }, `Podcast${it.duration ? `, ${it.duration} min` : ""}`) : null,
@@ -1318,17 +1321,17 @@ function openStory(st, byId) {
   openSheet(
     el("h2", { id: "sheet-title" }, st.title),
     el("p", { class: "sheet-meta" }, el("span", {}, coverageText(st)), el("span", {}, agoShort(st.date))),
-    el("div", { class: "link-row story-acts" },
-      lead && st.items.length === 1 ? el("a", { class: "act", href: safeUrl(lead.link), target: "_blank", rel: "noopener", onclick: () => bump("open", lead) }, icon(ICONS.read), "Read") : null,
-      asNews ? el("button", { class: "act", onclick: () => { const on = react(asNews, -1); toast(on ? "Got it: a little less like this" : "Taken back"); } }, icon(ICONS.down), "Less like this") : null,
-      asNews ? el("button", { class: "act", onclick: () => openFeedback(asNews) }, icon(ICONS.react), "Rate") : null,
-      el("button", { class: "act", onclick: () => { closeSheet(); hideStory(st); } }, "✕ Hide")),
     copiesNote(st),
     el("ul", { class: "rows" }, st.items.map((id) => byId[id]).filter(Boolean).map((it) =>
       el("li", { class: "news-item" }, el("a", { href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) },
         el("span", { class: "news-src" }, el("b", {}, srcName(it.source)), el("span", {}, agoShort(it.date))),
         el("span", { class: "news-title" }, it.title),
-        it.summary ? el("span", { class: "news-teaser" }, it.summary) : null)))));
+        it.summary ? el("span", { class: "news-teaser" }, it.summary) : null)))),
+    el("div", { class: "sheet-acts story-acts" },
+      lead && st.items.length === 1 ? el("a", { class: "act", href: safeUrl(lead.link), target: "_blank", rel: "noopener", onclick: () => bump("open", lead) }, icon(ICONS.read), "Read") : null,
+      asNews ? el("button", { class: "act", onclick: () => { const on = react(asNews, -1); toast(on ? "Got it: a little less like this" : "Taken back"); } }, icon(ICONS.down), "Less like this") : null,
+      asNews ? el("button", { class: "act", onclick: () => openFeedback(asNews) }, icon(ICONS.react), "Rate") : null,
+      el("button", { class: "act", onclick: () => { closeSheet(); hideStory(st); } }, "✕ Hide")));
 }
 
 function paperCardEl(it) {
@@ -1340,7 +1343,7 @@ function paperCardEl(it) {
   const old = Date.now() - Date.parse(it.added || it.epub || it.ppub || "") > 60 * 864e5;
   const card = el("article", { class: "card" + (fig ? " has-fig" : ""), "data-pmid": it.pmid, "data-key": it.pmid },
     el("div", { class: "card-meta" },
-      el("span", { class: "card-journal" }, it.journal),
+      el("span", { class: "card-journal" }, it.journal, leanEl(it)),
       el("span", {}, metaDate(it.epub || it.added)),
       it.translated ? el("span", { class: "lang", title: "PubMed’s English translation of the title", "data-spill": "1" }, it.language ? `In ${it.language}` : "Translated") : null,
       followHit(it) ? el("span", { class: "lang follow", "data-spill": "2" }, "Following") : null,
@@ -1744,19 +1747,44 @@ function openSheet(...content) {
   const card = $("#sheet-card");
   const done = content[0] === DONE_TOP;
   if (done) content = content.slice(1);
+  const kids = content.flat(3).filter((x) => x != null && x !== false);
+  const title = kids.find((x) => x.id === "sheet-title");
   card.replaceChildren(
     el("div", { class: "sheet-top" },
       el("div", { class: "grab" }),
+      // the title again, small, once the real one has scrolled up under this bar (sheetScrolled)
+      title ? el("div", { class: "sheet-mini", "aria-hidden": "true" }, title.textContent) : el("span"),
       el("div", { class: "sheet-top-btns" },
         done ? el("button", { class: "act done-top", onclick: closeSheet }, "Done") : null,
         el("button", { class: "icon-btn", "aria-label": "Close", onclick: closeSheet }, icon(ICONS.close)))),
-    ...content.flat(3).filter((x) => x != null && x !== false));
+    ...kids);
   card.scrollTop = 0;
+  sheetScrolled();
   const sheet = $("#sheet");
   sheet.classList.add("open");
   sheet.setAttribute("aria-hidden", "false");
   setInert();
   card.querySelector("button")?.focus({ preventScroll: true });
+}
+// a card running off the bottom of the screen keeps its buttons there (CSS: sticky); this gives that row a rule
+// while it floats over the card, and takes it away when it's back in its place
+let footRaf = 0, footFloating = null;
+function markFloatingFoot() {
+  footRaf = 0;
+  const v = $("#view-feed"), r = v.getBoundingClientRect();
+  const card = isFlow() ? document.elementFromPoint(r.left + r.width / 2, r.bottom - 3)?.closest("#view-feed .card") : null;
+  const f = card?.querySelector(":scope > .card-foot") || null;
+  if (footFloating && footFloating !== f) footFloating.classList.remove("floating");
+  if (f) f.classList.toggle("floating", f.getBoundingClientRect().bottom < card.getBoundingClientRect().bottom - 2);
+  footFloating = f;
+}
+// the sheet's bar shows the title (and a rule) once the title has gone up under it
+function sheetScrolled() {
+  const card = $("#sheet-card"), top = card.querySelector(":scope > .sheet-top"), h = card.querySelector("#sheet-title");
+  if (!top) return;
+  const under = card.scrollTop > 2;
+  top.classList.toggle("under", under);
+  top.classList.toggle("titled", !!h && under && h.getBoundingClientRect().bottom <= top.getBoundingClientRect().bottom - 4);
 }
 function closeSheet() {
   const sheet = $("#sheet");
@@ -1822,11 +1850,13 @@ async function openAbstract(it) {
   bump("open", it);
   let secs = [], missing = false;
   try { secs = await sectionsOf(it); } catch { missing = true; }
+  const free = fullTextOf(it)?.free ? fullTextOf(it) : null;
   const links = [
-    el("a", { class: "act", href: pubmedUrl(it.pmid), target: "_blank", rel: "noopener" }, "PubMed"),
-    doiUrl(it.doi) ? el("a", { class: "act", href: libraryUrl(doiUrl(it.doi)), target: "_blank", rel: "noopener" }, T.library ? "Journal (library)" : "Journal") : null,
-    fullTextOf(it)?.free ? el("a", { class: "act", href: safeUrl(fullTextOf(it).url), target: "_blank", rel: "noopener" }, fullTextOf(it).pdf ? "Free PDF" : "Free full text") : null,
-    el("button", { class: "act", onclick: () => copyText(amaCitation(it), "Citation copied (AMA style)") }, "Copy citation"),
+    free ? el("a", { class: "act", href: safeUrl(free.url), target: "_blank", rel: "noopener", "aria-label": free.pdf ? "Free PDF" : "Free full text" }, icon(ICONS.read), free.pdf ? "Free PDF" : "Free text") : null,
+    el("a", { class: "act", href: pubmedUrl(it.pmid), target: "_blank", rel: "noopener" }, icon(ICONS.pubmed), "PubMed"),
+    doiUrl(it.doi) ? el("a", { class: "act", href: libraryUrl(doiUrl(it.doi)), target: "_blank", rel: "noopener", "aria-label": T.library ? "Journal, through your library" : "Journal" },
+      icon(ICONS.journal), T.library ? "Library" : "Journal") : null,
+    el("button", { class: "act", "aria-label": "Copy the citation (AMA style)", onclick: () => copyText(amaCitation(it), "Citation copied (AMA style)") }, icon(ICONS.copy), "Cite"),
     fdMeta(it.pmid) ? fdReadBtn(it.pmid) : null,
   ];
   const fd = fdMeta(it.pmid);
@@ -1853,7 +1883,7 @@ async function openAbstract(it) {
       : el("p", { class: "sample" }, missing ? "Couldn’t load the abstract (you may be offline). Open it on PubMed instead."
         : it.abs ? "This abstract is no longer stored in Readout (the paper has left the feed). Open it on PubMed."
         : "PubMed has no abstract for this paper. Open it on PubMed or the journal’s site to read it."),
-    el("div", { class: "link-row" }, links, saveBtnEl(it, true)));
+    el("div", { class: "sheet-acts tiles" }, saveBtnEl(it, true), links));
 }
 
 function openInfo() {
@@ -2628,6 +2658,8 @@ function setupPullToRefresh() {
 function boot() {
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   $("#btn-refresh").addEventListener("click", () => reload(true));
+  $("#sheet-card").addEventListener("scroll", sheetScrolled, { passive: true });
+  $("#view-feed").addEventListener("scroll", () => { footRaf ||= requestAnimationFrame(markFloatingFoot); }, { passive: true });
   setupPullToRefresh();
   setupSwipe();
   applyLayout();

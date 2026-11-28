@@ -328,7 +328,7 @@ function whyParts(it) {
   const rated = featuresOf(it).concat(byFeatures(it)).map((f) => [f, tasteW(f)]).filter(([, w]) => w).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   for (const [f, w] of rated.slice(0, 4)) {
     const [name, kind] = featureName(f);
-    out.push({ s: `${name} ${w > 0 ? "↑" : "↓"}`, w,
+    out.push({ s: `${name} ${w > 0 ? "↑" : "↓"}`, w, f,
       l: `${kind}: ${name}. ${T.taste[f] != null ? `You chose ${w > 0 ? "More" : "Less"} in Rate` : `Learned from what you rated, opened and saved (${w > 0 ? "+" : ""}${w})`}.` });
   }
   if (!news) {
@@ -351,11 +351,20 @@ function whyParts(it) {
 }
 // the why, in the card's top line: for a story its section leads (and is part of the why); the
 // rest follows and wraps. Tap for the whole account.
+// a card's own outlet or journal, when you've rated it (or Readout learned it): an arrow on its name, once,
+// instead of the name again in the why line
+const ownFeature = (it) => (isNewsItem(it) ? (it.source ? `src:${it.source}` : null) : it.journal ? `jr:${it.journal}` : null);
+function leanEl(it) {
+  const f = T.why ? ownFeature(it) : null, w = f ? tasteW(f) : 0;
+  return w ? el("span", { class: "lean" + (w > 0 ? " up" : " down"), title: w > 0 ? "You lean toward it" : "You lean away from it",
+    "aria-label": w > 0 ? ", which you lean toward" : ", which you lean away from" }, w > 0 ? " ↑" : " ↓") : null;
+}
 function whyInline(it, lead = null, kind = null) {
   const leadEl = lead ? el("span", { class: "kind-label", "data-kind": kind || "" }, lead) : null;
   if (!T.why || !it || SPECIAL.has(it.type)) return leadEl;
   const shown = new Set([lead, it.classic ? "Classic of the day" : null, it._wide ? "Outside your areas" : null]);   // already on the card
-  const parts = whyParts(it).filter((p) => !shown.has(p.s) && p.s !== "Today’s pick");      // in the sheet, not on the card
+  const own = ownFeature(it);                // the outlet or journal you rated: its arrow is on its name (leanEl)
+  const parts = whyParts(it).filter((p) => !shown.has(p.s) && p.s !== "Today’s pick" && !(own && p.f === own));      // in the sheet, not on the card
   if (!parts.length && !lead) return null;
   return el("button", { class: "why-in", "aria-label": `Why this card: ${[lead, ...parts.map((p) => p.s)].filter(Boolean).join(", ")}. Tap for more.`, onclick: () => openWhy(it) },
     leadEl || el("span", { class: "why-k" }, "Why"),
@@ -591,9 +600,9 @@ function fdReadBtn(pmid) {
   const b = el("button", { class: "act", "aria-pressed": String(!!fdRead[pmid]), onclick: () => {
     setRead(pmid, !fdRead[pmid]);
     b.setAttribute("aria-pressed", String(!!fdRead[pmid]));
-    b.replaceChildren(fdRead[pmid] ? icon(ICONS.check) : "", fdRead[pmid] ? "Read" : "Mark as read");
+    b.replaceChildren(icon(ICONS.check), fdRead[pmid] ? "Read" : "Mark read");
     if (S.overlay === "fd") drawFoundations();
-  } }, fdRead[pmid] ? icon(ICONS.check) : null, fdRead[pmid] ? "Read" : "Mark as read");
+  } }, icon(ICONS.check), fdRead[pmid] ? "Read" : "Mark read");
   return b;
 }
 function progressEl(read, total) {
@@ -1006,7 +1015,7 @@ function guessCardEl(it) {
     el("b", {}, "What did they find?"), el("span", {}, "Guess, then tap for the conclusion"));
   const card = el("article", { class: "card guess-card", "data-pmid": it.pmid, "data-key": it.pmid },
     el("div", { class: "card-meta" },
-      el("span", { class: "card-journal" }, it.journal),
+      el("span", { class: "card-journal" }, it.journal, leanEl(it)),
       el("span", {}, metaDate(it.epub || it.added)),
       el("span", { class: "spacer" }),
       el("span", { class: "lang guess-tag" }, "Guess the result")),

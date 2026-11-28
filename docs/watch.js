@@ -253,7 +253,7 @@ function openWatchEvent(e) {
     e.sub ? el("p", { class: "hz-sub" }, wSub(e)) : null,
     e.kind === "device" && e.topic === "devices" ? el("p", { class: "fine" }, "A 510(k) clearance means the FDA found the device as safe and effective as one already on the market; it isn’t an approval of new claims.") : null,
     e.kind === "trial" && /primary completion/i.test(e.what) ? el("p", { class: "fine" }, "Primary completion is when the last participant’s main outcome is measured. Results usually follow months later.") : null,
-    el("div", { class: "link-row" },
+    el("div", { class: "sheet-acts" },
       link !== "#" ? el("a", { class: "act", href: link, target: "_blank", rel: "noopener" }, icon(ICONS.read), WATCH_LINK[e.kind] || "Details") : null,
       follow ? el("button", { class: "act", "aria-pressed": String(wFollowing(e.nct)), onclick: () => {
         const on = wFollowing(e.nct);
