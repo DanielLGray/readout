@@ -679,3 +679,16 @@ def test_summary_cleanup():
     assert clean_summary("null") == "" and clean_summary(" None ") == ""
     # titles keep a leading date
     assert clean_text("Jan. 6, 2021 — the day the Capitol was stormed") == "Jan. 6, 2021 — the day the Capitol was stormed"
+
+
+def test_entity_check_reads_the_whole_document():
+    import pytest
+    from xml.etree import ElementTree as ET
+    from pipeline.news import check_xml
+    from pipeline.pubmed import parse_articles
+    padded = "<?xml version='1.0'?><!--" + "x" * 300_000 + "-->" + '<!DOCTYPE r [<!ENTITY a "aaaa">]><r>&a;</r>'
+    with pytest.raises(ValueError):
+        check_xml(padded)
+    with pytest.raises(ET.ParseError):
+        parse_articles(padded.replace("<r>&a;</r>", "<PubmedArticleSet/>"))
+    assert check_xml("<rss><channel><title>ok</title></channel></rss>")

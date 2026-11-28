@@ -368,7 +368,7 @@ const fireMap = (f) => `https://maps.apple.com/?ll=${f.lat.toFixed(4)},${f.lon.t
 function quakeRow(q) {
   const felt = q.felt ? ` · felt by ${q.felt.toLocaleString("en-US")}` : "";
   return el("li", { class: "news-item near-q" },
-    el("a", { class: "w-row", href: q.u, target: "_blank", rel: "noopener" },
+    el("a", { class: "w-row", href: /^https:\/\/earthquake\.usgs\.gov\//.test(q.u) ? q.u : `https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(q.id)}`, target: "_blank", rel: "noopener" },
       el("span", { class: "news-src" }, el("b", { class: "near-mag" }, `M ${q.m.toFixed(1)}`),
         el("span", {}, agoShort(new Date(q.t).toISOString())), el("span", {}, fromHome(q.lat, q.lon))),
       el("span", { class: "news-title" }, `Earthquake ${placeInMiles(q.p)}${felt}`)));

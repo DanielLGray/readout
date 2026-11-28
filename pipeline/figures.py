@@ -78,7 +78,7 @@ def _text(el: Optional[ET.Element]) -> str:
 
 def parse_figures(xml: str) -> "tuple[list[dict], str]":
     """[{label, caption, href}] in document order, and the license URL the article states."""
-    if re.search(r"<!ENTITY|<!DOCTYPE[^>\[]*\[", xml[:200_000], re.I):     # entity tricks: refuse
+    if re.search(r"<!ENTITY|<!DOCTYPE[^>\[]*\[", xml, re.I):     # entity tricks, anywhere in the document: refuse
         raise ValueError("article XML declares entities; refused")
     xml = re.sub(r"<!DOCTYPE[^>]*>", "", xml, count=1)
     root = ET.fromstring(xml)

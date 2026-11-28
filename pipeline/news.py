@@ -145,7 +145,7 @@ def clean_link(url: str) -> str:
 
 def item_id(link: str, title: str, source: str) -> str:
     key = link or f"{source}|{title.lower()}"
-    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
+    return hashlib.sha1(key.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]      # an id, not a secret
 
 
 # a feed never needs its own entity definitions; they're how "billion laughs" and external-entity
@@ -154,7 +154,8 @@ _ENTITY_TRICK = re.compile(r"<!ENTITY|<!DOCTYPE[^>\[]*\[", re.I)
 
 
 def check_xml(text: str) -> str:
-    if _ENTITY_TRICK.search(text[:200_000]):
+    """The document, unless it declares entities (anywhere: comments can push a DOCTYPE far down)."""
+    if _ENTITY_TRICK.search(text):
         raise ValueError("document declares XML entities; refused")
     return text
 
