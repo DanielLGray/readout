@@ -160,8 +160,8 @@ function hzCardEl(it) {
   return el("article", { class: "card brief-card hz-card", "data-key": "brief:horizon" },
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Coming up"), el("span", {}, `the next ${days} days`)),
     evs.length ? el("ol", { class: "hz-list" }, evs.slice(0, show).map((e) => hzRowEl(e))) : el("p", { class: "nothing" }, `Nothing scheduled ${days === 7 ? "this week" : `in the next ${days} days`}.`),
-    el("div", { class: "link-row", style: "margin-top:2px" },
-      el("button", { class: "act", onclick: openHorizon }, icon(ICONS.calendar), evs.length > show ? `All ${evs.length} ${span}, and the next ${hzRangeText()}` : `The next ${hzRangeText()}`)));
+    footEl(evs.length > show ? el("span", {}, `${evs.length - show} more ${span}`) : null,
+      txtBtn(`The next ${hzRangeText()}`, { onclick: openHorizon })));
 }
 const hzRangeText = (d = T.horizon.range) => (d >= 366 ? "12 months" : d % 30 === 0 && d >= 60 ? `${d / 30} months` : `${d} days`);
 function hzEntryEl() {

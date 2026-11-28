@@ -41,9 +41,8 @@ function localCardEl(it) {
         el("span", { class: "news-src" }, el("b", {}, srcName(i.source)), el("span", {}, agoShort(i.date)),
           (i.categories || []).filter((c) => cats[c]).slice(0, 2).map((c) => el("span", {}, cats[c]))),
         el("span", { class: "news-title" }, i.title))))),
-    el("div", { class: "link-row", style: "margin:0" },
-      el("button", { class: "act", onclick: () => { S.kind = "local"; S.topic = null; refreshFeed(); } }, it.more > 0 ? `All Reno & Nevada (${it.more} more)` : "All Reno & Nevada"),
-      el("button", { class: "act", onclick: () => { switchTab("tune"); setPane("interests", "tune-local"); } }, "Tune")));
+    footEl(it.more > 0 ? el("span", {}, `${it.more} more`) : null,
+      txtBtn("All Reno & Nevada", { onclick: () => { S.kind = "local"; S.topic = null; refreshFeed(); } })));
   const d = localDay();
   it.items.forEach((i) => { localSeen[i.id] ||= d; });
   const cut = localDay(daysAgo(60));

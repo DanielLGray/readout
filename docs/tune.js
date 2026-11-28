@@ -477,7 +477,7 @@ function displaySection() {
     WIDE.matches ? null : el("div", { id: "tune-layout" }, segPick("Cards", [["compact", "Compact"], ["paged", "One per screen"]], T.cardLayout, (v) => {
       setTune({ cardLayout: v }); S.feedDirty = true; rerender();
     }, "Compact: each card as tall as what it holds. One per screen: swipe card by card. iPads and computers always show compact columns.")),
-    el("div", { id: "tune-weather" }, switchRow("Weather for Reno", "Today’s and tomorrow’s forecast under the chips, from the National Weather Service.", T.weather,
+    el("div", { id: "tune-weather" }, switchRow("Weather", "Today’s and tomorrow’s forecast and the air quality under the chips, from the National Weather Service and the CAMS model. The arrow at its right picks the place.", T.weather,
       (on) => { setTune({ weather: on }); if (on) wxRefresh(0); else renderWx(); rerender(); })),
     switchRow("Pictures", "Open-access paper figures (credited) and the outlets’ own pictures. Off: less data.", T.pictures,
       (on) => { setTune({ pictures: on }); rerender(); }),

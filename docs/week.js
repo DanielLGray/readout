@@ -71,9 +71,9 @@ function weekCardItem() {
 function weekCardEl(it) {
   return el("article", { class: "card brief-card wk-card", "data-key": it.key },
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Your week"), el("span", {}, weekSpan())),
-    el("dl", { class: "wk-lines" }, it.lines.map(([k, v]) => [el("dt", {}, k), el("dd", {}, v)])),
-    el("div", { class: "link-row", style: "margin:0" }, el("button", { class: "act", onclick: openWeek }, "Open your week"),
-      el("button", { class: "act", onclick: (e) => clearCard(e.currentTarget.closest(".card"), it) }, "Dismiss")));
+    el("dl", { class: "wk-lines" }, it.lines.filter(([k]) => k !== "You" && k !== "Filters").map(([k, v]) => [el("dt", {}, k), el("dd", {}, v)])),
+    footEl(null, txtBtn("Open your week", { onclick: openWeek }),
+      icBtn(ICONS.close, "Dismiss", { onclick: (e) => clearCard(e.currentTarget.closest(".card"), it) })));
 }
 
 // ── Explore: the entry ─────────────────────────────────────────────────────

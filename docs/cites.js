@@ -132,8 +132,7 @@ function citeCardEl(it) {
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "New citations"),
       el("span", {}, `${plural(it.fresh.length, "new paper")} citing ones you saved`)),
     el("ul", { class: "rows" }, it.fresh.slice(0, 4).map(citeRowEl)),
-    el("div", { class: "link-row", style: "margin:0" }, el("button", { class: "act", onclick: () => switchTab("saved") },
-      it.fresh.length > 4 ? `All ${it.fresh.length} in Saved` : "Saved")));
+    footEl(it.fresh.length > 4 ? el("span", {}, `${it.fresh.length - 4} more`) : null, txtBtn("Open Saved", { onclick: () => switchTab("saved") })));
   const d = localDay();
   it.fresh.forEach((f) => { citeSeen[f.pmid] ||= d; });
   const cut = localDay(daysAgo(120));

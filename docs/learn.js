@@ -153,8 +153,9 @@ function learnFrom(it, type) {
 })();
 function reactBtn(it) {
   const r = T.reacts[saveKey(it)] || 0;
-  return el("button", { class: "act react", "aria-pressed": String(!!r), "aria-label": "Tell Readout what you think of this",
-    onclick: () => openFeedback(it) }, icon(r < 0 ? ICONS.down : r > 0 ? ICONS.reacted : ICONS.react), r > 0 ? "Liked" : r < 0 ? "Less" : "Rate");
+  const label = r > 0 ? "Rated: liked" : r < 0 ? "Rated: less like this" : "Rate";
+  return el("button", { class: "act ic react", "aria-pressed": String(!!r), "aria-label": `${label}. Tell Readout what you think of this`, title: label,
+    onclick: () => openFeedback(it) }, icon(r < 0 ? ICONS.down : r > 0 ? ICONS.reacted : ICONS.react));
 }
 // candidate words and phrases from a headline or title, for following or muting
 const STOP = new Set(("a an and are as at be by for from has have how in into is it its of on or our the their this to was were what when which who why with without versus vs using use used study studies patients patient based new after before between during among than via does can may "
@@ -354,7 +355,7 @@ function whyInline(it, lead = null, kind = null) {
   const leadEl = lead ? el("span", { class: "kind-label", "data-kind": kind || "" }, lead) : null;
   if (!T.why || !it || SPECIAL.has(it.type)) return leadEl;
   const shown = new Set([lead, it.classic ? "Classic of the day" : null, it._wide ? "Outside your areas" : null]);   // already on the card
-  const parts = whyParts(it).filter((p) => !shown.has(p.s));
+  const parts = whyParts(it).filter((p) => !shown.has(p.s) && p.s !== "Today’s pick");      // in the sheet, not on the card
   if (!parts.length && !lead) return null;
   return el("button", { class: "why-in", "aria-label": `Why this card: ${[lead, ...parts.map((p) => p.s)].filter(Boolean).join(", ")}. Tap for more.`, onclick: () => openWhy(it) },
     leadEl || el("span", { class: "why-k" }, "Why"),
@@ -509,17 +510,19 @@ function alertOpen(a) {
 function alertCardEl(it) {
   const a = it.a;
   const what = a.via === "watch" ? (WATCH_KINDS[a.ev.kind] || "Watch") : a.via === "pubmed" ? "New guideline" : a.rule === "fda" ? "FDA action" : "Guideline change";
+  const src = alertSrc(a);
   return el("article", { class: "card brief-card alert-card", "data-key": it.key, "data-group": a.group },
     el("div", { class: "card-meta" }, el("span", { class: "card-journal alert-label" }, a.label), el("span", {}, what),
       el("span", { class: "spacer" }), el("span", {}, alertWhen(a))),
     el("h2", { class: "card-title" }, el("a", { class: "head-link", href: a.via === "pubmed" ? pubmedUrl(a.pmid) : safeUrl(a.link || ""),
       onclick: (e) => { e.preventDefault(); alertOpen(a); } }, a.title)),
-    el("p", { class: "alert-src" }, alertSrc(a)),
-    el("div", { class: "alert-acts" },
-      el("button", { class: "act", onclick: () => alertOpen(a) }, a.via === "watch" ? "Details" : a.via === "pubmed" ? "Abstract" : (a.items || []).length > 1 ? `All ${a.sources.length} outlets` : "Read"),
-      el("button", { class: "act", "aria-label": "Tell Readout what you think of alerts like this", onclick: () => rateAlert(a) }, icon(ICONS.react), "Rate"),
-      el("button", { class: "act", onclick: (e) => clearCard(e.currentTarget.closest(".card"), it) }, "Dismiss"),
-      it.more ? el("button", { class: "act", onclick: openAlerts }, `${it.more} more`) : null));
+    src.length > 72 || it.more ? el("p", { class: "alert-src" }, src) : null,
+    footEl(src.length > 72 || it.more ? null : el("span", {}, src),                    // short: beside the buttons
+      it.more ? txtBtn(`${it.more} more`, { "aria-label": `${plural(it.more, "more alert")} this week`, onclick: openAlerts }) : null,
+      icBtn(a.via === "watch" || a.via === "pubmed" ? ICONS.abstract : ICONS.read,
+        a.via === "watch" ? "Details" : a.via === "pubmed" ? "Abstract" : (a.items || []).length > 1 ? `All ${a.sources.length} outlets` : "Read", { onclick: () => alertOpen(a) }),
+      icBtn(ICONS.react, "Rate alerts like this", { onclick: () => rateAlert(a) }),
+      icBtn(ICONS.close, "Dismiss", { onclick: (e) => clearCard(e.currentTarget.closest(".card"), it) })));
 }
 function openAlerts() {
   const all = activeAlerts();
@@ -649,21 +652,32 @@ function drawFoundations() {
   body.scrollTop = keep;
 }
 
-// ── weather: Reno, NV, from the National Weather Service (NOAA) ───────────
+// ── weather: from the National Weather Service (NOAA) ──────────────────────
 // The phone asks api.weather.gov itself (public domain, no key, open to web pages), keeps the last
-// forecast for when it's offline, and shows today and tomorrow under the chips.
+// forecast for when it's offline, and shows today and tomorrow under the chips: for Reno (home, which
+// Near Reno always is), or another U.S. place you pick from the arrow on the strip.
 const WX = { place: "Reno, NV", short: "Reno", grid: "REV/45,106", lat: 39.5296, lon: -119.8138 };
-const WX_URL = `https://api.weather.gov/gridpoints/${WX.grid}/forecast`;
-const WX_PAGE = `https://forecast.weather.gov/MapClick.php?lat=${WX.lat}&lon=${WX.lon}`;
+const NWS_FC = /^https:\/\/api\.weather\.gov\/gridpoints\/[A-Z]{3}\/\d+,\d+\/forecast$/;
+const WX_HOME = { name: WX.place, short: WX.short, lat: WX.lat, lon: WX.lon, url: `https://api.weather.gov/gridpoints/${WX.grid}/forecast` };
+// the place you picked, and the last few, are kept on this phone only (not in backups or settings)
+const wxPlaceOk = (d) => d && typeof d.name === "string" && Number.isFinite(d.lat) && Number.isFinite(d.lon) && Math.abs(d.lat) <= 90
+  && Math.abs(d.lon) <= 180 && NWS_FC.test(d.url || "");
+const wxPlaceClean = (d) => ({ name: d.name.slice(0, 60), short: String(d.short || d.name).slice(0, 28), lat: d.lat, lon: d.lon, url: d.url });
+let wxAway = wxPlaceOk(store.get("wxLoc", null)) ? wxPlaceClean(store.get("wxLoc", null)) : null;      // null: home
+const wxHere = () => wxAway || WX_HOME;
+const wxPage = (p = wxHere()) => `https://forecast.weather.gov/MapClick.php?lat=${p.lat}&lon=${p.lon}`;
 let wxData = store.get("wx", null);
 if (!wxData || typeof wxData !== "object" || !Array.isArray(wxData.periods)) wxData = null;
+const wxFresh = () => !!wxData && (wxData.url || WX_HOME.url) === wxHere().url;       // a forecast for the place shown
 let wxBusy = false;
 async function wxRefresh(maxAgeMin = 30) {
   if (!T.weather || wxBusy) { renderWx(); return; }
-  if (wxData?.at && Date.now() - wxData.at < maxAgeMin * 60e3) { renderWx(); return; }
+  if (wxFresh() && wxData?.at && Date.now() - wxData.at < maxAgeMin * 60e3) { renderWx(); return; }
   wxBusy = true;
+  if (!wxFresh()) renderWx();                      // a new place: say it's coming
+  const url = wxHere().url;
   try {
-    const r = await fetch(WX_URL, { headers: { Accept: "application/geo+json" }, cache: "no-cache", referrerPolicy: "no-referrer" });
+    const r = await fetch(url, { headers: { Accept: "application/geo+json" }, cache: "no-cache", referrerPolicy: "no-referrer" });
     if (!r.ok) throw new Error(`NWS ${r.status}`);
     const d = await r.json();
     const iso = (v) => (typeof v === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(v) ? v : null);
@@ -673,7 +687,8 @@ async function wxRefresh(maxAgeMin = 30) {
       pop: Number.isFinite(p.probabilityOfPrecipitation?.value) ? p.probabilityOfPrecipitation.value : null,
       df: String(p.detailedForecast || "").slice(0, 500) })).filter((p) => p.s && p.e && p.t != null);
     if (!periods.length) throw new Error("no forecast");
-    wxData = { at: Date.now(), up: String(d.properties.updateTime || d.properties.generatedAt || "").slice(0, 30), periods };
+    if (url !== wxHere().url) return;              // you picked another place meanwhile
+    wxData = { at: Date.now(), url, up: String(d.properties.updateTime || d.properties.generatedAt || "").slice(0, 30), periods };
     store.set("wx", wxData);
   } catch { /* offline or the NWS busy: keep the last forecast */ }
   finally { wxBusy = false; }
@@ -686,7 +701,7 @@ function wxDate(offset, plusDays = 0) {
   return new Date(Date.now() + mins * 60e3 + plusDays * 864e5).toISOString().slice(0, 10);
 }
 function wxDays() {
-  const left = (wxData?.periods || []).filter((p) => Date.parse(p.e) > Date.now());
+  const left = (wxFresh() ? wxData.periods : []).filter((p) => Date.parse(p.e) > Date.now());
   if (!left.length) return null;
   const off = left[0].s.slice(19), today = wxDate(off), tom = wxDate(off, 1);
   const day = (d) => left.find((p) => p.day && p.s.slice(0, 10) === d);
@@ -728,35 +743,136 @@ function renderWx() {
   if (!box) return;
   const days = T.weather && S.tab === "feed" ? wxDays() : null;
   const was = !box.hidden;
-  if (!days?.length) { box.hidden = true; box.replaceChildren(); }
+  const here = wxHere();
+  if (!T.weather || S.tab !== "feed") { box.hidden = true; box.replaceChildren(); }
   else {
     const rain = (x) => Math.max(x.hi?.pop ?? 0, x.lo?.pop ?? 0);
+    const air = typeof airNow === "function" ? airNow() : null;
     box.hidden = false;
+    // the forecast (and the air) opens the forecast; the arrow picks the place, and names it when it isn't home
     box.replaceChildren(el("button", { class: "wx-main", onclick: openWx,
-      "aria-label": days.map((x) => `${x.label}: ${x.hi ? `high ${x.hi.t}°, ${x.hi.sf}` : ""}${x.lo ? `, low ${x.lo.t}°` : ""}`).join("; ") + `. ${WX.place}. Opens the forecast.` },
-      days.map((x) => el("span", { class: "wx-day" }, wxIcon(x.hi || x.lo),
+      "aria-label": (days?.length ? days.map((x) => `${x.label}: ${x.hi ? `high ${x.hi.t}°, ${x.hi.sf}` : ""}${x.lo ? `, low ${x.lo.t}°` : ""}`).join("; ") : "Forecast loading")
+        + `${air ? `; air quality index ${air.aqi}, ${aqiCat(air.aqi)[1]}` : ""}. ${here.name}. Opens the forecast.` },
+      days?.length ? days.map((x) => el("span", { class: "wx-day" }, wxIcon(x.hi || x.lo),
         el("b", {}, x.hi ? x.label : x.label === "Today" ? "Tonight" : x.label),
         x.hi ? el("span", { class: "wx-hi" }, `${x.hi.t}°`) : null,
         x.lo ? el("span", { class: "wx-lo" }, `${x.hi ? "/ " : ""}${x.lo.t}°`) : null,
-        rain(x) >= 30 ? el("span", { class: "wx-pop" }, `${rain(x)}%`) : null)),
-      el("span", { class: "wx-place" }, WX.short)));
+        rain(x) >= 30 ? el("span", { class: "wx-pop" }, `${rain(x)}%`) : null))
+        : el("span", { class: "wx-wait" }, wxBusy ? "Getting the forecast…" : "No forecast yet"),
+      air ? aqiChip(air.aqi, true) : null),
+    el("button", { class: "wx-loc" + (wxAway ? " away" : ""), onclick: openWxPlace, "aria-label": `Weather for ${here.name}. Change the place.`, title: here.name },
+      icon(ICONS.locate), wxAway ? el("span", {}, here.short) : null));
+    fitWx(box.firstChild);
   }
   if (was !== !box.hidden) requestAnimationFrame(fitAll);
 }
+// a narrow screen, or a place's name beside the arrow: tighter spacing, then tomorrow without its low, then no
+// rain chance, so the air reading always shows
+function fitWx(main) {
+  if (!main?.clientWidth) return;
+  main.classList.remove("tight", "tighter", "tightest");
+  for (const c of ["tight", "tighter", "tightest"]) if (main.scrollWidth > main.clientWidth + 1) main.classList.add(c);
+}
 function openWx() {
-  const left = (wxData?.periods || []).filter((p) => Date.parse(p.e) > Date.now()).slice(0, 5);
-  const fetched = wxData?.at ? ago(new Date(wxData.at).toISOString()) : "";
+  const here = wxHere();
+  const left = (wxFresh() ? wxData.periods : []).filter((p) => Date.parse(p.e) > Date.now()).slice(0, 5);
+  const fetched = wxFresh() && wxData?.at ? ago(new Date(wxData.at).toISOString()) : "";
   openSheet(
-    el("h2", { id: "sheet-title" }, `${WX.place} weather`),
+    el("h2", { id: "sheet-title" }, `${here.name} weather`),
     el("ul", { class: "rows wx-list" }, left.map((p) => el("li", { class: "row wx-row" },
       el("div", { class: "wx-row-h" }, wxIcon(p), el("b", {}, p.n), el("span", { class: p.day ? "wx-hi" : "wx-lo" }, `${p.day ? "High" : "Low"} ${p.t}°`),
         p.pop >= 10 ? el("span", { class: "wx-pop" }, `${p.pop}% chance of rain or snow`) : null),
       el("p", {}, p.df || p.sf)))),
     typeof airLine === "function" ? airLine() : null,
-    el("p", { class: "fine" }, `National Weather Service forecast for ${WX.place}${wxData?.up ? `, issued ${new Date(wxData.up).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" })}` : ""}${fetched ? `; checked ${fetched}` : ""}.`),
+    el("p", { class: "fine" }, `National Weather Service forecast for ${here.name}${wxFresh() && wxData?.up ? `, issued ${new Date(wxData.up).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" })}` : ""}${fetched ? `; checked ${fetched}` : ""}.`),
     el("div", { class: "link-row" },
-      el("a", { class: "act", href: WX_PAGE, target: "_blank", rel: "noopener" }, "Full forecast at weather.gov"),
+      el("a", { class: "act", href: wxPage(), target: "_blank", rel: "noopener" }, "Full forecast at weather.gov"),
+      el("button", { class: "act", onclick: () => { closeSheet(); openWxPlace(); } }, icon(ICONS.locate), "Change place"),
       el("button", { class: "act", onclick: () => { closeSheet(); switchTab("tune"); setPane("reading", "tune-weather"); } }, "Weather settings")));
+}
+
+// ── the place: home, one you used lately, your phone's location, or a U.S. city you search for ──
+// Your location and searches go out rounded to about a kilometer: to the NWS (api.weather.gov/points) for
+// the place's forecast, and a search to Open-Meteo's geocoding (GeoNames places, CC BY 4.0). Nothing else.
+const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
+const round2 = (x) => Math.round(x * 100) / 100;
+async function wxPlaceAt(lat, lon, name = "") {
+  lat = round2(lat); lon = round2(lon);
+  const r = await fetch(`https://api.weather.gov/points/${lat},${lon}`, { headers: { Accept: "application/geo+json" }, cache: "no-cache", referrerPolicy: "no-referrer" });
+  if (!r.ok) throw new Error(r.status === 404 ? "outside" : `NWS ${r.status}`);
+  const p = (await r.json())?.properties || {};
+  const url = String(p.forecast || "");
+  if (!NWS_FC.test(url)) throw new Error("outside");
+  const rel = p.relativeLocation?.properties || {};
+  const city = String(name || rel.city || "").slice(0, 40), st = String(rel.state || "").slice(0, 2);
+  return wxPlaceClean({ name: city ? `${city}${st ? `, ${st}` : ""}` : `${lat}, ${lon}`, short: city || `${lat}, ${lon}`, lat, lon, url });
+}
+function wxSetPlace(p) {
+  const home = !p || p.url === WX_HOME.url;
+  wxAway = home ? null : wxPlaceClean(p);
+  store.set("wxLoc", wxAway);
+  if (wxAway) {
+    const recent = (store.get("wxRecent", []) || []).filter((x) => wxPlaceOk(x) && x.url !== wxAway.url);
+    store.set("wxRecent", [wxAway, ...recent].slice(0, 4));
+  }
+  if (typeof airMoved === "function") airMoved();
+  closeSheet();
+  toast(home ? `Weather for ${WX.place}` : `Weather for ${wxAway.name}`);
+  renderWx();
+  wxRefresh(0);
+}
+function openWxPlace() {
+  const here = wxHere();
+  const recent = (store.get("wxRecent", []) || []).filter(wxPlaceOk).map(wxPlaceClean);
+  const results = el("ul", { class: "rows wx-places" });
+  const note = el("p", { class: "fine", role: "status" });
+  const row = (p, sub) => el("li", { class: "news-item" }, el("button", { class: "w-row", "aria-pressed": String(p.url === here.url),
+    onclick: async (e) => {
+      if (p.url) { wxSetPlace(p); return; }
+      const b = e.currentTarget; b.disabled = true; note.textContent = `Finding the forecast for ${p.name}…`;
+      try { wxSetPlace(await wxPlaceAt(p.lat, p.lon, p.city)); }
+      catch (err) { b.disabled = false; note.textContent = err.message === "outside" ? "The National Weather Service covers U.S. places only." : "Couldn’t reach the National Weather Service. Try again in a moment."; }
+    } },
+  el("span", { class: "news-title" }, p.name), sub ? el("span", { class: "fine" }, sub) : null));
+  let timer = 0, seq = 0;
+  const search = (q) => {
+    clearTimeout(timer);
+    q = q.trim().slice(0, 60);
+    if (q.length < 2) { results.replaceChildren(); note.textContent = ""; return; }
+    timer = setTimeout(async () => {
+      const mine = ++seq;
+      try {
+        const u = new URLSearchParams({ name: q, count: "8", language: "en", format: "json", countryCode: "US" });
+        const r = await fetch(`${GEO_URL}?${u}`, { cache: "no-cache", referrerPolicy: "no-referrer" });
+        if (!r.ok) throw new Error("geo");
+        const d = await r.json();
+        if (mine !== seq) return;
+        const hits = (Array.isArray(d?.results) ? d.results : []).filter((x) => Number.isFinite(x?.latitude) && Number.isFinite(x?.longitude) && typeof x.name === "string")
+          .slice(0, 6).map((x) => ({ city: x.name.slice(0, 40), name: [x.name, x.admin1].filter((v) => typeof v === "string" && v).join(", ").slice(0, 60),
+            lat: x.latitude, lon: x.longitude, sub: typeof x.admin2 === "string" ? x.admin2.slice(0, 40) : "" }));
+        results.replaceChildren(...hits.map((h) => row(h, h.sub)));
+        note.textContent = hits.length ? "" : "No U.S. place by that name.";
+      } catch { if (mine === seq) note.textContent = "Couldn’t search just now. Try again in a moment."; }
+    }, 350);
+  };
+  const locate = el("button", { class: "act", onclick: () => {
+    if (!navigator.geolocation) { note.textContent = "This browser can’t share its location."; return; }
+    locate.disabled = true; note.textContent = "Finding where you are…";
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try { wxSetPlace(await wxPlaceAt(pos.coords.latitude, pos.coords.longitude)); }
+      catch (err) { locate.disabled = false; note.textContent = err.message === "outside" ? "The National Weather Service covers U.S. places only." : "Couldn’t reach the National Weather Service. Try again in a moment."; }
+    }, () => { locate.disabled = false; note.textContent = "Location is off for Readout. You can search for the place instead."; },
+    { enableHighAccuracy: false, maximumAge: 30 * 60e3, timeout: 15000 });
+  } }, icon(ICONS.locate), "Use my location");
+  openSheet(
+    el("h2", { id: "sheet-title" }, "Weather for"),
+    el("ul", { class: "rows wx-places" }, row(WX_HOME, "Home"), recent.filter((p) => p.url !== WX_HOME.url).map((p) => row(p, null))),
+    el("div", { class: "link-row" }, locate),
+    el("label", { class: "ctl-label wx-q-label", for: "wx-q" }, "Search for a U.S. city"),
+    el("input", { id: "wx-q", class: "text-in wide", type: "search", autocomplete: "off", enterkeyhint: "search", placeholder: "City name",
+      oninput: (e) => search(e.target.value) }),
+    note, results,
+    el("p", { class: "fine" }, "Near Reno stays about Reno. The place is kept on this phone only. Your location goes out rounded to about a kilometer, to the National Weather Service; searches go to Open-Meteo (places from GeoNames, CC BY 4.0)."));
 }
 
 // ── meetings ───────────────────────────────────────────────────────────────
@@ -887,7 +1003,7 @@ function guessCardEl(it) {
   const inner = el("div", { class: "concl-inner" }, el("p", { class: "guess-wait" }, "Loading the question…"));
   const box = el("div", { class: "concl guess-box" }, inner);
   const reveal = el("button", { class: "reveal", onclick: () => doReveal() },
-    el("b", {}, "What did they find?"), el("span", {}, "Make your guess, then tap for the authors’ conclusion"));
+    el("b", {}, "What did they find?"), el("span", {}, "Guess, then tap for the conclusion"));
   const card = el("article", { class: "card guess-card", "data-pmid": it.pmid, "data-key": it.pmid },
     el("div", { class: "card-meta" },
       el("span", { class: "card-journal" }, it.journal),
@@ -895,7 +1011,7 @@ function guessCardEl(it) {
       el("span", { class: "spacer" }),
       el("span", { class: "lang guess-tag" }, "Guess the result")),
     el("h2", { class: "card-title clamp" }, it.title),
-    box, evidenceEl(it.design, false, it.sample), reveal, actionsEl(it, true));
+    box, reveal, actionsEl(it, true, evidenceEl(it.design, false, it.sample)));
   const plain = (unfit) => {               // no question or methods to show: the ordinary card
     if (unfit) { QUIZ.no = { ...(QUIZ.no || {}), [it.pmid]: 1 }; store.set("quiz", QUIZ); }     // and never chosen to guess again
     if (!card.isConnected) return;
@@ -951,7 +1067,7 @@ function fitGuess(card) {
     if (q) clamp(q, "5");
     if (m) clamp(m, "3");
     if ([q, m].some((p) => p && p.scrollHeight > p.clientHeight + 1))
-      inner.append(el("button", { class: "concl-label more-note", onclick: () => openGuessText(card) }, "Read the full question and methods"));
+      inner.append(el("button", { class: "concl-label more-note", onclick: () => openGuessText(card) }, "Full question and methods"));
     return;
   }
   const over = () => inner.scrollHeight > box.clientHeight + 1;
@@ -961,7 +1077,7 @@ function fitGuess(card) {
   }
   for (const p of [m, q]) if (p && over()) p.classList.add("tight");
   if (!over()) return;
-  inner.append(el("button", { class: "concl-label more-note", onclick: () => openGuessText(card) }, "Read the full question and methods"));
+  inner.append(el("button", { class: "concl-label more-note", onclick: () => openGuessText(card) }, "Full question and methods"));
   // the question is what you guess from: the methods give way first, all the way, before it's shortened
   const fitLines = (p) => {
     const lh = parseFloat(getComputedStyle(p).lineHeight) || 22;
@@ -1139,39 +1255,30 @@ function dealsHeadEl() {
 function briefCoverEl(it) {
   const now = new Date();
   const n = it.plan.papers.length, g = it.plan.guess.length;
-  const parts = [n ? plural(n, "new paper") : null, it.stories.length ? plural(it.stories.length, "story", "stories") : null,
-    it.classic ? "a classic" : null, it.wide ? "one from outside your areas" : null, it.fd?.next ? "your next Foundations paper" : null].filter(Boolean);
+  const parts = [n ? plural(n, "paper") : null, it.stories.length ? plural(it.stories.length, "story", "stories") : null].filter(Boolean);
   const mins = Math.max(2, Math.round(n * 1.2 + it.stories.length * 0.6 + (it.classic ? 1.5 : 0) + (it.wide ? 1.5 : 0) + (it.fd?.next ? 1 : 0)));
   const m = bannerMeeting() ? null : meetingChips()[0];          // the banner already says it
-  const hour = now.getHours();
   return el("article", { class: "card brief-card brief-cover", "data-key": "brief:cover" },
-    el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Today"),
-      el("span", {}, hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening")),
     el("div", { class: "brief-date" },
       el("span", { class: "brief-day" }, now.toLocaleDateString("en-US", { weekday: "long" })),
       el("span", { class: "brief-md" }, now.toLocaleDateString("en-US", { month: "long", day: "numeric" }))),
-    el("p", { class: "brief-lede" }, parts.length
-      ? `${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] : parts[0]}. About ${mins} minutes.`
-      : "A quiet day: nothing new in your areas yet. The papers arrive each morning."),
-    el("ul", { class: "brief-notes" },
-      g ? el("li", {}, el("b", {}, "Guess the result. "), `${g === 1 ? "One paper hides" : "Two papers hide"} the conclusion until you’ve thought it through.`) : null,
-      it.fd ? el("li", {}, el("b", {}, "Foundations. "), `${it.fd.read} of ${it.fd.total} read.`) : null,
-      m ? el("li", {}, el("b", {}, `${m.name}. `), `${whenText(m)[0].toUpperCase()}${whenText(m).slice(1)}${m.place ? `, ${m.place.split(",").pop().trim()}` : ""}.`) : null),
+    el("p", { class: "brief-lede" }, parts.length ? [parts.join(" · "), el("span", { class: "brief-min" }, `${mins} min`)] : "Nothing new in your areas yet",
+      g ? el("span", { class: "lang guess-tag" }, `${g} to guess`) : null,
+      m ? el("span", { class: "brief-meet" }, `${m.name} ${whenText(m)}`) : null),
     el("p", { class: "fine brief-swipe swipe-hint" }, n || it.stories.length ? "Swipe up to start." : "Swipe up for the rest."));
 }
 function briefStoriesEl(it) {
   const byId = Object.fromEntries((S.news?.items || []).map((i) => [i.id, i]));
   return el("article", { class: "card brief-card top-card", "data-key": "brief:stories" },
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, it.stories.length === 1 ? "Today’s story" : "Today’s stories"),
-      el("span", {}, "the ones the most independent sources covered")),
+      el("span", {}, "most covered")),
     el("div", { class: "top-lists" }, el("ol", { class: "top-list brief-stories" }, it.stories.map((st) => {
       const first = byId[st.items[0]];
       return el("li", { class: "top-li" }, el("button", { class: "top-open", onclick: () => openStory(st, byId) },
         el("span", { class: "top-meta" }, `${st.label} · ${st.sources.length > 1 ? coverageText(st) : st.sources[0]}`),
         el("span", { class: "top-title" }, st.title),
         first?.summary ? el("span", { class: "news-teaser clamp2" }, first.summary) : null), storyX(st));
-    }))),
-    el("p", { class: "fine", style: "margin:0" }, "Tap one to read, rate or see every outlet’s take; ✕ hides it."));
+    }))));
 }
 function fdNextEl(it) {
   const L = S.library, p = it.fd.next, c = L.papers[p], m = fdMeta(p) || {};
@@ -1181,12 +1288,11 @@ function fdNextEl(it) {
     progressEl(it.fd.read, it.fd.total),
     el("div", { class: "concl" }, el("div", { class: "concl-inner" },
       el("h2", { class: "fd-label" }, m.label || c.title),
-      el("p", { class: "fd-why-big" }, m.why || ""),
-      el("p", { class: "fine" }, [c.journal, (c.epub || c.ppub || "").slice(0, 4), c.cites?.n ? `${c.cites.n.toLocaleString()} citations` : null].filter(Boolean).join(" · ")))),
-    el("div", { class: "actions", style: "grid-template-columns:repeat(3,1fr)" },
-      el("button", { class: "act", onclick: () => openAbstract({ ...c, type: "paper" }) }, icon(ICONS.abstract), "Abstract"),
-      el("button", { class: "act", onclick: () => { setRead(p, true); updateFeedQuietly(1e9); } }, icon(ICONS.check), "Read it"),
-      el("button", { class: "act", onclick: openFoundations }, "All")));
+      el("p", { class: "fd-why-big" }, m.why || ""))),
+    footEl(el("span", {}, [c.journal, (c.epub || c.ppub || "").slice(0, 4), c.cites?.n ? `${c.cites.n.toLocaleString()} citations` : null].filter(Boolean).join(" · ")),
+      txtBtn("All", { "aria-label": "All Foundations papers", onclick: openFoundations }),
+      icBtn(ICONS.abstract, "Abstract", { onclick: () => openAbstract({ ...c, type: "paper" }) }),
+      icBtn(ICONS.check, "Mark as read", { onclick: () => { setRead(p, true); updateFeedQuietly(1e9); } })));
 }
 function briefEndEl(it) {
   const seen = new Set(seenToday.d === localDay() ? seenToday.seen || [] : []);
@@ -1197,12 +1303,11 @@ function briefEndEl(it) {
     el("div", { class: "brief-end-in" },
       el("span", { class: "brief-check" }, icon(ICONS.check)),
       el("h2", {}, "You’re caught up"),
-      el("p", {}, it.plan.papers.length ? `${read} of ${plural(it.plan.papers.length, "paper")} in today’s brief read.` : "Nothing new in your areas today.",
-        tried ? ` You called ${q.r}${q.p ? ` (and nearly ${q.p})` : ""} of ${plural(tried, "result")}.` : ""),
+      el("p", {}, it.plan.papers.length ? `${read} of ${plural(it.plan.papers.length, "paper")} read` : "Nothing new in your areas today",
+        tried ? ` · called ${q.r}${q.p ? ` (nearly ${q.p})` : ""} of ${tried}` : ""),
       el("div", { class: "link-row", style: "justify-content:center" },
         el("button", { class: "act", onclick: () => { S.kind = "all"; S.topic = null; refreshFeed(); } }, "Keep reading: Everything"),
         fdState() ? el("button", { class: "act", onclick: openFoundations }, "Foundations") : null),
       readingHints().length ? el("p", { class: "fine" }, "Readout noticed something in your reading. ",
-        el("button", { class: "inline-link", onclick: () => { switchTab("tune"); setPane("reading", "tune-hints"); } }, "See the suggestion")) : null,
-      el("p", { class: "fine" }, "Tomorrow’s brief comes with the morning’s papers.")));
+        el("button", { class: "inline-link", onclick: () => { switchTab("tune"); setPane("reading", "tune-hints"); } }, "See the suggestion")) : null));
 }

@@ -1150,3 +1150,54 @@ details.tfold, .tune-search { scroll-margin-top: 64px; }
 .deals-card { gap: 8px; }
 .deal-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .deal-links .chip { text-decoration: none; }
+
+/* ── a card's last row: its buttons as icons at the right; at the left, a paper's design and size, and
+   whatever the top line couldn't hold at full width (spillMeta in app.js) ─────────────────────────── */
+.card-foot { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.foot-meta { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-height: calc(3 * 1.5em); overflow: hidden; }
+.spilled { display: contents; }
+.foot-meta > *, .spilled > *, .foot-meta .evidence > * { margin-right: 8px; vertical-align: middle; }     /* one flow of words, wrapping between them */
+.foot-meta .evidence > :not(.meter):not(.ev-main), .spilled > * { display: inline-block; }       /* each a unit: the row breaks between them */
+.foot-meta .lang, .foot-meta .badge, .foot-meta .sample { white-space: nowrap; }
+.spilled > .by-in, .spilled > .meta-cats { white-space: normal; }
+.spilled > .pod { color: var(--ink); font-weight: 700; }
+.foot-acts { flex: none; display: flex; align-items: center; gap: 0; margin-right: -9px; }
+.act.ic { width: 42px; height: 40px; padding: 0; border: 0; background: none; color: var(--muted); border-radius: 10px; }
+.act.ic svg { width: 20px; height: 20px; }
+.act.ic[aria-pressed="true"] { color: var(--focus); }
+.act.ic:active { background: var(--line); }
+.act.ic.txt { width: auto; padding: 0 9px; font-size: 13.5px; font-weight: 600; color: var(--focus); white-space: nowrap; }
+.act.ic:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.foot-meta .evidence { display: contents; }          /* its parts flow with the rest of the row */
+.foot-meta .meter i { width: 12px; height: 8px; }
+.foot-meta .badge { font-size: 12px; padding: 0 6px; }
+.foot-meta .sample { font-size: 13px; }
+.card-meta.measure > * { flex-shrink: 0 !important; max-width: none !important; }   /* spillMeta's measuring pass */
+.brief-card .card-foot { margin-top: -4px; }
+@media (max-height: 760px) { .act.ic { height: 38px; } }
+
+/* Today's first card: the date and what's in the brief, two lines */
+.brief-lede { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 500 calc(15.5px * var(--ts, 1))/1.4 var(--sans); max-width: none; }
+.brief-min { color: var(--muted); }
+.brief-meet { color: var(--muted); }
+.feed.flow .brief-lede { margin-top: 4px; font-size: calc(15px * var(--ts, 1)); }
+.feed.flow .brief-cover { gap: 0; }
+.feed.flow .brief-end { padding-block: 18px; }
+.brief-end-in { gap: 8px; }
+
+/* the weather strip: forecast and air (opens the forecast), then the place arrow */
+.wx:not([hidden]) { display: flex; align-items: stretch; }
+.wx-main { flex: 1 1 auto; width: auto; min-width: 0; padding-right: 6px; }
+.wx-aqi { margin-left: auto; font-size: 12px; line-height: 18px; font-weight: 700; flex: none; }
+.wx-wait { color: var(--muted); }
+.wx-loc { flex: none; display: inline-flex; align-items: center; gap: 4px; max-width: 42%; min-height: 30px; padding: 0 14px 0 6px; color: var(--muted); font-size: 12.5px; }
+.wx-loc svg { width: 15px; height: 15px; flex: none; }
+.wx-loc.away { color: var(--focus); font-weight: 600; }
+.wx-loc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wx-places .w-row[aria-pressed="true"] .news-title { color: var(--focus); font-weight: 700; }
+.wx-places .w-row { width: 100%; text-align: left; }
+.wx-main.tight { gap: 8px; }
+.wx-main.tight .wx-day { gap: 4px; }
+.wx-main.tighter .wx-day + .wx-day .wx-lo { display: none; }
+.wx-main.tightest .wx-pop { display: none; }
+.wx-q-label { display: block; margin-top: 14px; }

@@ -41,6 +41,7 @@ const ICONS = {
   react: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7"/></svg>',
   reacted: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7z"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7"/></svg>',
+  locate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 3.5 3.5 10.8l7.2 2.5 2.5 7.2z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 };
 const store = {
@@ -1131,10 +1132,8 @@ function teaserTap(p, it) {
 function newsCardEl(it) {
   const isNew = S.newsNew.has(it.id);
   const cats = (it.categories || []).map(catLabel).filter(Boolean);
-  const saved = !!S.saved[saveKey(it)];
-  const saveBtn = el("button", { class: "act save-btn", "aria-pressed": String(saved), onclick: () => toggleSave(it, saveBtn) },
-    icon(saved ? ICONS.saved : ICONS.save), saved ? "Saved" : "Save");
-  // one line above: outlet, time, section and why, the byline where it must be credited, the outlet's own sections
+  // one line above: outlet, time, section and why, the byline where it must be credited, the outlet's own sections;
+  // what doesn't fit goes down beside the buttons (spill)
   const teaser = it.summary ? el("p", { class: "concl-text news-teaser l3 tap-more", role: "button", tabindex: "0", "aria-expanded": "false",
     "aria-label": `${it.summary} (tap for the whole summary)`, onclick: (e) => teaserTap(e.currentTarget, it),
     onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); teaserTap(e.currentTarget, it); } } }, it.summary) : null;
@@ -1143,20 +1142,20 @@ function newsCardEl(it) {
       el("span", { class: "card-journal" }, srcName(it.source)),
       el("span", {}, agoShort(it.date)),
       whyInline(it, newsKinds()[it.kind] || "News", it.kind),
-      it.audio ? el("span", { class: "pod" }, `Podcast${it.duration ? `, ${it.duration} min` : ""}`) : null,
-      bylineEl(it),
-      followHit(it) ? el("span", { class: "lang follow" }, "Following") : null,
-      isRead(it) ? el("span", { class: "lang seen" }, "Seen") : null,
-      cats.length ? el("span", { class: "meta-cats" }, cats.join(", ")) : null,
+      it.audio ? el("span", { class: "pod", "data-spill": "1" }, `Podcast${it.duration ? `, ${it.duration} min` : ""}`) : null,
+      spill(3, bylineEl(it)),
+      followHit(it) ? el("span", { class: "lang follow", "data-spill": "2" }, "Following") : null,
+      isRead(it) ? el("span", { class: "lang seen", "data-spill": "4" }, "Seen") : null,
+      cats.length ? el("span", { class: "meta-cats", "data-spill": "5" }, cats.join(", ")) : null,
       el("span", { class: "spacer" }),
       isNew ? el("span", { class: "tag-new" }, "New") : null),
     leadEl(newsImgEl(it), el("h2", { class: "news-headline" }, el("a", { class: "head-link", href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, it.title)),
       el("div", { class: "concl" }, el("div", { class: "concl-inner" }, teaser))),
-    el("div", { class: "actions" + (it.audio ? " five" : "") },
-      it.audio ? el("button", { class: "act", onclick: () => play(it) }, icon(ICONS.listen), "Listen") : null,
-      el("a", { class: "act", href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, icon(ICONS.read), "Read"),
-      saveBtn,
-      el("button", { class: "act", onclick: () => share(it) }, icon(ICONS.share), "Share"),
+    footEl(null,
+      it.audio ? icBtn(ICONS.listen, "Listen", { onclick: () => play(it) }) : null,
+      icBtn(ICONS.read, `Read at ${srcName(it.source)}`, { href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }),
+      saveBtnEl(it),
+      icBtn(ICONS.share, "Share", { onclick: () => share(it) }),
       reactBtn(it)));
 }
 
@@ -1343,12 +1342,12 @@ function paperCardEl(it) {
     el("div", { class: "card-meta" },
       el("span", { class: "card-journal" }, it.journal),
       el("span", {}, metaDate(it.epub || it.added)),
-      it.translated ? el("span", { class: "lang", title: "PubMed’s English translation of the title" }, it.language ? `In ${it.language}` : "Translated") : null,
-      followHit(it) ? el("span", { class: "lang follow" }, "Following") : null,
-      isRead(it) ? el("span", { class: "lang seen" }, "Seen") : null,
+      it.translated ? el("span", { class: "lang", title: "PubMed’s English translation of the title", "data-spill": "1" }, it.language ? `In ${it.language}` : "Translated") : null,
+      followHit(it) ? el("span", { class: "lang follow", "data-spill": "2" }, "Following") : null,
+      isRead(it) ? el("span", { class: "lang seen", "data-spill": "4" }, "Seen") : null,
       it.classic ? el("span", { class: "lang classic", title: "Classic of the day" }, "Classic") : null,
       it._wide ? el("span", { class: "lang wide", title: "Outside your areas" }, "Outside areas") : null,
-      fullTextOf(it)?.free ? el("span", { class: "lang free", title: "Free full text" }, "Free text") : null,
+      fullTextOf(it)?.free ? el("span", { class: "lang free", title: "Free full text", "data-spill": "3" }, "Free text") : null,
       whyInline(it),
       el("span", { class: "spacer" }),
       isNew ? el("span", { class: "tag-new" }, "New") : null),
@@ -1365,28 +1364,38 @@ function paperCardEl(it) {
         el("div", { class: "extra-label" }, extra.label),
         el("p", { class: "extra-text" }, extra.text)) : null))),
     it.classic ? classicLine(it) : it._wide ? wideLine(it) : impactEl(it),          // why it's worth reading: under what it says
-    evidenceEl(it.design, false, it.sample),
     (it.topics || []).length ? el("div", { class: "topic-tags" },
       it.topics.slice(0, 3).map((t) => el("button", { class: "topic-tag", onclick: () => { S.topic = t; S.system = "all"; leaveFixed(); refreshFeed(); } }, topicName(t)))) : null,
-    actionsEl(it, true));
+    actionsEl(it, true, evidenceEl(it.design, false, it.sample)));
   return card;
 }
 
 function fullTextBtn(it) {
   const ft = fullTextOf(it);
-  return ft ? el("a", { class: "act", href: safeUrl(ft.url), target: "_blank", rel: "noopener", "aria-label": `Full text, from ${FT_WHERE[ft.where] || "the journal"}`,
-    onclick: () => bump("open", it) }, icon(ICONS.read), "Full text")
-    : el("a", { class: "act", href: pubmedUrl(it.pmid), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, icon(ICONS.pubmed), "PubMed");
+  return ft ? icBtn(ICONS.read, `Full text, from ${FT_WHERE[ft.where] || "the journal"}`, { href: safeUrl(ft.url), target: "_blank", rel: "noopener", onclick: () => bump("open", it) })
+    : icBtn(ICONS.pubmed, "Open in PubMed", { href: pubmedUrl(it.pmid), target: "_blank", rel: "noopener", onclick: () => bump("open", it) });
 }
-function actionsEl(it, withShare) {
-  const saved = !!S.saved[saveKey(it)];
-  const saveBtn = el("button", { class: "act save-btn", "aria-pressed": String(saved), onclick: () => toggleSave(it, saveBtn) },
-    icon(saved ? ICONS.saved : ICONS.save), saved ? "Saved" : "Save");
-  return el("div", { class: "actions" + (withShare ? " five" : ""), style: withShare ? null : "grid-template-columns:repeat(3,1fr)" },
-    el("button", { class: "act", onclick: () => openAbstract(it) }, icon(ICONS.abstract), "Abstract"),
-    saveBtn,
+// a card's buttons, as icons at its bottom right (each names itself to VoiceOver and on hover); the row's left
+// side holds `left` (a paper's design and size) and whatever didn't fit on the card's top line (fitCard)
+const icBtn = (ico, label, attrs = {}) => el(attrs.href ? "a" : "button", { class: "act ic", "aria-label": label, title: label, ...attrs }, icon(ico));
+// a card's one way onward (Open the Radar, All 15): a short link-like button for the same row
+const txtBtn = (label, attrs = {}) => el(attrs.href ? "a" : "button", { class: "act ic txt", ...attrs }, label);
+const spill = (n, node) => { if (node) node.dataset.spill = String(n); return node; };      // higher n: moves down first
+function footEl(left, ...btns) {
+  return el("div", { class: "card-foot" }, el("div", { class: "foot-meta" }, left, el("span", { class: "spilled" })), el("div", { class: "foot-acts" }, btns));
+}
+function saveBtnEl(it, label = false) {
+  const on = !!S.saved[saveKey(it)];
+  const b = el("button", { class: "act save-btn" + (label ? "" : " ic"), "aria-pressed": String(on), onclick: () => toggleSave(it, b) });
+  setSaveBtn(b, on);
+  return b;
+}
+function actionsEl(it, withShare, left = null) {
+  return footEl(left,
+    icBtn(ICONS.abstract, "Abstract", { onclick: () => openAbstract(it) }),
+    saveBtnEl(it),
     fullTextBtn(it),
-    withShare ? el("button", { class: "act", onclick: () => share(it) }, icon(ICONS.share), "Share") : null,
+    withShare ? icBtn(ICONS.share, "Share", { onclick: () => share(it) }) : null,
     withShare ? reactBtn(it) : null);
 }
 
@@ -1461,10 +1470,28 @@ function fitFlow(card) {
       onclick: () => openAbstract(card._it || S.list.find((i) => i.pmid === card.dataset.pmid)) }, "Continues in the abstract"));
   }
 }
+// the top line's lesser items (a byline, the outlet's sections, Seen) move down to the left of the buttons
+// when the line can't hold them at full width, the least needed first; they come back up when there's room
+function spillMeta(card, meta) {
+  const box = card.querySelector(":scope > .card-foot .spilled");
+  if (!box) return;
+  const kids = card._metaKids || (card._metaKids = [...meta.children]);       // the line as built, in its order
+  const all = kids.filter((x) => x.dataset.spill);
+  if (!all.length || !meta.clientWidth) return;
+  meta.replaceChildren(...kids);
+  meta.classList.add("measure");                       // nothing shrinks: is there room for everything at full width?
+  const down = new Set();
+  for (const x of [...all].sort((a, b) => b.dataset.spill - a.dataset.spill)) {
+    if (meta.scrollWidth <= meta.clientWidth + 1) break;
+    down.add(x); x.remove();
+  }
+  meta.classList.remove("measure");
+  box.replaceChildren(...all.filter((x) => down.has(x)));
+}
 function fitCard(card) {
   // the top line: when even a cut-short why leaves no room, the journal's or outlet's name gives way too
   const meta = card.querySelector(":scope > .card-meta");
-  if (meta) { meta.classList.remove("tight"); if (meta.scrollWidth > meta.clientWidth + 1) meta.classList.add("tight"); }
+  if (meta) { spillMeta(card, meta); meta.classList.remove("tight"); if (meta.scrollWidth > meta.clientWidth + 1) meta.classList.add("tight"); }
   const open = card.querySelector(".news-teaser.open");
   if (open) { open.style.webkitLineClamp = open.style.lineClamp = "none"; return; }     // a summary you opened stays whole
   if (isFlow()) return fitFlow(card);
@@ -1579,7 +1606,10 @@ function toggleSave(it, btn) {
 }
 function setSaveBtn(b, on) {
   b.setAttribute("aria-pressed", String(on));
-  b.replaceChildren(icon(on ? ICONS.saved : ICONS.save), on ? "Saved" : "Save");
+  if (!b.classList.contains("ic")) { b.replaceChildren(icon(on ? ICONS.saved : ICONS.save), on ? "Saved" : "Save"); return; }
+  b.setAttribute("aria-label", "Save");                 // pressed says whether it is
+  b.title = on ? "Saved (tap to remove)" : "Save";
+  b.replaceChildren(icon(on ? ICONS.saved : ICONS.save));
 }
 
 async function share(it) {
@@ -1823,7 +1853,7 @@ async function openAbstract(it) {
       : el("p", { class: "sample" }, missing ? "Couldn’t load the abstract (you may be offline). Open it on PubMed instead."
         : it.abs ? "This abstract is no longer stored in Readout (the paper has left the feed). Open it on PubMed."
         : "PubMed has no abstract for this paper. Open it on PubMed or the journal’s site to read it."),
-    el("div", { class: "link-row" }, links, actionsEl(it, false).children[1]));
+    el("div", { class: "link-row" }, links, saveBtnEl(it, true)));
 }
 
 function openInfo() {
@@ -1872,7 +1902,7 @@ function openInfo() {
     el("h3", {}, "Meetings"),
     el("p", {}, "Four months before a meeting you follow (RSNA, SNMMI, SCCT and others in config/meetings.yaml), a banner under the chips counts down; close it with ✕. From a week before until a week after, a chip gathers every story that mentions the meeting."),
     el("h3", {}, "Weather"),
-    el("p", {}, "Today’s and tomorrow’s highs, lows and forecast for Reno come from the National Weather Service (NOAA), fetched by your phone straight from api.weather.gov about every half hour, and on pull-down. Tap it for the detailed forecast; turn it off in Tune → Today → Display."),
+    el("p", {}, "Today’s and tomorrow’s highs, lows and forecast come from the National Weather Service (NOAA), fetched by your phone straight from api.weather.gov about every half hour, and on pull-down, with the AQI for the same place beside them (a CAMS model estimate via Open-Meteo). Tap it for the detailed forecast. The arrow at the right picks the place: Reno, one you used lately, your phone’s location, or a U.S. city you search for (Open-Meteo’s geocoding, places from GeoNames, CC BY 4.0); away from Reno it shows the place’s name. Near Reno stays about Reno. Turn the strip off in Tune → Today → Display."),
     el("h3", {}, "Near Reno"),
     el("p", {}, "A card in Today while something nearby is worth knowing, and nothing when it\u2019s quiet. Weather alerts: National Weather Service warnings, watches and advisories for Reno, Donner Summit and South Lake Tahoe; tap one for the NWS\u2019s own text. Sierra roads (October to May): Caltrans chain controls on I-80, US-50 and the Tahoe and Truckee roads, from Caltrans\u2019s own feed when your phone can reach it, else from the copy a roads job makes every half hour; and new snow in Donner Summit\u2019s NWS forecast. Air: the U.S. AQI for Reno from the CAMS model via Open-Meteo, an estimate that tracks smoke (AirNow has monitor readings), when it reaches the level you choose. Earthquakes (USGS, magnitude 2.5 and up) and active fires (the interagency data NIFC publishes) within reach: 100 miles unless you change it. A quake opens its USGS page; a fire opens on a map, and the card links to InciWeb for the crews\u2019 updates. Tune \u2192 Interests \u2192 Near Reno turns each part on or off and sets its limits."),
     el("h3", {}, "Coming up"),
@@ -2132,8 +2162,7 @@ function paperEl(p, opts = {}) {
       el("span", {}, el("b", {}, (m.cites || 0).toLocaleString()), " citations"),
       el("span", {}, el("b", {}, String(m.cpy ?? 0)), " a year"),
       m.rcr != null ? el("span", { title: "Relative Citation Ratio: 1.0 is the median NIH-funded paper in its field" }, "RCR ", el("b", {}, String(m.rcr))) : null) : null,
-    evidenceEl(p.design, true),
-    opts.noActions ? null : actionsEl(p, false));
+    opts.noActions ? evidenceEl(p.design, true) : actionsEl(p, false, evidenceEl(p.design, true)));
 }
 
 function openTopic(id) {
@@ -2240,11 +2269,11 @@ function savedNewsEl(it) {
     el("div", { class: "paper-meta" }, el("b", {}, srcName(it.source)), el("span", {}, fmtDate((it.date || "").slice(0, 10)))),
     el("h3", { class: "paper-title" }, it.title),
     it.summary ? el("p", { class: "news-teaser", style: "margin:0" }, it.summary) : null,
-    el("div", { class: "actions", style: `grid-template-columns:repeat(${it.audio ? 4 : 3},1fr)` },
-      it.audio ? el("button", { class: "act", onclick: () => play(it) }, icon(ICONS.listen), "Listen") : null,
-      el("a", { class: "act", href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, icon(ICONS.read), "Read"),
-      actionsEl(it, false).children[1],
-      el("button", { class: "act", onclick: () => share(it) }, icon(ICONS.share), "Share")));
+    footEl(null,
+      it.audio ? icBtn(ICONS.listen, "Listen", { onclick: () => play(it) }) : null,
+      icBtn(ICONS.read, `Read at ${srcName(it.source)}`, { href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }),
+      saveBtnEl(it),
+      icBtn(ICONS.share, "Share", { onclick: () => share(it) })));
 }
 
 // ── saved ──────────────────────────────────────────────────────────────────
@@ -2654,7 +2683,7 @@ function boot() {
   });
   window.addEventListener("pagehide", () => { rememberSeen(); saveStats(); savePos(); });
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fitAll, 200); });
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { fitAll(); fitWx($("#wx .wx-main")); }, 200); });
   document.fonts?.ready.then(fitAll);
   document.fonts?.addEventListener?.("loadingdone", fitAll);
   if ("serviceWorker" in navigator && location.protocol === "https:") {

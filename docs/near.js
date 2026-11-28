@@ -24,7 +24,6 @@ const CC_ROUTES = ["I-80", "US-50", "SR-89", "SR-267", "SR-28", "SR-20"];
 const QUICKMAP = "https://quickmap.dot.ca.gov/";
 const AQ_URL = "https://air-quality-api.open-meteo.com/v1/air-quality";
 const AIRNOW = "https://www.airnow.gov/?city=Reno&state=NV&country=USA";
-const wxPage = (spot) => `https://forecast.weather.gov/MapClick.php?lat=${spot.lat}&lon=${spot.lon}`;
 const inSnowSeason = (d = new Date()) => { const m = d.getMonth() + 1; return m >= 10 || m <= 5; };
 const NEAR_MAX_MI = 300;                      // the farthest Tune allows; quakes are kept this far out
 const MI = 1.609344;
@@ -32,7 +31,7 @@ const MI = 1.609344;
 function nearBlank() {
   return { q: [], f: [], qAt: 0, qWeekAt: 0, qErr: 0, fAt: 0, fMi: 0, fErr: 0,
     al: [], alAt: 0, alErr: 0, cc: [], ccAt: 0, ccAsOf: 0, ccVia: "", ccErr: 0, ccDirectFail: 0,
-    sn: [], snAt: 0, snErr: 0, snUrl: "", air: null, airAt: 0, airErr: 0 };
+    sn: [], snAt: 0, snErr: 0, snUrl: "", air: null, airAt: 0, airErr: 0, airUrl: "" };
 }
 function nearLoad() {
   const d = store.get("near", null);
@@ -64,7 +63,8 @@ function nearLoad() {
     snUrl: typeof d.snUrl === "string" && /^https:\/\/api\.weather\.gov\/gridpoints\/[A-Z]{3}\/\d+,\d+\/forecast$/.test(d.snUrl) ? d.snUrl : "",
     air: d.air && fin(d.air.aqi) ? { aqi: d.air.aqi, pm: fin(d.air.pm) ? d.air.pm : null, main: str(d.air.main, 8),
       max: fin(d.air.max) ? d.air.max : null, maxT: str(d.air.maxT, 20), t: str(d.air.t, 20) } : null,
-    airAt: fin(d.airAt) ? d.airAt : 0, airErr: fin(d.airErr) ? d.airErr : 0 };
+    airAt: fin(d.airAt) ? d.airAt : 0, airErr: fin(d.airErr) ? d.airErr : 0,
+    airUrl: typeof d.airUrl === "string" && NWS_FC.test(d.airUrl) ? d.airUrl : "" };
 }
 let near = nearLoad();
 let nearBusy = false;
@@ -296,14 +296,16 @@ async function nearRefresh(maxAgeMin = 15) {
         .catch(() => { near.snAt = now - 50 * 60e3; near.snErr = now; near.snUrl = ""; }));
     }
     if (wantAir) {
-      const q = new URLSearchParams({ latitude: String(WX.lat), longitude: String(WX.lon), current: "us_aqi,pm2_5,us_aqi_pm2_5,us_aqi_ozone",
-        hourly: "us_aqi", forecast_days: "2", timezone: "America/Los_Angeles" });
-      jobs.push(get(`${AQ_URL}?${q}`).then((d) => { near.air = parseAir(d, now); near.airAt = now; near.airErr = 0; })
+      const at = wxHere();                         // the air where the weather strip is
+      const q = new URLSearchParams({ latitude: String(at.lat), longitude: String(at.lon), current: "us_aqi,pm2_5,us_aqi_pm2_5,us_aqi_ozone",
+        hourly: "us_aqi", forecast_days: "2", timezone: "auto" });
+      jobs.push(get(`${AQ_URL}?${q}`).then((d) => { if (wxHere().url !== at.url) return; near.air = parseAir(d, now); near.airAt = now; near.airErr = 0; near.airUrl = at.url; })
         .catch(() => { near.airAt = now - 25 * 60e3; near.airErr = now; }));
     }
     await Promise.all(jobs);
     store.set("near", near);
   } finally { nearBusy = false; }
+  if (wantAir) renderWx();                         // the air on the weather strip
   if (nearSig() !== before) {
     if (S.tab === "feed" && S.kind === "today") updateFeedQuietly(Date.now() - (S.shownAt || 0));
     else S.feedDirty = true;
@@ -345,10 +347,22 @@ function nearSnow() {
   if (!T.near.roads || !inSnowSeason()) return [];
   return near.sn.filter((p) => !p.e || Date.parse(p.e) > Date.now()).slice(0, 3);
 }
-// the air, when it reaches your line now or in the next day
-function nearAir() {
+// the air now where the weather strip is (the strip shows it), if it's recent
+function airNow() {
   const a = near.air;
-  if (!T.near.air || !a || Date.now() - near.airAt > 6 * 36e5) return null;
+  if (!T.near.air || !a || Date.now() - near.airAt > 6 * 36e5 || (near.airUrl || WX_HOME.url) !== wxHere().url) return null;
+  return a;
+}
+// a new place for the weather: its air, now
+function airMoved() {
+  near.air = null; near.airAt = 0; near.airUrl = "";
+  store.set("near", near);
+  if (T.near.air) nearRefresh(30).then(() => renderWx());
+}
+// Near Reno's air row: Reno's air, when it reaches your line now or in the next day
+function nearAir() {
+  const a = wxAway ? null : airNow();
+  if (!a) return null;
   return a.aqi >= T.near.aqi || (a.max ?? 0) >= T.near.aqi ? a : null;
 }
 function nearSig() {
@@ -422,7 +436,7 @@ function snowRow(list) {
       el("span", { class: "news-src" }, el("b", { class: "near-snow" }, "Snow"), el("span", {}, DONNER.n)),
       el("span", { class: "news-title" }, list.map((p) => `${p.n}: ${p.acc}`).join(" "))));
 }
-const aqiChip = (v) => { const [, , color] = aqiCat(v); return el("b", { class: "near-aqi", style: `--aqi:${color}` }, `AQI ${v}`); };
+const aqiChip = (v, small = false) => { const [, , color] = aqiCat(v); return el("b", { class: "near-aqi" + (small ? " wx-aqi" : ""), style: `--aqi:${color}` }, `AQI ${v}`); };
 function airRow(a) {
   const peak = a.max != null && a.max > a.aqi ? `up to ${a.max} (${aqiCat(a.max)[1].toLowerCase()}) in the next day` : "";
   return el("li", { class: "news-item near-air" },
@@ -437,29 +451,27 @@ function nearCardEl(it) {
   const checked = Math.max(it.quakes.length ? near.qAt : 0, it.fires.length ? near.fAt : 0, it.alerts.length || it.snow.length ? near.alAt : 0,
     it.air ? near.airAt : 0, it.roads.length && near.ccVia === "caltrans" ? near.ccAt : 0);
   const credits = [
-    it.alerts.length || it.snow.length ? "alerts and snow: National Weather Service" : "",
-    it.roads.length ? `chain controls: Caltrans${near.ccVia === "readout" && near.ccAsOf ? ` (as of ${ago(new Date(near.ccAsOf).toISOString())}; a roads job checks every half hour)` : ""}` : "",
-    it.air ? "air: a CAMS model estimate via Open-Meteo (CC BY 4.0), not a monitor reading" : "",
-    it.fires.length ? "fires: interagency fire data (NIFC)" : "", it.quakes.length ? "quakes: USGS" : ""].filter(Boolean).join("; ");
+    it.alerts.length || it.snow.length ? "NWS" : "",
+    it.roads.length ? `Caltrans${near.ccVia === "readout" && near.ccAsOf ? ` (as of ${ago(new Date(near.ccAsOf).toISOString())})` : ""}` : "",
+    it.air ? "CAMS model via Open-Meteo (CC BY 4.0)" : "",
+    it.fires.length ? "NIFC" : "", it.quakes.length ? "USGS" : ""].filter(Boolean).join(", ");
   return el("article", { class: "card brief-card near-card", "data-key": "brief:near" },
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, `Near ${WX.short}`), el("span", {}, parts.join(", "))),
     el("ul", { class: "rows" }, it.alerts.map(alertRow), it.roads.map(roadRow), it.snow.length ? snowRow(it.snow) : null, it.air ? airRow(it.air) : null,
       it.fires.map(fireRow), it.quakes.map(quakeRow)),
-    el("p", { class: "fine", style: "margin:6px 0 0" }, credits.charAt(0).toUpperCase() + credits.slice(1) + (checked ? `. Checked ${ago(new Date(checked).toISOString())}.` : ".")),
-    el("div", { class: "link-row", style: "margin:0" },
-      it.roads.length || it.snow.length ? el("a", { class: "act", href: QUICKMAP, target: "_blank", rel: "noopener" }, "Caltrans QuickMap") : null,
-      it.air ? el("a", { class: "act", href: "https://fire.airnow.gov/", target: "_blank", rel: "noopener" }, "AirNow smoke map") : null,
-      it.fires.length ? el("a", { class: "act", href: INCIWEB, target: "_blank", rel: "noopener" }, "Fire updates at InciWeb") : null,
-      it.quakes.length ? el("a", { class: "act", href: "https://earthquake.usgs.gov/earthquakes/map/", target: "_blank", rel: "noopener" }, "USGS quake map") : null,
-      el("button", { class: "act", onclick: () => { switchTab("tune"); setPane("interests", "tune-near"); } }, "Tune")));
+    footEl(el("span", {}, `${credits}${checked ? ` · ${ago(new Date(checked).toISOString())}` : ""}`),
+      it.roads.length || it.snow.length ? txtBtn("QuickMap", { href: QUICKMAP, target: "_blank", rel: "noopener", "aria-label": "Caltrans QuickMap" }) : null,
+      it.air ? txtBtn("Smoke map", { href: "https://fire.airnow.gov/", target: "_blank", rel: "noopener", "aria-label": "AirNow smoke map" }) : null,
+      it.fires.length ? txtBtn("InciWeb", { href: INCIWEB, target: "_blank", rel: "noopener", "aria-label": "Fire updates at InciWeb" }) : null,
+      it.quakes.length ? txtBtn("Quake map", { href: "https://earthquake.usgs.gov/earthquakes/map/", target: "_blank", rel: "noopener", "aria-label": "USGS quake map" }) : null));
 }
 // the weather sheet's line: the air now, whatever it is
 function airLine() {
-  const a = near.air;
-  if (!T.near.air || !a || Date.now() - near.airAt > 6 * 36e5) return null;
+  const a = airNow();
+  if (!a) return null;
   return el("p", { class: "air-line" }, aqiChip(a.aqi), ` ${aqiCat(a.aqi)[1]}${a.max != null && a.max > a.aqi ? `; up to ${a.max} in the next day` : ""}. `,
     el("span", { class: "fine" }, "Air quality: a CAMS model estimate via Open-Meteo (CC BY 4.0). Monitor readings: "),
-    el("a", { href: AIRNOW, target: "_blank", rel: "noopener" }, "AirNow"), ".");
+    el("a", { href: wxAway ? "https://www.airnow.gov/" : AIRNOW, target: "_blank", rel: "noopener" }, "AirNow"), ".");
 }
 
 // ── Tune → Today ───────────────────────────────────────────────────────────
@@ -484,7 +496,7 @@ function nearSection() {
     airStatus ? el("p", { class: "fine" }, airStatus) : null,
     switchRow("Weather alerts", "National Weather Service warnings, watches and advisories for Reno, Donner Summit and South Lake Tahoe: winter storms, wind, heat, floods. Tap one for the NWS’s own text.", N.alerts, (on) => set({ alerts: on })),
     switchRow("Sierra roads & snow", `October to May: Caltrans chain controls on ${CC_ROUTES.join(", ")} (I-80 over Donner Summit, US-50 over Echo Summit, and the Tahoe and Truckee roads), and new snow in Donner Summit’s NWS forecast. Caltrans’s feed comes straight to your phone when it can; otherwise a roads job copies it every half hour. Nevada’s side (Mt. Rose, I-80 at Verdi) is on nvroads.com.`, N.roads, (on) => set({ roads: on })),
-    switchRow("Air quality", "The U.S. AQI for Reno from the Copernicus Atmosphere Monitoring Service model (CAMS, via Open-Meteo, CC BY 4.0): an estimate that tracks smoke, not a monitor reading; AirNow has those. Also in the weather sheet.", N.air, (on) => set({ air: on })),
+    switchRow("Air quality", "The U.S. AQI for Reno from the Copernicus Atmosphere Monitoring Service model (CAMS, via Open-Meteo, CC BY 4.0): an estimate that tracks smoke, not a monitor reading; AirNow has those. Also on the weather strip, for the place it shows.", N.air, (on) => set({ air: on })),
     N.air ? segPick("Show the air in Today from", [[51, "Moderate"], [101, "Sensitive groups"], [151, "Unhealthy"]], N.aqi, (v) => set({ aqi: Number(v) }),
       "AQI 51 is Moderate, 101 Unhealthy for sensitive groups, 151 Unhealthy for everyone. The card also shows when the next day’s forecast reaches it.") : null,
     stepRow("How far from Reno", null, N.mi, { min: 10, max: NEAR_MAX_MI, step: 10, unit: "mi" }, (v) => set({ mi: v })),

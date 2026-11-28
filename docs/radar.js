@@ -201,7 +201,7 @@ function radarCardEl(it) {
     el("ul", { class: "rows" }, it.fresh.map(({ t, d }) => el("li", { class: "news-item" }, el("button", { class: "rd-dev", onclick: () => openRadar(t.id) },
       el("span", { class: "news-src" }, el("b", {}, t.name), statusChip(t), el("span", {}, d.sources.length > 1 ? coverageText(d) : d.sources[0])),
       el("span", { class: "news-title" }, d.title))))),
-    el("div", { class: "link-row", style: "margin:0" }, el("button", { class: "act", onclick: () => openRadar() }, "Open the Radar")));
+    footEl(null, txtBtn("Open the Radar", { onclick: () => openRadar() })));
   // shown once: marked when it's on screen, so tomorrow brings only what's new
   const d = localDay();
   it.fresh.forEach(({ d: dev }) => { radarSeen[dev.id] ||= d; });
