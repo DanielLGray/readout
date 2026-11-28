@@ -1,5 +1,5 @@
 """News parsing, story grouping and trends — offline."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import re
@@ -763,3 +763,13 @@ def test_a_deal_counts_when_another_outlet_reports_it_as_news(tmp_path, monkeypa
     deal = by["Southwest fare sale: one-way fares from $49 through February"]
     assert deal["kind"] == "deals" and deal["story"] == deal["id"]
     assert by["Southwest cuts one-way fares to $49 through February"]["kind"] == "general"      # the news stays news
+
+
+def test_black_friday_alone_does_not_make_two_posts_one_deal():
+    d = build_news.Deals({"deals": {"match": r"black friday(?: \S+){0,3} deals?", "days": 10, "min_outlets": 2}})
+    now = NOW
+    iso = lambda h: (now - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    items = [{"id": "a", "title": "The best Black Friday telescope deals", "source": "Sky Site", "date": iso(2), "kind": "deals"},
+             {"id": "b", "title": "Black Friday drone deals worth grabbing", "source": "Gadget Site", "date": iso(3), "kind": "deals"},
+             {"id": "c", "title": "Black Friday deals and sales hit a record, retailers say", "source": "Wire", "date": iso(4), "kind": "business"}]
+    assert [i["id"] for i in d.keep(items, now, {}, frozenset())] == ["c"]

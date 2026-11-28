@@ -207,6 +207,11 @@ def headline_only(item: dict) -> dict:
     return item
 
 
+SHOP_WORDS = re.compile(r"\b(?:black friday|cyber monday|prime day|labor day|memorial day|presidents'? day|holidays?|deals?|sales?|"
+                        r"discount(?:s|ed)?|cheaper|cheapest|lowest|prices?|priced|best|buy|shop(?:ping|pers?)?|gifts?|guide|"
+                        r"coupons?|promo|codes?|off|now|today|ever|save|savings)\b|\d+%", re.I)
+
+
 class Deals:
     """Shopping posts: out of their own kind's cards (config `exclude`), but a Deals card when two or more
     independent outlets ran the same deal (config `deals`). Industry and business news aren't read for them."""
@@ -235,13 +240,17 @@ class Deals:
         if not deals:
             return items
         cutoff = news._utc(now - timedelta(days=self.days))
-        words = [news._words(d["title"]) for d in deals]
-        recent = [i for i in items if i.get("kind") not in ("deals", "industry") and i["date"] >= cutoff
-                  and any(len(news._words(i["title"]) & w) >= 2 for w in words)]       # only headlines that could be the same deal
-        stories = [st for st in news.top_stories(deals + recent, now, days=self.days, limit=5000, group_of=group_of,
-                                                 min_outlets=self.min_outlets, releases=releases)
-                   if any(i in {d["id"] for d in deals} for i in st["items"])]
+        # Matched on what's on offer: every Black Friday headline shares "Black Friday deals", which says
+        # nothing about whether two outlets mean the same telescope or the same fare sale.
+        bare = lambda i: {**i, "title": SHOP_WORDS.sub(" ", i["title"])}
+        deals_b = [bare(d) for d in deals]
+        words = [news._words(d["title"]) for d in deals_b]
+        recent = [bare(i) for i in items if i.get("kind") not in ("deals", "industry") and i["date"] >= cutoff
+                  and any(len(news._words(SHOP_WORDS.sub(" ", i["title"])) & w) >= 2 for w in words)]   # only headlines that could be the same deal
         is_deal = {d["id"] for d in deals}
+        stories = [st for st in news.top_stories(deals_b + recent, now, days=self.days, limit=5000, group_of=group_of,
+                                                 min_outlets=self.min_outlets, releases=releases)
+                   if any(i in is_deal for i in st["items"])]
         key = {}
         for st in stories:
             own = [i for i in st["items"] if i in is_deal]

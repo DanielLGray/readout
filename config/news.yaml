@@ -104,8 +104,8 @@ exclude: "gift guide|\\bdeals\\b|deal of the day|\\bon sale\\b|% off|coupon|blac
 # (REI and Backcountry allow plain links; NerdWallet, Bankrate, REI, Backcountry and Southwest don't allow
 # their content in another app, so none of it is fetched).
 deals:
-  match: "gift guide|\\bdeals? on\\b|\\bdeals? of the (?:day|week)\\b|\\bbest .{0,40}deals\\b|deal of the day|\\bon sale\\b|\\b\\d{1,2}% off\\b|% off\\b|coupon|promo code|black friday|cyber monday|prime day|best .{0,40} to buy|\\b(?:fare|flash|anniversary|semi-annual|clearance|holiday) sale\\b"
-  never: "sponsored|subscribe now|partner content|\\bpaid post\\b"
+  match: "gift guide|\\bdeals? on\\b|\\bdeals? of the (?:day|week)\\b|\\bbest .{0,80}deals\\b|deal of the day|\\bon sale\\b|\\b\\d{1,2}% (?:off|cheaper)\\b|lowest price|coupon|promo code|\\b(?:black friday|cyber monday|prime day|labor day|memorial day|presidents'? day|holiday)(?: \\S+){0,3} deals?\\b|best .{0,40} to buy|\\b(?:fare|flash|anniversary|semi-annual|clearance|holiday) sale\\b"
+  never: "sponsored|subscribe now|partner content|\\bpaid post\\b|giveaway|sweepstakes?|chance to win|\\bwin an?\\b"
   days: 10
   min_outlets: 2
   links:
