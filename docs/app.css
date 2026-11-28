@@ -47,6 +47,7 @@
   --k-biz: #b8a3e0;         /* business & markets: a muted violet */
   --k-local: #5ec4b6;       /* Reno & Nevada: turquoise, the state stone */
   --k-sky: #8fa3e8;         /* night sky: a soft twilight blue */
+  --k-deal: #86c98a;        /* deals: a money green */
   --hot-iron: linear-gradient(90deg, #000 0%, var(--h1) 22%, var(--h2) 42%, var(--h3) 62%, var(--h4) 80%, var(--h5) 100%);
 
   --serif: "Literata", "Iowan Old Style", Georgia, serif;
@@ -79,6 +80,7 @@
     --k-biz: #6b52a3;
     --k-local: #1f7f73;
     --k-sky: #3f53a8;
+    --k-deal: #2f7d3a;
     color-scheme: light;
   }
 }
@@ -400,6 +402,7 @@ a { color: inherit; }
 .news-card .kind-label[data-kind="general"]::before { background: var(--k-gen); }
 .news-card .kind-label[data-kind="business"]::before { background: var(--k-biz); }
 .news-card .kind-label[data-kind="local"]::before { background: var(--k-local); }
+.news-card .kind-label[data-kind="deals"]::before { background: var(--k-deal); }
 .player { display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 2px; border-top: 1px solid var(--line); position: relative;
   background: var(--panel); }
 .player .icon-btn { color: var(--ink); flex: none; }
@@ -855,6 +858,8 @@ a { color: inherit; }
 .hz-dot[data-kind="science"] { background: var(--h4); border-radius: 50%; }
 .hz-dot[data-kind="sky"] { background: var(--k-sky); border-radius: 50%; box-shadow: inset -3px 0 0 rgba(0,0,0,.25); }
 .hz-dot[data-kind="money"] { background: var(--k-light); }
+.hz-dot[data-kind="sales"] { background: var(--k-deal); }
+.hz-dot[data-kind="flights"] { background: var(--k-local); transform: rotate(45deg) scale(.85); }
 .hz-dot[data-kind="culture"] { background: var(--h2); border-radius: 50%; }
 .hz-dot[data-kind="movies"] { background: var(--h5); transform: rotate(45deg) scale(.9); border-radius: 1px; }
 .hz-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -1140,3 +1145,8 @@ details.tfold, .tune-search { scroll-margin-top: 64px; }
 .w-card .news-src > span:not(.w-what-in) { flex: none; }
 .headrow > .fig { order: 2; }                     /* one card per screen too: the picture at the right of the headline */
 .card-meta.tight > .card-journal { flex: 0 1 auto; min-width: 3.5em; }
+
+/* the Deals chip's first card: sales and flights ahead, then the deal pages as one-tap links */
+.deals-card { gap: 8px; }
+.deal-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.deal-links .chip { text-decoration: none; }

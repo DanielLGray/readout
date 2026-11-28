@@ -342,7 +342,7 @@ function whyParts(it) {
     const k = it.kind || kindOf(it);
     const label = newsKinds()[k] || "News";
     out.push({ s: label, l: `${label}, from ${srcName(it.source)}. In Everything it gets ${plural(T.mix[k] ?? 1, "turn")} per round${T.cap && k !== "industry" ? `, and at most ${T.cap} a day from one outlet` : ""}.` });
-    const many = topStoryLists(null).some(([, l]) => l.some((st) => (st.items || []).includes(it.id)));
+    const many = topStoryLists(null, true).some(([, l]) => l.some((st) => (st.items || []).includes(it.id)));
     if (many) out.push({ s: "Several outlets", l: "Other outlets covered this story too: it’s in Top stories." });
   }
   if (isRead(it)) out.push({ s: "Seen", l: "You’ve seen it before, so it comes after cards you haven’t (Tune → Feed → Feed mix → Cards you’ve seen go to the end)." });
@@ -1109,6 +1109,7 @@ function briefList() {
 }
 function briefCardEl(it) {
   if (it.type === "alert") return alertCardEl(it);
+  if (it.type === "deals-head") return dealsHeadEl();
   if (it.type === "brief-horizon") return hzCardEl(it);
   if (it.type === "brief-radar") return radarCardEl(it);
   if (it.type === "brief-watch") return watchCardEl(it);
@@ -1120,6 +1121,18 @@ function briefCardEl(it) {
   if (it.type === "brief-stories") return briefStoriesEl(it);
   if (it.type === "fd-next") return fdNextEl(it);
   return briefEndEl(it);
+}
+// the Deals chip's first card: sales and flights ahead (Coming up), and the deal pages, which Readout only links to
+function dealsHeadEl() {
+  const evs = typeof hzEvents === "function" ? hzEvents(150).filter((e) => e.kind === "sales" || e.kind === "flights").slice(0, 5) : [];
+  const links = (S.news?.deals?.links || []).filter((l) => typeof l?.label === "string" && /^https:\/\/[^\s"'<>]{4,300}$/.test(l.url || "")).slice(0, 12);
+  const min = S.news?.deals?.min_outlets || 2;
+  return el("article", { class: "card brief-card deals-card", "data-key": "deals:head" },
+    el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Deals"), el("span", {}, "sales and flights from Reno ahead")),
+    evs.length ? el("ol", { class: "hz-list" }, evs.map((e) => hzRowEl(e))) : el("p", { class: "nothing" }, "No sales or new flights from Reno in the next five months."),
+    links.length ? el("div", { class: "deal-links" }, links.map((l) => el("a", { class: "chip", href: l.url, target: "_blank", rel: "noopener",
+      ...(l.note ? { title: l.note } : {}) }, l.label))) : null,
+    el("p", { class: "fine", style: "margin:0" }, `Below: deals ${min} or more independent outlets reported, one card each. The links open each store’s own site.`));
 }
 function briefCoverEl(it) {
   const now = new Date();

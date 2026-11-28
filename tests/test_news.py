@@ -692,3 +692,51 @@ def test_entity_check_reads_the_whole_document():
     with pytest.raises(ET.ParseError):
         parse_articles(padded.replace("<r>&a;</r>", "<PubmedArticleSet/>"))
     assert check_xml("<rss><channel><title>ok</title></channel></rss>")
+
+
+def _rss(items):
+    body = "".join(f"<item><title>{t}</title><link>{l}</link><pubDate>Sun, 22 Nov 2026 1{n}:00:00 GMT</pubDate>"
+                   f"<description>About {t}.</description></item>" for n, (t, l) in enumerate(items))
+    return f"<?xml version='1.0'?><rss version='2.0'><channel><title>x</title>{body}</channel></rss>"
+
+
+def test_deals_need_two_independent_outlets(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    shop = r"gift guide|\bdeals\b|\bon sale\b|% off|black friday|sponsored"
+    monkeypatch.setattr(build_news, "load_yaml", lambda name: {
+        "settings": {"keep_days": 120},
+        "kinds": {"industry": "Industry news", "general": "U.S. & world news", "science": "Science", "deals": "Deals"},
+        "exclude": shop,
+        "deals": {"match": r"\bdeals? on\b|\bbest .{0,40}deals\b|\bon sale\b|% off|black friday|\bfare sale\b",
+                  "never": "sponsored", "days": 10, "min_outlets": 2,
+                  "links": [{"label": "REI deals", "url": "https://www.rei.com/h/deals"}, {"label": "Bad", "url": "javascript:alert(1)"}]},
+        "sources": [
+            {"name": "Daily", "kind": "general", "home": "https://daily.test", "urls": ["https://daily.test/feed"]},
+            {"name": "Sky", "kind": "science", "home": "https://sky.test", "urls": ["https://sky.test/feed"]},
+            {"name": "Trade", "kind": "business", "home": "https://trade.test", "urls": ["https://trade.test/feed"]},
+        ],
+    })
+    pages = {
+        "https://daily.test/feed": _rss([("Best Black Friday telescope deals on Celestron and Unistellar", "https://daily.test/a"),
+                                         ("Southwest fare sale: one-way fares from $49 this week", "https://daily.test/b"),
+                                         ("Leaders sign trade deals in Tokyo", "https://daily.test/c"),
+                                         ("Sponsored: 30% off mattresses", "https://daily.test/d")]),
+        "https://sky.test/feed": _rss([("Black Friday telescope deals: Celestron and Unistellar on sale", "https://sky.test/a"),
+                                       ("Webb spots a new exoplanet", "https://sky.test/b")]),
+        "https://trade.test/feed": _rss([("Retailers brace for Black Friday deals as shoppers pull back", "https://trade.test/a")]),
+    }
+    http = Http(transport=lambda m, u, p: (200, pages[u]) if u in pages else (404, ""), sleep=lambda s: None, retries=1)
+    out = build_news.run(http, NOW)
+    by = {i["title"]: i for i in out["items"]}
+    # two outlets ran the telescope deal: Deals cards, one story between them
+    a, b = by["Best Black Friday telescope deals on Celestron and Unistellar"], by["Black Friday telescope deals: Celestron and Unistellar on sale"]
+    assert a["kind"] == b["kind"] == "deals" and a["story"] == b["story"]
+    assert out["top_stories"]["deals"] and out["top_stories"]["deals"][0]["n"] == 2
+    # one outlet's fare sale: not a card (yet); a trade deal and a sponsored post stay out as before
+    assert "Southwest fare sale: one-way fares from $49 this week" not in by
+    assert "Leaders sign trade deals in Tokyo" not in by and "Sponsored: 30% off mattresses" not in by
+    # business news isn't read for deals; other news is untouched
+    assert by["Retailers brace for Black Friday deals as shoppers pull back"]["kind"] == "business"
+    assert by["Webb spots a new exoplanet"]["kind"] == "science" and "story" not in by["Webb spots a new exoplanet"]
+    assert out["deals"]["links"] == [{"label": "REI deals", "url": "https://www.rei.com/h/deals"}]

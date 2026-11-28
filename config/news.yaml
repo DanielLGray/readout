@@ -26,6 +26,7 @@ settings:
     general: 4
     local: 30
     business: 7
+    deals: 10
   max_items: 4000
   archive_days: 730       # headlines kept (titles only) for trend analysis
   top_stories:            # the first card in the feed
@@ -85,6 +86,7 @@ kinds:
   local: Reno & Nevada
   business: Business & markets
   sff: Sci-fi & fantasy
+  deals: Deals
 
 # max_per_day: keep at most this many stories per day from an outlet
 # everything_per_day: how many of them Everything shows a day at Tune's default limit of 2; a different
@@ -93,6 +95,28 @@ kinds:
 # Shopping and promotional posts never make a card (not applied to industry or business news,
 # where "deal" means an acquisition).
 exclude: "gift guide|\\bdeals\\b|deal of the day|\\bon sale\\b|% off|coupon|black friday|cyber monday|prime day|sponsored|best .{0,40} to buy|our favorite .{0,30} for 20\\d\\d|subscribe now"
+
+# Deals. A shopping post (a sale, a price cut, a fare sale, Black Friday) leaves its kind's cards, as above,
+# but becomes a Deals card when at least two independent outlets ran the same deal within `days`: one
+# site's affiliate roundup never makes a card. `match` is the shopping subset of `exclude`; what `never`
+# matches stays out. Industry and business news aren't read for deals ("deal" is an acquisition there).
+# `links` are the one-tap links on the Deals card: Readout opens them and reads nothing from those sites
+# (REI and Backcountry allow plain links; NerdWallet, Bankrate, REI, Backcountry and Southwest don't allow
+# their content in another app, so none of it is fetched).
+deals:
+  match: "gift guide|\\bdeals? on\\b|\\bdeals? of the (?:day|week)\\b|\\bbest .{0,40}deals\\b|deal of the day|\\bon sale\\b|\\b\\d{1,2}% off\\b|% off\\b|coupon|promo code|black friday|cyber monday|prime day|best .{0,40} to buy|\\b(?:fare|flash|anniversary|semi-annual|clearance|holiday) sale\\b"
+  never: "sponsored|subscribe now|partner content|\\bpaid post\\b"
+  days: 10
+  min_outlets: 2
+  links:
+    - {label: "REI deals", url: "https://www.rei.com/h/deals", note: "Sale, clearance and REI Outlet"}
+    - {label: "REI Outlet", url: "https://www.rei.com/s/all-outlet-deals"}
+    - {label: "Backcountry Semi-Annual Sale", url: "https://www.backcountry.com/rc/semi-annual-sale", note: "Each winter and summer"}
+    - {label: "Backcountry ski & snowboard sale", url: "https://www.backcountry.com/rc/ski-snowboard-on-sale"}
+    - {label: "Southwest low fares", url: "https://www.southwest.com/air/low-fare-calendar/", note: "Pick Reno (RNO) and a month"}
+    - {label: "Nonstops from Reno", url: "https://www.renoairport.com/flights/non-stop-destinations/"}
+    - {label: "NerdWallet savings rates", url: "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"}
+    - {label: "Bankrate CD rates", url: "https://www.bankrate.com/banking/cds/cd-rates/"}
 
 # Outlets that mostly carry institutions' press releases: in a story, copies of one release from
 # any of these count as one source (see "independent sources" in pipeline/news.py).

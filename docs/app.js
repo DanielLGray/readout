@@ -159,7 +159,7 @@ const WATCH_NAMES = { AAPL: "Apple", MSFT: "Microsoft", NVDA: "Nvidia", AMZN: "A
   JPM: "JPMorgan Chase", BAC: "Bank of America", WFC: "Wells Fargo", C: "Citigroup", GS: "Goldman Sachs", GEHC: "GE HealthCare",
   SMMNY: "Siemens Healthineers", PHG: "Philips", EW: "Edwards Lifesciences", MDT: "Medtronic", LNTH: "Lantheus", RDNT: "RadNet" };
 const HZ_KINDS = { markets: "Markets & economy", money: "Personal finance", medicine: "Medicine & imaging", science: "Science & space",
-  sky: "Night sky", movies: "Sci-fi & fantasy movies", culture: "Culture & awards", news: "Big scheduled news" };
+  sky: "Night sky", movies: "Sci-fi & fantasy movies", culture: "Culture & awards", news: "Big scheduled news", sales: "Gear sales", flights: "Flights from Reno" };
 // Today's parts, in their usual order (Tune → Today → Advanced can put them in yours)
 const BRIEF_PARTS = { near: "Near Reno", horizon: "Coming up", radar: "Radar", watch: "Watch", local: "Reno & Nevada", cites: "New citations", papers: "New papers", stories: "Stories",
   classic: "Classic of the day", wide: "Outside your areas", foundations: "Next Foundations paper" };
@@ -175,7 +175,8 @@ const ALERT_GROUPS = {
 
 // ── tuning: the settings that drive the feed, kept on this phone (Tune tab) ──
 const TUNE_DEFAULTS = {
-  mix: { paper: 2, industry: 1, societies: 1, science: 1, health: 1, general: 1, local: 1, business: 1, sff: 1 },   // turns per round in Everything
+  mix: { paper: 2, industry: 1, societies: 1, science: 1, health: 1, general: 1, local: 1, business: 1, sff: 1, deals: 1 },   // turns per round in Everything
+  dealsDay: 1,          // Deals in Everything: at most this many a day (the Deals chip has them all)
   areas: { body: 3, nm: 2, cardiac: 2, general: 1 },   // interest areas: 0 off, 1 less, 2 normal, 3 more
   follow: [],           // words and phrases you follow (the Following chip)
   hiddenSystems: [],    // organ-system chips you don't want in the chip row
@@ -252,6 +253,7 @@ function loadTune() {
   return {
     mix, rank, areas, follow: strs(t.follow), hiddenSystems: strs(t.hiddenSystems),
     cap: Math.max(0, Math.round(num(t.cap, TUNE_DEFAULTS.cap))),
+    dealsDay: within(t.dealsDay, 0, 5, TUNE_DEFAULTS.dealsDay),
     topCard: typeof t.topCard === "boolean" ? t.topCard : TUNE_DEFAULTS.topCard,
     topPer: [0, 2, 3, 5].includes(t.topPer) ? t.topPer : 0,
     topAgain: [12, 36, 72].includes(t.topAgain) ? t.topAgain : 36,
@@ -333,7 +335,7 @@ const itemKind = (it) => (it.pmid ? "paper" : (it.kind || "industry"));
 let statsTimer;
 let seenRecent = store.get("seenRecent", null);
 if (!seenRecent || typeof seenRecent !== "object" || Array.isArray(seenRecent)) seenRecent = {};   // card → the day it was read
-const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert"]);
+const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head"]);
 function bump(type, it) {
   if (!it || SPECIAL.has(it.type)) return;
   const d = localDay();
@@ -629,7 +631,7 @@ const SRC_SHORT = { "New York Times": "NYT", "New York Times Business": "NYT Bus
   "Quanta Magazine": "Quanta", "Science Friday": "SciFri", "The Imaging Wire": "Imaging Wire", "Renown Health": "Renown",
   "FDA press releases": "FDA", "FDA safety alerts": "FDA safety", "NIH News": "NIH" };
 const srcName = (s) => SRC_SHORT[s] || String(s || "").replace(/ \(via ([^)]+)\)$/, " via $1");
-const KIND_SHORT = { industry: "Industry", health: "Health & Med", general: "U.S. & World", local: "Reno & NV", business: "Business", sff: "Sci-fi" };
+const KIND_SHORT = { industry: "Industry", health: "Health & Med", general: "U.S. & World", local: "Reno & NV", business: "Business", sff: "Sci-fi", deals: "Deals" };
 const CAT_SHORT = { policy: "Policy", ai_industry: "AI", deals: "Deals", regulatory: "FDA", technology: "Tech", nv_gov: "Gov & Politics",
   nv_health: "Health", nv_housing: "Housing", nv_env: "Environment", nv_schools: "Schools", nv_economy: "Economy",
   nv_safety: "Courts & Safety", nv_culture: "Arts", nv_opinion: "Opinion" };
@@ -788,6 +790,9 @@ function buildList(f = {}, report = null) {
   const tops = T.topCard && system === "all" && store.get("topOff", "") !== localDay() && topStoryLists(only).length ? [{ type: "top", key: "top", only }] : [];
   const sameTitle = new Set();               // one press release (or wire story) under two names: one card
   const once = (i) => { const k = i.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); if (sameTitle.has(k)) { drop("dupes"); return false; } sameTitle.add(k); return true; };
+  const story = new Set();                   // a deal several outlets ran: one card (the newest)
+  const oneDeal = (i) => { if (i.kind !== "deals" || !i.story) return true; if (story.has(i.story)) { drop("dupes"); return false; } story.add(i.story); return true; };
+  if (kind === "deals") return [{ type: "deals-head", key: "deals:head" }].concat(spreadOut(news.filter((i) => i.kind === "deals" && once(i) && oneDeal(i)), outletClash(1)));
   if (kind !== "all") return tops.concat(spreadOut(news.filter((i) => (i.kind === kind || (i.also || []).includes(kind)) && once(i)), outletClash(1)));
   // Everything: take turns by weight, each stream newest first (or ranked, for papers), so the
   // newest papers sit at the top even though news arrives hours sooner than PubMed records
@@ -795,9 +800,16 @@ function buildList(f = {}, report = null) {
   const outletCap = new Map((S.news?.sources || []).filter((s) => Number.isInteger(s.feed_cap)).map((s) => [s.name, s.feed_cap]));
   const byTime = taste ? () => 0 : (a, b) => (a.date < b.date ? 1 : -1);      // already in order, rated outlets shifted
   const queues = { paper: papers };
+  const dealsOn = new Map();
   for (const n of news.sort(byTime)) {
+    if (n.kind === "deals") {                       // deals: sparingly, one card a story and a few a day (Tune → Feed → Feed mix)
+      if (!oneDeal(n)) continue;
+      const d = dayOf(n), c = dealsOn.get(d) || 0;
+      if (c >= T.dealsDay) { drop("capped"); continue; }
+      dealsOn.set(d, c + 1);
+    }
     const own = T.capBy[n.source];                  // your own number for this outlet (Tune → Feed → Feed mix → Advanced)
-    if (own != null || (T.cap && n.kind !== "industry")) {   // busy outlets: a few a day in Everything (more or fewer for outlets you rated)
+    if (n.kind !== "deals" && (own != null || (T.cap && n.kind !== "industry"))) {   // busy outlets: a few a day in Everything (more or fewer for outlets you rated); deals have their own limit
       const k = `${dayOf(n)}|${n.source}`;
       const c = perSource.get(k) || 0;
       perSource.set(k, c + 1);
@@ -1201,7 +1213,7 @@ function syncPlayer() {
   $("#pl-toggle").setAttribute("aria-label", a.paused ? "Play" : "Pause");
 }
 
-function topStoryLists(only) {
+function topStoryLists(only, withDeals = false) {
   const t = S.news?.top_stories || {};
   const mute = mutedRe();
   const mutedSrc = new Set(T.mutedSources || []);
@@ -1210,7 +1222,7 @@ function topStoryLists(only) {
     && st.sources.some((x) => !mutedSrc.has(x))
     && !obitHidden(byId.get(st.items?.[0])));
   if (Array.isArray(t)) return keep(t).length ? [["Industry news", keep(t)]] : [];
-  return Object.entries(newsKinds()).filter(([k]) => !only || k === only)
+  return Object.entries(newsKinds()).filter(([k]) => (only ? k === only : withDeals || k !== "deals"))
     .map(([k, label]) => [label, keep(t[k] || []), k]).filter(([, l]) => l.length);
 }
 
@@ -1832,7 +1844,7 @@ function openInfo() {
     el("h3", {}, "Explore"),
     el("p", {}, "Topic trends compare paper counts in PubMed for the last 1, 2 or 5 years with the same span before, adjusted for how fast imaging research grew overall. Citation figures come from NIH iCite; new trial counts from ClinicalTrials.gov. Citations take a year or two to build up, so the 1-year view leans on paper counts."),
     el("h3", {}, "News in the feed"),
-    el("p", {}, "The feed mixes papers with news of several kinds: radiology industry (AuntMinnie, Radiology Business, ITN, The Imaging Wire…), ACR & societies, health & medicine (STAT, KFF Health News, NPR Health, MedPage Today…), science (NPR Short Wave and Science, Science Friday, Radiolab, Quanta, Live Science, NASA…), Reno & Nevada (the Nevada Current, the Sierra Nevada Ally, Renown Health…), U.S. & world news (NPR, The New York Times, The Wall Street Journal, BBC), business & markets (WSJ, MarketWatch, NYT Business, NPR, Planet Money) and sci-fi & fantasy (Reactor, Locus, File 770, Strange Horizons…). The full list is in config/news.yaml. In Everything they take turns with papers (papers get two turns per round, each news kind one, in an order that changes from round to round and day to day), each busy outlet adds at most two stories a day, and a kind’s outlets, like the papers’ journals and organ systems, take turns rather than coming in runs; tap a chip to see one kind in full. You can change the mix, the outlet limit and the paper order in the Tune tab. Cards show the outlet, its section and why the card is there on one line, the picture the outlet supplies (small, beside the headline), the headline and the outlet’s own short summary; the writers are named only where an outlet’s terms ask for it, unless you turn on Every byline in Tune → Today → Display. Outlets and sections go by their usual short names (NYT, WSJ, Health & Med). Read or the headline opens the article (tapping the summary shows the whole of it first), and podcast episodes have Listen, which keeps playing while you scroll. The first card lists stories more than one independent source covered this week (✕ hides one for two weeks; tap one to rate it): sister outlets of one publisher (NPR’s feeds, The New York Times’s sections), copies of one press release (ScienceDaily, Medical Xpress, Phys.org), wire copies and articles republished from another outlet count once, and a story’s page says which were counted together. Alerts and the Radar count the same way."),
+    el("p", {}, "The feed mixes papers with news of several kinds: radiology industry (AuntMinnie, Radiology Business, ITN, The Imaging Wire…), ACR & societies, health & medicine (STAT, KFF Health News, NPR Health, MedPage Today…), science (NPR Short Wave and Science, Science Friday, Radiolab, Quanta, Live Science, NASA…), Reno & Nevada (the Nevada Current, the Sierra Nevada Ally, Renown Health…), U.S. & world news (NPR, The New York Times, The Wall Street Journal, BBC), business & markets (WSJ, MarketWatch, NYT Business, NPR, Planet Money) and sci-fi & fantasy (Reactor, Locus, File 770, Strange Horizons…), plus Deals: a sale or fare deal two or more independent outlets reported (one site’s shopping roundup never shows), at most one a day in Everything and all on the Deals chip, which opens with the gear sales and Reno flights ahead and links to the stores’ deal pages. The full list is in config/news.yaml. In Everything they take turns with papers (papers get two turns per round, each news kind one, in an order that changes from round to round and day to day), each busy outlet adds at most two stories a day, and a kind’s outlets, like the papers’ journals and organ systems, take turns rather than coming in runs; tap a chip to see one kind in full. You can change the mix, the outlet limit and the paper order in the Tune tab. Cards show the outlet, its section and why the card is there on one line, the picture the outlet supplies (small, beside the headline), the headline and the outlet’s own short summary; the writers are named only where an outlet’s terms ask for it, unless you turn on Every byline in Tune → Today → Display. Outlets and sections go by their usual short names (NYT, WSJ, Health & Med). Read or the headline opens the article (tapping the summary shows the whole of it first), and podcast episodes have Listen, which keeps playing while you scroll. The first card lists stories more than one independent source covered this week (✕ hides one for two weeks; tap one to rate it): sister outlets of one publisher (NPR’s feeds, The New York Times’s sections), copies of one press release (ScienceDaily, Medical Xpress, Phys.org), wire copies and articles republished from another outlet count once, and a story’s page says which were counted together. Alerts and the Radar count the same way."),
     el("h3", {}, "Your interests"),
     el("p", {}, "Papers come from four areas: nuclear medicine (every paper in the NM journals), body imaging, cardiac & vascular CT (TAVR planning, CCTA, CT-FFR, calcium), and general radiology (Radiology, AJR, RadioGraphics, JACR). In Tune → Feed you turn areas on or off, set how much of the feed each gets, follow words like “TAVR” (they get their own chip), and pick which organ-system chips show. ACR, SNMMI, RSNA and SCCT news arrive as “ACR & societies”, along with industry stories that mention them."),
     el("h3", {}, "Radar"),

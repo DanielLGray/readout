@@ -9,7 +9,7 @@ const GH = `https://github.com/${REPO}`;
 const TU = { pane: store.get("tunePane", "reading"), span: "7", armed: null, wordDraft: "", ruleEdit: null };
 
 const KIND_COLOR = { paper: "var(--ink)", industry: "var(--h3)", societies: "var(--k-soc)", health: "var(--h2)", science: "var(--h4)",
-  general: "var(--k-gen)", local: "var(--k-local)", business: "var(--k-biz)", sff: "var(--h5)" };
+  general: "var(--k-gen)", local: "var(--k-local)", business: "var(--k-biz)", sff: "var(--h5)", deals: "var(--k-deal)" };
 const kindColor = (k) => KIND_COLOR[k] || "var(--muted)";
 const kindLabel = (k) => (k === "paper" ? "Papers" : newsKinds()[k] || k);
 const pctOf = (n, d) => (d ? Math.round((n / d) * 100) : 0);
@@ -980,6 +980,9 @@ function mixSection() {
           el("output", {}, w ? `${w}×` : "0"),
           el("button", { "aria-label": "More", disabled: w >= 6, onclick: () => setW(k, w + 1) }, "+")));
     })),
+    presentKinds().includes("deals") ? segPick("Deals in Everything", [[0, "None"], [1, "1 a day"], [2, "2 a day"], [3, "3 a day"]], T.dealsDay,
+      (v) => { setTune({ dealsDay: Number(v) }); rerender(); },
+      "Only deals that two or more independent outlets reported, one card each. The Deals chip has them all, with sales and flights from Reno ahead.") : null,
     segPick("Most stories from one outlet per day", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [0, "No limit"]], T.cap,
       (v) => { setTune({ cap: Number(v) }); rerender(); },
       "Keeps busy outlets from flooding Everything. Industry news is never limited, and held-back stories still show under their kind’s chip."),

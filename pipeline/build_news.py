@@ -207,6 +207,44 @@ def headline_only(item: dict) -> dict:
     return item
 
 
+class Deals:
+    """Shopping posts: out of their own kind's cards (config `exclude`), but a Deals card when two or more
+    independent outlets ran the same deal (config `deals`). Industry and business news aren't read for them."""
+
+    def __init__(self, cfg: dict):
+        d = cfg.get("deals") or {}
+        self.re = re.compile(d["match"], re.I) if d.get("match") else None
+        self.never = re.compile(d["never"], re.I) if d.get("never") else None
+        self.days = int(d.get("days", 10))
+        self.min_outlets = max(2, int(d.get("min_outlets", 2)))
+        self.links = [{k: str(v)[:200] for k, v in (link or {}).items() if k in ("label", "url", "note")}
+                      for link in d.get("links") or [] if isinstance(link, dict)
+                      and re.match(r"^https://[^\s\"'<>]{4,300}$", str(link.get("url", ""))) and link.get("label")][:12]
+
+    def hit(self, title: str, kind: str) -> bool:
+        return bool(self.re and kind not in DEAL_KINDS and self.re.search(title or "")
+                    and not (self.never and self.never.search(title or "")))
+
+    def keep(self, items: list[dict], now: datetime, group_of: dict, releases: frozenset) -> list[dict]:
+        """Every other story as it was; a deal only when its story has enough independent outlets. Each deal
+        kept carries its story's key (story: its first headline's id), so the app shows one card per deal."""
+        for it in items:
+            it.pop("story", None)
+        deals = [i for i in items if i.get("kind") == "deals"]
+        if not deals:
+            return items
+        stories = news.top_stories(deals, now, days=self.days, limit=500, group_of=group_of,
+                                   min_outlets=self.min_outlets, releases=releases)
+        key = {}
+        for st in stories:
+            for i in st["items"]:
+                key[i] = st["items"][-1]
+        for it in deals:
+            if it["id"] in key:
+                it["story"] = key[it["id"]]
+        return [i for i in items if i.get("kind") != "deals" or i["id"] in key]
+
+
 def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     cfg = load_yaml("news.yaml")
     settings = cfg.get("settings", {})
@@ -221,12 +259,13 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
 
     statuses = []
     junk = re.compile(cfg["exclude"], re.I) if cfg.get("exclude") else None
+    deals = Deals(cfg)
     dpath = CACHE / "page_dates.json"
     dated = read_json(dpath, {}) or {}
     for src in cfg.get("sources", []):
         got, status = fetch_source(http, src, now, dated)
-        if junk and src.get("kind", "industry") not in DEAL_KINDS:    # shopping / promotional posts
-            got = [i for i in got if not junk.search(i["title"])]
+        if junk and src.get("kind", "industry") not in DEAL_KINDS:    # shopping / promotional posts: a deal may yet be one
+            got = [i for i in got if not junk.search(i["title"]) or deals.hit(i["title"], src.get("kind", "industry"))]
         drop_shared_images(got)
         status["kind"] = src.get("kind", "industry")
         if isinstance(src.get("everything_per_day"), int):
@@ -280,6 +319,8 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     no_pictures = {src["name"] for src in cfg.get("sources", []) if src.get("no_pictures")}
     for it in items.values():                  # every run, so word-list changes reach stored stories too
         it["kind"] = kind_of.get(it["source"], it.get("kind", "industry"))     # an outlet moved to another kind
+        if deals.hit(it["title"], it["kind"]):
+            it["kind"] = "deals"                 # a shopping post: a Deals card if other outlets ran it too
         if it["source"] in link_only:
             headline_only(it)
         elif it["source"] in no_pictures:
@@ -323,8 +364,8 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     cut_for = lambda k: cut_kind.get(k) or (cut_industry if k == "industry" else cut_other)
     kept = [i for i in unique
             if i["date"] >= cut_for(i.get("kind", "industry"))
-            and not (junk and i.get("kind", "industry") not in DEAL_KINDS and junk.search(i["title"]))]
-    kept = kept[: int(settings.get("max_items", 4000))]
+            and not (junk and i.get("kind", "industry") not in DEAL_KINDS + ("deals",) and junk.search(i["title"]))]
+    kept = deals.keep(kept, now, group_of, releases)[: int(settings.get("max_items", 4000))]
 
     # titles-only archive for trends, kept longer than the tab
     apath = CACHE / "news_archive.json"
@@ -370,6 +411,7 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         "local": {"kinds": sorted(local["kinds"]), "topics": list(((cfg.get("local") or {}).get("topics") or {}).keys())
                   + (["nv_opinion"] if (cfg.get("local") or {}).get("opinion") else [])},
         "kinds": cfg.get("kinds") or {"industry": "Industry news", "science": "Science & health"},
+        "deals": {"days": deals.days, "min_outlets": deals.min_outlets, "links": deals.links},
         "meetings": [{k: v for k, v in m.items() if not k.startswith("_")} for m in meetings],
         "top_stories": {k: news.top_stories([i for i in kept if i.get("kind", "industry") == k], now,
                                             group_of=group_of, releases=releases, **top_cfg)

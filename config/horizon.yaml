@@ -146,6 +146,96 @@ events:
     about: Total across Australia and New Zealand.
     url: https://science.nasa.gov/eclipses/future-eclipses/
 
+  # Gear sales (Coming up → Gear sales, and the Deals card). Dates the stores set each year: until they
+  # announce them, "about" dates from the same sale's last two years (each with where it came from).
+  - id: bc-semi-annual-winter-2027
+    kind: sales
+    title: Backcountry Winter Semi-Annual Sale
+    start: 2027-02-12
+    end: 2027-02-28
+    approx: about
+    sub: Up to about half off last season's gear and clothing
+    about: "Backcountry's twice-a-year clearance. Its winter edition ran through Feb 28 in 2025 and 2026, starting mid-February; Backcountry sets the dates each year. Presidents' Day (Feb 15) brings REI's winter sale too."
+    url: https://www.backcountry.com/rc/semi-annual-sale
+    src: "Backcountry's sale page; 2025 and 2026 dates as reported"
+  - id: ski-end-of-season-2027
+    kind: sales
+    title: End-of-season ski and snowboard sales
+    start: 2027-03-15
+    end: 2027-04-30
+    approx: about
+    sub: Skis, boards, boots and outerwear, as shops clear the season
+    about: "Usually the year's lowest prices on winter gear, from mid-March as the season winds down; popular sizes go first."
+    url: https://www.backcountry.com/rc/ski-snowboard-on-sale
+    src: The usual pattern, in my words
+  - id: rei-anniversary-2027
+    kind: sales
+    title: REI Anniversary Sale
+    start: 2027-05-21
+    end: 2027-05-31
+    approx: about
+    sub: "REI's biggest sale; members get 20% off one full-price item and one REI Outlet item"
+    about: "It ends on Memorial Day: May 16–26 in 2025 and May 15–25 in 2026, so about May 21–31 in 2027. REI says it returns in May 2027 and announces the dates in early May."
+    url: https://www.rei.com/anniversary-sale
+    src: "REI newsroom (2025, 2026) and REI's sale page"
+  - id: bc-semi-annual-summer-2027
+    kind: sales
+    title: Backcountry Summer Semi-Annual Sale
+    start: 2027-07-30
+    end: 2027-08-21
+    approx: about
+    sub: Up to about half off last season's gear and clothing
+    about: "The summer edition of Backcountry's clearance: July 31 to Aug 22 in 2026."
+    url: https://www.backcountry.com/rc/semi-annual-sale
+    src: "Backcountry's offer terms, 2026"
+  - id: rei-labor-day-2027
+    kind: sales
+    title: REI Labor Day Sale
+    start: 2027-08-27
+    end: 2027-09-06
+    approx: about
+    sub: Up to about 25% off seasonal gear, plus REI Outlet flash deals
+    about: "It ends on Labor Day: Aug 22–Sep 1 in 2025 and Aug 28–Sep 7 in 2026."
+    url: https://www.rei.com/h/labor-day-sale
+    src: "REI newsroom, 2025 and 2026"
+  # Flights from Reno: new and seasonal nonstops, from the airport's announcements (schedules change; the
+  # airline has the final word).
+  - id: rno-jfk-jetblue-2026-holidays
+    kind: flights
+    title: JetBlue nonstop to New York (JFK)
+    start: 2026-12-17
+    end: 2027-01-04
+    sub: Seasonal, over the holidays
+    about: Reno–New York JFK on JetBlue for the holidays. It has also come back each February and March.
+    url: https://www.renoairport.com/flights/non-stop-destinations/
+    src: "Reno-Tahoe airport's holiday schedule, as reported Nov 24, 2026"
+  - id: rno-iah-united-2026-holidays
+    kind: flights
+    title: United nonstop to Houston (IAH)
+    start: 2026-12-17
+    end: 2027-01-04
+    sub: Seasonal, over the holidays
+    about: Reno–Houston Intercontinental on United for the holidays.
+    url: https://www.renoairport.com/flights/non-stop-destinations/
+    src: "Reno-Tahoe airport's holiday schedule, as reported Nov 24, 2026"
+  - id: rno-dal-southwest-2026-holidays
+    kind: flights
+    title: Southwest nonstop to Dallas Love Field
+    start: 2026-12-18
+    end: 2027-01-03
+    sub: Seasonal, over the holidays (it also flew Nov 21–30)
+    about: Reno–Dallas Love Field on Southwest for the holidays.
+    url: https://www.renoairport.com/flights/non-stop-destinations/
+    src: "Reno-Tahoe airport's holiday schedule, as reported Nov 24, 2026"
+  - id: rno-lax-american-2027
+    kind: flights
+    title: American starts a nonstop to Los Angeles (LAX)
+    start: 2027-05-27
+    sub: New, year-round
+    about: American Airlines' new year-round nonstop between Reno and Los Angeles International begins.
+    url: https://www.renoairport.com/flights/non-stop-destinations/
+    src: "Reno-Tahoe airport, as reported Nov 24, 2026"
+
 # Personal finance. Tax deadlines and the big sales weekends are worked out each year from the IRS's
 # rules and the holiday calendar; these are the words that go with them.
 finance:

@@ -322,6 +322,8 @@ function horizonSection() {
       money: "IRS deadlines, new contribution limits, the big sales weekends, and each month’s usual good buys.",
       culture: "Awards nights, Sundance, the Super Bowl, Comic-Con, Burning Man and Reno’s big events.",
       movies: "Big theatrical releases in the next year, from TMDB with your token (see Tune → You → Set up), each linked to IMDb.",
+      sales: "REI’s Anniversary and Labor Day sales, Backcountry’s Semi-Annual Sales and end-of-season ski gear, with “about” dates until the stores set them. Also on the Deals chip.",
+      flights: "New and seasonal nonstops from Reno-Tahoe International, from the airport’s announcements. Also on the Deals chip.",
     }[k], kinds[k], (v) => setKinds(k, v))),
     advanced("horizon",
       segPick("Explore → Coming up shows", [[30, "30 days"], [60, "2 months"], [90, "3 months"], [180, "6 months"], [366, "A year"]], T.horizon.range,
