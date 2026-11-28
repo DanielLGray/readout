@@ -891,7 +891,7 @@ function guessCardEl(it) {
   const card = el("article", { class: "card guess-card", "data-pmid": it.pmid, "data-key": it.pmid },
     el("div", { class: "card-meta" },
       el("span", { class: "card-journal" }, it.journal),
-      el("span", {}, fmtDate(it.epub || it.added)),
+      el("span", {}, metaDate(it.epub || it.added)),
       el("span", { class: "spacer" }),
       el("span", { class: "lang guess-tag" }, "Guess the result")),
     el("h2", { class: "card-title clamp" }, it.title),
@@ -915,10 +915,8 @@ function guessCardEl(it) {
     const qLabel = q && (q.cat === "BACKGROUND" || /^(background|introduction|context)/i.test(q.label)) ? "Background" : "The question";
     Object.assign(card, { _q: q, _m: m, _qLabel: qLabel, _reveal: doReveal });
     inner.replaceChildren(
-      q ? el("div", { class: "concl-label" }, qLabel) : null,
-      q ? el("p", { class: "guess-text", "data-part": "q" }, q.text) : null,
-      m ? el("div", { class: "concl-label" }, "How they did it") : null,
-      m ? el("p", { class: "guess-text small", "data-part": "m" }, m.text) : null);
+      q ? el("p", { class: "guess-text", "data-part": "q" }, el("span", { class: "runin" }, qLabel), q.text) : null,
+      m ? el("p", { class: "guess-text small", "data-part": "m" }, el("span", { class: "runin" }, "How they did it"), m.text) : null);
     requestAnimationFrame(() => fitGuess(card));
   }).catch(() => plain(false));
   function doReveal() {
@@ -947,13 +945,11 @@ function fitGuess(card) {
   const clamp = (p, n) => { p.style.webkitLineClamp = n; p.style.lineClamp = n; };
   inner.querySelector(".more-note")?.remove();
   for (const p of [q, m]) if (p) { clamp(p, "none"); p.classList.remove("tight"); p.hidden = false; }
-  const mLabel = m?.previousElementSibling;
-  if (mLabel) mLabel.hidden = false;
   const title = card.querySelector(".card-title");
   title?.classList.add("clamp");
-  if (isFlow()) {                    // compact: the question up to six lines, the methods four, the rest a tap away
-    if (q) clamp(q, "6");
-    if (m) clamp(m, "4");
+  if (isFlow()) {                    // compact: the question up to five lines, the methods three, the rest a tap away
+    if (q) clamp(q, "5");
+    if (m) clamp(m, "3");
     if ([q, m].some((p) => p && p.scrollHeight > p.clientHeight + 1))
       inner.append(el("button", { class: "concl-label more-note", onclick: () => openGuessText(card) }, "Read the full question and methods"));
     return;
@@ -973,7 +969,7 @@ function fitGuess(card) {
     for (let n = 0; n < 12 && over() && Number(p.style.webkitLineClamp) > 2; n++) clamp(p, String(Number(p.style.webkitLineClamp) - 1));
   };
   if (m && over()) fitLines(m);
-  if (m && q && over()) { m.hidden = true; if (mLabel) mLabel.hidden = true; }
+  if (m && q && over()) m.hidden = true;
   if (q && over()) fitLines(q);
 }
 // the whole question and methods, still without the answer
@@ -1165,10 +1161,10 @@ function briefStoriesEl(it) {
 function fdNextEl(it) {
   const L = S.library, p = it.fd.next, c = L.papers[p], m = fdMeta(p) || {};
   return el("article", { class: "card brief-card fd-card", "data-key": "fd:next" },
-    el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Foundations"), el("span", {}, `${it.fd.read} of ${it.fd.total} read`)),
+    el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Foundations"), el("span", {}, `${it.fd.read} of ${it.fd.total} read`),
+      el("span", { class: "meta-cats" }, `Next: ${fdGroupName(m.group)}`)),
     progressEl(it.fd.read, it.fd.total),
     el("div", { class: "concl" }, el("div", { class: "concl-inner" },
-      el("div", { class: "concl-label" }, `Next · ${fdGroupName(m.group)}`),
       el("h2", { class: "fd-label" }, m.label || c.title),
       el("p", { class: "fd-why-big" }, m.why || ""),
       el("p", { class: "fine" }, [c.journal, (c.epub || c.ppub || "").slice(0, 4), c.cites?.n ? `${c.cites.n.toLocaleString()} citations` : null].filter(Boolean).join(" · ")))),

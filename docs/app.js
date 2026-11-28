@@ -1048,8 +1048,54 @@ const bylineShown = (it) => Array.isArray(it.by) && it.by.some((x) => typeof x =
 function bylineEl(it) {
   return bylineShown(it) ? el("span", { class: "by-in" }, `by ${bylineText(it.by.filter((x) => typeof x === "string" && x))}`) : null;
 }
-// a card's picture beside its headline, a quarter of the card wide
+// one card per screen: a card's picture beside its headline, a quarter of the card wide
 const headRow = (pic, head) => (pic ? el("div", { class: "headrow" }, pic, el("div", { class: "headtext" }, head)) : head);
+// compact cards: the picture sits at the right of the headline and the summary flows up beside it when the
+// headline is short, then under it; one card per screen keeps the picture and headline side by side
+const leadEl = (pic, head, body) => (isFlow() ? el("div", { class: "lead" + (pic ? " has-pic" : "") }, pic, head, body) : [headRow(pic, head), body]);
+// a card's date, short: "Nov 26" this year, "Aug 2014" before
+function metaDate(s) {
+  const [y, m, d] = String(s || "").split("-");
+  if (!m) return y || "";
+  return y === String(new Date().getFullYear()) && d ? `${MON[+m - 1]} ${+d}` : `${MON[+m - 1]} ${y}`;
+}
+// the label that starts a paper's big text, in the same line: which part of the abstract it is
+function runinEl(c) {
+  const l = (c.label || "Conclusion").replace(/^conclusions?$/i, "Conclusion");
+  const text = c.kind === "structured" ? l[0].toUpperCase() + l.slice(1) : c.kind === "closing" ? "Last lines" : "Review’s opening";
+  return el("span", { class: "runin" + (c.kind === "structured" ? "" : " soft"), title: conclLabel(c) }, text);
+}
+// a summary that flows around a picture can't be clamped by CSS (a clamped box won't wrap around it): cut it at a
+// word to so many lines, with "…". The whole text is kept (p._full) for when you open it. True when it was cut.
+function cutLines(p, lines) {
+  if (!p._t) {
+    p._t = [...p.childNodes].reverse().find((n) => n.nodeType === 3);
+    if (!p._t) return false;
+    p._full = p._t.data;
+  }
+  const t = p._t, full = p._full;
+  t.data = full;
+  const cs = getComputedStyle(p), lh = parseFloat(cs.lineHeight) || 22;
+  const top = p.getBoundingClientRect().top + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0);
+  const limit = top + lines * lh + 1;
+  const bottom = () => p.getBoundingClientRect().bottom - (parseFloat(cs.paddingBottom) || 0) - (parseFloat(cs.borderBottomWidth) || 0);
+  if (!p.getClientRects().length || bottom() <= limit) { p.classList.remove("cut"); return false; }
+  // the last word that ends above the limit (the text's words go down the lines in order)
+  const words = [...full.matchAll(/\S+/g)], r = document.createRange();
+  let lo = 0, hi = words.length - 1, best = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1, w = words[mid];
+    r.setStart(t, w.index); r.setEnd(t, w.index + w[0].length);
+    if (r.getBoundingClientRect().bottom <= limit) { best = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  for (let n = best; n >= Math.max(0, best - 4); n--) {        // the "…" can push the last word down a line
+    t.data = full.slice(0, words[n].index + words[n][0].length).replace(/[\s,;:.—–-]+$/, "") + "…";
+    if (bottom() <= limit) break;
+  }
+  if (best < 0) t.data = "…";
+  p.classList.add("cut");
+  return true;
+}
 // tap a story's summary: the whole of it when it's cut short, and tap again to fold it back; a summary
 // already shown whole opens the story, like Read
 function teaserTap(p, it) {
@@ -1060,9 +1106,10 @@ function teaserTap(p, it) {
     if (card) fitCard(card);
     return;
   }
-  if (p.scrollHeight > p.clientHeight + 1) {
+  if (p.classList.contains("cut") || p.scrollHeight > p.clientHeight + 1) {
     p.classList.add("open"); p.setAttribute("aria-expanded", "true");
     p.style.webkitLineClamp = p.style.lineClamp = "none";
+    if (p._t) p._t.data = p._full;
     card?.classList.add("sum-open");
     return;
   }
@@ -1075,7 +1122,10 @@ function newsCardEl(it) {
   const saved = !!S.saved[saveKey(it)];
   const saveBtn = el("button", { class: "act save-btn", "aria-pressed": String(saved), onclick: () => toggleSave(it, saveBtn) },
     icon(saved ? ICONS.saved : ICONS.save), saved ? "Saved" : "Save");
-  // one line above (it wraps): outlet, time, section and why, the byline where it must be credited
+  // one line above: outlet, time, section and why, the byline where it must be credited, the outlet's own sections
+  const teaser = it.summary ? el("p", { class: "concl-text news-teaser l3 tap-more", role: "button", tabindex: "0", "aria-expanded": "false",
+    "aria-label": `${it.summary} (tap for the whole summary)`, onclick: (e) => teaserTap(e.currentTarget, it),
+    onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); teaserTap(e.currentTarget, it); } } }, it.summary) : null;
   return el("article", { class: "card news-card", "data-key": saveKey(it) },
     el("div", { class: "card-meta" },
       el("span", { class: "card-journal" }, srcName(it.source)),
@@ -1085,14 +1135,11 @@ function newsCardEl(it) {
       bylineEl(it),
       followHit(it) ? el("span", { class: "lang follow" }, "Following") : null,
       isRead(it) ? el("span", { class: "lang seen" }, "Seen") : null,
+      cats.length ? el("span", { class: "meta-cats" }, cats.join(", ")) : null,
       el("span", { class: "spacer" }),
       isNew ? el("span", { class: "tag-new" }, "New") : null),
-    headRow(newsImgEl(it), el("h2", { class: "news-headline" }, el("a", { class: "head-link", href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, it.title))),
-    el("div", { class: "concl" }, el("div", { class: "concl-inner" },
-      it.summary ? el("p", { class: "concl-text news-teaser l3 tap-more", role: "button", tabindex: "0", "aria-expanded": "false",
-        "aria-label": `${it.summary} (tap for the whole summary)`, onclick: (e) => teaserTap(e.currentTarget, it),
-        onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); teaserTap(e.currentTarget, it); } } }, it.summary) : null)),
-    cats.length ? el("div", { class: "news-cats" }, cats.map((c) => el("span", {}, c))) : null,
+    leadEl(newsImgEl(it), el("h2", { class: "news-headline" }, el("a", { class: "head-link", href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, it.title)),
+      el("div", { class: "concl" }, el("div", { class: "concl-inner" }, teaser))),
     el("div", { class: "actions" + (it.audio ? " five" : "") },
       it.audio ? el("button", { class: "act", onclick: () => play(it) }, icon(ICONS.listen), "Listen") : null,
       el("a", { class: "act", href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, icon(ICONS.read), "Read"),
@@ -1229,12 +1276,11 @@ function topCardEl(only) {
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Top stories"),
       el("span", {}, `covered by ${(ts.min_outlets || 2) > 2 ? `${ts.min_outlets} or more independent sources` : "more than one independent source"} ${span}`)),
     el("div", { class: "top-lists" },
-      lists.map(([label, list]) => el("section", {},
-        el("h3", { class: "top-h" }, label),
+      lists.map(([label, list]) => el("section", { "aria-label": label },
         el("ol", { class: "top-list" }, list.map((st) =>
           el("li", { class: "top-li" }, el("button", { class: "top-open", onclick: () => openStory(st, byId) },
             el("span", { class: "top-title" }, st.title),
-            el("span", { class: "top-meta" }, coverageText(st, true))),
+            el("span", { class: "top-meta" }, el("b", {}, label), ` · ${coverageText(st, true)}`)),
             storyX(st))))))),
     el("div", { class: "top-foot" },
       el("p", { class: "fine", style: "margin:0" }, "Tap a story to read or rate it; ✕ hides it."),
@@ -1284,30 +1330,29 @@ function paperCardEl(it) {
   const card = el("article", { class: "card" + (fig ? " has-fig" : ""), "data-pmid": it.pmid, "data-key": it.pmid },
     el("div", { class: "card-meta" },
       el("span", { class: "card-journal" }, it.journal),
-      el("span", {}, fmtDate(it.epub || it.added)),
-      it.translated ? el("span", { class: "lang", title: "PubMed’s English translation of the title" }, it.language ? `In ${it.language}` : "Translated title") : null,
+      el("span", {}, metaDate(it.epub || it.added)),
+      it.translated ? el("span", { class: "lang", title: "PubMed’s English translation of the title" }, it.language ? `In ${it.language}` : "Translated") : null,
       followHit(it) ? el("span", { class: "lang follow" }, "Following") : null,
       isRead(it) ? el("span", { class: "lang seen" }, "Seen") : null,
-      it.classic ? el("span", { class: "lang classic" }, "Classic of the day") : null,
-      it._wide ? el("span", { class: "lang wide" }, "Outside your areas") : null,
-      fullTextOf(it)?.free ? el("span", { class: "lang free" }, "Free full text") : null,
+      it.classic ? el("span", { class: "lang classic", title: "Classic of the day" }, "Classic") : null,
+      it._wide ? el("span", { class: "lang wide", title: "Outside your areas" }, "Outside areas") : null,
+      fullTextOf(it)?.free ? el("span", { class: "lang free", title: "Free full text" }, "Free text") : null,
       whyInline(it),
       el("span", { class: "spacer" }),
       isNew ? el("span", { class: "tag-new" }, "New") : null),
-    it.classic ? classicLine(it) : it._wide ? wideLine(it) : impactEl(it),
     it.retracted ? el("div", { class: "warn" }, "Retracted. See the notice on PubMed before using this.") : null,
     it.concern ? el("div", { class: "warn" }, "Expression of concern published for this paper.") : null,
-    headRow(fig, el("h2", { class: "card-title clamp" }, el("a", { class: "head-link", href: pubmedUrl(it.pmid),
-      onclick: (e) => { e.preventDefault(); openAbstract(it); } }, it.title))),
+    leadEl(fig, el("h2", { class: "card-title clamp" }, el("a", { class: "head-link", href: pubmedUrl(it.pmid),
+      onclick: (e) => { e.preventDefault(); openAbstract(it); } }, it.title)),
     el("div", { class: "concl" }, el("div", { class: "concl-inner" },
       c.kind === "none"
         ? el("p", { class: "concl-text none" }, old ? "PubMed has no abstract for this paper. Abstract and PubMed open what there is."
           : "PubMed doesn’t have this abstract yet. It usually appears within a few days.")
-        : [el("div", { class: "concl-label" + (c.kind === "structured" ? "" : " soft") }, conclLabel(c)),
-          el("p", { class: `concl-text ${lenClass(c.text)}` }, c.text)],
+        : el("p", { class: `concl-text ${lenClass(c.text)}` }, runinEl(c), c.text),
       extra ? el("div", { class: "extra" },
         el("div", { class: "extra-label" }, extra.label),
-        el("p", { class: "extra-text" }, extra.text)) : null)),
+        el("p", { class: "extra-text" }, extra.text)) : null))),
+    it.classic ? classicLine(it) : it._wide ? wideLine(it) : impactEl(it),          // why it's worth reading: under what it says
     evidenceEl(it.design, false, it.sample),
     (it.topics || []).length ? el("div", { class: "topic-tags" },
       it.topics.slice(0, 3).map((t) => el("button", { class: "topic-tag", onclick: () => { S.topic = t; S.system = "all"; leaveFixed(); refreshFeed(); } }, topicName(t)))) : null,
@@ -1383,20 +1428,31 @@ function fitFlow(card) {
   if (extra) extra.hidden = true;
   card.querySelector(".fig")?.classList.remove("small", "tiny", "gone");
   const tags = card.querySelector(".topic-tags");
-  if (tags) tags.hidden = false;
+  if (tags) {
+    tags.hidden = false;
+    const kids = [...tags.children];
+    kids.forEach((t) => { t.hidden = false; });
+    const y = kids[0]?.offsetTop;
+    kids.forEach((t) => { t.hidden = t.offsetTop > y + 2; });      // one line of whole tags
+  }
   const p = card.querySelector(".concl-text:not(.none)");
   if (!p) return;
   const sizes = ["l2", "l3", "l4"];
   const base = p.dataset.size ?? (p.dataset.size = sizes.find((c) => p.classList.contains(c)) || "");
   sizes.forEach((x) => p.classList.toggle(x, x === base));
   const news = card.classList.contains("news-card");
-  p.style.webkitLineClamp = p.style.lineClamp = news ? "3" : "9";
-  if (!news && p.scrollHeight > p.clientHeight + 1) {
+  p.style.webkitLineClamp = p.style.lineClamp = "";
+  const lead = p.closest(".lead");
+  const cut = lead ? cutLines(p, news ? 3 : 9) : ((p.style.webkitLineClamp = p.style.lineClamp = news ? "3" : "9"), p.scrollHeight > p.clientHeight + 1);
+  if (!news && cut) {
     p.parentElement.append(el("button", { class: "concl-label more-note",
       onclick: () => openAbstract(card._it || S.list.find((i) => i.pmid === card.dataset.pmid)) }, "Continues in the abstract"));
   }
 }
 function fitCard(card) {
+  // the top line: when even a cut-short why leaves no room, the journal's or outlet's name gives way too
+  const meta = card.querySelector(":scope > .card-meta");
+  if (meta) { meta.classList.remove("tight"); if (meta.scrollWidth > meta.clientWidth + 1) meta.classList.add("tight"); }
   const open = card.querySelector(".news-teaser.open");
   if (open) { open.style.webkitLineClamp = open.style.lineClamp = "none"; return; }     // a summary you opened stays whole
   if (isFlow()) return fitFlow(card);
@@ -1767,9 +1823,9 @@ function openInfo() {
     el("h3", {}, "The big text is the authors’ own words"),
     el("p", {}, "When the abstract has a labeled conclusion, the card shows it word for word, with copyright and journal boilerplate removed. Nothing is summarized or rewritten by AI."),
     el("ul", {},
-      el("li", {}, "“Authors’ conclusion”: the labeled Conclusion section."),
-      el("li", {}, "“Last lines of the abstract”: the abstract has no labels, so you see its final two sentences."),
-      el("li", {}, "“Opening of a review”: review articles rarely conclude anything, so you see their first two sentences.")),
+      el("li", {}, "“Conclusion” (or the section’s own name, like Interpretation): the labeled Conclusion section."),
+      el("li", {}, "“Last lines”: the abstract has no labels, so you see its final two sentences."),
+      el("li", {}, "“Review’s opening”: review articles rarely conclude anything, so you see their first two sentences.")),
     el("h3", {}, "Evidence strength"),
     el("div", { class: "scale" }), el("div", { class: "scale-l" }, el("span", {}, "Case report, review"), el("span", {}, "Meta-analysis, RCT, guideline")),
     el("p", {}, "The colored scale borrows the PET hot-iron map. Solid badges come from PubMed’s indexing. Dashed badges were detected from words in the abstract (for example “retrospective”), so treat them as a hint. Sample size is read from the abstract the same way."),
@@ -1814,7 +1870,7 @@ function openInfo() {
     typeof tmdbCredit === "function" ? tmdbCredit() : null,
     el("p", {}, "Earnings dates come from Alpha Vantage, straight to your phone, with your own free key (Tune → Today → Coming up). The key stays on this phone, out of backups, and goes only to alphavantage.co about once a day. Until you add one, each earnings season’s start is estimated. Tap any event for details and Add to Calendar; Subscribe in Calendar adds them all (not earnings) as a calendar that keeps itself up to date."),
     el("h3", {}, "Moving around"),
-    el("p", {}, "Cards are compact: each is as tall as what it holds, so the next one starts right below, and very long conclusions continue in the abstract. Tune → Today → Display → Cards switches a phone back to one card per screen. On an iPad or a computer, Readout lays the feed out in columns by itself, with the tabs down the left side on wide screens; with a mouse, a small ✕ on the card you point at clears it."),
+    el("p", {}, "Cards are compact: each is as tall as what it holds, so the next one starts right below, and very long conclusions continue in the abstract. One line on top says where a card is from and why it’s here; a picture sits at the right of the headline, and when the headline is short the summary comes up beside it. Tune → Today → Display → Cards switches a phone back to one card per screen. On an iPad or a computer, Readout lays the feed out in columns by itself, with the tabs down the left side on wide screens; with a mouse, a small ✕ on the card you point at clears it."),
     el("p", {}, "Swipe a card left to save it, right to clear it: the next card takes its place, and Undo brings it back. Why? after a clear lets you say why: Already know it, Not for me (fewer like this, the same as Less in Rate), Weak study, or Not now (back in 3 days); only Not for me changes what you see (Tune → Feed → Feed mix can bring back every card you cleared). Tap a headline to open it: a story opens the article, a paper its abstract. Pull the feed down from the first card to check for new papers and news; with a GitHub token in Tune → You, that also runs the news update on GitHub (about 2 minutes). Cards you’ve already seen go to the end of each list, marked Seen, whenever a list starts fresh (opening the app, a chip, a refresh); turn that off in Tune → Feed → Feed mix."),
     el("p", {}, "Reno & Nevada is local news from the Nevada Current, the Sierra Nevada Ally and High Country News (its stories about Nevada and the Sierra). Each story is tagged with where it is and what it’s about; Tune → Today → Reno & Nevada keeps to the Reno area or all of Nevada, sets its turns in Everything and Today’s card, and moves each topic and outlet up, down or out."),
     el("p", {}, "Tune has two levels. Each section’s main switches are up front; Advanced, under them, holds exact numbers: how many papers and stories Today holds and the order of its parts, each outlet’s stories a day and rating, the oldest story shown per kind, how long alerts stay pinned, how far Coming up looks. What the jobs on GitHub do (outlets, what counts as a top story or an alert, Watch’s trial topics, the Radar’s topics, including ones of your own) is in Tune → You → each job → Change settings; changes are sent to GitHub, checked, and used from each job’s next run."),

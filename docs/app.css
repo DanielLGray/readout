@@ -1082,8 +1082,61 @@ details.tfold, .tune-search { scroll-margin-top: 64px; }
 .tune .clamped { cursor: pointer; }
 
 /* small inline buttons (the why line, a topic, "Hide until tomorrow"): a bigger place to tap than they look */
-.card-meta > .why-in, .topic-tag, .more-note, .inline-link, .fb-forget { position: relative; }
-.card-meta > .why-in::after, .topic-tag::after, .more-note::after, .inline-link::after, .fb-forget::after { content: ""; position: absolute; inset: -7px -4px; }
+.topic-tag, .more-note, .inline-link, .fb-forget { position: relative; }
+.topic-tag::after, .more-note::after, .inline-link::after, .fb-forget::after { content: ""; position: absolute; inset: -7px -4px; }
 /* Tune: no empty line under the search box; a group heading's first section gets its top rule */
 .tune-hits:empty { display: none; }
 #view-tune :not(details.tfold) + details.tfold { border-top: 1px solid var(--line); }
+
+/* ── compact cards (kept last: these override the card rules above) ─────── */
+/* one line above the headline, never two: what doesn't fit is cut short, the outlet's sections first, then
+   the byline, then the why (tap it for the whole account) */
+.card-meta { flex-wrap: nowrap; overflow-x: clip; white-space: nowrap; }
+.card-meta > * { flex: none; }
+.card-meta > .card-journal { flex: none; max-width: 55%; }                 /* the outlet or journal keeps its name; a very long one is cut */
+.card-meta > .why-in { display: block; flex: 0 1000 auto; min-width: 2.6em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding-block: 7px; margin-block: -7px; }                                /* a taller place to tap than it looks */
+.card-meta > .by-in, .card-meta > .meta-cats { flex: 0 3000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta-cats { color: var(--faint); }
+.news-cats { display: none; }
+
+/* the picture at the right of the headline; the summary comes up beside it when the headline is short, then runs
+   under it (cut to its lines by cutLines in app.js: a clamped box won't wrap around a picture) */
+.lead { display: flow-root; }
+#view-feed .lead > .fig { float: right; position: relative; width: 27%; max-width: 132px; height: auto; max-height: none; aspect-ratio: 4 / 3;
+  margin: 3px 0 6px 12px; border-radius: 8px; }
+#view-feed .lead > .fig:not(.news-img) { aspect-ratio: 1; }               /* a paper's figure: square, the whole of it shown */
+#view-feed .lead > .fig img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lead > .fig .fig-credit { right: 3px; bottom: 3px; padding: 2px 4px; font-size: 9.5px; border-radius: 4px; max-width: calc(100% - 6px);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lead > h2 { margin: 0 0 6px; }
+.feed.flow .lead .news-headline { font-size: calc(18.5px * var(--ts, 1)); line-height: 1.28; }
+.feed.flow .lead > .concl, .feed.flow .lead > .concl > .concl-inner { display: block; }
+.feed.flow .lead .concl-inner > * + * { margin-top: 6px; }
+.feed.flow .lead .concl-text { display: block; overflow: visible; -webkit-line-clamp: none; line-clamp: none; }
+
+/* the label that starts a paper's text, in its first line, instead of a line of its own */
+.runin { font: 700 calc(12.5px * var(--ts, 1))/1 var(--sans); color: var(--muted); margin-right: .5em; letter-spacing: .01em; }
+.runin.soft { color: var(--heat-text); }
+
+/* the app's own cards */
+.alert-card .card-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.feed.flow .brief-date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+.feed.flow .brief-day { font-size: 30px; }
+.feed.flow .brief-md { margin-top: 0; }
+.top-list button > span { min-width: 0; }
+.top-card .top-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-meta b { font-weight: 700; }
+.top-card .top-lists { gap: 2px; }                                  /* no heading per kind now: one even list */
+.hz-card .hz-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.hz-card .hz-s { -webkit-line-clamp: 1; line-clamp: 1; }
+.hz-card .hz-row { padding: 6px 0; }
+.w-card .w-row { grid-template-columns: minmax(0, 1fr); }
+.w-card .news-src { white-space: nowrap; min-width: 0; overflow-x: clip; }
+.w-card .news-src > b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.w-what-in { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 600; }
+.w-card .news-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.guess-text .runin { font-size: calc(12.5px * var(--ts, 1)); }
+.w-card .news-src > span:not(.w-what-in) { flex: none; }
+.headrow > .fig { order: 2; }                     /* one card per screen too: the picture at the right of the headline */
+.card-meta.tight > .card-journal { flex: 0 1 auto; min-width: 3.5em; }

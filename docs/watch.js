@@ -371,10 +371,9 @@ function watchCardEl(it) {
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Watch"),
       el("span", {}, Object.keys(WATCH_KINDS).filter((k) => by[k]).map((k) => plural(by[k], WATCH_COUNT[k])).join(" · "))),
     el("ul", { class: "rows" }, top.map((e) => el("li", { class: "news-item" }, el("button", { class: "w-row", onclick: () => openWatchEvent(e) },
-      el("span", { class: "news-src" }, el("b", {}, wTopic(e) || WATCH_SHORT[e.kind]), el("span", {}, wWhen(e)),
+      el("span", { class: "news-src" }, el("b", {}, wTopic(e) || WATCH_SHORT[e.kind]), el("span", { class: "w-what-in" }, e.what), el("span", {}, wWhen(e)),
         wFollowing(e.nct) ? el("span", { class: "lang follow" }, "Following") : null),
-      el("span", { class: "news-title" }, e.acr ? `${e.acr}: ${e.title}` : e.title),
-      el("span", { class: "w-what" }, e.what))))),
+      el("span", { class: "news-title" }, e.acr ? `${e.acr}: ${e.title}` : e.title))))),
     el("div", { class: "link-row", style: "margin:0" }, el("button", { class: "act", onclick: () => openWatch("all") }, rest > 0 ? `Open Watch (${rest} more)` : "Open Watch")));
   const d = localDay();
   it.fresh.forEach((e) => { watchSeen[e.id] ||= d; });          // counted on the card, so all of them are done

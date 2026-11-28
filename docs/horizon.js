@@ -154,7 +154,7 @@ function hzRowEl(e, showDay = true) {
       hzSub(e) ? el("span", { class: "hz-s" }, hzSub(e)) : null)));
 }
 function hzCardEl(it) {
-  const days = T.brief.hzDays || 7, show = days > 7 ? 10 : 7;
+  const days = T.brief.hzDays || 7, show = isFlow() ? (days > 7 ? 6 : 5) : days > 7 ? 10 : 7;     // compact cards: fewer rows
   const evs = hzEvents(days);
   const span = days === 7 ? "this week" : `in ${days} days`;
   return el("article", { class: "card brief-card hz-card", "data-key": "brief:horizon" },
