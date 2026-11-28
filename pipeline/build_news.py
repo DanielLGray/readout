@@ -235,6 +235,10 @@ class Deals:
             return items
         stories = news.top_stories(deals, now, days=self.days, limit=500, group_of=group_of,
                                    min_outlets=self.min_outlets, releases=releases)
+        log(f"Deals: {len(deals)} shopping posts from {len({i['source'] for i in deals})} outlets; "
+            f"{len(stories)} deals {self.min_outlets}+ independent outlets reported")
+        for i in sorted(deals, key=lambda i: i["date"], reverse=True)[:40]:          # what was weighed, for tuning `match`
+            log(f"    {i['date'][:10]} {i['source']}: {i['title'][:110]}")
         key = {}
         for st in stories:
             for i in st["items"]:
