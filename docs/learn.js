@@ -995,6 +995,7 @@ const quizTotals = (days = null) => {
 function recordGuess(pmid, how) {
   if (QUIZ.by[pmid]) return;
   QUIZ.by[pmid] = how;
+  if (typeof reviewEnroll === "function") reviewEnroll(pmid, "guess");      // study.js: back in 3, 10 and 30 days
   const d = localDay();
   const v = QUIZ.days[d] || (QUIZ.days[d] = [0, 0, 0]);
   v[{ r: 0, p: 1, w: 2 }[how]]++;
@@ -1008,7 +1009,7 @@ function recordGuess(pmid, how) {
 }
 const guessable = (p) => p.conclusion?.kind === "structured" && !!(p.abs || p.sections) && !QUIZ.by[p.pmid] && !QUIZ.no?.[p.pmid];
 function guessCardEl(it) {
-  if (QUIZ.by[it.pmid]) return paperCardEl(it);
+  if (QUIZ.by[it.pmid] && !it._review) return paperCardEl(it);
   const inner = el("div", { class: "concl-inner" }, el("p", { class: "guess-wait" }, "Loading the question…"));
   const box = el("div", { class: "concl guess-box" }, inner);
   const reveal = el("button", { class: "reveal", onclick: () => doReveal() },
@@ -1018,10 +1019,14 @@ function guessCardEl(it) {
       el("span", { class: "card-journal" }, it.journal, leanEl(it)),
       el("span", {}, metaDate(it.epub || it.added)),
       el("span", { class: "spacer" }),
-      el("span", { class: "lang guess-tag" }, "Guess the result")),
+      el("span", { class: "lang guess-tag" }, it._review ? `Review ${it._review.step + 1} of ${it._review.of}` : "Guess the result")),
     el("h2", { class: "card-title clamp" }, it.title),
     box, reveal, actionsEl(it, true, evidenceEl(it.design, false, it.sample)));
   const plain = (unfit) => {               // no question or methods to show: the ordinary card
+    if (it._review) {                      // a review still works from the title alone
+      inner.replaceChildren(el("p", { class: "guess-text" }, el("span", { class: "runin" }, "From memory"), "What did this study find? The abstract has no labeled question or methods to show first."));
+      return;
+    }
     if (unfit) { QUIZ.no = { ...(QUIZ.no || {}), [it.pmid]: 1 }; store.set("quiz", QUIZ); }     // and never chosen to guess again
     if (!card.isConnected) return;
     const c = paperCardEl(it);
@@ -1049,12 +1054,16 @@ function guessCardEl(it) {
     card.classList.add("revealed");
     inner.replaceChildren(el("div", { class: "concl-label" }, conclLabel(c)), el("p", { class: `concl-text ${lenClass(c.text)}` }, c.text));
     const done = (how) => {
+      if (it._review) {                      // a review moves its own schedule, not your guessing score
+        ask.replaceChildren(el("p", { class: "guess-score" }, { r: "Remembered.", p: "Partly.", w: "Worth another look." }[how], ` ${reviewDone(it.pmid, how)}`));
+        return;
+      }
       recordGuess(it.pmid, how);
       const t = quizTotals();
       ask.replaceChildren(el("p", { class: "guess-score" }, { r: "You called it.", p: "Close.", w: "A surprise, then." }[how],
         ` ${t.r} right${t.p ? `, ${t.p} close` : ""} of ${t.r + t.p + t.w} so far.`));
     };
-    const ask = el("div", { class: "guess-ask" }, el("span", {}, "Did you call it?"),
+    const ask = el("div", { class: "guess-ask" }, el("span", {}, it._review ? "Did you remember it?" : "Did you call it?"),
       [["r", "Yes"], ["p", "Partly"], ["w", "No"]].map(([k, l]) => el("button", { class: "act", onclick: () => done(k) }, l)));
     reveal.replaceWith(ask);
     requestAnimationFrame(() => fitCard(card));
@@ -1195,8 +1204,9 @@ function briefList() {
   const wide = T.brief.wide ? wideToday() : null;
   const fd = T.brief.foundations ? fdState() : null;
   const stories = (plan.stories || []).filter((s) => s.items?.length && !topHidden[storyKey(s)]);
-  const sig = [plan.papers.join(","), plan.guess.join(","), stories.length, classic?.pmid, wide?.pmid, fd?.read, fd?.next].join("|");
-  const out = [...alertCards(), { type: "brief-cover", key: "brief:cover", sig, plan, classic, wide, fd, stories }];
+  const reviews = typeof reviewDue === "function" ? reviewDue(new Set([...plan.papers, classic?.pmid, wide?.pmid].filter(Boolean).map(String))) : [];
+  const sig = [plan.papers.join(","), plan.guess.join(","), stories.length, classic?.pmid, wide?.pmid, fd?.read, fd?.next, reviews.length].join("|");
+  const out = [...alertCards(), { type: "brief-cover", key: "brief:cover", sig, plan, classic, wide, fd, stories, reviews: reviews.length }];
   const soon = T.brief.horizon && typeof hzEvents === "function" ? hzEvents(T.brief.hzDays || 7) : [];
   const rd = typeof radarCardItem === "function" ? radarCardItem() : null;
   const wt = typeof watchCardItem === "function" ? watchCardItem() : null;
@@ -1209,7 +1219,7 @@ function briefList() {
   const storiesCard = { type: "brief-stories", key: "brief:stories", sig: stories.map((s) => s.title).join("|"), stories };
   if (T.brief.order) {                       // your order: each part whole, one after another
     const parts = { near: nc ? [nc] : [], horizon: soon.length ? [{ type: "brief-horizon", key: "brief:horizon", sig: soon.map((e) => e.id).join(","), events: soon }] : [],
-      radar: rd ? [rd] : [], watch: wt ? [wt] : [], local: lc ? [lc] : [], cites: ct ? [ct] : [], papers, stories: stories.length ? [storiesCard] : [],
+      radar: rd ? [rd] : [], watch: wt ? [wt] : [], local: lc ? [lc] : [], cites: ct ? [ct] : [], papers, review: reviews, stories: stories.length ? [storiesCard] : [],
       classic: classic ? [classic] : [], wide: wide ? [wide] : [],
       foundations: fd?.next ? [{ type: "fd-next", key: "fd:next", sig: `${fd.next}|${fd.read}`, fd }] : [] };
     const missing = Object.keys(BRIEF_PARTS).filter((k) => !T.brief.order.includes(k));
@@ -1219,7 +1229,7 @@ function briefList() {
     return out;
   }
   // the usual order: the papers, with the other parts spread between them
-  const cards = [stories.length ? storiesCard : null,
+  const cards = [stories.length ? storiesCard : null, ...reviews,
     soon.length ? { type: "brief-horizon", key: "brief:horizon", sig: soon.map((e) => e.id).join(","), events: soon } : null,
     rd, classic, wt, lc, wide, ct].filter(Boolean);
   if (!papers.length) out.push(...cards);
@@ -1273,6 +1283,7 @@ function briefCoverEl(it) {
       el("span", { class: "brief-md" }, now.toLocaleDateString("en-US", { month: "long", day: "numeric" }))),
     el("p", { class: "brief-lede" }, parts.length ? [parts.join(" · "), el("span", { class: "brief-min" }, `${mins} min`)] : "Nothing new in your areas yet",
       g ? el("span", { class: "lang guess-tag" }, `${g} to guess`) : null,
+      it.reviews ? el("span", { class: "lang guess-tag" }, `${it.reviews} to review`) : null,
       m ? el("span", { class: "brief-meet" }, `${m.name} ${whenText(m)}`) : null),
     el("p", { class: "fine brief-swipe swipe-hint" }, n || it.stories.length ? "Swipe up to start." : "Swipe up for the rest."));
 }

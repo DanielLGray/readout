@@ -1247,3 +1247,13 @@ details.tmore > summary .tf-sum { font-size: 13px; color: var(--faint); white-sp
 details.tmore > summary::after { content: "›"; color: var(--muted); font-size: 20px; line-height: 1; transition: transform .15s; }
 details.tmore[open] > summary::after { transform: rotate(90deg); }
 details.tmore > details.tfold:first-of-type { margin-top: 0; }
+
+/* a teaching point on a saved paper or story: your own words, kept with it */
+.note-box { margin-top: 8px; }
+.note-text { display: block; width: 100%; text-align: left; padding: 8px 10px; border-left: 3px solid var(--focus); background: var(--panel);
+  border-radius: 0 8px 8px 0; font: 400 calc(15px * var(--ts, 1))/1.45 var(--sans); color: var(--ink); }
+.note-k { display: block; font: 700 12px/1.3 var(--sans); color: var(--focus); margin-bottom: 2px; }
+.note-add { font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 6px 0; position: relative; }
+.note-add::after { content: ""; position: absolute; inset: -6px -4px; }
+.note-in { width: 100%; resize: vertical; min-height: 64px; font: 400 15px/1.45 var(--sans); }
+.saved-tools { flex-wrap: wrap; }

@@ -413,7 +413,8 @@ function backupSection() {
 
 async function backupNow() {
   const data = { app: "readout", version: 1, exported: new Date().toISOString(),
-    saved: S.saved, tune: store.get("tune", {}), stats, pos: store.get("pos", {}), fdRead, quiz: QUIZ, cleared, whyTally };
+    saved: S.saved, tune: store.get("tune", {}), stats, pos: store.get("pos", {}), fdRead, quiz: QUIZ, cleared, whyTally,
+    review: typeof review === "object" ? review : {}, readLog: typeof readLog === "object" ? readLog : [] };
   const name = `readout-backup-${localDay()}.json`;
   const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   try {
@@ -446,6 +447,22 @@ async function restoreFrom(file) {
     for (const [k, v] of Object.entries(d.fdRead)) if (/^\d{1,9}$/.test(k) && typeof v === "string" && !fdRead[k]) fdRead[k] = v.slice(0, 10);
     store.set("fdRead", fdRead);
   }
+  if (d.review && typeof d.review === "object" && typeof review === "object") {     // reviews: this phone's schedule wins where both have one
+    for (const [k, v] of Object.entries(d.review)) {
+      if (/^\d{1,9}$/.test(k) && !review[k] && v && Number.isInteger(v.s) && v.s >= 0 && v.s < 3 && /^\d{4}-\d{2}-\d{2}$/.test(v.due || "")) review[k] = { s: v.s, due: v.due, from: v.from === "guess" ? "guess" : "save" };
+    }
+    reviewSave();
+  }
+  if (Array.isArray(d.readLog) && typeof readLog === "object") {
+    const have = new Set(readLog.map((x) => `${x.d}|${x.p}|${x.a}`));
+    for (const x of d.readLog) {
+      if (x && /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") && /^\d{1,9}$/.test(x.p || "") && LOG_ACT[x.a] && !have.has(`${x.d}|${x.p}|${x.a}`)) {
+        readLog.push({ d: x.d, p: x.p, a: x.a, t: String(x.t || "").slice(0, 300), j: String(x.j || "").slice(0, 120), doi: String(x.doi || "").slice(0, 120) });
+      }
+    }
+    readLog.sort((a, b) => (a.d < b.d ? -1 : 1));
+    store.set("readLog", readLog.slice(-5000));
+  }
   if (d.quiz?.by && typeof d.quiz.by === "object") {
     for (const [k, v] of Object.entries(d.quiz.by)) if (["r", "p", "w"].includes(v) && !QUIZ.by[k]) QUIZ.by[k] = v;
     for (const [k, v] of Object.entries(d.quiz.days || {})) if (Array.isArray(v) && !QUIZ.days[k]) QUIZ.days[k] = v.slice(0, 3).map((n) => Math.max(0, Number(n) || 0));
@@ -477,6 +494,8 @@ function todaySection() {
       (v) => { setTune({ startOn: v }); rerender(); }),
     segPick("New papers in Today", [[3, "3"], [5, "5"], [8, "8"]], b.papers, (v) => setB("papers", Number(v))),
     segPick("Stories in Today", [[0, "None"], [2, "2"], [3, "3"]], b.stories, (v) => setB("stories", Number(v))),
+    segPick("Reviews in Today", [[0, "Off"], [1, "1"], [2, "2"], [3, "3"]], b.review ?? 2, (v) => setB("review", Number(v)),
+      `Papers you saved or guessed on come back as guess cards after 3, 10 and 30 days; “No” starts one again at 3 days. ${typeof reviewCount === "function" ? `${plural(reviewCount(), "paper")} in the queue.` : ""}`),
     switchRow("Classic of the day", "A highly cited paper at least five years old from your areas: in Today, and a few cards into Field.", b.classic, (on) => setB("classic", on)),
     switchRow("Outside your areas", "One paper a day from NEJM, The Lancet, JAMA, BMJ and other big general journals that your areas wouldn’t find: recent, and already being cited. Chosen weekly with the Most important lists.", b.wide, (on) => setB("wide", on)),
     switchRow("Next Foundations paper", "Your next unread paper from the reading path in Explore.", b.foundations, (on) => setB("foundations", on)),

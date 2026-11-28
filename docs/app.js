@@ -164,7 +164,7 @@ const WATCH_NAMES = { AAPL: "Apple", MSFT: "Microsoft", NVDA: "Nvidia", AMZN: "A
 const HZ_KINDS = { markets: "Markets & economy", money: "Personal finance", medicine: "Medicine & imaging", science: "Science & space",
   sky: "Night sky", movies: "Sci-fi & fantasy movies", culture: "Culture & awards", news: "Big scheduled news", sales: "Gear sales", flights: "Flights from Reno" };
 // Today's parts, in their usual order (Tune → Today → Advanced can put them in yours)
-const BRIEF_PARTS = { near: "Near Reno", horizon: "Coming up", radar: "Radar", watch: "Watch", local: "Reno & Nevada", cites: "New citations", papers: "New papers", stories: "Stories",
+const BRIEF_PARTS = { near: "Near Reno", horizon: "Coming up", radar: "Radar", watch: "Watch", local: "Reno & Nevada", cites: "New citations", papers: "New papers", review: "Reviews", stories: "Stories",
   classic: "Classic of the day", wide: "Outside your areas", foundations: "Next Foundations paper" };
 // alerts: which switch in Tune → Today → Alerts turns each kind off
 const ALERT_GROUPS = {
@@ -217,7 +217,7 @@ const TUNE_DEFAULTS = {
   trend: null,          // null: the weekly job's rules; else { breakout, rising, cooling, minScale }
   impReviews: false,    // Most important: also reviews, meta-analyses and guidelines
   startOn: "today",     // the view the app opens on: today, all, papers or important
-  brief: { papers: 5, stories: 2, classic: true, foundations: true, horizon: true, wide: true, radar: true, watch: true, week: 6, hzDays: 7, watchRows: 4, local: 3, order: null },
+  brief: { papers: 5, stories: 2, review: 2, classic: true, foundations: true, horizon: true, wide: true, radar: true, watch: true, week: 6, hzDays: 7, watchRows: 4, local: 3, order: null },
   local: { scope: "nevada" },   // Reno & Nevada: "reno" (Reno and northern Nevada), "nevada" (the state) or "all"   // what Today holds (week: the day of the week brief, 0 Sunday…6 Saturday, -1 off)
   guess: "brief",       // guess the result: "off", "brief" (two a day in Today) or "all" (also every few papers elsewhere)
   pictures: true,       // open-access figures on cards
@@ -291,7 +291,7 @@ function loadTune() {
     library: typeof t.library === "string" && /^https?:\/\/\S{4,300}$/i.test(t.library.trim()) ? t.library.trim() : "",
     // Today came in with v2: a phone that opened on Everything only because that was the default now opens on Today
     startOn: (t.v ?? 1) < 2 && startOn === "all" ? "today" : startOn,
-    brief: { papers: within(b.papers, 1, 12, 5), stories: within(b.stories, 0, 8, 2), watchRows: within(b.watchRows, 1, 12, 4), local: within(b.local, 0, 8, 3),
+    brief: { papers: within(b.papers, 1, 12, 5), stories: within(b.stories, 0, 8, 2), review: within(b.review, 0, 5, 2), watchRows: within(b.watchRows, 1, 12, 4), local: within(b.local, 0, 8, 3),
       // your order of Today's parts; a part that no longer exists (Something lighter) just leaves it
       order: (() => { const o = Array.isArray(b.order) ? [...new Set(b.order.filter((x) => typeof x === "string" && BRIEF_PARTS[x]))] : []; return o.length ? o : null; })(),
       classic: b.classic !== false, foundations: b.foundations !== false, horizon: b.horizon !== false, radar: b.radar !== false, watch: b.watch !== false,
@@ -350,6 +350,7 @@ function bump(type, it) {
   if (type !== "seen") bump("seen", it);        // opening, saving or listening means you saw it
   done.push(key);
   if (type === "open" || type === "save" || type === "listen") learnFrom(it, type);   // learn.js: a small nudge toward cards like it
+  if (type !== "seen" && typeof logRead === "function") logRead(type, it);          // study.js: your reading log
   if (type === "seen") seenRecent[key] = d;
   const day = stats.days[d] || (stats.days[d] = { k: {}, s: {}, y: {} });
   const i = STAT_IDX[type];
@@ -1590,6 +1591,7 @@ function toggleSave(it, btn) {
   const key = saveKey(it);
   if (S.saved[key]) {
     delete S.saved[key];
+    if (typeof review === "object" && review[key]?.from === "save") reviewDrop(key);
     toast("Removed from Saved");
   } else {
     S.saved[key] = Object.assign({}, it, { savedAt: Date.now() });
@@ -1601,6 +1603,7 @@ function toggleSave(it, btn) {
       }).catch(() => {});
     }
     bump("save", it);
+    if (it.pmid && typeof reviewEnroll === "function") reviewEnroll(it.pmid, "save");     // study.js: it comes back in 3, 10 and 30 days
     toast("Saved");
   }
   if (!store.set("saved", S.saved)) {
@@ -1670,7 +1673,7 @@ async function copyText(text, done) {
 // ── search: every paper and story on this phone ─────────────────────────────
 const fold = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 function searchIndex() {
-  const key = [S.feed?.generated, S.important?.generated, S.explore?.generated, S.news?.generated, S.library?.generated, Object.keys(S.saved).length].join("|");
+  const key = [S.feed?.generated, S.important?.generated, S.explore?.generated, S.news?.generated, S.library?.generated, Object.keys(S.saved).length, S.notesV || 0].join("|");
   if (S.searchIdx?.key === key) return S.searchIdx;
   const papers = new Map(), news = new Map();
   const addP = (p) => { if (p?.pmid && p.title && !papers.has(p.pmid)) papers.set(p.pmid, p); };
@@ -1685,8 +1688,8 @@ function searchIndex() {
   const row = (it, ...parts) => ({ it, t: fold(it.title), hay: fold([it.title, ...parts].join(" ")), when: it.epub || it.added || it.date || "" });
   S.searchIdx = {
     key,
-    papers: [...papers.values()].map((p) => row(p, p.conclusion?.text, p.authors, (p.cite?.au || []).join(" "), p.journal, p.journal_full, `pmid ${p.pmid}`)),
-    news: [...news.values()].map((n) => row(n, n.summary, n.source)),
+    papers: [...papers.values()].map((p) => row(p, p.conclusion?.text, p.authors, (p.cite?.au || []).join(" "), p.journal, p.journal_full, `pmid ${p.pmid}`, S.saved[p.pmid]?.note)),
+    news: [...news.values()].map((n) => row(n, n.summary, n.source, S.saved[saveKey(n)]?.note)),
   };
   return S.searchIdx;
 }
@@ -1880,6 +1883,7 @@ async function openAbstract(it) {
     it.retracted ? el("div", { class: "warn", style: "margin-bottom:14px" }, "Retracted. Check the retraction notice on PubMed.") : null,
     evidenceEl(it.design),
     it.sample ? el("p", { class: "sample", style: "margin:6px 0 0;font-size:14px" }, `Sample: ${it.sample} (read from the abstract)`) : null,
+    S.saved[saveKey(it)] ? noteEl(it) : null,
     it.impact ? el("p", { class: "imp-detail" }, it.impact.age >= 4
       ? `${plural(it.impact.cites, "citation")}${it.impact.age >= 12 ? ` (${it.impact.cpy} a year)` : ""}${it.impact.rcr != null ? `, Relative Citation Ratio ${it.impact.rcr}` : ""}. Cited more than ${Math.floor(it.impact.pct)}% of ${it.impact.area ? (S.feed?.areas?.[it.impact.area]?.label || areaShort(it.impact.area)).toLowerCase().replace(/\bct\b/g, "CT") : "radiology"} papers that came out in ${it.impact.q}.${it.impact.clin ? ` Cited in ${plural(it.impact.clin, "clinical paper")} (trials, guidelines).` : ""} Source: NIH iCite.`
       : `Too new to judge by citations (${Math.round(it.impact.age)} months old). Papers in ${it.journal} from the last few years average the ${Math.round(it.impact.jpct)}th percentile for citations.`) : null,
@@ -2332,12 +2336,15 @@ function renderSaved() {
   const copy = () => copyText(items.map((i, n) => `${n + 1}. ${amaCitation(i)}`).join("\n"),
     `Copied ${plural(items.length, "reference")} (AMA style)`);
   view.append(...[
-    el("div", { class: "saved-tools" }, el("button", { class: "act", style: "padding:0 14px", onclick: copy }, "Copy list")),
+    el("div", { class: "saved-tools" }, el("button", { class: "act", style: "padding:0 14px", onclick: copy }, "Copy list"),
+      el("button", { class: "act", style: "padding:0 14px", onclick: exportRis, "aria-label": "Export for Zotero or EndNote (RIS file)" }, "Export (RIS)"),
+      el("button", { class: "act", style: "padding:0 14px", onclick: openReadingLog }, "Reading log")),
     typeof citeSavedEl === "function" ? citeSavedEl() : null,
     el("div", { class: "saved-list" }, items.map((i) => {
       const e = paperEl(i);
       const line = typeof citeLineEl === "function" ? citeLineEl(i) : null;
       if (line) e.append(line);
+      e.append(noteEl(i));
       return e;
     }))].filter(Boolean));
   view.scrollTop = keep;
