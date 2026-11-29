@@ -18,7 +18,7 @@ from .http import Http, HttpError, log
 
 def _tidy(e: dict) -> dict:
     """Events kept from earlier runs get today's text rules too: no space before a comma ("Pvt. , Ltd.")."""
-    for k in ("title", "sub", "what"):
+    for k in ("title", "sub", "what", "org"):
         if isinstance(e.get(k), str):
             e[k] = re.sub(r"(\w) +\.(?=\s|$)", r"\1.", re.sub(r"(\S) +([,;!?)\]])", r"\1\2", e[k]))
     return e
