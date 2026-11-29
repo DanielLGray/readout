@@ -418,7 +418,6 @@ function watchSection() {
     T.watch.follow.length ? el("div", {}, el("div", { class: "ctl-label" }, "Trials you follow"),
       el("div", { class: "chips wrap" }, T.watch.follow.map((n) => el("button", { class: "chip", "aria-pressed": "true", "aria-label": `Stop following ${n}`,
         onclick: () => setW({ follow: T.watch.follow.filter((x) => x !== n) }) }, `${titles[n] || n}  ✕`)))) : null,
-    advanced("watch", stepRow("Changes on Today’s card", "The rest are a tap away in Watch.", T.brief.watchRows, { min: 1, max: 12 },
-      (v) => { setTune({ brief: { ...T.brief, watchRows: v } }); rerender(); })),
+    advanced("watch", todaySlider("watchRows", "Changes on Today’s card", 1, 12, "The rest are a tap away in Watch.")),
     el("p", { class: "fine" }, "Follow a trial from its page in Watch. To add trial topics of your own, or change which results are alerts, use Tune → You → Watch → Change settings."));
 }

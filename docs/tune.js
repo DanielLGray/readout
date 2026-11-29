@@ -168,10 +168,9 @@ function setPane(p, anchor) {
   if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: "start" }));
 }
 // a short line beside each folded section: how it's set now
-const AREA_LEVEL_SHORT = ["Off", "Less", "Normal", "More"];
 const onCount = (o, keys) => keys.filter((k) => o[k] !== false).length;
 const TUNE_SUM = {
-  "tune-areas": () => areaList().map(([a, i]) => `${(i.label || a).split(/[ &]/)[0]} ${AREA_LEVEL_SHORT[T.areas[a] ?? 2]}`).join(" · "),
+  "tune-areas": () => areaList().map(([a, i]) => `${(i.label || a).split(/[ &]/)[0]} ${areaWord(T.areas[a] ?? 2)}`).join(" · "),
   "tune-follow": () => (T.follow.length ? T.follow.slice(0, 3).join(", ") + (T.follow.length > 3 ? ` +${T.follow.length - 3}` : "") : "None"),
   "tune-taste": () => plural(Object.keys(T.taste).filter((f) => T.taste[f]).length, "rating"),
   "tune-topics": () => ((T.rules || []).length ? (T.rules || []).map(ruleName).join(", ") : "None"),
@@ -291,6 +290,7 @@ function tuneSearchEl() {
 }
 function renderTune(keepScroll) {
   const view = $("#view-tune");
+  if (!keepScroll && typeof SL === "object") SL.last = null;        // a change's note and Undo last until you leave Tune
   const top = view.scrollTop;
   if (OLD_PANE[TU.pane]) TU.pane = OLD_PANE[TU.pane];
   const panes = { quick: quickPane, feed: feedPane, today: todayPane, you: youPane };
@@ -321,7 +321,6 @@ document.addEventListener("click", (e) => {
 // ── the tabs ───────────────────────────────────────────────────────────────
 // Quick: what you change most, on one screen
 function quickPane() {
-  const b = T.brief;
   return [hintsSection(),
     el("section", { class: "sect quick", id: "tune-quick" },
       segPick("Text size", [[0.9, "Small"], [1, "Default"], [1.12, "Large"], [1.25, "Larger"]], T.textSize, (v) => {
@@ -330,9 +329,8 @@ function quickPane() {
       segPick("Open the app on", [["today", "Today"], ["all", "Field"], ["papers", "Papers"], ["important", "Important"]], T.startOn,
         (v) => { setTune({ startOn: v }); rerender(); }),
       el("div", { class: "ctl-label" }, "Areas"),
-      areaList().map(([a, info]) => el("div", { class: "q-row" }, el("span", { class: "q-label" }, info.label || a),
-        segPick(null, [[0, "Off"], [1, "Less"], [2, "Normal"], [3, "More"]], T.areas[a] ?? 2, (v) => setArea(a, v)))),
-      segPick("Papers in Today", [[3, "3"], [5, "5"], [8, "8"]], b.papers, (v) => { setTune({ brief: { ...T.brief, papers: Number(v) } }); rerender(); }),
+      areaList().map(([a, info]) => areaSlider(a, info)),
+      todaySlider("papers", "Papers in Today", 1, 12),
       wordBox("follow"),
       wordBox("mute"),
       switchRow("Top stories card", null, T.topCard, (on) => { setTune({ topCard: on }); rerender(); }),
@@ -358,10 +356,10 @@ function wordBox(kind) {
     list.length ? el("div", { class: "chips wrap" }, list.map((w) => el("button", { class: "chip", "aria-pressed": "true", "aria-label": `${follow ? "Stop following" : "Unmute"} ${w}`,
       onclick: () => { setTune(follow ? { follow: T.follow.filter((x) => x !== w) } : { mutedWords: T.mutedWords.filter((x) => x !== w) }); rerender(); } }, `${w}  ✕`))) : null);
 }
-function setArea(a, v) {
+function setArea(a, v, redraw = rerender) {
   const next = { ...T.areas, [a]: Number(v) };
-  if (!areaList().some(([k]) => (next[k] ?? 2) > 0)) { toast("Keep at least one area on"); return; }
-  setTune({ areas: next }); if (S.area === a && !v) S.area = "all"; rerender();
+  if (!areaList().some(([k]) => (next[k] ?? 2) > 0)) { toast("Keep at least one area on"); redraw(); return; }
+  setTune({ areas: next }); if (S.area === a && !v) S.area = "all"; redraw();
 }
 // Feed: what goes into it
 function feedPane() {
@@ -485,20 +483,16 @@ function todaySection() {
     el("p", { class: "sub" }, "A short stack each morning: the best new papers for your areas, the day’s big stories, the classic of the day, one paper from outside your areas and your next Foundations paper, then “You’re caught up.”"),
     segPick("Open the app on", [["today", "Today"], ["all", "Field"], ["papers", "Papers"], ["important", "Most important"]], T.startOn,
       (v) => { setTune({ startOn: v }); rerender(); }),
-    segPick("New papers in Today", [[3, "3"], [5, "5"], [8, "8"]], b.papers, (v) => setB("papers", Number(v))),
-    segPick("Stories in Today", [[0, "None"], [2, "2"], [3, "3"]], b.stories, (v) => setB("stories", Number(v))),
-    segPick("Reviews in Today", [[0, "Off"], [1, "1"], [2, "2"], [3, "3"]], b.review ?? 2, (v) => setB("review", Number(v)),
-      `Papers you saved, or guessed wrong or only partly, come back as guess cards after 3, 10 and 30 days; “No” starts one again at 3 days, and swiping one away brings it back in 3. ${typeof reviewCount === "function" ? `${plural(reviewCount(), "paper")} in the queue.` : ""}`),
+    todaySlider("papers", "New papers in Today", 1, 12),
+    todaySlider("stories", "Stories in Today", 0, 8),
+    todaySlider("review", "Reviews in Today", 0, 5, "Papers you saved, or guessed wrong or only partly, come back as guess cards after 3, 10 and 30 days; “No” starts one again at 3 days."),
     switchRow("Classic of the day", "A highly cited paper at least five years old from your areas: in Today, and a few cards into Field.", b.classic, (on) => setB("classic", on)),
     switchRow("Outside your areas", "One paper a day from NEJM, The Lancet, JAMA, BMJ and other big general journals that your areas wouldn’t find: recent, and already being cited. Chosen weekly with the Most important lists.", b.wide, (on) => setB("wide", on)),
     switchRow("Next Foundations paper", "Your next unread paper from the reading path in Explore.", b.foundations, (on) => setB("foundations", on)),
     switchRow("Coming up", `The next ${b.hzDays} days of events you follow: earnings, the Fed, tax dates and sales, meetings, launches, awards and movie releases. Choose which in Tune → Today → Coming up.`, b.horizon, (on) => setB("horizon", on)),
-    b.horizon ? segPick("Coming up covers", [[3, "3 days"], [7, "7 days"], [14, "14 days"]], b.hzDays, (v) => setB("hzDays", Number(v))) : null,
+    b.horizon ? todaySlider("hzDays", "Coming up covers", 1, 30) : null,
     advanced("today",
-      stepRow("New papers in Today", null, b.papers, { min: 1, max: 12 }, (v) => setB("papers", v)),
-      stepRow("Stories in Today", null, b.stories, { min: 0, max: 8 }, (v) => setB("stories", v)),
-      stepRow("Coming up covers", null, b.hzDays, { min: 1, max: 30, unit: b.hzDays === 1 ? "day" : "days" }, (v) => setB("hzDays", v)),
-      stepRow("Changes on the Watch card", null, b.watchRows, { min: 1, max: 12 }, (v) => setB("watchRows", v)),
+      todaySlider("watchRows", "Changes on the Watch card", 1, 12),
       todayOrderEl()),
     segPick("Your week, as a card", WEEK_DAYS, b.week, (v) => setB("week", Number(v)),
       "A summary of the last seven days on that day: alerts, Watch changes, the Radar, papers passing citation milestones, the biggest stories and your reading. Explore → Your week has it any day."),
@@ -576,19 +570,14 @@ function statsSection() {
       return { k, s, used, sv, c, rate: s ? used / s : 0 };
     }).sort((x, y) => y.rate - x.rate);
     const maxRate = Math.max(0.01, ...rows.map((r) => r.rate));
-    const turns = (k, v) => { setTune({ mix: { ...T.mix, [k]: v } }); toast(v ? `${kindLabel(k)}: ${plural(v, "turn")} per round in ${GROUP_NAME[kindGroup(k)]}` : `${kindLabel(k)} left ${GROUP_NAME[kindGroup(k)]} (its chip still has it all)`); rerender(); };
-    out.push(tsec("Opened and skipped, by kind", `What you opened, saved or listened to, of what you were shown. − and + change each kind’s turns in Field or World.`,
+    out.push(tsec("Opened and skipped, by kind", `What you opened, saved or listened to, of what you were shown. Drag to change each kind’s turns in Field or World.`,
       el("ul", { class: "rows" }, rows.map((r) => {
-        const w = T.mix[r.k] ?? 1;
         return el("li", { class: "row use-row" }, el("div", { class: "row-static" },
           el("span", { class: "row-name" }, swatch(r.k), kindLabel(r.k)),
           el("span", { class: "row-fig" }, r.s ? `${pctOf(r.used, r.s)}%` : "—"),
           el("span", { class: "row-sub" }, hbar(r.rate / maxRate, kindColor(r.k)),
             el("span", {}, `${r.used} of ${r.s}${r.sv ? ` · ${r.sv} saved` : ""}${r.s - r.used ? ` · ${r.s - r.used} skipped` : ""}`))),
-          el("div", { class: "stepper", role: "group", "aria-label": `${kindLabel(r.k)}: turns per round` },
-            el("button", { "aria-label": `Less ${kindLabel(r.k)}`, disabled: w <= 0, onclick: () => turns(r.k, w - 1) }, "−"),
-            el("output", {}, w ? `${w}×` : "Off"),
-            el("button", { "aria-label": `More ${kindLabel(r.k)}`, disabled: w >= 6, onclick: () => turns(r.k, w + 1) }, "+")));
+          turnsSlider(r.k, { id: `use-${r.k}`, label: `Turns in ${GROUP_NAME[kindGroup(r.k)]}` }));
       }))));
 
     const srcs = Object.entries(agg.s).filter(([, v]) => v[1]).sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0]).slice(0, 6);
@@ -700,17 +689,16 @@ function feedNowSection() {
 
 // ── interests ──────────────────────────────────────────────────────────────
 const FOLLOW_IDEAS = ["TAVR", "PSMA", "FAPI", "theranostics", "LI-RADS", "CAD-RADS", "photon-counting", "appropriateness criteria", "amyloid", "incidental"];
+// an area's weight, 0 (off) to 3 (more), as a slider with what it does to your next papers
+function areaSlider(a, info, { redraw, sub } = {}) {
+  return slider({ id: `area-${a}`, label: info?.label || a, sub, value: T.areas[a] ?? 2, min: 0, max: 3, step: 0.1,
+    ticks: ["Off", "Less", "Normal", "More"], fmt: (v) => (v ? `${areaWord(v)} · ${v.toFixed(1)}` : "Off"), impact: areaImpact(a),
+    commit: (v) => setArea(a, v, redraw) });
+}
 function areasSection() {
-  const feedN = {}, impN = {};
-  (S.feed?.items || []).forEach((p) => areasOf(p).forEach((a) => { feedN[a] = (feedN[a] || 0) + 1; }));
-  Object.values(S.important?.papers || {}).forEach((p) => areasOf(p).forEach((a) => { impN[a] = (impN[a] || 0) + 1; }));
   return el("section", { class: "sect", id: "tune-areas" }, el("h2", {}, "Areas"),
-      el("p", { class: "sub" }, "How much of your feed each area gets. Off hides it everywhere: Field, Papers and Most important."),
-      areaList().map(([a, info]) => el("div", { class: "area" },
-        el("div", { class: "area-head" }, el("b", {}, info.label || a),
-          el("span", { class: "fine", style: "margin:0" }, `${(feedN[a] || 0).toLocaleString()} in the feed · ${(impN[a] || 0).toLocaleString()} most important`)),
-        info.about ? el("p", { class: "fine", style: "margin:2px 0 0" }, info.about) : null,
-        segPick(null, [[0, "Off"], [1, "Less"], [2, "Normal"], [3, "More"]], T.areas[a] ?? 2, (v) => setArea(a, v)))));
+      el("p", { class: "sub" }, "How much of your feed each area gets. Off hides it everywhere: Field, Papers, Today and Most important."),
+      areaList().map(([a, info]) => areaSlider(a, info, { sub: info.about })));
 }
 function followSection() {
   const re = followRe();
@@ -831,10 +819,6 @@ function presentKinds() {
   (S.news?.items || []).forEach((i) => { counts[kindOf(i)] = (counts[kindOf(i)] || 0) + 1; });
   Object.keys(newsKinds()).forEach((k) => { if (counts[k]) ks.push(k); });
   return ks;
-}
-function mixPreview(n, group = null) {
-  const q = Object.fromEntries(presentKinds().filter((k) => !group || kindGroup(k) === group).map((k) => [k, Array.from({ length: n }, () => k)]));
-  return unclump(interleave(q, T.mix, localDay()), (a, b) => a === b).slice(0, n);
 }
 
 function alertsSection() {
@@ -1008,50 +992,62 @@ function outletsEl() {
       el("summary", {}, swatch(k), kindLabel(k), el("span", { class: "fine" }, String(byKind[k].length))),
       byKind[k].map((x) => outletRowEl(x)))));
 }
+// a kind's turns per round in Field or World, as a slider; draft: the section's preview follows along
+function setTurns(k, v, redraw = rerender) {
+  const next = { ...T.mix, [k]: v }, g = kindGroup(k);
+  if (!presentKinds().some((x) => kindGroup(x) === g && (next[x] ?? 1) > 0)) { toast(`Keep at least one kind in ${GROUP_NAME[g]}`); redraw(); return; }
+  setTune({ mix: next }); redraw();
+}
+function turnsSlider(k, { draft, label, redraw = rerender, id } = {}) {
+  return slider({ id: id || `mix-${k}`, label: label || el("span", { class: "row-name" }, swatch(k), kindLabel(k)), value: T.mix[k] ?? 1, min: 0, max: 6, step: 0.1,
+    color: kindColor(k), fmt: fmtTurns, impact: mixImpact(k, draft), commit: (v) => setTurns(k, v, redraw) });
+}
 function mixSection() {
   const ks = presentKinds();
-  const W = (g) => ks.filter((k) => kindGroup(k) === g).reduce((a, k) => a + (T.mix[k] ?? 1), 0) || 1;
-  const setW = (k, v) => {
-    const next = { ...T.mix, [k]: v };
+  const live = { strip: {}, data: {}, ready: false };
+  const paintStrip = (g, list) => {
+    const seq = list.slice(0, 24).map(itemKind);
+    live.strip[g]?.replaceChildren(...seq.map((k) => el("i", { class: k === "sff" ? "round" : "", style: `background:${kindColor(k)}` })));
+    live.strip[g]?.setAttribute("aria-label", `Next 24 cards in ${GROUP_NAME[g]}: ${seq.map(kindLabel).join(", ")}`);
+  };
+  // while you drag one kind, the strip and the other kinds' figures show the draft
+  const draft = (list, k, v) => {
+    if (!live.ready) return;
     const g = kindGroup(k);
-    if (!ks.some((x) => kindGroup(x) === g && (next[x] ?? 1) > 0)) { toast(`Keep at least one kind in ${GROUP_NAME[g]}`); return; }
-    setTune({ mix: next }); rerender();
+    paintStrip(g, list);
+    for (const x of ks.filter((y) => kindGroup(y) === g && y !== k)) {
+      const w = T.mix[x] ?? 1, W = ks.filter((y) => kindGroup(y) === g).reduce((a, y) => a + (y === k ? v : T.mix[y] ?? 1), 0);
+      const c = list.slice(0, 24).filter((i) => itemKind(i) === x).length;
+      if (live.data[x]) live.data[x].textContent = w ? `${W ? Math.round((w / W) * 100) : 0}% of ${GROUP_NAME[g]}’s turns · ${c} of the next 24 cards` : `Off: not in ${GROUP_NAME[g]}`;
+    }
   };
-  const strip = (g) => {
-    const seq = mixPreview(24, g);
-    return [el("p", { class: "fine", style: "margin:10px 0 4px" }, `The next 24 cards in ${GROUP_NAME[g]}`),
-      el("div", { class: "strip", role: "img", "aria-label": `Next 24 cards in ${GROUP_NAME[g]}: ${seq.map(kindLabel).join(", ")}` },
-        seq.map((k) => el("i", { class: k === "sff" ? "round" : "", style: `background:${kindColor(k)}` })))];
-  };
-  return tsec("Feed mix", "Field (papers and news about your work) and World (everything else) each take turns. Each kind gets this many turns per round, spread out evenly.",
-    strip("field"), strip("world"),
-    ["field", "world"].map((g) => [el("div", { class: "ctl-label", style: "margin-top:14px" }, GROUP_NAME[g]), el("ul", { class: "rows" }, ks.filter((k) => kindGroup(k) === g).map((k) => {
-      const w = T.mix[k] ?? 1;
-      return el("li", { class: "row mix-row" },
-        el("span", { class: "row-name" }, swatch(k), kindLabel(k)),
-        el("span", { class: "mix-share" }, w ? `${pctOf(w, W(g))}%` : "Off"),
-        el("div", { class: "stepper", role: "group", "aria-label": `${kindLabel(k)} turns per round` },
-          el("button", { "aria-label": "Fewer", disabled: w <= 0, onclick: () => setW(k, w - 1) }, "−"),
-          el("output", {}, w ? `${w}×` : "0"),
-          el("button", { "aria-label": "More", disabled: w >= 6, onclick: () => setW(k, w + 1) }, "+")));
-    }))]),
-    "deals" in newsKinds() ? segPick("Deals in World", [[0, "None"], [1, "1 a day"], [2, "2 a day"], [3, "3 a day"]], T.dealsDay,
-      (v) => { setTune({ dealsDay: Number(v) }); rerender(); },
-      "Only deals that two or more independent outlets reported, one card each. The Deals chip has them all, with sales and flights from Reno ahead.") : null,
-    segPick("Most stories from one outlet per day", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [0, "No limit"]], T.cap,
-      (v) => { setTune({ cap: Number(v) }); rerender(); },
-      "Keeps busy outlets from flooding Field and World. Industry news is never limited, and held-back stories still show under their kind’s chip."),
+  const groups = ["field", "world"].map((g) => {
+    live.strip[g] = el("div", { class: "strip", role: "img" });
+    return [el("div", { class: "ctl-label", style: "margin-top:14px" }, GROUP_NAME[g]),
+      el("p", { class: "fine", style: "margin:4px 0 4px" }, `The next 24 cards in ${GROUP_NAME[g]}`), live.strip[g],
+      ks.filter((k) => kindGroup(k) === g).map((k) => { const s = turnsSlider(k, { draft }); live.data[k] = s.querySelector(".sl-data"); return s; })];
+  });
+  ["field", "world"].forEach((g) => paintStrip(g, simList({}, g === "field" ? "all" : "world").list));
+  live.ready = true;
+  return tsec("Feed mix", "Field (papers and news about your work) and World (everything else) take turns by kind. Drag to set each kind’s turns per round; the strip and the figures show the result before you let go.",
+    groups,
+    "deals" in newsKinds() ? slider({ id: "deals", label: "Deals in World", sub: "Only deals two or more independent outlets reported, one card each. The Deals chip has them all.",
+      value: T.dealsDay, min: 0, max: 5, fmt: (v) => (v ? `${v} a day` : "None"), impact: dealsImpact,
+      commit: (v) => { setTune({ dealsDay: v }); rerender(); } }) : null,
+    slider({ id: "cap", label: "Most stories from one outlet a day", sub: "Keeps busy outlets from flooding Field and World. Industry news is never limited.",
+      value: T.cap, ladder: [1, 2, 3, 4, 5, 6, 8, 10, 0], fmt: (v) => (v ? `${v} a day` : "No limit"), impact: capImpact,
+      commit: (v) => { setTune({ cap: v }); rerender(); } }),
     segPick("Death notices", [["wide", "Widely covered"], ["all", "All"], ["none", "None"]], T.obits,
       (v) => { setTune({ obits: v }); S.feedDirty = true; rerender(); },
       `Widely covered: at least ${OBIT_MIN} news organizations reported the death within 3 days, or the person held high office (a president, prime minister, pope or chief justice). Industry and society news always keep theirs.`),
     switchRow("Top stories card", "Opens the feed with stories that several outlets covered this week.", T.topCard,
       (on) => { setTune({ topCard: on }); rerender(); }),
-    T.topCard ? segPick("Top stories per kind", [[0, "Auto"], [2, "2"], [3, "3"], [5, "5"]], T.topPer,
-      (v) => { setTune({ topPer: Number(v) }); S.topPick = null; rerender(); },
-      "Auto: 3, or 2 each when the card has three kinds of news or more.") : null,
-    T.topCard ? segPick("A top story you’ve seen leads again after", [[12, "12 hours"], [36, "1½ days"], [72, "3 days"]], T.topAgain,
-      (v) => { setTune({ topAgain: Number(v) }); S.topPick = null; rerender(); },
-      "Until then, stories you haven’t been shown come first; one that two more outlets have picked up since comes back sooner.") : null,
+    T.topCard ? slider({ id: "topPer", label: "Top stories per kind", sub: "Auto: 3, or 2 each when the card has three kinds of news or more.",
+      value: T.topPer, ladder: [0, 1, 2, 3, 4, 5, 6, 8], fmt: (v) => (v ? String(v) : "Auto"), impact: topPerImpact,
+      commit: (v) => { setTune({ topPer: v }); S.topPick = null; rerender(); } }) : null,
+    T.topCard ? slider({ id: "topAgain", label: "A top story you’ve seen leads again after", sub: "Until then, ones you haven’t been shown come first; one that two more outlets picked up since comes back sooner.",
+      value: T.topAgain, ladder: [6, 12, 18, 24, 36, 48, 72, 96, 120, 168], fmt: fmtHours, impact: topAgainImpact,
+      commit: (v) => { setTune({ topAgain: v }); S.topPick = null; rerender(); } }) : null,
     advanced("mix", ageEl(ks), outletsEl()),
     switchRow("Cards you’ve seen go to the end", "Each list starts with what you haven’t seen; the rest follow, marked Seen. Takes effect when a list starts fresh: opening the app, a chip, or a refresh.", T.readLast,
       (on) => { setTune({ readLast: on }); rerender(); }),
@@ -1074,28 +1070,30 @@ function whyLine() {
     twoTap("whyClear", "Reset", "Tap again", () => { whyTally = {}; store.set("whyTally", whyTally); toast("Tally reset"); rerender(); }));
 }
 
-const WEIGHTS = [[0, "Off"], [0.5, "Low"], [1, "Medium"], [2, "High"]];
 function orderSection() {
   const papers = S.feed?.items || [];
   const pending = papers.filter((p) => (p.conclusion?.kind || "none") === "none").length;
   const setRank = (k, v) => { setTune({ rank: { ...T.rank, [k]: Number(v) } }); rerender(); };
+  const prev = T.order === "ranked" ? rankPreview() : null;
+  const weight = (k, label, sub) => slider({ id: `rank-${k}`, label, sub, value: T.rank[k], min: 0, max: 3, step: 0.1,
+    fmt: (v) => (v ? v.toFixed(1) : "Off"), impact: rankImpact(k, prev?.update), commit: (v) => setRank(k, v) });
   const kids = [
     segPick(null, [["newest", "Newest first"], ["ranked", "Ranked"]], T.order, (v) => { setTune({ order: v }); rerender(); }),
   ];
   if (T.order === "ranked") {
     const sys = S.feed?.systems || {};
     kids.push(
-      el("p", { class: "fine" }, "Score = freshness × (1 + evidence + study size + labeled conclusion + your systems). Each part runs from 0 to 1 and is multiplied by the weight you pick."),
-      segPick("Freshness", [[3, "3 days"], [7, "1 week"], [14, "2 weeks"], [30, "1 month"]], T.rank.fresh, (v) => setRank("fresh", v),
-        "A paper’s score halves after this long."),
-      segPick("Evidence strength", WEIGHTS, T.rank.evidence, (v) => setRank("evidence", v), "Meta-analyses, trials and guidelines count most."),
-      segPick("Study size", WEIGHTS, T.rank.size, (v) => setRank("size", v), "Read from the abstract; 10,000 or more counts fully."),
-      segPick("Labeled conclusion", WEIGHTS, T.rank.concl, (v) => setRank("concl", v), "Favors abstracts that state a conclusion."),
-      segPick("Your organ systems", WEIGHTS, T.rank.systems, (v) => setRank("systems", v)),
+      el("p", { class: "fine" }, "Score = freshness × (1 + evidence + study size + labeled conclusion + your systems). Each part runs from 0 to 1, times the weight you set."),
+      slider({ id: "rank-fresh", label: "Freshness", sub: "A paper’s score halves after this long.", value: T.rank.fresh,
+        ladder: [1, 2, 3, 4, 5, 7, 10, 14, 21, 30, 45, 60, 90], fmt: fmtDays, impact: rankImpact("fresh", prev?.update), commit: (v) => setRank("fresh", v) }),
+      weight("evidence", "Evidence strength", "Meta-analyses, trials and guidelines count most."),
+      weight("size", "Study size", "Read from the abstract; 10,000 or more counts fully."),
+      weight("concl", "Labeled conclusion", "Favors abstracts that state a conclusion."),
+      weight("systems", "Your organ systems"),
       el("div", { class: "chips wrap" }, Object.entries(sys).map(([k, label]) => el("button", { class: "chip", "aria-pressed": String(T.fav.includes(k)),
         onclick: () => { setTune({ fav: T.fav.includes(k) ? T.fav.filter((x) => x !== k) : [...T.fav, k] }); rerender(); } }, label))),
       T.fav.length ? null : el("p", { class: "fine" }, "Pick the systems you want lifted."),
-      rankPreview());
+      prev);
   } else {
     kids.push(el("p", { class: "fine" }, "Papers appear in the order PubMed adds them, newest first."));
   }
@@ -1103,13 +1101,15 @@ function orderSection() {
     T.hidePending, (on) => { setTune({ hidePending: on }); rerender(); }));
   return tsec("Paper order", null, ...kids);
 }
+// the top of Papers with these settings; update(list, patch) redraws it while a slider moves
 function rankPreview() {
-  const now = Date.now();
-  const top = filtered({ kind: "papers", system: "all", strong: false, topic: null }).slice(0, 5);
   const names = { evidence: "evidence", size: "size", concl: "conclusion", systems: "your systems" };
-  return el("div", { class: "preview" },
-    el("div", { class: "ctl-label" }, "Top of your feed with these settings"),
-    el("ol", { class: "rows plain" }, top.map((p) => {
+  const head = el("div", { class: "ctl-label" }, "Top of your feed with these settings"), ol = el("ol", { class: "rows plain" });
+  const box = el("div", { class: "preview" }, head, ol);
+  const draw = (top, patch = {}) => withTune(patch, () => {
+    const now = Date.now();
+    head.textContent = Object.keys(patch).length && patch.rank && JSON.stringify(patch.rank) !== JSON.stringify(T.rank) ? "Top of your feed with this change" : "Top of your feed with these settings";
+    ol.replaceChildren(...top.slice(0, 5).map((p) => {
       const sc = paperScore(p, now);
       return el("li", { class: "row" }, el("button", { class: "row-static", onclick: () => openAbstract(p) },
         el("span", { class: "row-name clamp2" }, p.title),
@@ -1118,7 +1118,11 @@ function rankPreview() {
           el("span", {}, `${p.journal}, ${fmtDate(p.added || p.epub)}`),
           el("span", { class: "factor" }, `fresh ${Math.round(sc.fresh * 100)}%`),
           Object.entries(sc.parts).filter(([, v]) => v > 0.005).map(([k, v]) => el("span", { class: "factor" }, `${names[k]} +${v.toFixed(2)}`)))));
-    })));
+    }));
+  });
+  draw(simList({ order: "ranked" }, "papers").list);
+  box.update = draw;
+  return box;
 }
 
 // ── topic filters: a subject hidden everywhere unless it mentions what you choose (filters.js) ──
@@ -1129,21 +1133,25 @@ function topicFilterSection() {
   const free = Object.keys(SUBJECTS).find((k) => !rules.some((r) => r.s === k)) || "";
   const done = () => { TU.ruleEdit = null; rerender(); };
   return el("section", { class: "sect", id: "tune-topics" }, el("h2", {}, "Topic filters"),
-    el("p", { class: "sub" }, "Hide a subject everywhere (Today, Field, World, Watch and alerts) unless it mentions something you want. No AI: each subject is the list of words, abbreviations and device names stories use for it, so Heart valves catches TAVR and MitraClip without the word valve. A card is about a subject when its headline names it, or its text does twice. A radiology journal or outlet counts as mentioning radiology."),
+    el("p", { class: "sub" }, "Hide a subject in papers, news or both, unless it mentions something you want. Each subject is the words, abbreviations and device names used for it (Heart valves catches TAVR and MitraClip). A card is about it when its title names it, or its text does twice; a journal or outlet’s name counts as a mention."),
     rules.length ? el("ul", { class: "rows" }, rules.map((r) => {
       const k = ruleKey(r), g = hidN[`r:${k}`];
       if (editing === k) return el("li", { class: "row rule-edit" }, ruleForm(r, { onSave: (n) => { putRule(n, r); done(); }, onCancel: done }));
+      const { hid } = ruleReach(r), by = (t) => hid.filter((x) => x.type === t).length;
+      const split = [[by("paper"), "paper"], [by("news"), "story", "stories"], [by("watch"), "Watch change"]]
+        .filter(([n], i) => n || (r.on === "papers" ? i === 0 : r.on === "news" ? i > 0 : true)).map(([n, one, many]) => plural(n, one, many));
       return el("li", { class: "row hid-row rule-row" },
         el("button", { class: "hid-b", onclick: () => (g ? openHidden(g) : toast("Nothing hidden in the last 7 days")) },
-          el("span", { class: "row-name" }, el("b", {}, ruleName(r)), el("span", { class: "row-sub" }, ruleUnless(r))),
+          el("span", { class: "row-name" }, el("b", {}, ruleName(r)), el("span", { class: "row-sub" }, ruleUnless(r)),
+            el("span", { class: "row-sub rule-split" }, `7 days: ${split.join(" · ")}`)),
           el("span", { class: "hid-n" }, String(g ? g.items.length : 0))),
         el("div", { class: "rule-btns" },
           el("button", { class: "act", onclick: () => { TU.ruleEdit = k; rerender(); } }, "Edit"),
           el("button", { class: "act", onclick: () => { removeRule(r); toast(`Filter off: ${ruleName(r)}`); rerender(); } }, "Remove")));
     })) : null,
-    rules.length ? el("p", { class: "fine" }, "The number is how many cards and Watch changes each kept out in the last 7 days; tap one to see them.") : null,
+    rules.length ? el("p", { class: "fine" }, "The number is what each kept out of your lists in the last 7 days; tap one to see them.") : null,
     editing === "new"
-      ? ruleForm({ s: free, keep: ["imaging"] }, { onSave: (r) => { putRule(r); toast(`Filter on: ${ruleName(r)}`); done(); }, onCancel: done })
+      ? ruleForm({ s: free }, { onSave: (r) => { putRule(r); toast(`Filter on: ${ruleName(r)}`); done(); }, onCancel: done })
       : el("div", { class: "link-row" }, el("button", { class: "act", onclick: () => { TU.ruleEdit = "new"; rerender(); } }, "Add a filter")));
 }
 

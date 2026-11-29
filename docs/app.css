@@ -1032,7 +1032,7 @@ span.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
 .rule-form .ctl-label { margin-top: 6px; }
 .rule-form .fine { margin: 0; }
 .rule-form .word-add { grid-template-columns: 1fr; }
-.rule-reach { font-weight: 600; }
+.rule-reach { margin-top: 2px; }
 .rule-edit { display: block; padding-bottom: 12px; }
 .fb-subjects { margin: 14px 0 6px; }
 .fb-subjects .chips { margin-top: 6px; }
@@ -1278,3 +1278,40 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .lang.practice { border-color: var(--focus); color: var(--focus); }
 .saved-filter { padding: 10px 16px 0; display: flex; gap: 8px; flex-wrap: wrap; }
 .sheet-acts.tiles .act { white-space: normal; line-height: 1.1; text-align: center; }
+
+/* sliders (sliders.js): the value, the track, and what the change would do */
+.sl { padding: 10px 0 8px; border-bottom: 1px solid var(--line); }
+.sl:last-child { border-bottom: 0; }
+.sl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sl-label { font-size: 15px; font-weight: 700; display: flex; align-items: center; min-width: 0; }
+.sl-label .row-name { display: flex; align-items: center; }
+.sl-val { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.sl.sl-moved .sl-val { color: var(--heat-text); }
+.sl-sub { margin: 2px 0 0; }
+.sl-in { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 2px 0 0; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.sl-in::-webkit-slider-runnable-track { height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--sl-c, var(--h3)) 0 var(--p, 0%), var(--raise) var(--p, 0%) 100%); }
+.sl-in::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%;
+  background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0, 0, 0, .35); }
+.sl-in::-moz-range-track { height: 6px; border-radius: 3px; background: var(--raise); }
+.sl-in::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--sl-c, var(--h3)); }
+.sl-in::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 1px var(--line); }
+.sl-in:focus { outline: none; }
+.sl-in:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
+.sl-ticks { display: flex; justify-content: space-between; margin: -4px 4px 0; font-size: 12px; color: var(--faint); }
+.sl-data { margin: 2px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sl-say { margin: 8px 0 0; padding: 7px 10px; font-size: 14px; line-height: 1.4; color: var(--ink); background: var(--panel);
+  border-left: 3px solid var(--sl-c, var(--h3)); border-radius: 0 8px 8px 0; }
+.sl-say .inline-link { margin-left: 2px; }
+.fb-slide { border-bottom: 1px solid var(--line); }
+.fb-slide .sl { border-bottom: 0; }
+.use-row .sl { padding-top: 6px; border-bottom: 0; }
+.use-row .sl-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.quick .sl-label { font-size: 14px; }
+
+/* topic filters: where one applies, and what it would hide */
+.rule-say { margin: 10px 0 0; font-size: 14px; font-weight: 600; }
+.rule-eg { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.rule-eg li { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rule-eg-k { display: inline-block; min-width: 3.6em; margin-right: 6px; font-weight: 700; color: var(--faint); }
+.rule-split { color: var(--faint); }

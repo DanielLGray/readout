@@ -56,7 +56,7 @@ function alertChoices() {
   // topic filters, as their words (up to 12, and small enough to seal: the job takes up to 40,000 characters)
   const rules = [];
   let size = 0;
-  for (const r of T.rules || []) {
+  for (const r of (T.rules || []).filter((x) => x.on !== "papers")) {     // alerts are news and Watch: papers-only filters stay here
     const t = ruleTerms(r), n = JSON.stringify(t).length;
     if (rules.length >= 12 || size + n > 20000) break;
     rules.push(t); size += n;

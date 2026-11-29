@@ -239,14 +239,15 @@ function loadTune() {
   const num = (v, d) => (typeof v === "number" && isFinite(v) ? v : d);
   const t = obj(store.get("tune", {}));
   const mix = {};
-  for (const [k, v] of Object.entries({ ...TUNE_DEFAULTS.mix, ...obj(t.mix) })) if (k in TUNE_DEFAULTS.mix) mix[k] = Math.max(0, Math.min(6, Math.round(num(v, 1))));
+  const tenth = (v, hi) => Math.max(0, Math.min(hi, Math.round(v * 10) / 10));     // sliders: tenths
+  for (const [k, v] of Object.entries({ ...TUNE_DEFAULTS.mix, ...obj(t.mix) })) if (k in TUNE_DEFAULTS.mix) mix[k] = tenth(num(v, 1), 6);
   if ((t.v ?? 1) < 3 && mix.paper === 2) mix.paper = TUNE_DEFAULTS.mix.paper;      // v3: papers' share of Everything doubled
   const ints = (v, lo, hi) => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => typeof k === "string" && k.length <= 120 && Number.isInteger(x) && x >= lo && x <= hi).slice(0, 300));
   const within = (v, lo, hi, d) => (Number.isInteger(v) && v >= lo && v <= hi ? v : d);
   const areas = {};
-  for (const [k, v] of Object.entries({ ...TUNE_DEFAULTS.areas, ...obj(t.areas) })) areas[k] = Math.max(0, Math.min(3, Math.round(num(v, 2))));
+  for (const [k, v] of Object.entries({ ...TUNE_DEFAULTS.areas, ...obj(t.areas) })) areas[k] = tenth(num(v, 2), 3);
   const rank = {};
-  for (const [k, v] of Object.entries(TUNE_DEFAULTS.rank)) rank[k] = Math.max(0, num(obj(t.rank)[k], v));
+  for (const [k, v] of Object.entries(TUNE_DEFAULTS.rank)) rank[k] = k === "fresh" ? Math.min(90, Math.max(0, num(obj(t.rank)[k], v))) : tenth(num(obj(t.rank)[k], v), 3);
   if (!rank.fresh) rank.fresh = TUNE_DEFAULTS.rank.fresh;      // a half-life must be > 0
   const trend = Object.fromEntries(Object.entries(obj(t.trend))
     .filter(([k, v]) => ["breakout", "rising", "cooling", "minScale"].includes(k) && typeof v === "number" && isFinite(v)));
@@ -260,8 +261,8 @@ function loadTune() {
     cap: Math.max(0, Math.round(num(t.cap, TUNE_DEFAULTS.cap))),
     dealsDay: within(t.dealsDay, 0, 5, TUNE_DEFAULTS.dealsDay),
     topCard: typeof t.topCard === "boolean" ? t.topCard : TUNE_DEFAULTS.topCard,
-    topPer: [0, 2, 3, 5].includes(t.topPer) ? t.topPer : 0,
-    topAgain: [12, 36, 72].includes(t.topAgain) ? t.topAgain : 36,
+    topPer: within(t.topPer, 0, 8, 0),
+    topAgain: within(t.topAgain, 6, 168, 36),
     allBylines: t.allBylines === true,
     why: t.why !== false,
     citeAlerts: t.citeAlerts !== false,
@@ -455,9 +456,9 @@ function interleave(queues, weights, seed = null) {
     return (perms.get(r)[i] + 0.5) / n;
   };
   const slots = [];
-  keys.forEach((k, i) => {
-    const w = Math.max(1, Math.round(weights[k] ?? 1));
-    queues[k].forEach((it, j) => { const r = Math.floor(j / w); slots.push([r + ((j % w) + phase(i, r)) / w, i, it]); });
+  keys.forEach((k, i) => {        // w turns a round, any amount (1.5: three cards every two rounds); item j sits at (j + phase) / w
+    const w = Math.max(0.05, weights[k] ?? 1);
+    queues[k].forEach((it, j) => { const r = Math.floor(j / w); slots.push([(j + phase(i, r)) / w, i, it]); });
   });
   slots.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   return slots.map((x) => x[2]);
@@ -514,6 +515,8 @@ function areaList() {
   return Object.entries(a);
 }
 const areaShort = (a) => (S.feed?.areas?.[a] || AREA_DEFAULTS[a] || {}).short || a;
+// an area's weight in words (it's a slider from 0 to 3: Off, Less, Normal, More)
+const areaWord = (v) => (v <= 0 ? "Off" : v < 1.5 ? "Less" : v < 2.5 ? "Normal" : "More");
 const areasOf = (p) => (p.areas && p.areas.length ? p.areas : ["body"]);     // cards from before areas existed
 // the area chip only applies on Papers and Most important
 const areaPick = () => (["papers", "important"].includes(S.kind) && S.area && S.area !== "all" ? S.area : null);
@@ -817,7 +820,7 @@ function buildList(f = {}, report = null) {
     if (n.kind === "deals") {                       // deals: sparingly, one card a story and a few a day (Tune → Feed → Feed mix)
       if (!oneDeal(n)) continue;
       const d = dayOf(n), c = dealsOn.get(d) || 0;
-      if (c >= T.dealsDay) { drop("capped"); continue; }
+      if (c >= T.dealsDay) { drop("capped"); drop("dealsHeld"); continue; }
       dealsOn.set(d, c + 1);
     }
     const own = T.capBy[n.source];                  // your own number for this outlet (Tune → Feed → Feed mix → Advanced)
@@ -825,7 +828,7 @@ function buildList(f = {}, report = null) {
       const k = `${dayOf(n)}|${n.source}`;
       const c = perSource.get(k) || 0;
       perSource.set(k, c + 1);
-      if (c >= (own != null ? own : outletLimit(n.source, outletCap))) { drop("capped"); continue; }
+      if (c >= (own != null ? own : outletLimit(n.source, outletCap))) { drop("capped"); if (R.capSrc) R.capSrc[n.source] = (R.capSrc[n.source] || 0) + 1; continue; }
     }
     (queues[n.kind] = queues[n.kind] || []).push(n);
   }

@@ -227,20 +227,8 @@ function openFeedback(it, picked = null) {
         } }, icon(ICONS.down), "Less like this")),
       el("p", { class: "fine" }, `These nudge everything below${bylines.length ? (isNewsItem(it) ? " but the byline" : " but the authors") : ""} a little. To be exact, choose what should change:`),
       el("section", { class: "fb-sect" }, feats.map(row),
-        area ? el("div", { class: "fb-row" },
-          el("div", { class: "fb-name" }, el("b", {}, (areaList().find(([a]) => a === area)?.[1]?.label) || area), el("span", {}, "Area")),
-          el("div", { class: "seg fb-seg", role: "group", "aria-label": "Area" },
-            [[0, "Off"], [1, "Less"], [2, "Normal"], [3, "More"]].map(([x, l]) => el("button", { "aria-pressed": String((T.areas[area] ?? 2) === x),
-              onclick: () => {
-                const next = { ...T.areas, [area]: x };
-                if (!areaList().some(([k]) => (next[k] ?? 2) > 0)) { toast("Keep at least one area on"); return; }
-                setTune({ areas: next }); redraw();
-              } }, l)))) : null,
-        kind ? el("div", { class: "fb-row" },
-          el("div", { class: "fb-name" }, el("b", {}, newsKinds()[kind] || kind), el("span", {}, "Turns per round")),
-          el("div", { class: "seg fb-seg", role: "group", "aria-label": "Turns per round in the feed" },
-            [[0, "Off"], [1, "1"], [2, "2"], [3, "3"]].map(([x, l]) => el("button", { "aria-pressed": String((T.mix[kind] ?? 1) === x),
-              onclick: () => { setTune({ mix: { ...T.mix, [kind]: x } }); redraw(); } }, l)))) : null),
+        area ? el("div", { class: "fb-slide" }, areaSlider(area, { label: `Area: ${(areaList().find(([a]) => a === area)?.[1]?.label) || area}` }, { redraw })) : null,
+        kind ? el("div", { class: "fb-slide" }, turnsSlider(kind, { id: `rate-${kind}`, label: `${newsKinds()[kind] || kind}: turns per round in ${GROUP_NAME[kindGroup(kind)]}`, redraw })) : null),
       bylines.length ? el("section", { class: "fb-sect fb-by" },
         el("div", { class: "ctl-label" }, isNewsItem(it) ? "Byline" : "Authors"),
         el("p", { class: "fine", style: "margin-top:2px" }, isNewsItem(it)
@@ -312,7 +300,6 @@ function wordPicker(start, done) {
 // What put a card here: the list it's in, words you follow, what you've rated (chosen or learned),
 // its area or kind of news, and for papers what the score counts. A line on the card (Tune →
 // Reading can turn it off); tap it for the whole account.
-const AREA_LEVEL = ["Off", "Less", "Normal", "More"];
 function whyParts(it) {
   const out = [];
   const news = isNewsItem(it);
@@ -335,7 +322,7 @@ function whyParts(it) {
     const a = homeArea(it);
     if (a) {
       const label = (areaList().find(([k]) => k === a)?.[1]?.label) || areaShort(a);
-      out.push({ s: areaShort(a), l: `Your ${label} area, set to ${AREA_LEVEL[T.areas[a] ?? 2]}. In Field and Papers the areas take turns by these settings.` });
+      out.push({ s: areaShort(a), l: `Your ${label} area, set to ${areaWord(T.areas[a] ?? 2)}${Number.isInteger(T.areas[a] ?? 2) ? "" : ` (${T.areas[a]})`}. In Field and Papers the areas take turns by these settings.` });
     }
     const d = designOf(it);
     if (d && (it.design?.strength || 0) >= 3) out.push({ s: d, l: `${d}: a strong study design, which counts for more in the score.` });
@@ -446,7 +433,7 @@ function classicToday() {
   const areas = Object.entries(L.classics).filter(([a, ids]) => (T.areas[a] ?? 2) > 0 && ids?.length);
   if (!areas.length) return null;
   const n = Math.floor(Date.parse(`${d}T12:00:00`) / 864e5);
-  const wheel = areas.flatMap(([a]) => Array(T.areas[a] ?? 2).fill(a));         // areas you weight more come round more often
+  const wheel = areas.flatMap(([a]) => Array(Math.max(1, Math.round(T.areas[a] ?? 2))).fill(a));         // areas you weight more come round more often
   const area = wheel[n % wheel.length];
   let hist = store.get("classicHist", {});
   if (!hist || typeof hist !== "object") hist = {};
