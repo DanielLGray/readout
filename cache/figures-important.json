@@ -1349,6 +1349,1244 @@
       "t": "2026-11-26",
       "why": "not in the open-access dataset",
       "v": 3
+    },
+    "PMC13544228": {
+      "t": "2026-11-29",
+      "why": "no picture among 2 figures",
+      "v": 3
+    },
+    "PMC13544246": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13633318": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13633318.webp",
+        "w": 960,
+        "h": 728,
+        "n": "Fig. 4",
+        "cap": "Representative cases of primary and axillary nodal pCR after neoadjuvant chemotherapy. Patient 1 A 54-y-old woman with invasive breast cancer who achieved primary pCR after NAC. Pre-therapy [68Ga]Ga-FAPI-04 PET/MRI, [18F]FDG PET/CT, and contrast-enhanced MRI show the primary lesion (red arrows). Post-therapy images show no residual uptake or enhancement, and surgical pathology confirmed primary pCR. Patient 2 A 50-y-old woman with biopsy-proven axillary nodal metastasis who achieved axillary pCR after NAC. Pre-therapy images show metastatic axillary nodes (red arrows). Post-therapy [68Ga]Ga-FAPI-04 PET/MRI and contrast-enhanced MRI show no residual nodal abnormality, whereas [18F]FDG PET/CT shows residual nodal uptake with ΔSULmax% below the cutoff, yielding a false-positive non-pCR prediction. Surgical pathology confirmed nodal pCR",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13633345": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13633345.webp",
+        "w": 960,
+        "h": 583,
+        "n": "Fig. 3",
+        "cap": "All cases of PRIMARY-3 lesions with csPCa (marked with broad white arrows). The case in the lower left row (marked with red star) is an excluded patient with previously known ISUP 2, also in a PRIMARY 3 lesion. SUV-scale range [0.0–7.0]. PRIMARY-4 lesions are visible in the same axial slice in two patients (marked with thin red arrows)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13526046": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC13727809": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13727809.webp",
+        "w": 784,
+        "h": 960,
+        "n": "Fig. 6",
+        "cap": "Coronal (A, C) and sagittal (B, D) fused SPECT/CT maximum-intensity projections of mice bearing ROR1-positive MDA-MB-468 (A, B) and ROR1-negative Ramos (C, D) human xenografts. Arrows indicate tumors (T) and kidneys (K)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13574916": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13574916.webp",
+        "w": 960,
+        "h": 194,
+        "n": "Fig. 2",
+        "cap": "EMVI scoring system for MRI. Left to right: score 0—no EMVI; score 1—minimal extramural stranding, probably no EMVI (white arrow); score 2—stranding in proximity of vessels, no tumor signal, equivocal (white arrow); score 3—vessel expansion, probably present EMVI (white arrow); score 4—tumor signal, vessel expansion and irregular vessel contour, definitely present EMVI (white arrow). EMVI status is negative for scores 0–2 and positive for scores 3–4",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13354928": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC13528801": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13421201": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13507908": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13507909": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13809704": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13013255": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13013255.webp",
+        "w": 762,
+        "h": 857,
+        "n": "Fig. 2",
+        "cap": "Representative case of a SSc patient with interstitial lung disease. A: Diffuse bilateral pulmonary increased radiotracer uptake on PET; B: Visually identified high-uptake regions with Semi-automated ROI delineation; D: Corresponding interstitial lung abnormalities on co-registered CT",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13121203": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC13041606": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13041606.webp",
+        "w": 795,
+        "h": 570,
+        "n": "FIGURE 1.",
+        "cap": "Association between 68Ga-PSMA-11 PET/CT and EFS.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13041586": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13224915": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13197444": {
+      "t": "2026-11-29",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC13321949": {
+      "t": "2026-11-29",
+      "why": "no picture among 5 figures",
+      "v": 3
+    },
+    "PMC13121206": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13121206.webp",
+        "w": 597,
+        "h": 960,
+        "n": "Fig. 3",
+        "cap": "[18F]FDG and [124I]NaI PET/CT scans of representative target lesions of the (A) liver, (B) thyroid bed, (C) lung at baseline and 6 and 12 weeks after lenvatinib treatment",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13317918": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13317918.webp",
+        "w": 706,
+        "h": 250,
+        "n": "FIGURE 1",
+        "cap": "CT phantoms (QRM GmbH, Möhrendorf) with rods in the 5 holes. A, The abdomen phantom with the thin fat ring and rods of configuration 1. B, The chest phantom without ring and rods of configuration 2.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13282365": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13282365.webp",
+        "w": 633,
+        "h": 502,
+        "n": "Fig. 1",
+        "cap": "Commonly used methods to measure prostate cancer lesion size. A 1.5-T scan of a 56-year-old patient with 5 mm GS 3 + 3 in the right peripheral zone on targeted biopsy. The lesion between 7 and 9 o’clock (arrow) is clearly visible on the axial T2-WI. A The volume of the prostate cancer lesion indicated by the white arrow can be measured by tracing around the lesion on each axial slice, often referred to as manual segmentation or planimetry. B A single maximum diameter [ab] can be used to measure size. C Biaxial diameters [ab × cd] are often used to measure size. D The craniocaudal diameter on a coronal image [ef], along with the axial diameters, can be used in the ellipsoid formula to measure lesion volume [Volume = ab × cd × ef × 0.52]. GS, Gleason Score",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12886687": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12886687.webp",
+        "w": 750,
+        "h": 379,
+        "n": "Fig. 2",
+        "cap": "14 y.o. patient with SDHC Mutation presenting Carney Triad, which is a rare association of an extra-adrenal PGL, with pulmonary chondroma and a GIST. A Axial parenchyma CT Scan view of pulmonary chondroma, associated with a heterogeneous lobulated submucosal gastric mass corresponding to a mesenchymal tumors: GIST seen on the portal venous phase CT scan (B), high uptake at 18F-FDG PET-CT SUVmax 30.3 (C). In addition, there’s a mediastinal paraganglioma with a high uptake at 18F-FDG PET/CT SUV 10.2 (D), and cervical carotid body PGL: (E) T1-w CE MRI and Time-resolved imaging of contrast kinetics (Tricks®) MRA (F)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13282289": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13282289.webp",
+        "w": 750,
+        "h": 690,
+        "n": "Fig. 4",
+        "cap": "Three cases (a–c) of GG ≥ 2 PCa detected by the bpPI-RADS ≥ 4 pathway but missed by both the ‘stage-gated’ reading and Likert ≥ 4 pathways. The GG ≥ 2 lesion (arrow) is shown on axial T2WI (left), high b-value (b1500) DWI (middle), and ADC maps (right). Scans were all performed at 3-T. a A 63-year-old man with PSA 1.7 ng/mL and PSA density (PSAd) 0.05 ng/mL2. b A 58-year-old man with PSA 1.0 ng/mL and PSAd 0.03 ng/mL2. Both (a, b) were positive by only one radiologist in Stage 1. Due to normal PSAd, Stage 2 review was not performed. These cases were classified as radiologist interpretation errors. c A 59-year-old man with PSA 1.8 ng/mL and PSAd 0.05 ng/mL2. The screening images were negative by all radiologists in Stage 1, so they did not have Stage 2 review. In retrospect, the lesion is mainly conspicuous on the ADC map. This case was classified as a limitation of the reading strategy",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13532499": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12834872": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12834872.webp",
+        "w": 790,
+        "h": 432,
+        "n": "Fig. 2",
+        "cap": "Carotid plaque imaging features in patients stratified by the presence of functional coronary artery stenosis. A A patient without coronary functional stenosis, whose lowest CT-FFR value is 0.90. The carotid artery wall thickness is 2.18 mm, which is less than 3 mm, and there are no features of complicated plaque or ulcerations. As a result, the patient’s Carotid Plaque-RADS is classified as level 2. B A patient with coronary functional stenosis, whose lowest CT-FFR value is 0.71. Intraplaque hemorrhage (indicated by arrows) is observed in the right internal carotid artery, and the patient’s Carotid Plaque-RADS is classified as level 4. T1WI, T1-weighted imaging; CE-T1WI, contrast-enhanced T1-weighted imaging; T2WI, T2-weighted imaging; TOF, time-of-flight imaging",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12951201": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12951201.webp",
+        "w": 800,
+        "h": 718,
+        "n": "Figure 5:",
+        "cap": "Example images of noncontrast, electrocardiographically gated coronary artery calcium CT (CAC CT) in the axial plane (section thickness, 2.5 mm). AI overlays show thoracic skeletal muscle (red) and intermuscular adipose tissue (yellow) for two MESA participants who never smoked, both with low emphysema-like lung percentage and evidence of myosteatosis, and who developed COPD during follow-up. (A) A 68-year-old female participant diagnosed with COPD 12 years after imaging. (B) A 69-year-old male participant diagnosed 5 years after imaging. AI = artificial intelligence, COPD = chronic obstructive pulmonary disease, MESA = Multi-Ethnic Study of Atherosclerosis, TSM = thoracic skeletal muscle.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13522894": {
+      "t": "2026-11-29",
+      "why": "no picture among 6 figures",
+      "v": 3
+    },
+    "PMC13014304": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC12891270": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12891270.webp",
+        "w": 675,
+        "h": 776,
+        "n": "Fig. 1",
+        "cap": "The CPR images of three patients in three groups. Case 1 shows RCA vessels from one 59-year-old male in RD-HIR, LD-HIR, and LD-DLR groups, and the CAD-RADS scores are 0 (negative), 1 (negative), and 0 (negative) in the proximal RCA marked by yellow arrows and 1 (negative), 0 (negative), and 1 (negative) in the mid RCA marked by red arrows. Case 2 shows the LAD vessel from one 62-year-old male in three groups, and the CAD-RADS scores are 2 (negative), 4 (positive), and 2 (negative) at proximal LAD marked by red arrows. Case 3 shows LAD vessels from another 62-year-old male in three groups, and the CAD-RADS scores are 2 (negative), 3 (positive), and 2 (negative) in the mid LAD marked by red arrows",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13057069": {
+      "t": "2026-11-29",
+      "why": "no picture among 6 figures",
+      "v": 3
+    },
+    "PMC13044353": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13044353.webp",
+        "w": 720,
+        "h": 543,
+        "n": "Figure 4:",
+        "cap": "Voxel-level radiomic feature visualization in four patients. Participant A is a 54-year-old male with pT2 lung adenocarcinoma (programmed death ligand-1 [PD-L1] tumor proportion score [TPS], 0%). Participant B is a 70-year-old female with pT1 adenosquamous lung carcinoma (PD-L1 TPS, 0%). Participant C is a 68-year-old male with pT1 lung adenocarcinoma (PD-L1 TPS, 60%). Participant D is a 72-year-old male with pT2 lung adenocarcinoma (PD-L1 TPS, 55%). Images are, from left (original image) to right (corresponding features), CT image (black and white), Gray-level cooccurrence matrix JointEnergy (green), gray-level run-length matrix (GLRLM)_RunVariance (red), GLRLM_RunEntropy (purple), and GLRLM_ShortRunLowGrayLevelEmphasis (orange).",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC10858378": {
+      "t": "2026-11-29",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC11705786": {
+      "t": "2026-11-29",
+      "why": "no picture among 5 figures",
+      "v": 3
+    },
+    "PMC12860811": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12860811.webp",
+        "w": 685,
+        "h": 369,
+        "n": "Fig. 4",
+        "cap": "Representative imaging of therapeutic response in a patient with malignant myofibroblastoma. Patient 11 (male) with postoperative malignant myofibroblastoma of the right shoulder. After underwent five cycles of 177Lu-FAPI-XT treatment, post-therapy imaging demonstrated reductions in SUVmax in both target and non-target lesions. Maximum intensity projection (MIP) images (panels a and e, arrows) show overall decreased tracer uptake. Comparative images (panels b vs. f and d vs. k) illustrate reductions in both lesion size and SUVmax: right shoulder lesion (the right shoulder lesion: 34 mm:29 mm, SUVmax 17.2:14.6; the retroperitoneal lesion: 71 mm:57 mm, SUVmax 25.0:16.2). Non-target lesions (panels c vs. g) also showed decreased SUVmax (9.1:6.3). According to RECIST 1.1 criteria, the overall therapeutic response was classified as stable disease (SD)",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12860869": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12860869.webp",
+        "w": 677,
+        "h": 728,
+        "n": "Fig. 1",
+        "cap": "18F-FDG SUV images (60–90 min post-injection (p.i.)) in sagittal, coronal and axial orientation. (A). Line profiles (single voxel) passing through the right cingulate cortex (B), thalami (C), inferior colliculi (IC) (D). Particularly high uptake is displayed in mediodorsal thalamus and ICs. NX: top; HRRT: bottom (A). NX: left; HRRT: right (B, C, D)",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11149595": {
+      "t": "2026-11-29",
+      "why": "no picture among 7 figures",
+      "v": 3
+    },
+    "PMC11960333": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11876735": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11876735.webp",
+        "w": 454,
+        "h": 960,
+        "n": "FIGURE 1.",
+        "cap": "Planar images (anterior and posterior views at 24 h) showing typical biodistribution of 177Lu-DOTATATE. Linear intensity gray scale bars illustrate contrast enhancement, where bottom (absolute black) value represents specified percentage of original image’s maximum intensity. (A) Patient with low tumor burden. (B) Patient with multiorgan involvement. (C) Patient with predominately liver-only metastatic disease with high liver tumor burden.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11619581": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11619581.webp",
+        "w": 700,
+        "h": 960,
+        "n": "FIGURE 1.",
+        "cap": "(A) Axial sensitivity profile of NEMA standard 70-cm-long line source positioned at transaxial center and 10 cm off-center. (B) Axial sensitivity profile of 200-cm-long line source positioned at transaxial center and 10 cm off-center. Nr. = number.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13670944": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12660329": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC12676666": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12676666.webp",
+        "w": 720,
+        "h": 264,
+        "n": "FIGURE 1.",
+        "cap": "(A) Representative SPECT maximum-intensity-projection images in patient with follicular thyroid cancer after administration of [211At]NaAt (3.5 MBq/kg). Physiologic accumulation was observed in salivary glands, stomach, and bladder, with rapid clearance from blood and background tissues. At 24 h after administration, increased uptake was noted in submandibular gland, accompanied by swelling. No significant uptake was detected in metastatic lesions in this patient. (B) Time course of [211At]NaAt distribution in major organs.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12860872": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12860872.webp",
+        "w": 685,
+        "h": 715,
+        "n": "Fig. 5",
+        "cap": "(A) PET/CT images of [68Ga]Ga-DOTAGA.Glu.(FAPI)2 and [68Ga]Ga-DO3A.Glu.(FAPI)2 in PC3-mice at 1, 2, and 3 h p.i. with blocking at 1 h p.i. (B) SPECT/CT images of [177Lu]Lu-DOTAGA.Glu.(FAPI)2 and [177Lu]Lu-DO3A.Glu.(FAPI)2 in PC3-mice at 4, 24, 48, 72 and 96 h p.i., with blocking at 4 h p.i. (C) Ex vivo autoradiography of PC3-tumors. Immunohistochemistry on a 7 μm frozen (D) outer and (E) inner PC3-tumor slice",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12676668": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12119234": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC12316753": {
+      "t": "2026-11-29",
+      "why": "no picture among 6 figures",
+      "v": 3
+    },
+    "PMC12589371": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12589371.webp",
+        "w": 677,
+        "h": 299,
+        "n": "Fig. 1",
+        "cap": "Illustrative case of PET-MR-guided per-operative tissue biopsy sampling. Representative example of patient no. 5 with progressive glioblastoma in the right parieto-occipital region who underwent re-resection during which the neurosurgeon used Brainlab© to per-operatively navigate to the tumour. The PET-MR images were loaded into the system (a) for biopsy sampling (b) of areas with low and high [68Ga]Ga-PSMA-11 uptake on PET. Preparation and fixation of the tissue was performed (c) for subsequent immunohistochemistry analysis. Abbreviations: MR = magnetic resonance, PET = positron emission tomography, PSMA = prostate-specific membrane antigen",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC10924157": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC10924157.webp",
+        "w": 760,
+        "h": 525,
+        "n": "FIGURE 3.",
+        "cap": "50-y-old woman with HER2-positive mBC and known right lung, thoracic nodal, and liver metastases. (A–C) Sequential maximum-intensity projection PET images at 1 d (A), 3 d (B), and 6 d (C) after administration of 89Zr-ss-pertuzumab demonstrating gradually increasing uptake in thoracic nodes (arrowheads) and hepatic lesions (arrows) over time. Decreasing blood pool and slightly decreasing liver background uptake was observed on serial imaging, with increasing kidney uptake. (D) Axial 89Zr-ss-pertuzumab PET/CT, CT, and PET images at 6 d demonstrating a few avid hepatic lesions, of which segment 6 lesion (arrows) was selected for biopsy.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC10957710": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC11927094": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11149598": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11149593": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12830409": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12830409.webp",
+        "w": 685,
+        "h": 230,
+        "n": "Fig. 3",
+        "cap": "Segmentation of the PET and the CT images. The first row shows axial, and the second shows coronal slices. Left: PET image with the original mask. Middle: CT image with the upsampled PET mask (Case 1). The tumor is not adequately covered, potentially affecting the extracted radiomics features from the segmented area. Right: CT image with the upsampled and translated mask (Case 2) shows a better fit to the tumor after the transformation",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12487730": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11533915": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11619583": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11619583.webp",
+        "w": 722,
+        "h": 357,
+        "n": "FIGURE 1.",
+        "cap": "Insulinoma-to-background ratio and contrast-to-noise ratio of exendin PET/CT and DOTA-SSA PET/CT images. *P < 0.05.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11876732": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12660422": {
+      "t": "2026-11-29",
+      "why": "no picture among 7 figures",
+      "v": 3
+    },
+    "PMC12582180": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12396982": {
+      "t": "2026-11-29",
+      "why": "no picture among 7 figures",
+      "v": 3
+    },
+    "PMC11619590": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12920758": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12920758.webp",
+        "w": 685,
+        "h": 345,
+        "n": "Fig. 6",
+        "cap": "Representative case response to Lutetium-177/Actinium-225 prostate-specific membrane antigen tandem-radioligand therapy ([177Lu]Lu/[225Ac]Ac-PSMA tandem RLT).Baseline 18F-PSMA-1007 PET/CT with maximum intensity projection (MIP, D), computed tomography (CT, A), positron emission tomography (PET, B) and fused PET/CT (C). This patient exhibited high PSMA-expression on pretherapeutic PET, notably in the thoracic spine and rips. The Standardized uptake value (SUVmean) was above the receiver-operating characteristics derived threshold of 8.54. After only one cycle of tandem RLT prostate specific antigen (PSA) declined from 674 μg/l to 15.6 μg/l (-97.69 %). Follow-up 18F-PSMA-1007 PET/CT with MIP (D), CT (F), PET (G) and fused PET/CT (H). In line with biochemical response, there was also an imaging-based partial response with PSMA-tumor volume decreasing from 2061.17 ml to 3.36 ml (-99.84%) with absence of new lesions. Despite the extensive tumor burden, the patient did not experience any grade 3 adverse events during treatment",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11399190": {
+      "t": "2026-11-29",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC10858376": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC10858376.webp",
+        "w": 653,
+        "h": 465,
+        "n": "FIGURE 1.",
+        "cap": "Typical PET (top), PET/CT (middle), and CT and MR (bottom) images of primary tumor obtained using 2 tracers in representative patients (A and B). Tumor is marked by arrows. DWI = diffusion-weighted imaging.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11064828": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11064828.webp",
+        "w": 758,
+        "h": 438,
+        "n": "FIGURE 2.",
+        "cap": "[68Ga]Ga-DPI-4452 and [177Lu]Lu-DPI-4452 biodistribution in mice with HT-29 and SK-RC-52 xenografts. Shown are maximum-intensity projection (MIP) images of representative mice bearing subcutaneous xenografts of HT-29 (A) or SK-RC-52 (B) tumors. Each mouse was imaged by PET/CT at 1 h after injection (p.i.) with 9 MBq of [68Ga]Ga-DPI-4452 per animal (left) and, 7 d later, by SPECT/CT at 4 h after injection with 33 MBq of [177Lu]Lu-DPI-4452 per animal (right). Scale bar represents radioactivity concentration as percentage injected dose per gram of tissue (%ID/g) (values in parentheses). B = bladder; K = kidney; T = tumor.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12766886": {
+      "t": "2026-11-29",
+      "why": "no picture among 1 figures",
+      "v": 3
+    },
+    "PMC11224082": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11224082.webp",
+        "w": 676,
+        "h": 817,
+        "n": "Fig. 5",
+        "cap": "18F-FDG and [18F]AlF-NOTA-FAPI-04 PET/CT imaging during and after treatment. 18F-FDG and [18F]AlF-NOTA-FAPI-04 PET/CT imaging were performed on days 13-14, 18-19, and 23-24, respectively, from the initiation treatment (n = 4). 4T1-bearing mice were treated with vehicle, [177Lu]Lu-DOTAGA.(SA.FAPi)2, AMD3100, or combination of [177Lu]Lu-DOTAGA.(SA.FAPi)2 and AMD3100. Tumors were indicated by the white circle",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11294065": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11294065.webp",
+        "w": 741,
+        "h": 771,
+        "n": "FIGURE 3.",
+        "cap": "(A) [18F]MFBG LAFOV PET/ULD CT (top) and [123I]MIBG scintigraphy with SPECT/LD CT images (bottom) of 7-wk-old girl with neuroblastoma. [18F]MFBG image shows intraspinal and bone marrow involvement not seen on [123I]MIBG image. [18F]MFBG PET/ULD CT image shows uptake in tumor in right hemithorax with intraspinal involvement with direct extension into neural foramina and spinal canal between thoracic vertebrae 4/5 and 5/6 (top red arrow), several liver lesions (middle red arrow), and in bone marrow of right tibia (bottom red arrow). [123I]MIBG scintigraphy with SPECT/LD CT image shows only large thoracic tumor (top purple arrow) and liver metastases (bottom purple arrow). Spinal involvement and bone marrow involvement could not be identified on [123I]MIBG scintigraphy with SPECT/LD CT. (B) [18F]MFBG LAFOV PET/ULD CT and [123I]MIBG scintigraphy with SPECT/LD CT images of 6-y-old girl with paravertebral relapse of neuroblastoma stage IV in left adrenal gland without N-Myc gene amplification. [18F]MFBG image shows lymph node involvement not seen on [123I]MIBG image. [18F]MFBG PET/ULD CT postoperative image, after resection of paravertebral relapse, shows uptake in left-side cervical…",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12051766": {
+      "t": "2026-11-29",
+      "why": "no picture among 6 figures",
+      "v": 3
+    },
+    "PMC12794165": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12794165.webp",
+        "w": 740,
+        "h": 638,
+        "n": "FIGURE 2.",
+        "cap": "Examples of positive and negative Aβ and tau PET scans with FDA-approved radiotracers. SUVR images were created using pons (18F-flutemetamol), whole cerebellum (18F-florbetaben, 18F-florbetapir), and inferior cerebellar gray matter (18F-flortaucipir) as reference regions. Each image is displayed in approved gray and white or color scale for clinical interpretation.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12378779": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12378779.webp",
+        "w": 646,
+        "h": 866,
+        "n": "Fig. 1",
+        "cap": "68-year-old male patient with multiple lymph node and peritoneal metastases of pancreatic cancer. A Comparison of the maximum intensity projection (MIP) images: the image on the right shows fusion with positive lesions on [18F]FAPI-74 PET (red-colored area) and [18F]FDG PET (blue-colored area), B PET/CT fusion images on [18F]FAPI-74 PET and [18F]FDG PET (arrows indicated metastatic lesions). [18F]FAPI-74 PET detected more metastatic lesions compared with [18F]FDG PET (SUVmax of the primary lesion is 9.4 and 3.2, respectively). (Cited from reference no. 40 in accordance with the open access policy.)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12660367": {
+      "t": "2026-11-29",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC12920307": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12920307.webp",
+        "w": 685,
+        "h": 547,
+        "n": "Fig. 1",
+        "cap": "Depiction of the partial volume effect (PVE) in medical imaging. (A) A one-dimensional illustration of the PVE. The x-axis represents the position along a line profile through adjacent structures, and the y-axis represents the relative activity concentration. The white lines represent the relative concentration of activity in two structures with the same activity concentration but of different widths, separated by a narrow non-activity region. The yellow line represents a thin structure whose width is 2–3 times smaller than the full-width-at-half-maximum (FWHM) of the system, blurred by the spatial resolution of PET or SPECT imaging. Its maximum value is reduced to about half the true value, with activity spilling into adjacent regions (spill-out) and partly into the neighbouring thicker structure (spill-in). The green line represents a larger structure, where the centre activity is preserved but edges are underestimated due to spill-out. The red line shows the total activity profile (sum of thin and thick structures), illustrating how adjacent structures are blurred together. (B) Illustration of the tissue-fraction effect: tracer distribution sampled on a voxel grid where voxel…",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11732917": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11732917.webp",
+        "w": 749,
+        "h": 390,
+        "n": "Fig. 7",
+        "cap": "TBS example of a 61-year-old woman. Normative reference data in children and various ethnicities are limited",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11224102": {
+      "t": "2026-11-29",
+      "why": "no picture among 0 figures",
+      "v": 3
+    },
+    "PMC11732780": {
+      "t": "2026-11-29",
+      "why": "no picture among 0 figures",
+      "v": 3
+    },
+    "PMC13148064": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC13671013": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12121614": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11587881": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC10958386": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12423955": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12711279": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC11931425": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11519155": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11519155.webp",
+        "w": 612,
+        "h": 960,
+        "n": "Fig. 2",
+        "cap": "The four T2-WI criteria: examples with degraded axial (A, C, and E), coronal (G) and sagittal (H) T2-WI. Axial T2-WI of optimal image quality (B, D, and F). Axial T2-weighted images are from the same patients (before and after correction)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC10999002": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12581501": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC11976521": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11769734": {
+      "t": "2026-11-29",
+      "why": "license CC BY",
+      "v": 3
+    },
+    "PMC11410523": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC13668028": {
+      "t": "2026-11-29",
+      "why": "no picture among 6 figures",
+      "v": 3
+    },
+    "PMC11427859": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11427859.webp",
+        "w": 750,
+        "h": 748,
+        "n": "Figure 2:",
+        "cap": "Images in a participant with a 2.3-cm hepatocellular carcinoma in segment III of the liver. (A) Preprocedure contrast-enhanced MRI scan in the late arterial phase shows hyperenhancing hepatocellular carcinoma (arrow). (B) Intraprocedural US image shows defined treatment volume; the orange circle outlines the hyperechoic targeted tumor and the red circle outlines the planned margin. The treatment effect is visible as an echogenic bubble cloud at the red crosshair, the focal point of the transducer. The robotic arm moves the focal point through the planned treatment volume to create the volumetric treatment. (C) Contrast-enhanced MRI scan obtained less than 36 hours postprocedure in the late arterial phase shows the nonenhancing treatment zone (black arrow). Note patent blood vessels (dashed white arrows). (D) Contrast-enhanced MRI scan obtained 30 days postprocedure in the late arterial phase shows partial involution of the treatment zone (arrow).",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11366674": {
+      "t": "2026-11-29",
+      "why": "no picture among 7 figures",
+      "v": 3
+    },
+    "PMC12226644": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC12367064": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11535140": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11535140.webp",
+        "w": 750,
+        "h": 807,
+        "n": "Fig. 5",
+        "cap": "Variation of AUC explained by feature selection method, ML classifiers, and MRI sequence, and their interactions (A) for all settings, and (B) for settings 1 and 2, separately",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12417293": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12417293.webp",
+        "w": 482,
+        "h": 960,
+        "n": "Fig. 2",
+        "cap": "Radiograph of the right foot of an 8-year-old girl showing fractures of the distal second and third metatarsal bones. The AI incorrectly identified a false positive at the apophysis of the fifth metatarsal bone, as well as at the fourth metatarsal and proximal phalanx of the fifth toe. The latter two findings are marked with a question mark due to the AI’s low confidence level",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11366675": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11843366": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11843366.webp",
+        "w": 783,
+        "h": 846,
+        "n": "Figure 1.",
+        "cap": "Trial ProfileInsignificant cancer was defined as International Society of Urological Pathology grade group 1 and significant cancer as grade group 2 or higher. MRI indicates magnetic resonance imaging; PI-RADS, Prostate Imaging Reporting and Data System score.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12579052": {
+      "t": "2026-11-29",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC11656522": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11519251": {
+      "t": "2026-11-29",
+      "why": "no picture among 5 figures",
+      "v": 3
+    },
+    "PMC12185777": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC12559135": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12559135.webp",
+        "w": 790,
+        "h": 405,
+        "n": "Fig. 3",
+        "cap": "Images of a 76-year-old man with HCC treated by SIRT. MRI or CT obtained during the arterial phase. A Pretreatment contrast-enhanced MRI scan shows a 6.2 cm clinically diagnosed HCC (arrow) at segments 7 and 8 of the liver. B On the posttreatment contrast-enhanced CT scan performed at 3 months after SIRT, masslike enhancement (thick arrow) was seen and decreased in size in the treated lesion (thin arrow), and this lesion was assigned to the LR-TR nonprogressing category. C–E On 9–24-month follow-up CT scans, no mass-like enhancement was seen in the treated lesion (arrows) or along its margin; therefore, this lesion was assigned to the LR-TR nonviable category during this period. F On a 35-month follow-up CT scan, however, there was a 1.1 cm newly appeared masslike enhancement (thick arrow) along the margin of the treated lesion (thin arrow); thus, this lesion evolved into the LR-TR viable category. CT, computed tomography; HCC, hepatocellular carcinoma; LR, liver imaging reporting and data system; MRI, magnetic resonance imaging; SIRT, selective internal radiation therapy; TR, treatment response",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11605109": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11537247": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC12104001": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC10998247": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11213791": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11213791.webp",
+        "w": 796,
+        "h": 448,
+        "n": "Fig. 3",
+        "cap": "Ultra-high-resolution photon-counting detector CT angiography (PCD-CTA) of the heart of an 89-year-old male patient with severe aortic valve stenosis and a history of coronary stent implantation. A Three-dimensional cinematic rendering of the heart. There is a kissing stent in the left main artery, proximal left circumflex artery, and proximal left anterior descending artery (LAD) (white arrow). Note two additional stents in the distal LAD (arrowhead) and in the proximal right coronary artery. B Curved multiplanar reformation of the LAD. In-stent stenosis could be confidently excluded in UHR PCD-CTA by both readers. The proximal kissing stent was valued as excellent (Likert 1) by both readers, and the distal LAD stent was valued as “impaired”—Likert 4 by one reader—and as “moderate”—Likert 3 by another. C Invasive coronary angiography of the same patient with a 30° right anterior oblique view, verifying stent patency",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12058403": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC12559134": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12559134.webp",
+        "w": 675,
+        "h": 604,
+        "n": "Fig. 3",
+        "cap": "Non-ischemic and ischemic LE case examples. Top row: magnitude short-axis view late gadolinium enhancement images. Bottom row: short axis view of iodine maps generated from PCD-CT. The left column represents a case of a 50-year-old woman with a family history of arrhythmogenic ventricular cardiomyopathy, and subepicardial LE in the left ventricle (arrows), indicating areas of fibrous tissue. The right column is a 72-year-old man with a history of a myocardial infarction and previous stent implantation. A transmural LE is seen on the posterior basal and mid-ventricular wall (arrowhead), as well as a pericardial effusion. LE, late enhancement",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12021981": {
+      "t": "2026-11-29",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC11683154": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11346368": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11346368.webp",
+        "w": 760,
+        "h": 747,
+        "n": "Figure 1",
+        "cap": "Example of annotated IVUS frames showing lumen area, outer wall area, attenuated plaque area, and calcified plaque area. Panels A' and B' are identical to Panels A and B, but they include additional explanatory information in the form of annotations. The area enclosed by the yellow circle represents the lumen. The red area demarcates the outer wall of the blood vessel. The blue area denotes attenuated plaque. The green area points out calcified plaque.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC7618422": {
+      "t": "2026-11-29",
+      "why": "license CC BY",
+      "v": 3
+    },
+    "PMC12173162": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12173162.webp",
+        "w": 737,
+        "h": 694,
+        "n": "Figure 2.",
+        "cap": "Case examples. A, A 55-year-old woman with atypical chest pain and 2 cardiovascular risk factors (CVRFs): arterial hypertension, dyslipidemia, obesity, and hyperuricemia. Coronary computed tomography angiography (CTA) showed a noncalcified plaque (NCP) in the proximal left anterior descending (LAD) coronary artery (yellow arrow) with <50% diameter stenosis. Treatment with lipid-lowering therapy (statin+ezetimibe) and antihypertensive medication was initiated, and she remained event-free. Right, Artificial intelligence–based quantitative computed tomography (AI-QCT) plaque analysis showed an NCP volume of 155.4 mm3 (yellow box) and high-risk-plaque (HRP; red box) features. Note that color overlay (mid) facilitates the delineation of NCP and HRP. B, A 65-year-old woman with atypical chest pain, dyspnea, and a high coronary risk profile (5 CVRFs), smoking, arterial hypertension, positive family history, dyslipidemia, diabetes, and high lipoprotein A (89.1 ng/dL), who experienced major adverse cardiovascular event and underwent percutaneous coronary intervention (PCI) (LAD prox/mid/distal and right coronary artery [RCA]). Coronary CTA: white arrow pointing at calcified plaque in the…",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13086694": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC13086694.webp",
+        "w": 750,
+        "h": 352,
+        "n": "Fig. 2",
+        "cap": "Ultra-high-resolution photon-counting detector coronary CT angiography and invasive coronary angiography in a 69-year-old male patient with severe aortic stenosis who was planned to undergo transcatheter aortic valve replacement. The Agatston score was 5221; CCTA and ICA showed no diameter stenosis > 50% in any major coronary artery. LAD, left anterior descending artery; Cx, circumflex artery; RCA, right coronary artery",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12712116": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12712116.webp",
+        "w": 675,
+        "h": 560,
+        "n": "Fig. 4",
+        "cap": "A, B Cardiac examination on photon-counting detector CT of a 7-month-old female patient, born with tetralogy of Fallot. Volume CT dose index (CTDIvol) of this examination was 0.11 mGy, dose length product (DLP) was 1.9 mGy*cm, water-equivalent diameter was 118 mm. C, D Cardiac examination on energy-integrating detector CT of a 5-month-old female patient, born with atrioventricular septal defect. CTDIvol of this examination was 0.35 mGy, DLP was 5.8 mGy*cm, water-equivalent diameter was 118 mm. The cardiac anatomy can be very well depicted in both studies, including the coronary arteries (arrows in the axial orientations A and C). B and D show the aortic arch in parasagittal orientation",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11222053": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11834154": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC12042745": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12042745.webp",
+        "w": 750,
+        "h": 469,
+        "n": "Figure 3",
+        "cap": "Baseline and follow-up PCATlesion attenuation maps on CCTA. PCAT around the coronary plaque is shown in cross-section (upper panels) and curved multi-planar views (lower panels) in case examples of patients who are statin-naïve (A) and statin-commenced (B).",
+        "lic": "CC BY-NC",
+        "lu": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11139521": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11139521.webp",
+        "w": 800,
+        "h": 894,
+        "n": "Figure 3",
+        "cap": "Change in downstream testing and intervention plan upon assessment with AI-QCT. Impact of AI-QCT application on downstream testing. For downstream testing, physicians had the possibility to choose both non-invasive and invasive testing. AI-QCT, atherosclerosis imaging-quantitative computed tomography; ECG, electrocardiogram; FFRCT, fractional flow reserve from CT; ICA, invasive coronary angiography; PET, positron emission tomography; SPECT, single photon emission computed tomography; CABG, coronary artery bypass grafting; PCI, percutaneous coronary intervention. Created with BioRender.com.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12662126": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12662126.webp",
+        "w": 775,
+        "h": 165,
+        "n": "FIGURE 2",
+        "cap": "Myocardial injury in spontaneous coronary artery dissection in a 26-year-old male (patient 11) with (A) dissection of the proximal and mid right coronary artery in invasive coronary angiography (arrows). B, Late enhancement CT performed 2 days after symptom onset revealed an inferoseptal infarct with elevations of extracellular volume in (C) overlay images, showing voxel-wise color-coded ECV distribution across the myocardium, on (D) polar maps, displaying ECV values per AHA segment in a circular layout, and on (E) atlas maps, which apply 3D segmentation and median filtering to display ECV in a linear 34-layer × 72-sector matrix for enhanced noise suppression and visual clarity (arrows). F, Late gadolinium enhancement cardiac MRI performed 4 days after CT confirmed the inferoseptal infarct showing also edema on T2-weighted images (G) (arrows). Follow-up CT 125 days after symptom onset showed a residual inferior infarct in late enhancement CT (H) in overlay images (I), polar (J) and (K) atlas maps (arrows). (L) Late gadolinium enhancement (arrows) confirms the smaller infarct (M) with no residual edema on T2-weighted cardiac MRI. Retroperitoneal bleeding immediately prior to acute…",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12226659": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12226659.webp",
+        "w": 675,
+        "h": 378,
+        "n": "Fig. 4",
+        "cap": "Case example. An 81-year-old patient with a mixed plaque at the proximal segment of LAD. Curved multiplanar reformation of the analyzed plaque of LD HIR (a), ULD HIR (b), ULD SR-DLR (c) is shown. LAD, left anterior descending artery; LD, low dose; HIR, hybrid iterative reconstruction; ULD, ultra-low-dose; SR-DLR, super-resolution deep learning reconstruction",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12483290": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11441029": {
+      "t": "2026-11-29",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC10741385": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC11210989": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12273534": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC12401132": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12401132.webp",
+        "w": 706,
+        "h": 505,
+        "n": "FIGURE 4",
+        "cap": "Concentric left ventricular hypertrophy in a patient with an advanced stage of CA, associated with distinctly elevated ECV levels. Polar maps for CT (A) and CMR (B) show good agreement between the methodologies. Cardiac axis- and VRT-derived with DE (C-r). F shows left anterior descending artery with high plaque burden without a relevant stenosis. CMR, cardiac magnetic resonance; DE, dual energy; ECV, extracellular volume; SE, single energy; VRT, volume rendering technique.",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12564120": {
+      "t": "2026-11-29",
+      "why": "license TDM",
+      "v": 3
+    },
+    "PMC12593819": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12356814": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12356814.webp",
+        "w": 410,
+        "h": 960,
+        "n": "Fig. 1",
+        "cap": "A 29-year-old woman in the eighth week of pregnancy presented with upper abdominal pain. An unenhanced MR examination detected a focal liver lesion, but could not offer a firm diagnosis, with a differential diagnosis of possible necrotic tumour, pyogenic abscess or a hydatid cyst. a The baseline B-mode ultrasound demonstrates the low reflective focal liver lesion (arrows) in the left liver lobe, with no distinguishing features. b Following the administration of 2.4 mL of SonoVue™ (Bracco SpA, Milan) there is no enhancement of the central aspect of the lesion, with peripheral rim enhancement (arrows) typical of an abscess. c On the later phase of the CEUS examination, washout of the rim was noted (arrows). A directed aspiration of the cystic structure was performed with the final diagnosis of amoebic abscess. d The extension of the ultrasound examination to the pregnancy sac, demonstrates no contrast enhancement of the foetus",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12394816": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12394816.webp",
+        "w": 713,
+        "h": 384,
+        "n": "Fig. 2",
+        "cap": "Process of synthetic report generation and data collection for CCTA reports labeled with CAD-RADS 2.0. CCTA = coronary CT angiography, CAD-RADS = Coronary Artery Disease-Reporting and Data System, Institution X = Seoul National University Boramae Medical Center, Institution A = Incheon Sejong Hospital, Institution B = Korea University Anam Hospital, Institution C = Chonnam National University Hwasun Hospital, Institution D = Seoul St. Mary’s Hospital, Institution E = Severance Hospital, E = exceptions, N = non-diagnostic study, G = grafts, HRP = high-risk plaque, S = stent, I = ischemia",
+        "lic": "CC BY-NC",
+        "lu": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11186714": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11186714.webp",
+        "w": 800,
+        "h": 759,
+        "n": "Figure 4.",
+        "cap": "Example of correct predictions of symptomatic and asymptomatic cases. A–C, Personalized explanations by the machine learning model of the 2 examples of correct predictions, with individual contributions of each feature to the predicted likelihood of symptomatic status. Features are sorted decreasingly by impact; blue and red bars indicate positive and negative contributions, respectively. Gray dotted line indicates classification threshold for deciding whether the patient is symptomatic or not. B–D, Computed tomography angiography (CTA) view of an asymptomatic carotid plaque of a 67-year-old male and a symptomatic plaque of an 75-year-old male, respectively. IPH indicates intraplaque hemorrhage.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11868846": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11303834": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11303834.webp",
+        "w": 661,
+        "h": 300,
+        "n": "Figure 1:",
+        "cap": "Three-dimensional cinematic renderings of the (A) control and (B) diseased hearts in anatomic orientation. Epicardial fat has been removed digitally to show the course of the major coronary arteries plus details of smaller arteries penetrating into the myocardium that are not typically seen on clinical CT scans. In the control heart, the coronary arteries remain close to the epicardial surface, while in the diseased heart, they are lifted away by epicardial fat, increasing the perfusion distance between the major coronary arteries and the myocardium. Segmentations and high-spatial-resolution details of coronary arteries in the diseased heart are also shown in Figure 5.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12559098": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12559098.webp",
+        "w": 790,
+        "h": 393,
+        "n": "Fig. 5",
+        "cap": "Representative errors in deep-learning-based coronary artery calcium scoring (DL-CACS) on non-gated low-dose chest CT (LDCT). a, b Information loss for low-density CAC in the right coronary artery (RCA) between ECG-gated calcium CT (yellow arrow) and non-gated LDCT (red arrow) in the same patient. c, d Motion artifacts for medium- to high-density CAC between two different CT protocols in the same patient (arrows). e Ascending aortic calcification (AAC) misclassified as CAC at the left main coronary artery (arrow). f Aortic valvular calcification (AVC) incorrectly categorized as CAC (arrow). g Mitral annular calcification (MAC) misclassified as CAC at the left circumflex coronary artery (arrow). h Edge-sharpening artifact misclassified as CAC (arrow). In the figure, the color overlay represents CAC distribution in each coronary artery blue for the left main, green for the left anterior descending, yellow for the left circumflex, magenta for the right coronary artery (RCA), and sky blue for non-coronary cardiac calcification",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11255050": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11255050.webp",
+        "w": 796,
+        "h": 261,
+        "n": "Fig. 1",
+        "cap": "Epicardial adipose tissue (EAT) dispersion calculation on a contrast-enhanced CT scan around the left atrium (LA). A The LA EAT within the pericardium was segmented between the coronary sinus, the superior margin of the left atrial appendage, the mitral valve, and the interatrial septum (red line). B Voxels within the included volume (blue color) were analyzed and separated in a low (voxels in green between − 195 and − 45 HU) and high (voxels in red between − 45 and − 15 HU) threshold LA EAT compartment (C)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC12397451": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC12397451.webp",
+        "w": 750,
+        "h": 940,
+        "n": "Fig. 1",
+        "cap": "Representative images of the left ventricle of a 62-year-old female patient with ischemic cardiomyopathy. Virtual monoenergetic images (at 65 keV) of cardiac late enhancement photon-counting detector CT show iodine enhancement of the inferior wall of the left ventricle (A). Corresponding high extracellular volume (ECV) is demonstrated in coronary CT angiography with an overlay visualizing ECV (B), as well as in ECV polar maps (C) and atlas maps (E). Prior cardiac MR imaging shows identical extent of late gadolinium enhancement (D) to the ECV elevation observed in late enhancement CT. Endocardial electroanatomic mapping (EAM) (F) shows myocardial low-voltage areas of the inferior/inferolateral basal and inferio/inferoseptal midventricular segments in unipolar (< 5.0 mV) and bipolar (< 0.5 mV) EAM",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11443252": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC11460796": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11460796.webp",
+        "w": 800,
+        "h": 447,
+        "n": "FIGURE 1",
+        "cap": "From left to right, left image of full body phantom, then middle image zoomed in on thorax and abdomen of the phantom showing heart model, then right is zoomed in image of the coronary vessels laid on top of the heart model including yellow arrows pointing to the calcified lesions within the coronary model. Images courtesy of United Biologics Inc, Santa Ana, CA.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11557661": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11557661.webp",
+        "w": 750,
+        "h": 808,
+        "n": "Fig. 2",
+        "cap": "Representative CT images obtained in an 85-year-old man with severe aortic stenosis examined for transcatheter aortic valve replacement planning. Axial CT images acquired with dual-source photon-counting detector CT show the virtual non-iodine (VNI) images at 60, 70, and 80 keV and the virtual non-contrast (VNC) images reconstructed from coronary CT angiography and cardiac late enhancement scan with quantum iterative reconstruction (QIR) strengths 2, 3, and 4",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11163244": {
+      "t": "2026-11-29",
+      "fig": {
+        "src": "figs/PMC11163244.webp",
+        "w": 760,
+        "h": 744,
+        "n": "Figure 5:",
+        "cap": "Examples of discordant cases between quantitative coronary angiography (QCA) and artificial intelligence–based coronary artery stenosis quantification (AI-CSQ). (A–D) Images demonstrate a vessel with a severe stenosis. (A) Image from invasive QCA and (B) CT image of the vessel, with luminal cross-section inset, indicate the location of the large side branch adjacent to the stenosis (red arrowhead). (C) The straightened vessel multiplanar reformat indicates the AI-CSQ determination of the lumen (blue lines), with the arrowhead demonstrating its erroneous inclusion of some of the same side branch in the main vessel lumen. (D) The resulting AI-CSQ three-dimensional anatomic model underestimates the severe stenosis. (E–H) Images demonstrate a different vessel with a severe stenosis (red arrowheads) by using (E) QCA, with poor image quality at (F) CT because of motion, leading to AI-CSQ modeling the stenosis (G, H) but underestimating its severity.",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC11783164": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
+    },
+    "PMC12782628": {
+      "t": "2026-11-29",
+      "why": "license CC BY-NC-ND",
+      "v": 3
+    },
+    "PMC11213779": {
+      "t": "2026-11-29",
+      "why": "no picture among 6 figures",
+      "v": 3
+    },
+    "PMC11211952": {
+      "t": "2026-11-29",
+      "why": "not in the open-access dataset",
+      "v": 3
     }
   },
   "idconv": {
@@ -1443,6 +2681,20 @@
     "42937535": "2026-11-26",
     "42808894": "2026-11-26",
     "42808900": "2026-11-26",
-    "42550023": "2026-11-26"
+    "42550023": "2026-11-26",
+    "42660634": "2026-11-29",
+    "42722444": "2026-11-29",
+    "42754347": "2026-11-29",
+    "42541544": "2026-11-29",
+    "42579154": "2026-11-29",
+    "42562611": "2026-11-29",
+    "42969901": "2026-11-29",
+    "43003605": "2026-11-29",
+    "43102568": "2026-11-29",
+    "42640188": "2026-11-29",
+    "43020097": "2026-11-29",
+    "42714024": "2026-11-29",
+    "42636837": "2026-11-29",
+    "42624811": "2026-11-29"
   }
 }
