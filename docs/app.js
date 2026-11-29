@@ -194,8 +194,10 @@ const TUNE_DEFAULTS = {
   why: true,            // a line on each card saying what put it there
   citeAlerts: true,     // new papers citing ones you saved (this phone asks NIH iCite once a day)
   muteIn: "text",       // muted words: "title" (headlines only) or "text" (headlines and the text on the card)
-  order: "newest",      // papers: "newest" or "ranked"
-  rank: { fresh: 7, evidence: 1, size: 0.5, concl: 0.5, systems: 1 },   // half-life in days; weights
+  order: "ranked",      // papers: "ranked" (Best first) or "newest"
+  rank: { fresh: 14, impact: 2, evidence: 1, size: 0.5, concl: 0.5, systems: 1, route: 1.5 },   // half-life in days; weights (impact: citations, or the journal's record)
+  goal: 20,             // papers a week you mean to read (0: no goal); the Papers list opens with your progress
+  cited: 6,             // in Papers, one highly cited paper you haven't read after every this many (0: none)
   fav: [],              // your organ systems (a ranking boost)
   hidePending: true,    // hide papers whose abstract isn't in PubMed yet (the conclusion is the card)
   readLast: true,       // cards you've already seen go to the end of each list
@@ -230,7 +232,7 @@ const TUNE_DEFAULTS = {
   learnRate: 1,         // how much: 1 a little, 2 twice that
   fade: 120,            // learned leanings halve over this many days (30, 120 or 365); 0: they don't fade
   reacts: {},           // card → 1 (more like this) or -1 (less like this)
-  v: 3,
+  v: 4,
 };
 // stored settings are checked field by field, so an old or damaged copy can't break the app
 function loadTune() {
@@ -249,6 +251,7 @@ function loadTune() {
   const rank = {};
   for (const [k, v] of Object.entries(TUNE_DEFAULTS.rank)) rank[k] = k === "fresh" ? Math.min(90, Math.max(0, num(obj(t.rank)[k], v))) : tenth(num(obj(t.rank)[k], v), 3);
   if (!rank.fresh) rank.fresh = TUNE_DEFAULTS.rank.fresh;      // a half-life must be > 0
+  if ((t.v ?? 1) < 4 && obj(t.rank).fresh === 7) rank.fresh = 14;    // v4: Best first by default, papers keep their place a little longer
   const trend = Object.fromEntries(Object.entries(obj(t.trend))
     .filter(([k, v]) => ["breakout", "rising", "cooling", "minScale"].includes(k) && typeof v === "number" && isFinite(v)));
   const weights = (v, ok) => Object.fromEntries(Object.entries(obj(v))
@@ -267,7 +270,8 @@ function loadTune() {
     why: t.why !== false,
     citeAlerts: t.citeAlerts !== false,
     muteIn: t.muteIn === "title" ? "title" : "text",
-    order: t.order === "ranked" ? "ranked" : "newest",
+    order: t.order === "newest" && (t.v ?? 1) >= 4 ? "newest" : "ranked",      // v4: Best first became the default
+    goal: within(t.goal, 0, 100, TUNE_DEFAULTS.goal), cited: within(t.cited, 0, 20, TUNE_DEFAULTS.cited),
     fav: strs(t.fav), hidePending: typeof t.hidePending === "boolean" ? t.hidePending : TUNE_DEFAULTS.hidePending,
     readLast: t.readLast !== false,
     weather: t.weather !== false,
@@ -316,7 +320,7 @@ function loadTune() {
     learnImplicit: t.learnImplicit !== false,
     learnRate: t.learnRate === 2 ? 2 : 1,
     fade: [0, 30, 120, 365].includes(t.fade) ? t.fade : 120,
-    v: 3,
+    v: 4,
   };
 }
 let T = loadTune();
@@ -341,7 +345,7 @@ const itemKind = (it) => (it.pmid ? "paper" : (it.kind || "industry"));
 let statsTimer;
 let seenRecent = store.get("seenRecent", null);
 if (!seenRecent || typeof seenRecent !== "object" || Array.isArray(seenRecent)) seenRecent = {};   // card → the day it was read
-const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head", "brief-meeting"]);
+const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "route-next", "papers-head", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head", "brief-meeting"]);
 function bump(type, it) {
   if (!it || SPECIAL.has(it.type)) return;
   const d = localDay();
@@ -622,8 +626,10 @@ function paperScore(p, now = Date.now()) {
     size: r.size * (n ? Math.min(1, Math.log10(n) / 4) : 0),
     concl: r.concl * ({ structured: 1, closing: 0.4, opening: 0.2 }[p.conclusion?.kind] || 0),
     systems: r.systems * (T.fav.length && (p.systems || []).some((y) => T.fav.includes(y)) ? 1 : 0),
+    impact: (r.impact || 0) * (typeof impactOf === "function" ? impactOf(p) : 0),
+    route: (r.route || 0) * (typeof onRoute === "function" && onRoute(p) ? 1 : 0),
   };
-  const quality = 1 + parts.evidence + parts.size + parts.concl + parts.systems;
+  const quality = 1 + parts.evidence + parts.size + parts.concl + parts.systems + parts.impact + parts.route;
   return { score: fresh * quality, fresh, quality, parts };
 }
 function rankPapers(list) {
@@ -789,6 +795,8 @@ function buildList(f = {}, report = null) {
     let gap = 3;
     for (const p of papers) if (--gap <= 0 && guessable(p)) { p._guess = true; gap = 6; }
   }
+  if (kind === "papers" && !topic && !strong && typeof mixCited === "function") papers = mixCited(papers, system, onlyArea, mute);
+  if (kind === "papers" && !topic && !strong && typeof papersHeadItem === "function") papers = [papersHeadItem(), ...papers];
   if (topic || strong || kind === "papers") return papers;
   const group = kind === "all" ? "field" : kind === "world" ? "world" : null;     // Field or World: takes turns by the mix
   // news
@@ -1901,6 +1909,7 @@ async function sectionsOf(it) {
 async function openAbstract(it) {
   if (!it) return;
   bump("open", it);
+  if (typeof routeTouch === "function") routeTouch(it);       // a paper on your route counts as read once you open it
   let secs = [], missing = false;
   try { secs = await sectionsOf(it); } catch { missing = true; }
   const free = fullTextOf(it)?.free ? fullTextOf(it) : null;
@@ -1937,6 +1946,7 @@ async function openAbstract(it) {
       : el("p", { class: "sample" }, missing ? "Couldn’t load the abstract (you may be offline). Open it on PubMed instead."
         : it.abs ? "This abstract is no longer stored in Readout (the paper has left the feed). Open it on PubMed."
         : "PubMed has no abstract for this paper. Open it on PubMed or the journal’s site to read it."),
+    typeof checkinEl === "function" ? checkinEl(it) : null,
     el("div", { class: "sheet-acts tiles" }, saveBtnEl(it, true), practiceBtnEl(it, false, () => {      // marked: what will you do differently?
       const card = $("#sheet-card"), slot = card.querySelector(".note-slot, .note-box");
       const box = noteEl(it, { edit: true });

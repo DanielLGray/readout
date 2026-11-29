@@ -304,6 +304,8 @@ function whyParts(it) {
   const out = [];
   const news = isNewsItem(it);
   const kindNow = S.kind;
+  if (it._cited) out.push({ s: "Highly cited", l: `${it.impact?.pct != null ? `${topPct(it.impact.pct)[0].toUpperCase()}${topPct(it.impact.pct).slice(1)} for citations among papers from the same quarter, ` : ""}and you haven’t opened it. In Papers, one of these comes after every ${T.cited} new papers (Tune → Feed → Papers).` });
+  if (!isNewsItem(it) && typeof onRoute === "function" && onRoute(it)) out.push({ s: "On your route", l: `About ${route.label}, the route you’re on: Best first moves it up (Tune → Feed → Paper order → Your route).` });
   if (it.classic) out.push({ s: "Classic of the day", l: "A highly cited paper at least five years old from one of your areas, one a day; areas you weight more come round more often." });
   else if (it._wide) out.push({ s: "Outside your areas", l: "One paper a day from the big general journals your area searches wouldn’t find, chosen weekly for early citations and study design." });
   else if (kindNow === "today" && !news) out.push({ s: "Today’s pick", l: `One of today’s ${T.brief.papers} best new papers for your areas: its score, times your ratings, times 1.6 if it has a word you follow. Papers an earlier Today showed don’t come back.` });
@@ -1236,7 +1238,8 @@ function briefList() {
   const papers = plan.papers.map((p) => ({ ...byId.get(p), type: "paper", _guess: plan.guess.includes(p) }));
   const classic = T.brief.classic ? classicToday() : null;
   const wide = T.brief.wide ? wideToday() : null;
-  const fd = T.brief.foundations ? fdState() : null;
+  const rn = T.brief.foundations && typeof routeNextItem === "function" ? routeNextItem() : null;      // a route you're on takes Foundations' place
+  const fd = T.brief.foundations && !rn ? fdState() : null;
   const stories = (plan.stories || []).filter((s) => s.items?.length && !topHidden[storyKey(s)]);
   const reviews = typeof reviewDue === "function" ? reviewDue(new Set([...plan.papers, classic?.pmid, wide?.pmid].filter(Boolean).map(String))) : [];
   const sig = [plan.papers.join(","), plan.guess.join(","), stories.length, classic?.pmid, wide?.pmid, fd?.read, fd?.next, reviews.length].join("|");
@@ -1256,7 +1259,7 @@ function briefList() {
     const parts = { near: nc ? [nc] : [], horizon: soon.length ? [{ type: "brief-horizon", key: "brief:horizon", sig: soon.map((e) => e.id).join(","), events: soon }] : [],
       radar: rd ? [rd] : [], watch: wt ? [wt] : [], local: lc ? [lc] : [], cites: ct ? [ct] : [], papers, review: reviews, stories: stories.length ? [storiesCard] : [],
       classic: classic ? [classic] : [], wide: wide ? [wide] : [],
-      foundations: fd?.next ? [{ type: "fd-next", key: "fd:next", sig: `${fd.next}|${fd.read}`, fd }] : [] };
+      foundations: rn ? [rn] : fd?.next ? [{ type: "fd-next", key: "fd:next", sig: `${fd.next}|${fd.read}`, fd }] : [] };
     const missing = Object.keys(BRIEF_PARTS).filter((k) => !T.brief.order.includes(k));
     const order = [...missing.filter((k) => k === "near"), ...T.brief.order, ...missing.filter((k) => k !== "near")];   // a new part: quakes first, the rest last
     order.forEach((k) => out.push(...(parts[k] || [])));
@@ -1273,7 +1276,8 @@ function briefList() {
     cards.forEach((c, i) => after[Math.min(papers.length - 1, Math.floor((i * papers.length) / cards.length))].push(c));
     papers.forEach((p, i) => out.push(p, ...after[i]));
   }
-  if (fd?.next) out.push({ type: "fd-next", key: "fd:next", sig: `${fd.next}|${fd.read}`, fd });
+  if (rn) out.push(rn);
+  else if (fd?.next) out.push({ type: "fd-next", key: "fd:next", sig: `${fd.next}|${fd.read}`, fd });
   out.push({ type: "brief-end", key: "brief:end", sig, plan });
   return out;
 }
@@ -1290,6 +1294,8 @@ function briefCardEl(it) {
   if (it.type === "brief-cover") return briefCoverEl(it);
   if (it.type === "brief-stories") return briefStoriesEl(it);
   if (it.type === "fd-next") return fdNextEl(it);
+  if (it.type === "route-next") return routeNextEl(it);
+  if (it.type === "papers-head") return papersHeadEl(it);
   if (it.type === "brief-meeting") return meetingDigestEl(it);
   return briefEndEl(it);
 }

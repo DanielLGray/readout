@@ -303,7 +303,7 @@ def run(http: Optional[Http] = None) -> dict:
             "with_citations": sum(1 for r in rows.values() if r["cites"] > 0),
             "areas": {a: sum(1 for r in rows.values() if a in r["areas"]) for a in areas},
             "journals": sorted(([j, p, sum(1 for r in rows.values() if r["journal"] == j)] for j, p in jtable.items()),
-                               key=lambda x: -x[1])[:15],
+                               key=lambda x: -x[1]),     # every journal: the app ranks new papers by their journal's record
         },
         "systems": {k: v["label"] for k, v in cfg["systems"].items()},
         "windows": windows,

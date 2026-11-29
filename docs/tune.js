@@ -115,13 +115,14 @@ const TUNE_TABS = [["quick", "Quick"], ["feed", "Feed"], ["today", "Today"], ["y
 const OLD_PANE = { reading: "quick", interests: "feed", algorithms: "feed", pipeline: "you" };
 // every section: [id, tab, title, words to find it by]
 const TUNE_INDEX = [
+  ["tune-papers", "feed", "Papers", "goal week progress papers a week highly cited route reading path foundations"],
   ["tune-areas", "feed", "Areas", "nuclear medicine body cardiac ct general radiology weight more less off"],
   ["tune-follow", "feed", "Following", "follow words chip tag"],
   ["tune-taste", "feed", "What you like", "ratings rate more less hide journals outlets writers authors learned fade"],
   ["tune-topics", "feed", "Topic filters", "hide subject unless valves exceptions"],
   ["tune-mute", "feed", "Mute", "mute words outlets headlines block"],
   ["tune-x-feed-mix", "feed", "Feed mix", "turns kinds news everything outlet limit per day death notices obituaries top stories card seen swipe cleared oldest age"],
-  ["tune-x-paper-order", "feed", "Paper order", "ranked newest score evidence freshness study size"],
+  ["tune-x-paper-order", "feed", "Paper order", "best first ranked newest score impact citations journal evidence freshness study size route"],
   ["tune-important", "feed", "Most important papers", "reviews meta-analyses guidelines citations"],
   ["tune-x-filter-chips", "feed", "Filter chips", "organ system chips"],
   ["tune-hidden", "feed", "What your filters hid", "hidden undo report kept out"],
@@ -176,7 +177,8 @@ const TUNE_SUM = {
   "tune-topics": () => ((T.rules || []).length ? (T.rules || []).map(ruleName).join(", ") : "None"),
   "tune-mute": () => `${plural((T.mutedWords || []).length, "word")}, ${plural((T.mutedSources || []).length, "outlet")}`,
   "tune-x-feed-mix": () => `${presentKinds().filter((k) => (T.mix[k] ?? 1) > 0).length} kinds on`,
-  "tune-x-paper-order": () => (T.order === "ranked" ? "Ranked" : "Newest first"),
+  "tune-x-paper-order": () => (T.order === "ranked" ? "Best first" : "Newest first"),
+  "tune-papers": () => [T.goal ? `${goalState().week} of ${T.goal} this week` : "No goal", typeof route === "object" && route ? `route: ${route.label}` : null].filter(Boolean).join(" · "),
   "tune-important": () => (T.impReviews ? "With reviews" : "Research only"),
   "tune-x-filter-chips": () => `${Object.keys(S.feed?.systems || {}).filter((k) => !T.hiddenSystems.includes(k)).length} shown`,
   "tune-hidden": () => `${hiddenReport(7).hidden} this week`,
@@ -208,7 +210,7 @@ const TUNE_SUM = {
 };
 // A short Tune: up front, the sections most people change (TUNE_CORE) and any you've opened in the last 60
 // days; the rest wait under More, which opens by itself when you go to one of them (search, a link).
-const TUNE_CORE = new Set(["tune-areas", "tune-follow", "tune-taste", "tune-mute", "tune-x-feed-mix", "tune-today", "tune-display",
+const TUNE_CORE = new Set(["tune-papers", "tune-areas", "tune-follow", "tune-taste", "tune-mute", "tune-x-feed-mix", "tune-today", "tune-display",
   "tune-alerts", "tune-horizon", "tune-stats", "tune-practice", "tune-backup"]);
 let tuneUsed = store.get("tuneUsed", null);
 if (!tuneUsed || typeof tuneUsed !== "object" || Array.isArray(tuneUsed)) tuneUsed = {};
@@ -363,7 +365,7 @@ function setArea(a, v, redraw = rerender) {
 }
 // Feed: what goes into it
 function feedPane() {
-  return [areasSection(), followSection(), tasteSection(), topicFilterSection(), muteSection(), mixSection(), orderSection(),
+  return [papersSection(), areasSection(), followSection(), tasteSection(), topicFilterSection(), muteSection(), mixSection(), orderSection(),
     importantSection(), chipsSection(), hiddenSection(), trendSection(), fetchSection(), resetSection()];
 }
 // Today: Today's cards and what feeds them, alerts, and how cards look
@@ -414,7 +416,8 @@ function backupSection() {
 async function backupNow() {
   const data = { app: "readout", version: 1, exported: new Date().toISOString(),
     saved: S.saved, tune: store.get("tune", {}), stats, pos: store.get("pos", {}), fdRead, quiz: QUIZ, cleared, whyTally,
-    review: typeof review === "object" ? review : {}, readLog: typeof readLog === "object" ? readLog : null };
+    review: typeof review === "object" ? review : {}, readLog: typeof readLog === "object" ? readLog : null,
+    route: typeof route === "object" ? route : null, checkin: typeof checkins === "object" ? checkins : {}, known: typeof known === "object" ? known : {} };
   const name = `readout-backup-${localDay()}.json`;
   const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   try {
@@ -446,6 +449,11 @@ async function restoreFrom(file) {
   if (d.fdRead && typeof d.fdRead === "object") {          // Foundations progress: read in either copy counts
     for (const [k, v] of Object.entries(d.fdRead)) if (/^\d{1,9}$/.test(k) && typeof v === "string" && !fdRead[k]) fdRead[k] = v.slice(0, 10);
     store.set("fdRead", fdRead);
+  }
+  if (typeof cleanRoute === "function") {                // Papers: the route (this phone's wins), check-ins and topics you know
+    if (!route && d.route) { route = cleanRoute(d.route); store.set("route", route); }
+    if (d.checkin && typeof d.checkin === "object") { for (const [k, v] of Object.entries(d.checkin)) if (/^\d{1,9}$/.test(k) && v && typeof v === "object" && !checkins[k]) checkins[k] = { m: [-1, 0, 1].includes(v.m) ? v.m : 0, l: ["new", "ok", "know"].includes(v.l) ? v.l : undefined, d: String(v.d || "").slice(0, 10) }; store.set("checkin", checkins); }
+    if (d.known && typeof d.known === "object") { for (const [k, v] of Object.entries(d.known)) if (/^(tp|sys|fd):[\w-]{1,40}$/.test(k) && typeof v === "string") known[k] = v.slice(0, 10); store.set("known", known); }
   }
   if (d.review && typeof d.review === "object" && typeof review === "object") {     // reviews: this phone's schedule wins where both have one
     for (const [k, v] of Object.entries(d.review)) {
@@ -689,6 +697,22 @@ function feedNowSection() {
 
 // ── interests ──────────────────────────────────────────────────────────────
 const FOLLOW_IDEAS = ["TAVR", "PSMA", "FAPI", "theranostics", "LI-RADS", "CAD-RADS", "photon-counting", "appropriateness criteria", "amyloid", "incidental"];
+// Papers: your weekly goal, highly cited papers among the new ones, and your reading route
+function papersSection() {
+  const st = typeof routeState === "function" ? routeState() : null;
+  return el("section", { class: "sect", id: "tune-papers" }, el("h2", {}, "Papers"),
+    el("p", { class: "sub" }, "The Papers list opens with your week and your route. A paper counts as read when you open it, review it or mark it as changing your practice."),
+    slider({ id: "goal", label: "Papers a week", value: T.goal, min: 0, max: 60, fmt: (v) => (v ? `${v} a week` : "No goal"), impact: goalImpact,
+      commit: (v) => { setTune({ goal: v }); rerender(); } }),
+    slider({ id: "cited", label: "Highly cited papers in Papers", sub: "Papers from Most important you haven’t opened, best first.", value: T.cited,
+      ladder: [0, 3, 4, 5, 6, 8, 10, 15, 20], fmt: (v) => (v ? `1 after every ${v}` : "None"), impact: citedImpact,
+      commit: (v) => { setTune({ cited: v }); rerender(); } }),
+    el("div", { class: "switch-row" },
+      el("div", {}, el("div", { class: "ctl-label", style: "margin:0" }, st ? `Route: ${route.label}` : "Reading route"),
+        el("p", { class: "fine", style: "margin:2px 0 0" }, st ? `${st.done} of ${st.total} read. ${st.next ? `Next: ${(fdMeta(st.next)?.label || paperById(st.next)?.title || "").slice(0, 90)}` : "All read."}`
+          : "One topic in order: the basics from Foundations, its guidelines, its most-cited papers, then the best new ones.")),
+      el("button", { class: "act", onclick: st ? openRoute : () => openRoutePicker() }, st ? "Open" : "Choose")));
+}
 // an area's weight, 0 (off) to 3 (more), as a slider with what it does to your next papers
 function areaSlider(a, info, { redraw, sub } = {}) {
   return slider({ id: `area-${a}`, label: info?.label || a, sub, value: T.areas[a] ?? 2, min: 0, max: 3, step: 0.1,
@@ -1078,18 +1102,20 @@ function orderSection() {
   const weight = (k, label, sub) => slider({ id: `rank-${k}`, label, sub, value: T.rank[k], min: 0, max: 3, step: 0.1,
     fmt: (v) => (v ? v.toFixed(1) : "Off"), impact: rankImpact(k, prev?.update), commit: (v) => setRank(k, v) });
   const kids = [
-    segPick(null, [["newest", "Newest first"], ["ranked", "Ranked"]], T.order, (v) => { setTune({ order: v }); rerender(); }),
+    segPick(null, [["ranked", "Best first"], ["newest", "Newest first"]], T.order, (v) => { setTune({ order: v }); rerender(); }),
   ];
   if (T.order === "ranked") {
     const sys = S.feed?.systems || {};
     kids.push(
-      el("p", { class: "fine" }, "Score = freshness × (1 + evidence + study size + labeled conclusion + your systems). Each part runs from 0 to 1, times the weight you set."),
+      el("p", { class: "fine" }, "Score = freshness × (1 + impact + evidence + study size + labeled conclusion + your systems + your route). Each part runs from 0 to 1, times the weight you set."),
       slider({ id: "rank-fresh", label: "Freshness", sub: "A paper’s score halves after this long.", value: T.rank.fresh,
         ladder: [1, 2, 3, 4, 5, 7, 10, 14, 21, 30, 45, 60, 90], fmt: fmtDays, impact: rankImpact("fresh", prev?.update), commit: (v) => setRank("fresh", v) }),
+      weight("impact", "Impact", "How often it’s cited against papers from the same quarter (NIH iCite); for a paper too new for citations, how its journal’s papers usually do."),
       weight("evidence", "Evidence strength", "Meta-analyses, trials and guidelines count most."),
       weight("size", "Study size", "Read from the abstract; 10,000 or more counts fully."),
       weight("concl", "Labeled conclusion", "Favors abstracts that state a conclusion."),
       weight("systems", "Your organ systems"),
+      weight("route", "Your route", typeof route === "object" && route ? `Papers about ${route.label}, the route you’re on.` : "Papers about the topic of a reading route you start (Papers → Choose a route)."),
       el("div", { class: "chips wrap" }, Object.entries(sys).map(([k, label]) => el("button", { class: "chip", "aria-pressed": String(T.fav.includes(k)),
         onclick: () => { setTune({ fav: T.fav.includes(k) ? T.fav.filter((x) => x !== k) : [...T.fav, k] }); rerender(); } }, label))),
       T.fav.length ? null : el("p", { class: "fine" }, "Pick the systems you want lifted."),
@@ -1103,7 +1129,7 @@ function orderSection() {
 }
 // the top of Papers with these settings; update(list, patch) redraws it while a slider moves
 function rankPreview() {
-  const names = { evidence: "evidence", size: "size", concl: "conclusion", systems: "your systems" };
+  const names = { impact: "impact", evidence: "evidence", size: "size", concl: "conclusion", systems: "your systems", route: "your route" };
   const head = el("div", { class: "ctl-label" }, "Top of your feed with these settings"), ol = el("ol", { class: "rows plain" });
   const box = el("div", { class: "preview" }, head, ol);
   const draw = (top, patch = {}) => withTune(patch, () => {

@@ -162,7 +162,9 @@ function topStats(l) {
   const ns = l.map((p) => sampleN(p.sample)).filter(Boolean).sort((a, b) => a - b);
   return { ids: new Set(l.map((p) => p.pmid)), strong: l.filter((p) => (p.design?.strength || 0) >= 3).length,
     age: ages.length ? ages[Math.floor(ages.length / 2)] : 0, n: ns.length ? ns[Math.floor(ns.length / 2)] : 0,
-    concl: l.filter((p) => p.conclusion?.kind === "structured").length, mine: l.filter((p) => T.fav.length && (p.systems || []).some((y) => T.fav.includes(y))).length };
+    concl: l.filter((p) => p.conclusion?.kind === "structured").length, mine: l.filter((p) => T.fav.length && (p.systems || []).some((y) => T.fav.includes(y))).length,
+    imp: l.filter((p) => typeof impactOf === "function" && impactOf(p) >= 0.67).length,
+    route: l.filter((p) => typeof onRoute === "function" && onRoute(p)).length };
 }
 function rankImpact(key, preview) {
   return (v, moved) => {
@@ -176,6 +178,8 @@ function rankImpact(key, preview) {
       size: [s.n ? `median ${s.n.toLocaleString()} patients` : "few with a stated size", b.n ? `${b.n.toLocaleString()}` : "none stated"],
       concl: [`${s.concl} with a labeled conclusion`, `${b.concl}`],
       systems: [T.fav.length ? `${s.mine} in your organ systems` : "pick your systems below", `${b.mine}`],
+      impact: [`${s.imp} highly cited or from journals in the top third`, `${b.imp}`],
+      route: [typeof route === "object" && route ? `${s.route} on your route` : "no route yet", `${b.route}`],
     }[key];
     const dataLine = `Top 10: ${what[0]}`;
     if (!moved) return [dataLine, null];
@@ -248,4 +252,24 @@ function todaySlider(key, label, min, max, sub) {
   const fmtv = key === "hzDays" ? fmtDays : (v) => (v ? String(v) : "Off");
   return slider({ id: `brief-${key}`, label, sub, value: T.brief[key] ?? min, min, max, ladder: TODAY_LADDER[key], fmt: fmtv,
     impact: todayImpact[key], commit: (v) => { setTune({ brief: { ...T.brief, [key]: v } }); rerender(); } });
+}
+
+// the weekly goal: what arrives, what's worth it, and what you've been reading
+function goalImpact(v, moved) {
+  const g = goalState(), cut = Date.now() - 7 * 864e5;
+  const week = (S.feed?.items || []).filter((p) => (Date.parse(p.added || p.epub || "") || 0) >= cut && homeArea(p) && (p.conclusion?.kind || "none") !== "none");
+  const good = week.filter((p) => impactOf(p) >= 0.67 || (p.design?.strength || 0) >= 3).length;
+  const dataLine = `This week ${g.week} so far · your last 4 weeks: ${about(g.avg)} a week`;
+  if (!moved) return [dataLine, null];
+  if (!v) return [dataLine, "No goal: the Papers list won’t show a progress bar."];
+  const perDay = v / 7;
+  return [dataLine, `${v} a week is about ${about(perDay)} a day. ${plural(week.length, "new paper")} arrived in your areas in the last 7 days; ${good} of them are strong designs or from journals in the top third for citations.${g.avg && v > g.avg * 1.5 ? ` That’s well above your usual ${about(g.avg)}.` : ""}`];
+}
+function citedImpact(v, moved) {
+  const pool = typeof citedPool === "function" ? citedPool() : [];
+  const n = (S.feed?.items || []).length, shown = v ? Math.min(pool.length, Math.floor(n / v)) : 0;
+  const top = pool[0];
+  const dataLine = `${plural(pool.length, "highly cited paper")} you haven’t opened`;
+  if (!moved) return [dataLine, null];
+  return [dataLine, v ? `About ${shown} of them would come in among ${plural(n, "new paper")}${top ? `, starting with “${top.title.slice(0, 70)}${top.title.length > 70 ? "…" : ""}” (${topPct(top.impact.pct)})` : ""}.` : "None: Papers keeps to new papers. Most important still has them."];
 }
