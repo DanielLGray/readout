@@ -229,7 +229,7 @@ function papersHeadEl() {
   const next = r?.next ? paperById(r.next) : null;
   const wants = [p.P.review && p.r < p.P.review ? `a review (30–45 min)` : null, p.P.studies && p.s < p.P.studies ? `${plural(p.P.studies - p.s, "study", "studies")} (20–30 min each)` : null].filter(Boolean);
   return el("article", { class: "card brief-card papers-head" + (p.lit ? " all-lit" : ""), "data-key": "papers:head" },
-    el("div", { class: "ph-plan" },
+    !p.any ? null : el("div", { class: "ph-plan" },
       el("div", { class: "ph-row" }, el("b", {}, "This week"), el("span", {}, p.lit ? "Every light on" : wants.length ? `Still to read: ${wants.join(" and ")}` : "Papers done; the month’s TOCs are left")),
       lightsEl(planLightGroups(p), { label: "This week’s reading", all: p.lit }),
       el("div", { class: "toc-line" }, el("span", { class: "ph-step" }, "Tables of contents"),
@@ -418,7 +418,8 @@ function planState() {
   for (const p of papersRead(mon)) { const k = readKind(p); if (k === "r") r++; else if (k === "p") s++; }
   const toc = P.toc.map((j) => ({ j, done: !!tocDone[`${ym}|${j}`], n: tocPapers(j, ym).length }));
   const flags = Object.values(S.saved).filter((i) => typeof i.toread === "string" && i.toread.startsWith(ym)).length;
-  return { P, r, s, toc, flags, ym, lit: (!P.review || r >= P.review) && (!P.studies || s >= P.studies) && toc.every((t) => t.done) && (!P.flags || flags >= P.flags) };
+  const any = !!(P.review || P.studies || P.flags || toc.length);
+  return { P, r, s, toc, flags, ym, any, lit: any && (!P.review || r >= P.review) && (!P.studies || s >= P.studies) && toc.every((t) => t.done) && (!P.flags || flags >= P.flags) };
 }
 // World: each kind's stories read (opened or listened to) today, or this week
 function worldQuota() {
@@ -460,14 +461,34 @@ function worldLightGroups(w = worldQuota()) {
 }
 function coverLightsEl() {
   const p = planState(), w = worldQuota();
+  if (!p.any && !w) return null;
   return el("div", { class: "cover-lights" },
-    el("div", { class: "cl-row" }, el("span", { class: "cl-h" }, "This week"), lightsEl(planLightGroups(p), { label: "This week’s papers", all: p.lit })),
+    p.any ? el("div", { class: "cl-row" }, el("span", { class: "cl-h" }, "This week"), lightsEl(planLightGroups(p), { label: "This week’s papers", all: p.lit })) : null,
     w ? el("div", { class: "cl-row" }, el("span", { class: "cl-h" }, w.per === "week" ? "World, this week" : "World today"), lightsEl(worldLightGroups(w), { label: "World", all: w.lit })) : null);
+}
+// the cards that show lights redraw in place (same element, so nothing else moves) when a count changes
+let lightsWas = "";
+function refreshLights(force = false) {
+  const sig = lightsSig();
+  if (!force && sig === lightsWas) return;
+  lightsWas = sig;
+  const swap = (sel, make) => document.querySelectorAll(sel).forEach((card) => {
+    const fresh = make();
+    if (!fresh) return;
+    card.classList.toggle("all-lit", fresh.classList.contains("all-lit"));     // keep the classes the feed gave the card
+    card.replaceChildren(...fresh.childNodes);
+  });
+  swap('#view-feed .card[data-key="world:head"]', () => (worldQuota() ? worldHeadEl() : null));
+  swap('#view-feed .card[data-key="papers:head"]', () => papersHeadEl());
+  document.querySelectorAll("#view-feed .cover-lights").forEach((n) => { const f = coverLightsEl(); if (f) n.replaceWith(f); else n.remove(); });
+  if (S.overlay === "toc" && $("#topic")?.classList.contains("open")) drawToc();
+  paintFloater();
 }
 // a light that just came on says so (once)
 let litSaid = store.get("litSaid", null);
 if (!litSaid || typeof litSaid !== "object") litSaid = {};
 function lightCheck(it, type = "open") {
+  refreshLights();
   const say = (key, msg) => { if (litSaid[key]) return; litSaid = Object.fromEntries(Object.entries(litSaid).filter(([, d]) => d >= localDay(daysAgo(40)))); litSaid[key] = localDay(); store.set("litSaid", litSaid); toast(msg); };
   if (it.pmid) {
     const p = planState(), k = planKind(it), wk = localDay(mondayOf());
@@ -549,6 +570,7 @@ function setFlag(it, on) {
   if (!S.saved[k]) return false;
   if (on) S.saved[k].toread = localDay(); else delete S.saved[k].toread;      // (ft is the paper's full-text link)
   if (!store.set("saved", S.saved)) { toast("Couldn’t flag it: this phone’s storage is full."); return false; }
+  setTimeout(() => refreshLights(), 0);
   const n = planState().flags, want = T.plan.flags;
   toast(on ? `Flagged to read in full · ${n} this month${want ? ` of ${want}` : ""}` : "No longer flagged");
   S.feedDirty = true;
@@ -572,18 +594,15 @@ function drawToc() {
     el("p", { class: "lede small" }, "Scan the titles, then the abstract and key figure of any that catch you. Flag two to four a month to read in full."),
     el("div", { class: "chips wrap toc-jr" }, st.toc.map((t) => el("button", { class: "chip", "aria-pressed": String(t.j === j), onclick: () => { S.tocJ = t.j; $("#topic-title").textContent = `${jrShort(t.j)}, ${new Date().toLocaleDateString("en-US", { month: "long" })}`; drawToc(); } },
       `${t.done ? "✓ " : ""}${jrShort(t.j)} ${t.n}`))),
-    el("p", { class: "fine" }, `${plural(st.flags, "paper")} flagged this month${T.plan.flags ? ` (the plan asks for ${T.plan.flags} to 4)` : ""}.`),
+    el("p", { class: "fine" }, `${plural(st.flags, "paper")} flagged this month${T.plan.flags ? ` (the plan asks for ${T.plan.flags} to 4)` : ""}. Scrolling to the end counts as scanning it.`),
+    list.length ? el("div", { class: "toc-prog" + (done ? " done" : "") }, el("span", { class: "toc-prog-n" }, done ? "Scanned" : `${tocSeen(j)} of ${list.length} scanned`),
+      el("span", { class: "progress" }, el("i", { style: `width:${done ? 100 : Math.round((tocSeen(j) / list.length) * 100)}%` }))) : null,
     list.length ? el("ul", { class: "rows toc-list" }, list.map(row)) : el("p", { class: "nothing" }, `No ${jrShort(j)} papers in your feed this month yet.`),
-    el("div", { class: "link-row" }, el("button", { class: "act" + (done ? " on" : ""), "aria-pressed": String(done), onclick: () => {
-      if (done) delete tocDone[`${ym}|${j}`]; else tocDone[`${ym}|${j}`] = localDay();
-      for (const k of Object.keys(tocDone)) if (k.slice(0, 7) < localDay(daysAgo(400)).slice(0, 7)) delete tocDone[k];
-      store.set("tocDone", tocDone); S.feedDirty = true;
-      const p2 = planState();
-      if (!done) toast(p2.toc.every((t) => t.done) ? "Every table of contents scanned this month" : `${jrShort(j)} scanned · ${p2.toc.filter((t) => !t.done).length} to go`);
-      drawToc();
-    } }, done ? "Scanned ✓" : "Done scanning")),
+    el("div", { class: "link-row" }, el("button", { class: "act" + (done ? " on" : ""), "aria-pressed": String(done), onclick: () => setScanned(j, !done) },
+      done ? "Scanned ✓" : "Done scanning")),
     el("p", { class: "fine" }, "Papers PubMed added this month from the journal, from your feed. Flagged papers are saved, under To read in full in Saved.")));
   body.scrollTop = keep;
+  setTimeout(tocScrolled, 0);
 }
 
 // ── the floater ─────────────────────────────────────────────────────────────
@@ -600,6 +619,10 @@ function floaterModel() {
   if (S.kind === "world") {
     const w = worldQuota();
     return w?.rows.length ? { label: w.per === "week" ? "World this week" : "World today", groups: w.rows.map((r) => ({ name: kindLabel(r.k), lit: Array.from({ length: w.n }, (_, i) => i < r.got) })) } : null;
+  }
+  if (S.kind === "papers") {
+    const groups = planLightGroups().filter((g) => g.of > 0);
+    return groups.length ? { label: "This week", groups: groups.map((g) => ({ name: g.label, lit: Array.from({ length: g.of }, (_, i) => i < g.on) })) } : null;
   }
   if (S.kind === "today") {
     const keys = todayKeys(), done = new Set(passed.d === localDay() ? passed.k : []);
@@ -636,7 +659,7 @@ function paintFloater() {
 // cards scrolled past: a World story counts as read; Today remembers which cards you got through
 function notePassed() {
   const view = $("#view-feed");
-  if (!view || S.tab !== "feed" || !T.floater || !["world", "today"].includes(S.kind)) return;
+  if (!view || S.tab !== "feed" || !T.floater || !["world", "today", "papers"].includes(S.kind)) return;
   const top = view.getBoundingClientRect().top + 2;
   let changed = false;
   if (passed.d !== localDay()) passed = { d: localDay(), k: [] };
@@ -650,6 +673,7 @@ function notePassed() {
     }
     if (!SPECIAL.has(it.type)) bump("seen", it);
   }
+  if (changed) refreshLights();
   if (changed) { clearTimeout(FL.saveT); FL.saveT = setTimeout(() => store.set("passed", { d: passed.d, k: passed.k.slice(-300) }), 600); }
 }
 (function floaterInit() {
@@ -658,4 +682,38 @@ function notePassed() {
   let raf = 0;
   view.addEventListener("scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; notePassed(); paintFloater(); }); }, { passive: true });
   box.addEventListener("click", () => view.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+})();
+
+// a table of contents counts as scanned once you've scrolled through to its last paper (and stayed a moment)
+const TOC = { seen: {}, off: {}, endT: 0, raf: 0 };       // off: scans you took back by hand (scrolling won't redo them this session)
+const tocSeen = (j) => (TOC.seen[`${thisMonth()}|${j}`] || new Set()).size;
+function setScanned(j, on, auto = false) {
+  const key = `${thisMonth()}|${j}`;
+  if (!on) { delete TOC.seen[key]; TOC.off[key] = true; } else if (!auto) delete TOC.off[key];
+  if (on) tocDone[key] = localDay(); else delete tocDone[key];
+  for (const k of Object.keys(tocDone)) if (k.slice(0, 7) < localDay(daysAgo(400)).slice(0, 7)) delete tocDone[k];
+  store.set("tocDone", tocDone); S.feedDirty = true;
+  const p = planState();
+  if (on) toast(p.toc.every((t) => t.done) ? "Every table of contents scanned this month" : `${jrShort(j)} ${auto ? "scanned to the end" : "scanned"} · ${p.toc.filter((t) => !t.done).length} to go`);
+  refreshLights(true);
+}
+function tocScrolled() {
+  const body = $("#topic-body");
+  if (S.overlay !== "toc" || !body || !$("#topic")?.classList.contains("open")) return;
+  const j = S.tocJ, key = `${thisMonth()}|${j}`, rows = [...body.querySelectorAll(".toc-row")];
+  if (!rows.length || tocDone[key] || TOC.off[key]) return;
+  const seen = TOC.seen[key] ||= new Set();
+  const bottom = body.getBoundingClientRect().bottom;
+  rows.forEach((r, i) => { if (r.getBoundingClientRect().bottom <= bottom) seen.add(i); });
+  const n = body.querySelector(".toc-prog-n"), bar = body.querySelector(".toc-prog .progress i");
+  if (n) n.textContent = `${seen.size} of ${rows.length} scanned`;
+  if (bar) bar.style.width = `${Math.round((seen.size / rows.length) * 100)}%`;
+  clearTimeout(TOC.endT);
+  if (seen.has(rows.length - 1)) TOC.endT = setTimeout(() => {      // at the end, and still there a moment later
+    if (S.overlay === "toc" && S.tocJ === j && $("#topic")?.classList.contains("open") && !tocDone[key]) { setScanned(j, true, true); }
+  }, 1200);
+}
+(function tocInit() {
+  const body = document.getElementById("topic-body");
+  body?.addEventListener("scroll", () => { TOC.raf ||= requestAnimationFrame(() => { TOC.raf = 0; tocScrolled(); }); }, { passive: true });
 })();

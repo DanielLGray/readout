@@ -523,7 +523,7 @@ function displaySection() {
     }, "Compact: each card as tall as what it holds. One per screen: swipe card by card. iPads and computers always show compact columns.")),
     el("div", { id: "tune-weather" }, switchRow("Weather", "Today’s and tomorrow’s forecast and the air quality under the chips, from the National Weather Service and the CAMS model. The arrow at its right picks the place.", T.weather,
       (on) => { setTune({ weather: on }); if (on) wxRefresh(0); else renderWx(); rerender(); })),
-    switchRow("Scroll lights", "Scrolling down World or Today, a square for each card to get through takes the weather’s place and lights as you pass its card; when they’re all lit it folds into a thin red band.", T.floater,
+    switchRow("Scroll lights", "Scrolling down World, Today or Papers, lights take the weather’s place: World’s stories and Today’s cards light as you scroll past them, Papers shows the week’s plan. When they’re all lit they fold into a thin red band.", T.floater,
       (on) => { setTune({ floater: on }); paintFloater(); rerender(); }),
     switchRow("Pictures", "Open-access paper figures (credited) and the outlets’ own pictures. Off: less data.", T.pictures,
       (on) => { setTune({ pictures: on }); rerender(); }),
