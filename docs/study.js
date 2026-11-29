@@ -142,7 +142,7 @@ function logLoad(d) {
     }
   } else if (d && typeof d === "object" && Array.isArray(d.events)) {
     out.events = d.events.filter((e) => Array.isArray(e) && day.test(e[0] || "") && pm.test(e[1] || "") && LOG_ACT[e[2]]).map((e) => [e[0], e[1], e[2]]);
-    for (const [p, v] of Object.entries(d.papers || {})) if (pm.test(p) && Array.isArray(v)) out.papers[p] = [str(v[0], 200), str(v[1], 80), str(v[2], 100)];
+    for (const [p, v] of Object.entries(d.papers || {})) if (pm.test(p) && Array.isArray(v)) out.papers[p] = [str(v[0], 200), str(v[1], 80), str(v[2], 100), ["r", "p"].includes(v[3]) ? v[3] : ""];
   }
   return out;
 }
@@ -159,7 +159,8 @@ function logRead(type, it) {
   const d = localDay(), pmid = String(it.pmid);
   if (readLog.events.some((e) => e[0] === d && e[1] === pmid && e[2] === type)) return;
   readLog.events.push([d, pmid, type]);
-  readLog.papers[pmid] = [String(it.title || "").slice(0, 200), String(it.journal || "").slice(0, 80), String(it.doi || "").slice(0, 100)];
+  readLog.papers[pmid] = [String(it.title || "").slice(0, 200), String(it.journal || "").slice(0, 80), String(it.doi || "").slice(0, 100),
+    typeof planKind === "function" ? planKind(it) : ""];          // r: a review or practice-changer, p: a primary study (the reading plan)
   logSave();
 }
 // merge a backup's log into this one (either version)

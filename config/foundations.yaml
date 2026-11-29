@@ -11,8 +11,18 @@
 # Built monthly by the "Update foundations and classics" job, with the classics pool.
 # ─────────────────────────────────────────────────────────────────────────────
 
-title: Body imaging foundations
-about: The guidelines, reporting systems and landmark studies that body imaging is built on. Read them in any order; mark each one as you go.
+title: Foundations
+about: The guidelines, reporting systems and landmark studies your work is built on, in three parts read in order. Mark each one as you go.
+
+# The parts, in reading order: Today's next paper comes from the first part you haven't finished.
+# A group without `part:` belongs to the first.
+parts:
+  - id: body
+    name: Body imaging
+  - id: nm
+    name: Nuclear medicine
+  - id: cardiac
+    name: Cardiac CT
 
 groups:
   - id: start
@@ -222,21 +232,194 @@ groups:
         find: 'radiomics[ti] AND pictures[ti] AND data[ti] AND Radiology[ta]'
         pmid: "26579733"
 
-  - id: cardiac
-    name: Cardiac CT
+  # ── Nuclear medicine: after body imaging ───────────────────────────────────
+  - id: nm_pet
+    part: nm
+    name: Oncologic PET and response
+    items:
+      - label: FDG PET/CT procedure guideline (EANM v2.0)
+        why: How tumour FDG PET is done and quantified, the basis of every SUV you report.
+        find: '"FDG PET/CT"[ti] AND "EANM procedure guidelines for tumour imaging"[ti]'
+        pmid: "25452219"
+      - label: PERCIST
+        why: "PET response criteria for solid tumours: what counts as response or progression."
+        find: 'RECIST[ti] AND PERCIST[ti] AND 2009[dp]'
+        pmid: "19403881"
+      - label: The Lugano classification
+        why: Staging and response for lymphoma, with PET-CT at its centre.
+        find: 'Lugano[ti] AND classification[ti] AND lymphoma[ti]'
+        pmid: "25113753"
+      - label: Imaging in lymphoma and the Deauville scale
+        why: The consensus behind the five-point scale you score every lymphoma PET with.
+        find: '"Role of imaging in the staging and response assessment of lymphoma"[ti]'
+        pmid: "25113771"
+
+  - id: nm_psma
+    part: nm
+    name: "Prostate: PSMA PET and therapy"
+    items:
+      - label: PSMA PET/CT procedure guideline (EANM/SNMMI 2023)
+        why: Patient selection, acquisition and reading for PSMA PET.
+        find: '"PSMA PET/CT"[ti] AND "procedure guideline"[ti] AND "prostate cancer imaging"[ti] AND 2023[dp]'
+        pmid: "36604326"
+      - label: PROMISE version 2
+        why: The miTNM framework for reporting PSMA PET.
+        find: '"Prostate Cancer Molecular Imaging Standardized Evaluation"[ti] AND "Second Version"[ti]'
+        pmid: "36935345"
+      - label: VISION trial
+        why: 177Lu-PSMA-617 extended survival in metastatic castration-resistant prostate cancer.
+        find: '"Lutetium-177-PSMA-617 for Metastatic Castration-Resistant Prostate Cancer"[ti]'
+        pmid: "34161051"
+      - label: TheraP trial
+        why: 177Lu-PSMA-617 against cabazitaxel, and how PSMA PET selects patients.
+        find: 'PSMA-617[ti] AND cabazitaxel[ti] AND Lancet[ta]'
+        pmid: "33581798"
+
+  - id: nm_net
+    part: nm
+    name: "Neuroendocrine tumours: SSTR PET and PRRT"
+    items:
+      - label: SSTR PET procedure standard (SNMMI/EANM 2023)
+        why: How somatostatin receptor PET is done and read.
+        find: '"SSTR PET"[ti] AND "Procedure Standard"[ti] AND neuroendocrine[ti]'
+        pmid: "36725249"
+      - label: NETTER-1 trial
+        why: "177Lu-Dotatate for midgut neuroendocrine tumours: the trial that made PRRT standard."
+        find: '"Phase 3 Trial of 177Lu-Dotatate for Midgut Neuroendocrine Tumors"[ti]'
+        pmid: "28076709"
+      - label: 177Lu-octreotate, toxicity and efficacy (Rotterdam)
+        why: The long experience behind PRRT dosing and its kidney and marrow limits.
+        find: '177Lu[ti] AND octreotate[ti] AND toxicity[ti] AND efficacy[ti] AND 2008[dp]'
+        pmid: "18445841"
+
+  - id: nm_thyroid
+    part: nm
+    name: Thyroid
+    items:
+      - label: ATA 2025 differentiated thyroid cancer guidelines
+        why: Risk stratification, when radioiodine is given and how response is judged.
+        find: '"2025 American Thyroid Association Management Guidelines"[ti] AND "Differentiated Thyroid Cancer"[ti]'
+        pmid: "40844370"
+      - label: Radioiodine therapy for thyroid cancer (EANM)
+        why: Activities, preparation and post-therapy imaging for I-131.
+        find: '"Guidelines for radioiodine therapy of differentiated thyroid cancer"[ti]'
+        pmid: "18670773"
+      - label: Radioiodine for benign thyroid disease (EANM 2023)
+        why: "Graves disease, toxic nodules and goitre: who gets I-131 and how much."
+        find: '"radioiodine therapy of benign thyroid disease"[ti] AND EANM[ti]'
+        pmid: "37395802"
+
+  - id: nm_cardiac
+    part: nm
+    name: Nuclear cardiology
+    items:
+      - label: PET nuclear cardiology procedure standard (ASNC/SNMMI)
+        why: Myocardial perfusion and blood flow PET, from tracer to report.
+        find: 'ASNC[ti] AND SNMMI[ti] AND "positron emission tomography"[ti] AND "nuclear cardiology procedures"[ti]'
+      - label: Coronary microvascular dysfunction on perfusion PET
+        why: Reading and reporting myocardial blood flow when the arteries look normal.
+        find: '"Myocardial Perfusion PET for the Detection and Reporting of Coronary Microvascular Dysfunction"[ti]'
+        pmid: "36881418"
+      - label: Nonbiopsy diagnosis of cardiac ATTR amyloidosis
+        why: "Bone-tracer scintigraphy with a negative light-chain screen: diagnosis without a biopsy."
+        find: 'Nonbiopsy[ti] AND "Cardiac Transthyretin Amyloidosis"[ti]'
+
+  - id: nm_more
+    part: nm
+    name: Infection, brain and dosimetry
+    items:
+      - label: FDG PET in infection and inflammation (EANM/SNMMI 2024)
+        why: Fever of unknown origin, vasculitis, endocarditis and device infection on PET.
+        find: '"infection and inflammation"[ti] AND FDG[ti] AND (EANM[ti] OR SNMMI[ti]) AND 2024[dp]'
+        pmid: "39387894"
+      - label: Appropriate use of amyloid and tau PET (2025)
+        why: Who should have amyloid or tau PET now that anti-amyloid drugs exist.
+        find: '"appropriate use criteria for amyloid and tau PET"[ti]'
+        pmid: "39776249"
+      - label: MIRD Pamphlet 21 (dosimetry)
+        why: The common language for radiopharmaceutical dose, the base of theranostic dosimetry.
+        find: '"MIRD pamphlet No. 21"[ti]'
+        pmid: "19258258"
+
+  # ── Cardiac CT: after nuclear medicine ────────────────────────────────────
+  - id: ct_start
+    part: cardiac
+    name: Coronary CTA
+    items:
+      - label: SCCT guidelines for coronary CTA acquisition
+        why: Heart rate, timing, dose and reconstruction for a diagnostic coronary CTA.
+        find: '"SCCT guidelines for the performance and acquisition of coronary computed tomographic angiography"[ti]'
+        pmid: "27780758"
+      - label: CAD-RADS 2.0
+        why: The reporting system for coronary CT angiography.
+        find: '"CAD-RADS"[ti] AND "2.0"[ti]'
+        pmid: "35864070"
+      - label: Chest pain guideline (AHA/ACC 2021)
+        why: Where coronary CTA now sits for acute and stable chest pain.
+        find: 'guideline[ti] AND "Evaluation and Diagnosis of Chest Pain"[ti] AND 2021[dp]'
+      - label: PROMISE trial
+        why: Anatomic testing with CTA against functional testing in stable chest pain.
+        find: '"Outcomes of anatomical versus functional testing for coronary artery disease"[ti]'
+      - label: SCOT-HEART five-year outcomes
+        why: Coronary CTA in stable chest pain lowered heart attacks over five years.
+        find: 'coronary[ti] AND angiography[ti] AND risk[ti] AND "myocardial infarction"[ti] AND "N Engl J Med"[ta] AND 2018[dp]'
+        pmid: "30145934"
+
+  - id: ct_calcium
+    part: cardiac
+    name: Coronary calcium
+    items:
+      - label: The Agatston score
+        why: The original method for scoring coronary calcium on CT.
+        find: '"Quantification of coronary artery calcium using ultrafast computed tomography"[ti]'
+      - label: MESA, calcium and coronary events
+        why: Calcium predicts events in four racial and ethnic groups, beyond risk factors.
+        find: '"Coronary calcium as a predictor of coronary events in four racial or ethnic groups"[ti]'
+      - label: Calcium on non-gated chest CT (SCCT/STR)
+        why: Reporting coronary calcium on every chest CT, gated or not.
+        find: 'SCCT[ti] AND STR[ti] AND "coronary artery calcium scoring"[ti] AND noncardiac[ti]'
+        pmid: "27916431"
+
+  - id: ct_plaque
+    part: cardiac
+    name: Plaque and FFR-CT
+    items:
+      - label: Coronary plaque on CT (SCCT/NASCI consensus)
+        why: How to describe and measure atherosclerotic plaque on coronary CTA.
+        find: '"Society of Cardiovascular Computed Tomography"[ti] AND "North American Society of Cardiovascular Imaging"[ti] AND plaque[ti]'
+        pmid: "33303383"
+      - label: FFR-CT, clinical data and principles
+        why: How flow is computed from a CTA, and when it changes management.
+        find: '"Noninvasive Fractional Flow Reserve Derived From Coronary CT Angiography"[ti] AND "Scientific Principles"[ti]'
+        pmid: "26481846"
+      - label: Plaque features that cause ischemia
+        why: Low attenuation, positive remodeling and other high-risk features linked to ischemia.
+        find: '"Atherosclerotic plaque characteristics by CT angiography identify coronary lesions that cause ischemia"[ti]'
+        pmid: "25592691"
+
+  - id: ct_structural
+    part: cardiac
+    name: Structural heart
     items:
       - label: CT for TAVR (SCCT expert consensus)
         why: Acquisition, annulus measurement and access planning before transcatheter valves.
         find: '"transcatheter aortic valve"[ti] AND "expert consensus"[ti] AND "Society of Cardiovascular Computed Tomography"[ti]'
         pmid: "30621986"
-      - label: CAD-RADS 2.0
-        why: The reporting system for coronary CT angiography.
-        find: '"CAD-RADS"[ti] AND "2.0"[ti]'
-        pmid: "35864070"
-      - label: SCOT-HEART five-year outcomes
-        why: Coronary CTA in stable chest pain lowered heart attacks over five years.
-        find: 'coronary[ti] AND angiography[ti] AND risk[ti] AND "myocardial infarction"[ti] AND "N Engl J Med"[ta] AND 2018[dp]'
-        pmid: "30145934"
+      - label: Bicuspid valves in the TAVR era
+        why: The CT classification of bicuspid aortic valves used for TAVR planning.
+        find: '"Bicuspid Aortic Valve Imaging Classification for the TAVR Era"[ti]'
+        pmid: "27372022"
+      - label: Aortic valve calcium scoring
+        why: Calcium score thresholds that grade aortic stenosis when echo is equivocal.
+        find: '"Computed Tomography Aortic Valve Calcium Scoring in Patients With Aortic Stenosis"[ti]'
+        pmid: "29555836"
+      - label: CT for left atrial appendage occlusion
+        why: Sizing, landing zones and leaks for LAA closure devices.
+        find: '"Cardiac Computed Tomography for Planning Transcatheter Left Atrial Appendage Occlusion"[ti]'
+      - label: CT and MRI for transcatheter mitral replacement (ESCR)
+        why: Neo-LVOT, landing zone and access before TMVR.
+        find: '"transcatheter mitral valve replacement"[ti] AND "expert recommendations"[ti]'
+        pmid: "42993301"
 
 # The classic of the day: highly cited older papers from your areas' journals (same searches
 # as the feed), at least `min_age_years` old, ranked by citations per year.

@@ -273,3 +273,29 @@ function citedImpact(v, moved) {
   if (!moved) return [dataLine, null];
   return [dataLine, v ? `About ${shown} of them would come in among ${plural(n, "new paper")}${top ? `, starting with “${top.title.slice(0, 70)}${top.title.length > 70 ? "…" : ""}” (${topPct(top.impact.pct)})` : ""}.` : "None: Papers keeps to new papers. Most important still has them."];
 }
+
+// the reading plan: what's there this week to light it
+function planImpact(kind) {
+  return (v, moved) => {
+    const p = planState(), cut = localDay(mondayOf());
+    const week = (S.feed?.items || []).filter((x) => (x.added || "") >= cut && homeArea(x) && planKind(x) === kind);
+    const pick = planPicks()[kind === "r" ? "review" : "study"];
+    const got = kind === "r" ? p.r : p.s;
+    const dataLine = `${got} read this week · ${plural(week.length, kind === "r" ? "review or guideline" : "primary study", kind === "r" ? "reviews or guidelines" : "primary studies")} new since Monday`;
+    if (!moved) return [dataLine, null];
+    if (!v) return [dataLine, "Off: no light for these, and Papers won’t put one first."];
+    const mins = kind === "r" ? [30, 45] : [20, 30];
+    return [dataLine, `${v} a week is about ${v * mins[0]}–${v * mins[1]} minutes.${pick ? ` Papers puts the best one you haven’t read first: “${pick.title.slice(0, 80)}${pick.title.length > 80 ? "…" : ""}”.` : ""}`];
+  };
+}
+function flagsImpact(v, moved) {
+  const p = planState(), n = p.toc.reduce((a, t) => a + t.n, 0);
+  const dataLine = `${p.flags} flagged this month · ${plural(n, "paper")} in your tables of contents`;
+  return [dataLine, moved ? (v ? `${v} of ${n} is about 1 in ${Math.max(1, Math.round(n / v))}.` : "Off: no Flagged light.") : null];
+}
+function worldImpact(v, moved) {
+  const w = worldQuota(), kinds = presentKinds().filter((k) => kindGroup(k) === "world" && k !== "deals" && (T.mix[k] ?? 1) > 0);
+  const got = w ? w.rows.reduce((a, r) => a + r.got, 0) : 0;
+  const dataLine = `${kinds.length} kinds in World · ${got} read ${T.worldQuota.per === "week" ? "this week" : "today"}`;
+  return [dataLine, moved ? (v ? `${v * kinds.length} stories a ${T.worldQuota.per}: ${v} each from ${orList(kinds.map(kindLabel)).replace(/ or ([^,]*)$/, " and $1")}.` : "Off: no World lights, and World keeps its usual mix.") : null];
+}

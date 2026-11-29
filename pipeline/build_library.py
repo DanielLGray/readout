@@ -90,7 +90,9 @@ def run(http: Optional[Http] = None) -> dict:
     old = read_json(DATA / "library.json", {}) or {}
     previous = {v.get("label"): k for k, v in ((old.get("foundations") or {}).get("meta") or {}).items()}
 
-    # 1 — Foundations
+    # 1 — Foundations: parts in reading order (body imaging, then nuclear medicine, then cardiac CT), groups in each
+    parts = [{"id": str(p["id"]), "name": str(p.get("name", p["id"]))} for p in (fcfg.get("parts") or []) if isinstance(p, dict) and p.get("id")]
+    part_ids = [p["id"] for p in parts]
     groups, meta = [], {}
     for g in fcfg.get("groups", []):
         ids = []
@@ -102,7 +104,10 @@ def run(http: Optional[Http] = None) -> dict:
                 continue
             ids.append(pmid)
             meta[pmid] = {"label": it.get("label", ""), "why": it.get("why", ""), "group": g["id"]}
-        groups.append({"id": g["id"], "name": g.get("name", g["id"]), "items": ids})
+        part = g.get("part") if g.get("part") in part_ids else (part_ids[0] if part_ids else "")
+        groups.append({"id": g["id"], "name": g.get("name", g["id"]), "part": part, "items": ids})
+    if part_ids:                                    # each part's groups together, parts in order
+        groups.sort(key=lambda x: part_ids.index(x["part"]))
 
     # 2 — classics
     cands, cites = classic_candidates(pm, http, cfg, s, t, set(meta))
@@ -161,7 +166,7 @@ def run(http: Optional[Http] = None) -> dict:
     abstract_store.save(DATA / "abstracts", "l", abstract_store.split_out(list(papers.values()), "l"))
     out = {
         "generated": now_iso(),
-        "foundations": {"title": fcfg.get("title", "Foundations"), "about": fcfg.get("about", ""),
+        "foundations": {"title": fcfg.get("title", "Foundations"), "about": fcfg.get("about", ""), "parts": parts,
                         "groups": [g for g in groups if g["items"]], "meta": meta},
         "classics": classics,
         "settings": {k: s[k] for k in DEFAULTS if k != "exclude"},

@@ -178,7 +178,7 @@ const TUNE_SUM = {
   "tune-mute": () => `${plural((T.mutedWords || []).length, "word")}, ${plural((T.mutedSources || []).length, "outlet")}`,
   "tune-x-feed-mix": () => `${presentKinds().filter((k) => (T.mix[k] ?? 1) > 0).length} kinds on`,
   "tune-x-paper-order": () => (T.order === "ranked" ? "Best first" : "Newest first"),
-  "tune-papers": () => [T.goal ? `${goalState().week} of ${T.goal} this week` : "No goal", typeof route === "object" && route ? `route: ${route.label}` : null].filter(Boolean).join(" · "),
+  "tune-papers": () => { const p = planState(); return [`${p.r + p.s} of ${T.plan.review + T.plan.studies} this week`, `${p.toc.filter((t) => t.done).length} of ${p.toc.length} TOCs`, typeof route === "object" && route ? `route: ${route.label}` : null].filter(Boolean).join(" · "); },
   "tune-important": () => (T.impReviews ? "With reviews" : "Research only"),
   "tune-x-filter-chips": () => `${Object.keys(S.feed?.systems || {}).filter((k) => !T.hiddenSystems.includes(k)).length} shown`,
   "tune-hidden": () => `${hiddenReport(7).hidden} this week`,
@@ -417,7 +417,8 @@ async function backupNow() {
   const data = { app: "readout", version: 1, exported: new Date().toISOString(),
     saved: S.saved, tune: store.get("tune", {}), stats, pos: store.get("pos", {}), fdRead, quiz: QUIZ, cleared, whyTally,
     review: typeof review === "object" ? review : {}, readLog: typeof readLog === "object" ? readLog : null,
-    route: typeof route === "object" ? route : null, checkin: typeof checkins === "object" ? checkins : {}, known: typeof known === "object" ? known : {} };
+    route: typeof route === "object" ? route : null, checkin: typeof checkins === "object" ? checkins : {}, known: typeof known === "object" ? known : {},
+    tocDone: typeof tocDone === "object" ? tocDone : {} };
   const name = `readout-backup-${localDay()}.json`;
   const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   try {
@@ -453,6 +454,7 @@ async function restoreFrom(file) {
   if (typeof cleanRoute === "function") {                // Papers: the route (this phone's wins), check-ins and topics you know
     if (!route && d.route) { route = cleanRoute(d.route); store.set("route", route); }
     if (d.checkin && typeof d.checkin === "object") { for (const [k, v] of Object.entries(d.checkin)) if (/^\d{1,9}$/.test(k) && v && typeof v === "object" && !checkins[k]) checkins[k] = { m: [-1, 0, 1].includes(v.m) ? v.m : 0, l: ["new", "ok", "know"].includes(v.l) ? v.l : undefined, d: String(v.d || "").slice(0, 10) }; store.set("checkin", checkins); }
+    if (d.tocDone && typeof d.tocDone === "object") { for (const [k, v] of Object.entries(d.tocDone)) if (/^\d{4}-\d{2}\|.{1,80}$/.test(k) && typeof v === "string") tocDone[k] = v.slice(0, 10); store.set("tocDone", tocDone); }
     if (d.known && typeof d.known === "object") { for (const [k, v] of Object.entries(d.known)) if (/^(tp|sys|fd):[\w-]{1,40}$/.test(k) && typeof v === "string") known[k] = v.slice(0, 10); store.set("known", known); }
   }
   if (d.review && typeof d.review === "object" && typeof review === "object") {     // reviews: this phone's schedule wins where both have one
@@ -700,9 +702,26 @@ const FOLLOW_IDEAS = ["TAVR", "PSMA", "FAPI", "theranostics", "LI-RADS", "CAD-RA
 // Papers: your weekly goal, highly cited papers among the new ones, and your reading route
 function papersSection() {
   const st = typeof routeState === "function" ? routeState() : null;
+  const setPlan = (k, v) => { setTune({ plan: { ...T.plan, [k]: v } }); rerender(); };
+  const jrs = Object.entries((S.feed?.items || []).reduce((o, p) => ((o[p.journal] = (o[p.journal] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).map(([j]) => j);
+  const tocOpts = [...new Set([...T.plan.toc, ...jrs.slice(0, 16)])];
   return el("section", { class: "sect", id: "tune-papers" }, el("h2", {}, "Papers"),
-    el("p", { class: "sub" }, "The Papers list opens with your week and your route. A paper counts as read when you open it, review it or mark it as changing your practice."),
-    slider({ id: "goal", label: "Papers a week", value: T.goal, min: 0, max: 60, fmt: (v) => (v ? `${v} a week` : "No goal"), impact: goalImpact,
+    el("p", { class: "sub" }, "A high-yield week instead of a count: lights at the top of Today, Papers and World come on as you go. A paper counts as read when you open it, review it or mark it as changing your practice."),
+    slider({ id: "plan-review", label: "Reviews or practice-changers a week", sub: "A comprehensive review or updated guideline, like a RadioGraphics article or a new RADS version: 30–45 minutes.",
+      value: T.plan.review, min: 0, max: 3, fmt: (v) => (v ? String(v) : "Off"), impact: planImpact("r"), commit: (v) => setPlan("review", v) }),
+    slider({ id: "plan-studies", label: "Primary studies a week", sub: "Original research in your areas, read for the methods, the sensitivity and specificity trade-offs and the pitfalls: 20–30 minutes each.",
+      value: T.plan.studies, min: 0, max: 5, fmt: (v) => (v ? String(v) : "Off"), impact: planImpact("p"), commit: (v) => setPlan("studies", v) }),
+    el("div", { class: "ctl" }, el("div", { class: "ctl-label" }, "Tables of contents to scan each month"),
+      el("p", { class: "fine", style: "margin:2px 0 6px" }, "Read the titles, and the abstract and key figure of any that catch you."),
+      el("div", { class: "chips wrap" }, tocOpts.map((j) => el("button", { class: "chip", "aria-pressed": String(T.plan.toc.includes(j)),
+        onclick: () => setPlan("toc", T.plan.toc.includes(j) ? T.plan.toc.filter((x) => x !== j) : [...T.plan.toc, j].slice(0, 8)) }, jrShort(j))))),
+    slider({ id: "plan-flags", label: "Papers to flag each month", sub: "From the tables of contents, to read in full (the plan asks for 2 to 4).",
+      value: T.plan.flags, min: 0, max: 6, fmt: (v) => (v ? String(v) : "Off"), impact: flagsImpact, commit: (v) => setPlan("flags", v) }),
+    slider({ id: "world-quota", label: "World: stories from each kind", sub: "Lights at the top of World and Today; stories from kinds still dark come first.",
+      value: T.worldQuota.n, min: 0, max: 5, fmt: (v) => (v ? `${v} a ${T.worldQuota.per}` : "Off"), impact: worldImpact,
+      commit: (v) => { setTune({ worldQuota: { ...T.worldQuota, n: v } }); rerender(); } }),
+    T.worldQuota.n ? segPick(null, [["day", "Each day"], ["week", "Each week"]], T.worldQuota.per, (v) => { setTune({ worldQuota: { ...T.worldQuota, per: v } }); rerender(); }) : null,
+    slider({ id: "goal", label: "A count of papers a week (optional)", value: T.goal, min: 0, max: 60, fmt: (v) => (v ? `${v} a week` : "None"), impact: goalImpact,
       commit: (v) => { setTune({ goal: v }); rerender(); } }),
     slider({ id: "cited", label: "Highly cited papers in Papers", sub: "Papers from Most important you haven’t opened, best first.", value: T.cited,
       ladder: [0, 3, 4, 5, 6, 8, 10, 15, 20], fmt: (v) => (v ? `1 after every ${v}` : "None"), impact: citedImpact,

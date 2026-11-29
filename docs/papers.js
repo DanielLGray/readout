@@ -141,7 +141,7 @@ function fdGroups() {
     const items = g.items.filter((p) => L.papers[p]);
     const c = {};
     items.forEach((p) => (L.papers[p].systems || []).forEach((y) => { c[y] = (c[y] || 0) + 1; }));
-    return { id: g.id, name: g.name, items, sys: Object.keys(c).sort((a, b) => c[b] - c[a])[0] || "" };
+    return { id: g.id, name: g.name, part: g.part || "", items, sys: Object.keys(c).sort((a, b) => c[b] - c[a])[0] || "" };
   });
 }
 const sysName = (y) => S.feed?.systems?.[y] || S.important?.systems?.[y] || y;
@@ -160,7 +160,9 @@ function buildRoute(id) {
     const t = topicOf(key);
     if (!t) return null;
     label = t.name; tp = key; sys = t.system || (S.feed?.items || []).find((p) => (p.topics || []).includes(key))?.systems?.[0] || "";
-    basics = groups.filter((g) => g.sys && g.sys === sys && g.id !== "start").flatMap((g) => g.items);
+    const words = t.name.split(/[^A-Za-z0-9-]+/).filter((w) => w.length >= 3 && !/^(and|the|for|with|imaging|diagnosis|assessment|disease|cancer|therapy|PET|CT|MRI)$/i.test(w));
+    const hits = (g) => g.items.filter((p) => words.some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i").test(`${L.papers[p]?.title || ""} ${fdMeta(p)?.label || ""}`))).length;
+    basics = groups.filter((g) => g.id !== "start" && (hits(g) || (g.sys && g.sys === sys))).sort((a, b) => hits(b) - hits(a)).flatMap((g) => g.items);
   } else if (kind === "sys") {
     label = sysName(key); sys = key;
     basics = groups.filter((g) => g.sys === key && g.id !== "start").flatMap((g) => g.items);
@@ -220,12 +222,18 @@ function routeOptions() {
 // ── the Papers list's first card: this week, and your route ────────────────
 function papersHeadItem() {
   const g = goalState(), r = routeState();
-  return { type: "papers-head", key: "papers:head", sig: [g.goal, g.week, g.today, route?.id, r?.done, r?.next, T.order, T.cited].join("|") };
+  return { type: "papers-head", key: "papers:head", sig: [g.goal, g.week, g.today, route?.id, r?.done, r?.next, T.order, T.cited, lightsSig()].join("|") };
 }
 function papersHeadEl() {
-  const g = goalState(), r = routeState();
+  const g = goalState(), r = routeState(), p = planState();
   const next = r?.next ? paperById(r.next) : null;
-  return el("article", { class: "card brief-card papers-head", "data-key": "papers:head" },
+  const wants = [p.P.review && p.r < p.P.review ? `a review (30–45 min)` : null, p.P.studies && p.s < p.P.studies ? `${plural(p.P.studies - p.s, "study", "studies")} (20–30 min each)` : null].filter(Boolean);
+  return el("article", { class: "card brief-card papers-head" + (p.lit ? " all-lit" : ""), "data-key": "papers:head" },
+    el("div", { class: "ph-plan" },
+      el("div", { class: "ph-row" }, el("b", {}, "This week"), el("span", {}, p.lit ? "Every light on" : wants.length ? `Still to read: ${wants.join(" and ")}` : "Papers done; the month’s TOCs are left")),
+      lightsEl(planLightGroups(p), { label: "This week’s reading", all: p.lit }),
+      el("div", { class: "toc-line" }, el("span", { class: "ph-step" }, "Tables of contents"),
+        p.toc.map((t) => el("button", { class: "toc-chip" + (t.done ? " done" : ""), onclick: () => openToc(t.j) }, `${t.done ? "✓ " : ""}${jrShort(t.j)}`)))),
     g.goal ? el("div", { class: "ph-goal" },
       el("div", { class: "ph-row" }, el("b", {}, "This week"), el("span", {}, `${g.week} of ${plural(g.goal, "paper")}${g.today ? ` · ${g.today} today` : ""}`),
         el("span", { class: "ph-pace" + (g.week >= g.due ? " ok" : "") }, paceText(g))),
@@ -377,4 +385,203 @@ function checkinEl(it) {
   };
   draw();
   return box;
+}
+
+// ── a high-yield week ───────────────────────────────────────────────────────
+// Instead of a count: one review or updated guideline a week (30–45 minutes), one or two primary
+// studies (20–30 minutes), and each month the tables of contents of a few journals scanned, with
+// two to four papers flagged to read in full. Lights at the top of Today and Papers come on as you go.
+const PLAN_TITLE = /\b(consensus|guidelines?|white paper|appropriateness criteria|practice parameter|lexicon|position (paper|statement)|expert recommendations|\w+-RADS,? (v|version) ?\d[\d.]*|reporting and data system,? version)\b/i;
+const PRIMARY_DESIGN = /Prospective|Retrospective|Randomized|Meta-analysis|Systematic review|Secondary/;
+// r: a review, guideline or reporting system (a practice-changer); p: a primary study; "": neither
+function planKind(p) {
+  if (!p || !p.pmid) return "";
+  const badges = (p.design?.badges || []).map((b) => b.label), pt = (p.pub_types || []).join("|");
+  if (badges.includes("Case report") || /Editorial|Letter|Comment|News|Erratum/.test(pt)) return "";
+  if (badges.includes("Review") || badges.includes("Guideline / consensus")) return "r";
+  if (badges.some((b) => PRIMARY_DESIGN.test(b))) return "p";
+  if (p.journal === "Radiographics" || PLAN_TITLE.test(p.title || "")) return "r";
+  return p.conclusion?.kind === "structured" ? "p" : "";
+}
+const readKind = (p) => readLog.papers?.[p]?.[3] || planKind(paperById(p)) || "";
+let tocDone = store.get("tocDone", null);           // "2026-11|Radiology" → the day you finished scanning it
+if (!tocDone || typeof tocDone !== "object" || Array.isArray(tocDone)) tocDone = {};
+const JR_SHORT = { "AJR Am J Roentgenol": "AJR", "Abdom Radiol (NY)": "Abdominal Radiology", Radiographics: "RadioGraphics", "J Nucl Med": "JNM", "Eur J Nucl Med Mol Imaging": "EJNMMI",
+  "J Cardiovasc Comput Tomogr": "JCCT", "JACC Cardiovasc Imaging": "JACC Imaging", "Eur Radiol": "European Radiology" };
+const jrShort = (j) => JR_SHORT[j] || j;
+const thisMonth = () => localDay().slice(0, 7);
+const tocPapers = (j, ym = thisMonth()) => (S.feed?.items || []).filter((p) => p.journal === j && (p.added || "").startsWith(ym))
+  .sort((a, b) => (a.added || "").localeCompare(b.added || ""));
+function planState() {
+  const P = T.plan, mon = localDay(mondayOf()), ym = thisMonth();
+  let r = 0, s = 0;
+  for (const p of papersRead(mon)) { const k = readKind(p); if (k === "r") r++; else if (k === "p") s++; }
+  const toc = P.toc.map((j) => ({ j, done: !!tocDone[`${ym}|${j}`], n: tocPapers(j, ym).length }));
+  const flags = Object.values(S.saved).filter((i) => typeof i.toread === "string" && i.toread.startsWith(ym)).length;
+  return { P, r, s, toc, flags, ym, lit: (!P.review || r >= P.review) && (!P.studies || s >= P.studies) && toc.every((t) => t.done) && (!P.flags || flags >= P.flags) };
+}
+// World: each kind's stories read (opened or listened to) today, or this week
+function worldQuota() {
+  const q = T.worldQuota;
+  if (!q?.n || !S.news) return null;
+  const days = [];
+  const first = q.per === "week" ? mondayOf() : new Date();
+  for (let d = new Date(first.getFullYear(), first.getMonth(), first.getDate()); localDay(d) <= localDay(); d = addDays(d, 1)) days.push(localDay(d));
+  const kinds = presentKinds().filter((k) => kindGroup(k) === "world" && k !== "deals" && (T.mix[k] ?? 1) > 0);
+  const rows = kinds.map((k) => {
+    const got = days.reduce((a, d) => { const v = stats.days[d]?.k?.[k]; return a + (v ? (v[1] || 0) + (v[3] || 0) : 0); }, 0);
+    return { k, got: Math.min(q.n, got), need: Math.max(0, q.n - got) };
+  });
+  return { n: q.n, per: q.per, rows, lit: rows.every((r) => !r.need) };
+}
+const lightsSig = () => { const p = planState(), w = worldQuota(); return [p.r, p.s, p.flags, p.toc.filter((t) => t.done).length, w ? w.rows.map((r) => r.got).join("") : ""].join(","); };
+
+// a row of lights: [{ label, on, of, open }]; a group whose lights are all on is lit
+function lightsEl(groups, { label, all } = {}) {
+  return el("div", { class: "lights" + (all ? " all-lit" : ""), role: "group", "aria-label": label || "Your reading" },
+    groups.filter((g) => g.of > 0).map((g) => el(g.open ? "button" : "span", { class: "lt" + (g.on >= g.of ? " lit" : ""), ...(g.open ? { onclick: g.open } : {}),
+      "aria-label": `${g.label}: ${g.on} of ${g.of}${g.on >= g.of ? ", done" : ""}` },
+      el("span", { class: "lt-dots", "aria-hidden": "true" }, Array.from({ length: g.of }, (_, i) => el("i", { class: i < g.on ? "on" : "" }))),
+      el("span", { class: "lt-l" }, g.label))));
+}
+function planLightGroups(p = planState()) {
+  const goPapers = () => { closeSheet(); if (S.tab !== "feed") switchTab("feed"); S.kind = "papers"; refreshFeed(); };
+  return [
+    { label: "Review", on: Math.min(p.r, p.P.review), of: p.P.review, open: goPapers },
+    { label: "Studies", on: Math.min(p.s, p.P.studies), of: p.P.studies, open: goPapers },
+    { label: "TOCs", on: p.toc.filter((t) => t.done).length, of: p.toc.length, open: () => openToc(p.toc.find((t) => !t.done)?.j || p.toc[0]?.j) },
+    { label: "Flagged", on: Math.min(p.flags, p.P.flags), of: p.P.flags, open: () => openToc(p.toc.find((t) => !t.done)?.j || p.toc[0]?.j) },
+  ];
+}
+function worldLightGroups(w = worldQuota()) {
+  if (!w) return [];
+  const go = (k) => () => { closeSheet(); if (S.tab !== "feed") switchTab("feed"); S.kind = k; refreshFeed(); };
+  return w.rows.map((r) => ({ label: kindLabel(r.k), on: r.got, of: w.n, open: go(r.k) }));
+}
+function coverLightsEl() {
+  const p = planState(), w = worldQuota();
+  return el("div", { class: "cover-lights" },
+    el("div", { class: "cl-row" }, el("span", { class: "cl-h" }, "This week"), lightsEl(planLightGroups(p), { label: "This week’s papers", all: p.lit })),
+    w ? el("div", { class: "cl-row" }, el("span", { class: "cl-h" }, w.per === "week" ? "World, this week" : "World today"), lightsEl(worldLightGroups(w), { label: "World", all: w.lit })) : null);
+}
+// a light that just came on says so (once)
+let litSaid = store.get("litSaid", null);
+if (!litSaid || typeof litSaid !== "object") litSaid = {};
+function lightCheck(it) {
+  const say = (key, msg) => { if (litSaid[key]) return; litSaid = Object.fromEntries(Object.entries(litSaid).filter(([, d]) => d >= localDay(daysAgo(40)))); litSaid[key] = localDay(); store.set("litSaid", litSaid); toast(msg); };
+  if (it.pmid) {
+    const p = planState(), k = planKind(it), wk = localDay(mondayOf());
+    if (p.lit) say(`plan:${wk}:all`, "All this week’s reading lights are on");
+    else if (k === "r" && p.P.review && p.r >= p.P.review) say(`plan:${wk}:r`, "Review light on for this week");
+    else if (k === "p" && p.P.studies && p.s >= p.P.studies) say(`plan:${wk}:p`, "Study lights on for this week");
+    return;
+  }
+  const w = worldQuota(), k = it.kind || kindOf(it);
+  const row = w?.rows.find((r) => r.k === k);
+  if (!row || row.need) return;
+  const stamp = w.per === "week" ? localDay(mondayOf()) : localDay();
+  if (w.lit) say(`world:${stamp}:all`, `All World lights on${w.per === "week" ? " this week" : " today"}`);
+  else say(`world:${stamp}:${k}`, `${kindLabel(k)} lit · ${w.rows.filter((r) => r.need).length} to go`);
+}
+
+// the picks that would light the plan: the best review and the best primary study you haven't opened
+const DIAG_RE = /\b(sensitivity|specificity|diagnostic (accuracy|performance)|AUC|area under|interobserver|inter-reader|pitfalls?|false[- ]positive|false[- ]negative)\b/i;
+function planPicks(system = "all") {
+  const opened = new Set(Object.keys(readLog.papers || {})), now = Date.now();
+  const pool = (S.feed?.items || []).filter((p) => !opened.has(String(p.pmid)) && homeArea(p) && !hiddenByTaste(p) && !isCleared(saveKey(p))
+    && (system === "all" || (p.systems || []).includes(system)) && (p.conclusion?.kind || "none") !== "none");
+  const best = (k, bonus) => pool.filter((p) => planKind(p) === k).map((p) => [p, paperScore(p, now).score * (bonus(p) ? 1.25 : 1)]).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  return { review: best("r", (p) => /RADS|lexicon|guideline|consensus|update/i.test(p.title || "")), study: best("p", (p) => DIAG_RE.test(`${p.title} ${p.conclusion?.text || ""}`)) };
+}
+function planFront(papers, system) {
+  const p = planState(), picks = planPicks(system), front = [];
+  if (p.P.review && p.r < p.P.review && picks.review) front.push({ ...picks.review, type: "paper", _plan: "review" });
+  if (p.P.studies && p.s < p.P.studies && picks.study) front.push({ ...picks.study, type: "paper", _plan: "study" });
+  if (!front.length) return papers;
+  const ids = new Set(front.map((x) => String(x.pmid)));
+  return [...front, ...papers.filter((x) => x.type !== "paper" || !ids.has(String(x.pmid)))];
+}
+// World: the lights, then the next unread stories of each kind that isn't lit yet, taking turns
+function worldFront(mixed) {
+  const w = worldQuota();
+  if (!w) return [null, [], mixed];
+  const head = { type: "world-head", key: "world:head", sig: w.rows.map((r) => r.got).join("") };
+  const want = w.rows.filter((r) => r.need), front = [], used = new Set();
+  const seen = (i) => !!S.readSet?.has(listKey(i));
+  for (let round = 0; round < w.n; round++) {
+    for (const r of want) {
+      if (round >= r.need) continue;
+      const i = mixed.find((x) => x.type === "news" && x.kind === r.k && !used.has(x) && !seen(x));
+      if (i) { used.add(i); front.push({ ...i, _quota: r.k }); }
+    }
+  }
+  return [head, front, mixed.filter((x) => !used.has(x))];
+}
+function worldHeadEl() {
+  const w = worldQuota();
+  if (!w) return el("article", { class: "card brief-card" });
+  const left = w.rows.filter((r) => r.need);
+  return el("article", { class: "card brief-card world-head" + (w.lit ? " all-lit" : ""), "data-key": "world:head" },
+    el("div", { class: "ph-row" }, el("b", {}, w.per === "week" ? "World this week" : "World today"),
+      el("span", {}, w.lit ? "Every light on" : `${w.n} from each kind · ${left.length} to go`)),
+    lightsEl(worldLightGroups(w), { label: "World", all: w.lit }),
+    left.length ? el("p", { class: "fine", style: "margin:0" }, `Next up: ${left.map((r) => `${r.need} ${kindLabel(r.k)}`).join(", ")}. They’re first below.`) : null);
+}
+
+// ── a month's tables of contents ────────────────────────────────────────────
+function openToc(j) {
+  if (!j) { toast("Choose journals in Tune → Feed → Papers"); return; }
+  if ($("#sheet")?.classList.contains("open")) closeSheet();
+  S.tocJ = j;
+  $("#topic-title").textContent = `${jrShort(j)}, ${new Date().toLocaleDateString("en-US", { month: "long" })}`;
+  S.overlay = "toc";
+  drawToc();
+  const ov = $("#topic");
+  if (!ov.classList.contains("open")) topicOpener = document.activeElement;
+  ov.classList.add("open");
+  ov.setAttribute("aria-hidden", "false");
+  setInert();
+  $("#topic-back").focus({ preventScroll: true });
+}
+function setFlag(it, on) {
+  const k = String(it.pmid);
+  if (on && !S.saved[k]) toggleSave({ ...it, type: "paper" });
+  if (!S.saved[k]) return false;
+  if (on) S.saved[k].toread = localDay(); else delete S.saved[k].toread;      // (ft is the paper's full-text link)
+  if (!store.set("saved", S.saved)) { toast("Couldn’t flag it: this phone’s storage is full."); return false; }
+  const n = planState().flags, want = T.plan.flags;
+  toast(on ? `Flagged to read in full · ${n} this month${want ? ` of ${want}` : ""}` : "No longer flagged");
+  S.feedDirty = true;
+  return true;
+}
+function drawToc() {
+  const j = S.tocJ, body = $("#topic-body"), ym = thisMonth(), keep = body.scrollTop;
+  const list = tocPapers(j, ym), st = planState(), done = !!tocDone[`${ym}|${j}`];
+  const row = (p) => {
+    const k = String(p.pmid), flagged = !!S.saved[k]?.toread, kind = planKind(p);
+    return el("li", { class: "toc-row" },
+      el("button", { class: "toc-open", onclick: () => openAbstract({ ...p, type: "paper" }) },
+        el("b", {}, p.title),
+        el("span", { class: "fd-src" }, [kind === "r" ? "Review or guideline" : designOf(p), p.sample ? `n = ${p.sample}` : null, fmtDate(p.added)].filter(Boolean).join(" · "))),
+      figSrc(p.fig) && T.pictures ? el("button", { class: "toc-fig", "aria-label": `${p.fig.n || "Figure"}`, onclick: () => openFigure(p) },
+        el("img", { src: figSrc(p.fig), alt: "", loading: "lazy" })) : null,
+      el("button", { class: "toc-flag" + (flagged ? " on" : ""), "aria-pressed": String(flagged), "aria-label": flagged ? "Flagged to read in full" : "Flag to read in full",
+        onclick: () => { if (setFlag(p, !flagged)) drawToc(); } }, icon(ICONS.save), flagged ? "Flagged" : "Flag"));
+  };
+  body.replaceChildren(el("div", { class: "fd-page" },
+    el("p", { class: "lede small" }, "Scan the titles, then the abstract and key figure of any that catch you. Flag two to four a month to read in full."),
+    el("div", { class: "chips wrap toc-jr" }, st.toc.map((t) => el("button", { class: "chip", "aria-pressed": String(t.j === j), onclick: () => { S.tocJ = t.j; $("#topic-title").textContent = `${jrShort(t.j)}, ${new Date().toLocaleDateString("en-US", { month: "long" })}`; drawToc(); } },
+      `${t.done ? "✓ " : ""}${jrShort(t.j)} ${t.n}`))),
+    el("p", { class: "fine" }, `${plural(st.flags, "paper")} flagged this month${T.plan.flags ? ` (the plan asks for ${T.plan.flags} to 4)` : ""}.`),
+    list.length ? el("ul", { class: "rows toc-list" }, list.map(row)) : el("p", { class: "nothing" }, `No ${jrShort(j)} papers in your feed this month yet.`),
+    el("div", { class: "link-row" }, el("button", { class: "act" + (done ? " on" : ""), "aria-pressed": String(done), onclick: () => {
+      if (done) delete tocDone[`${ym}|${j}`]; else tocDone[`${ym}|${j}`] = localDay();
+      for (const k of Object.keys(tocDone)) if (k.slice(0, 7) < localDay(daysAgo(400)).slice(0, 7)) delete tocDone[k];
+      store.set("tocDone", tocDone); S.feedDirty = true;
+      const p2 = planState();
+      if (!done) toast(p2.toc.every((t) => t.done) ? "Every table of contents scanned this month" : `${jrShort(j)} scanned · ${p2.toc.filter((t) => !t.done).length} to go`);
+      drawToc();
+    } }, done ? "Scanned ✓" : "Done scanning")),
+    el("p", { class: "fine" }, "Papers PubMed added this month from the journal, from your feed. Flagged papers are saved, under To read in full in Saved.")));
+  body.scrollTop = keep;
 }

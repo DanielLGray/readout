@@ -196,7 +196,9 @@ const TUNE_DEFAULTS = {
   muteIn: "text",       // muted words: "title" (headlines only) or "text" (headlines and the text on the card)
   order: "ranked",      // papers: "ranked" (Best first) or "newest"
   rank: { fresh: 14, impact: 2, evidence: 1, size: 0.5, concl: 0.5, systems: 1, route: 1.5 },   // half-life in days; weights (impact: citations, or the journal's record)
-  goal: 20,             // papers a week you mean to read (0: no goal); the Papers list opens with your progress
+  goal: 0,              // a plain count of papers a week (0: none; the reading plan below is the default)
+  plan: { review: 1, studies: 2, flags: 2, toc: ["Radiology", "Radiographics", "AJR Am J Roentgenol", "Abdom Radiol (NY)"] },   // a high-yield week: reviews or practice-changers, primary studies; a month: tables of contents scanned, papers flagged to read in full
+  worldQuota: { n: 2, per: "day" },   // World: read this many from each kind, a day or a week; lights at the top show it
   cited: 6,             // in Papers, one highly cited paper you haven't read after every this many (0: none)
   fav: [],              // your organ systems (a ranking boost)
   hidePending: true,    // hide papers whose abstract isn't in PubMed yet (the conclusion is the card)
@@ -232,7 +234,7 @@ const TUNE_DEFAULTS = {
   learnRate: 1,         // how much: 1 a little, 2 twice that
   fade: 120,            // learned leanings halve over this many days (30, 120 or 365); 0: they don't fade
   reacts: {},           // card → 1 (more like this) or -1 (less like this)
-  v: 4,
+  v: 5,
 };
 // stored settings are checked field by field, so an old or damaged copy can't break the app
 function loadTune() {
@@ -271,7 +273,11 @@ function loadTune() {
     citeAlerts: t.citeAlerts !== false,
     muteIn: t.muteIn === "title" ? "title" : "text",
     order: t.order === "newest" && (t.v ?? 1) >= 4 ? "newest" : "ranked",      // v4: Best first became the default
-    goal: within(t.goal, 0, 100, TUNE_DEFAULTS.goal), cited: within(t.cited, 0, 20, TUNE_DEFAULTS.cited),
+    goal: (t.v ?? 1) < 5 && t.goal === 20 ? 0 : within(t.goal, 0, 100, TUNE_DEFAULTS.goal), cited: within(t.cited, 0, 20, TUNE_DEFAULTS.cited),   // v5: the reading plan replaced the count
+    plan: (() => { const p = obj(t.plan), d = TUNE_DEFAULTS.plan;
+      return { review: within(p.review, 0, 3, d.review), studies: within(p.studies, 0, 5, d.studies), flags: within(p.flags, 0, 6, d.flags),
+        toc: Array.isArray(p.toc) ? [...new Set(strs(p.toc).filter((j) => j.length <= 80))].slice(0, 8) : d.toc.slice() }; })(),
+    worldQuota: { n: within(obj(t.worldQuota).n, 0, 5, 2), per: obj(t.worldQuota).per === "week" ? "week" : "day" },
     fav: strs(t.fav), hidePending: typeof t.hidePending === "boolean" ? t.hidePending : TUNE_DEFAULTS.hidePending,
     readLast: t.readLast !== false,
     weather: t.weather !== false,
@@ -320,7 +326,7 @@ function loadTune() {
     learnImplicit: t.learnImplicit !== false,
     learnRate: t.learnRate === 2 ? 2 : 1,
     fade: [0, 30, 120, 365].includes(t.fade) ? t.fade : 120,
-    v: 4,
+    v: 5,
   };
 }
 let T = loadTune();
@@ -345,7 +351,7 @@ const itemKind = (it) => (it.pmid ? "paper" : (it.kind || "industry"));
 let statsTimer;
 let seenRecent = store.get("seenRecent", null);
 if (!seenRecent || typeof seenRecent !== "object" || Array.isArray(seenRecent)) seenRecent = {};   // card → the day it was read
-const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "route-next", "papers-head", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head", "brief-meeting"]);
+const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "route-next", "papers-head", "world-head", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head", "brief-meeting"]);
 function bump(type, it) {
   if (!it || SPECIAL.has(it.type)) return;
   const d = localDay();
@@ -362,6 +368,7 @@ function bump(type, it) {
   const i = STAT_IDX[type];
   const inc = (obj, key) => { const a = obj[key] || (obj[key] = [0, 0, 0, 0, 0]); a[i] = (a[i] || 0) + 1; };
   inc(day.k, itemKind(it));
+  if ((type === "open" || type === "listen") && typeof lightCheck === "function") setTimeout(() => lightCheck(it), 0);     // a light that just came on says so
   const src = it.pmid ? it.journal : it.source;
   if (src) inc(day.s, src);
   if (it.pmid) (it.systems || []).forEach((y) => inc(day.y, y));
@@ -796,6 +803,7 @@ function buildList(f = {}, report = null) {
     for (const p of papers) if (--gap <= 0 && guessable(p)) { p._guess = true; gap = 6; }
   }
   if (kind === "papers" && !topic && !strong && typeof mixCited === "function") papers = mixCited(papers, system, onlyArea, mute);
+  if (kind === "papers" && !topic && !strong && typeof planFront === "function") papers = planFront(papers, system);     // this week's practice-changer and study first
   if (kind === "papers" && !topic && !strong && typeof papersHeadItem === "function") papers = [papersHeadItem(), ...papers];
   if (topic || strong || kind === "papers") return papers;
   const group = kind === "all" ? "field" : kind === "world" ? "world" : null;     // Field or World: takes turns by the mix
@@ -855,6 +863,10 @@ function buildList(f = {}, report = null) {
   });
   const classic = group === "field" && system === "all" && T.brief.classic ? classicToday() : null;   // today's classic, a few cards in
   if (classic) mixed.splice(Math.min(2, mixed.length), 0, classic);
+  if (group === "world" && system === "all" && typeof worldFront === "function") {      // World: your lights first, then what's still needed to light them
+    const [head, front, rest] = worldFront(mixed);
+    return [head, ...front, ...tops, ...rest].filter(Boolean);
+  }
   return (group === "field" && system === "all" ? alertCards() : []).concat(tops, mixed);
 }
 
@@ -2380,9 +2392,9 @@ function savedNewsEl(it) {
 function renderSaved() {
   const view = $("#view-saved");
   const every = Object.values(S.saved).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
-  const nPractice = every.filter((i) => i.practice).length;
-  if (!nPractice) S.savedFilter = "";
-  const items = S.savedFilter === "practice" ? every.filter((i) => i.practice) : every;
+  const nPractice = every.filter((i) => i.practice).length, nFull = every.filter((i) => i.toread).length;
+  if ((S.savedFilter === "practice" && !nPractice) || (S.savedFilter === "ft" && !nFull)) S.savedFilter = "";
+  const items = S.savedFilter === "practice" ? every.filter((i) => i.practice) : S.savedFilter === "ft" ? every.filter((i) => i.toread).sort((a, b) => (a.toread < b.toread ? 1 : -1)) : every;
   const keep = view.scrollTop;
   view.replaceChildren();
   if (!items.length) {
@@ -2397,16 +2409,18 @@ function renderSaved() {
     el("div", { class: "saved-tools" }, el("button", { class: "act", style: "padding:0 14px", onclick: copy }, "Copy list"),
       el("button", { class: "act", style: "padding:0 14px", onclick: exportRis, "aria-label": "Export for Zotero or EndNote (RIS file)" }, "Export (RIS)"),
       el("button", { class: "act", style: "padding:0 14px", onclick: openReadingLog }, "Reading log")),
-    nPractice ? el("div", { class: "chips saved-filter", role: "group", "aria-label": "Show" },
-      el("button", { class: "chip", "aria-pressed": String(S.savedFilter !== "practice"), onclick: () => { S.savedFilter = ""; renderSaved(); } }, `All ${every.length}`),
-      el("button", { class: "chip", "aria-pressed": String(S.savedFilter === "practice"), onclick: () => { S.savedFilter = "practice"; renderSaved(); } }, `Changed my practice ${nPractice}`)) : null,
+    nPractice || nFull ? el("div", { class: "chips saved-filter", role: "group", "aria-label": "Show" },
+      el("button", { class: "chip", "aria-pressed": String(!S.savedFilter), onclick: () => { S.savedFilter = ""; renderSaved(); } }, `All ${every.length}`),
+      nFull ? el("button", { class: "chip", "aria-pressed": String(S.savedFilter === "ft"), onclick: () => { S.savedFilter = "ft"; renderSaved(); } }, `To read in full ${nFull}`) : null,
+      nPractice ? el("button", { class: "chip", "aria-pressed": String(S.savedFilter === "practice"), onclick: () => { S.savedFilter = "practice"; renderSaved(); } }, `Changed my practice ${nPractice}`) : null) : null,
     typeof citeSavedEl === "function" ? citeSavedEl() : null,
     el("div", { class: "saved-list" }, items.map((i) => {
       const e = paperEl(i);
       const line = typeof citeLineEl === "function" ? citeLineEl(i) : null;
       if (line) e.append(line);
       const note = noteEl(i);
-      if (i.pmid) e.append(el("div", { class: "saved-marks" }, practiceBtnEl(i, true, () => note._edit())));
+      if (i.pmid) e.append(el("div", { class: "saved-marks" }, practiceBtnEl(i, true, () => note._edit()),
+        i.toread ? el("button", { class: "practice-chip", "aria-pressed": "true", "aria-label": "Flagged to read in full (tap to unflag)", onclick: () => { setFlag(i, false); renderSaved(); } }, icon(ICONS.save), "To read in full") : null));
       e.append(note);
       return e;
     }))].filter(Boolean));

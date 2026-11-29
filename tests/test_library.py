@@ -188,6 +188,12 @@ def test_library(lib_env, monkeypatch):
     fd["groups"][0]["items"][1]["find"] = "no such thing either[ti]"
     out2 = build_library.run(http)
     assert out2["foundations"]["groups"][0]["items"][1] == found
+    # parts: groups carry theirs (the first part when they name none), and come out in the parts' order
+    fd["parts"] = [{"id": "body", "name": "Body imaging"}, {"id": "nm", "name": "Nuclear medicine"}]
+    fd["groups"] = [{"id": "nm1", "part": "nm", "name": "PET", "items": [{"label": "NM paper", "why": "x", "pmid": pinned[1]}]}, fd["groups"][0]]
+    out3 = build_library.run(http)
+    assert [p["id"] for p in out3["foundations"]["parts"]] == ["body", "nm"]
+    assert [(g["id"], g["part"]) for g in out3["foundations"]["groups"]] == [("start", "body"), ("nm1", "nm")]
 
 
 def test_real_meetings_file_loads():
@@ -202,7 +208,13 @@ def test_real_foundations_file_is_well_formed():
     from pipeline.common import load_yaml
     fd = load_yaml("foundations.yaml")
     labels = [it["label"] for g in fd["groups"] for it in g["items"]]
-    assert len(labels) == len(set(labels)) >= 40
+    assert len(labels) == len(set(labels)) >= 70
+    parts = [p["id"] for p in fd["parts"]]
+    assert parts == ["body", "nm", "cardiac"]               # nuclear medicine and cardiac CT come after body imaging
+    order = [parts.index(g.get("part", "body")) for g in fd["groups"]]
+    assert order == sorted(order)
+    pins = [str(it["pmid"]) for g in fd["groups"] for it in g["items"] if it.get("pmid")]
+    assert len(pins) == len(set(pins))
     for g in fd["groups"]:
         for it in g["items"]:
             assert it.get("why") and (it.get("find") or it.get("pmid")), it["label"]

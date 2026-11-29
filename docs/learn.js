@@ -304,6 +304,9 @@ function whyParts(it) {
   const out = [];
   const news = isNewsItem(it);
   const kindNow = S.kind;
+  if (it._plan) out.push({ s: it._plan === "review" ? "This week’s practice-changer" : "A study for this week",
+    l: it._plan === "review" ? "Your reading plan asks for one review or updated guideline a week (30–45 minutes); this is the best one you haven’t read. Tune → Feed → Papers." : "Your reading plan asks for one or two primary studies a week (20–30 minutes): read for the methods, the sensitivity and specificity trade-offs and the pitfalls. Tune → Feed → Papers." });
+  if (it._quota) out.push({ s: `Toward ${kindLabel(it._quota)}’s lights`, l: `You read ${T.worldQuota.n} from each World kind a ${T.worldQuota.per}; this kind isn’t lit yet, so its next stories come first. Tune → Feed → Papers.` });
   if (it._cited) out.push({ s: "Highly cited", l: `${it.impact?.pct != null ? `${topPct(it.impact.pct)[0].toUpperCase()}${topPct(it.impact.pct).slice(1)} for citations among papers from the same quarter, ` : ""}and you haven’t opened it. In Papers, one of these comes after every ${T.cited} new papers (Tune → Feed → Papers).` });
   if (!isNewsItem(it) && typeof onRoute === "function" && onRoute(it)) out.push({ s: "On your route", l: `About ${route.label}, the route you’re on: Best first moves it up (Tune → Feed → Paper order → Your route).` });
   if (it.classic) out.push({ s: "Classic of the day", l: "A highly cited paper at least five years old from one of your areas, one a day; areas you weight more come round more often." });
@@ -571,6 +574,9 @@ let fdRead = store.get("fdRead", null);
 if (!fdRead || typeof fdRead !== "object" || Array.isArray(fdRead)) fdRead = {};
 const fdMeta = (pmid) => S.library?.foundations?.meta?.[pmid] || null;
 const fdGroupName = (g) => S.library?.foundations?.groups?.find((x) => x.id === g)?.name || g;
+// the parts (body imaging, then nuclear medicine, then cardiac CT), and the part a paper is in
+const fdParts = () => (S.library?.foundations?.parts || []).filter((p) => S.library.foundations.groups.some((g) => g.part === p.id));
+const fdPartName = (pmid) => { const g = S.library?.foundations?.groups?.find((x) => x.items.includes(pmid)); return fdParts().length > 1 ? fdParts().find((p) => p.id === g?.part)?.name || "" : ""; };
 function fdState() {
   const F = S.library?.foundations;
   if (!F?.groups?.length) return null;
@@ -606,7 +612,7 @@ function fdEntryEl() {
   return el("button", { class: "fd-entry", onclick: openFoundations },
     el("span", { class: "fd-entry-h" }, el("b", {}, F.title || "Foundations"), el("span", {}, `${st.read} of ${st.total} read`)),
     progressEl(st.read, st.total),
-    el("span", { class: "fd-entry-next" }, next ? `Next: ${next.label}` : "All read. Revisit any of them."));
+    el("span", { class: "fd-entry-next" }, next ? `Next: ${next.label}${fdPartName(st.next) ? ` · ${fdPartName(st.next)}` : ""}` : "All read. Revisit any of them."));
 }
 function openFoundations() {
   $("#topic-title").textContent = S.library?.foundations?.title || "Foundations";
@@ -639,12 +645,17 @@ function drawFoundations() {
   body.replaceChildren(el("div", { class: "fd-page" },
     el("p", { class: "lede small" }, F.about || ""),
     el("div", { class: "fd-total" }, el("b", {}, `${st.read} of ${st.total} read`), progressEl(st.read, st.total)),
-    F.groups.map((g) => {
-      const items = g.items.filter((p) => L.papers[p]);
-      const done = items.filter((p) => fdRead[p]).length;
-      return el("section", { class: "sect" },
-        el("h2", {}, g.name, el("span", { class: "fd-count" }, `${done} of ${items.length}`)),
-        el("ul", { class: "rows fd-list" }, items.map(rowEl)));
+    (fdParts().length > 1 ? fdParts() : [{ id: null }]).map((part) => {
+      const gs = F.groups.filter((g) => part.id == null || g.part === part.id);
+      const all = gs.flatMap((g) => g.items.filter((p) => L.papers[p])), read = all.filter((p) => fdRead[p]).length;
+      return [part.id != null ? el("div", { class: "fd-part" }, el("h2", {}, part.name, el("span", { class: "fd-count" }, `${read} of ${all.length}`)), progressEl(read, all.length)) : null,
+        gs.map((g) => {
+          const items = g.items.filter((p) => L.papers[p]);
+          const done = items.filter((p) => fdRead[p]).length;
+          return el("section", { class: "sect" },
+            el("h2", {}, g.name, el("span", { class: "fd-count" }, `${done} of ${items.length}`)),
+            el("ul", { class: "rows fd-list" }, items.map(rowEl)));
+        })];
     }),
     el("p", { class: "fine" }, "Chosen for how often they’re cited and used in practice (NIH iCite). Tap one for its abstract and links; tap the circle to mark it read. Progress stays on this phone. The list lives in config/foundations.yaml on GitHub.")));
   body.scrollTop = keep;
@@ -1242,7 +1253,8 @@ function briefList() {
   const fd = T.brief.foundations && !rn ? fdState() : null;
   const stories = (plan.stories || []).filter((s) => s.items?.length && !topHidden[storyKey(s)]);
   const reviews = typeof reviewDue === "function" ? reviewDue(new Set([...plan.papers, classic?.pmid, wide?.pmid].filter(Boolean).map(String))) : [];
-  const sig = [plan.papers.join(","), plan.guess.join(","), stories.length, classic?.pmid, wide?.pmid, fd?.read, fd?.next, reviews.length].join("|");
+  const sig = [plan.papers.join(","), plan.guess.join(","), stories.length, classic?.pmid, wide?.pmid, fd?.read, fd?.next, reviews.length,
+    typeof lightsSig === "function" ? lightsSig() : ""].join("|");
   const out = [...alertCards(), { type: "brief-cover", key: "brief:cover", sig, plan, classic, wide, fd, stories, reviews: reviews.length }];
   const soon = T.brief.horizon && typeof hzEvents === "function" ? hzEvents(T.brief.hzDays || 7) : [];
   const rd = typeof radarCardItem === "function" ? radarCardItem() : null;
@@ -1296,6 +1308,7 @@ function briefCardEl(it) {
   if (it.type === "fd-next") return fdNextEl(it);
   if (it.type === "route-next") return routeNextEl(it);
   if (it.type === "papers-head") return papersHeadEl(it);
+  if (it.type === "world-head") return worldHeadEl(it);
   if (it.type === "brief-meeting") return meetingDigestEl(it);
   return briefEndEl(it);
 }
@@ -1327,6 +1340,7 @@ function briefCoverEl(it) {
       g ? el("span", { class: "lang guess-tag" }, `${g} to guess`) : null,
       it.reviews ? el("span", { class: "lang guess-tag" }, `${it.reviews} to review`) : null,
       m ? el("span", { class: "brief-meet" }, `${m.name} ${whenText(m)}`) : null),
+    typeof coverLightsEl === "function" ? coverLightsEl() : null,
     el("p", { class: "fine brief-swipe swipe-hint" }, n || it.stories.length ? "Swipe up to start." : "Swipe up for the rest."));
 }
 function briefStoriesEl(it) {
@@ -1346,7 +1360,7 @@ function fdNextEl(it) {
   const L = S.library, p = it.fd.next, c = L.papers[p], m = fdMeta(p) || {};
   return el("article", { class: "card brief-card fd-card", "data-key": "fd:next" },
     el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Foundations"), el("span", {}, `${it.fd.read} of ${it.fd.total} read`),
-      el("span", { class: "meta-cats" }, `Next: ${fdGroupName(m.group)}`)),
+      el("span", { class: "meta-cats" }, `Next: ${fdPartName(p) ? `${fdPartName(p)} · ` : ""}${fdGroupName(m.group)}`)),
     progressEl(it.fd.read, it.fd.total),
     el("div", { class: "concl" }, el("div", { class: "concl-inner" },
       el("h2", { class: "fd-label" }, m.label || c.title),
