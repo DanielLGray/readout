@@ -801,30 +801,33 @@ function openWx() {
       el("button", { class: "act", onclick: () => { closeSheet(); switchTab("tune"); setPane("reading", "tune-weather"); } }, "Weather settings")));
 }
 
-// ── the forecasters' own words: two NWS text products, a tap away in the weather sheet ──
-// The Area Forecast Discussion (AFD: the reasoning behind the forecast and how sure the forecasters are),
-// from the office that makes the forecast shown, and for Reno's office the Lake Recreation Forecast (REC:
-// Lake Tahoe and Pyramid Lake at lake level, with winds, waves and lake wind advisories). Public domain.
-// The phone asks api.weather.gov when the weather sheet opens; only the office's code goes with it. The
-// last copies are kept on this phone for offline (not in backups).
-const WX_PROD = { AFD: "Forecast discussion", REC: "Lake Tahoe & Pyramid Lake" };
+// ── the forecasters' own words: NWS text products, a tap away in the weather sheet ──
+// From the office that makes the forecast shown: the Area Forecast Discussion (AFD: the reasoning behind
+// the forecast and how sure the forecasters are), the Hazardous Weather Outlook (HWO: hazards over the next
+// seven days, before any warning) and the Fire Weather Planning Forecast (FWF: its discussion and
+// headlines). For Reno's office also the Lake Recreation Forecast (REC: Lake Tahoe and Pyramid Lake at lake
+// level) and the airport's Daily Climate Report (CLI RNO: yesterday against normal and record). All public
+// domain. The phone asks api.weather.gov when the weather sheet opens; only the office's or station's code
+// goes with it. The last copies are kept on this phone for offline (not in backups).
+const WX_PROD = { AFD: "Forecast discussion", HWO: "Hazards this week", REC: "Lake Tahoe & Pyramid Lake", FWF: "Fire weather",
+  CLI: "Yesterday at Reno airport" };
 const wxOffice = (p = wxHere()) => (/\/gridpoints\/([A-Z]{3})\//.exec(p.url || "") || [])[1] || "REV";
 let wxText = store.get("wxText", null);
 if (!wxText || typeof wxText !== "object" || Array.isArray(wxText)) wxText = {};
 const wxTextBusy = {};
-function wxTextGet(type, office, maxAgeMin = 30) {
-  const key = `${type}:${office}`, have = wxText[key];
+function wxTextGet(type, where, maxAgeMin = 30) {
+  const key = `${type}:${where}`, have = wxText[key];
   if (have && Date.now() - have.at < maxAgeMin * 60e3) return Promise.resolve(have);
   if (wxTextBusy[key]) return wxTextBusy[key];
   const opt = { headers: { Accept: "application/ld+json" }, cache: "no-cache", referrerPolicy: "no-referrer" };
   const save = () => {
-    const keep = Object.entries(wxText).sort((a, b) => b[1].at - a[1].at).slice(0, 4);
+    const keep = Object.entries(wxText).sort((a, b) => b[1].at - a[1].at).slice(0, 10);
     wxText = Object.fromEntries(keep);
     store.set("wxText", wxText);
   };
   return (wxTextBusy[key] = (async () => {
     try {
-      const r = await fetch(`https://api.weather.gov/products/types/${type}/locations/${office}`, opt);
+      const r = await fetch(`https://api.weather.gov/products/types/${type}/locations/${where}`, opt);
       if (!r.ok) throw new Error(`NWS ${r.status}`);
       const top = ((await r.json())?.["@graph"] || [])[0] || {};
       const id = String(top.id || "");
@@ -864,33 +867,87 @@ const WX_CASE = /\b(?:am|pm|[pmce][sd]t|nws|i-80|us-50|sr-\d+)\b/gi;
 function wxSentence(s) {
   if (/[a-z]/.test(s)) return s;                                  // already mixed case
   const t = s.toLowerCase().replace(WX_CASE, (w) => w.toUpperCase())
-    .replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|lake tahoe|pyramid lake|tahoe|reno|sierra|nevada|california)\b/g,
+    .replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|lake tahoe|pyramid lake|tahoe|reno|sierra|nevada|california|mono|lassen|plumas|alpine|washoe|carson|truckee|mineral|lyon|douglas|churchill|pershing)\b/g,
       (w) => w.replace(/\b\w/g, (c) => c.toUpperCase()));
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 const wxHead = (h) => (/watches|warnings|advisories/i.test(h) ? "Watches, warnings and advisories"
   : wxSentence(h.replace(/\s*\/\s*/g, ", ")).replace(/^\w/, (c) => c.toUpperCase()));
-// an Area Forecast Discussion → { office, when, sections: [{ head, blocks }] }
-function afdParse(text) {
-  const t = String(text || "").split(/^\$\$\s*$/m)[0];
-  const office = (/^National Weather Service (.+)$/m.exec(t) || [])[1]?.trim() || "";
-  const when = (/^National Weather Service .+\n(\d{3,4} [AP]M [A-Z]{3} .+)$/m.exec(t) || [])[1]?.trim() || "";
-  const lines = t.split("\n");
-  const start = Math.max(0, lines.findIndex((l) => l.trim() === when) + 1);
+const WX_ZONE_LINE = /^[A-Z]{2}Z\d{3}.*-\s*$/;
+const WX_TIME_LINE = /^\d{3,4} [AP]M [A-Z]{3} /;
+// a product's ".HEADING..." sections, up to its zone-by-zone part (the fire weather tables)
+function wxSections(lines) {
   const sections = [];
   let sec = null;
-  for (const line of lines.slice(start)) {
+  for (const line of lines) {
+    if (WX_ZONE_LINE.test(line.trim())) break;
     const h = /^\.([A-Z][A-Z0-9 /&,'()-]{1,60}?)\.\.\.\s*(.*)$/.exec(line);
     if (h) {
-      const sub = /^\((.{2,60})\)$/.exec(h[2].trim());           // ".SHORT TERM...(Tonight through Wednesday)"
-      sec = { head: wxHead(h[1].trim()) + (sub ? ` (${sub[1]})` : ""), raw: h[2] && !sub ? [h[2]] : [] };
+      const rest = h[2].trim();
+      // ".SHORT TERM...(Tonight through Wednesday)" and ".DAY ONE...Today and Tonight."
+      const sub = /^\((.{2,60})\)$/.exec(rest) || (/^DAYS? /.test(h[1]) && rest.length < 60 && /\.$/.test(rest) ? [rest, rest.slice(0, -1)] : null);
+      sec = { head: wxHead(h[1].trim()) + (sub ? ` (${sub[1]})` : ""), raw: rest && !sub ? [rest] : [] };
       sections.push(sec);
       continue;
     }
     if (/^&&\s*$/.test(line)) { sec = null; continue; }
     if (sec) sec.raw.push(line.replace(/\b[A-Z]{2}Z\d{3}(?:[->]\d{3})*\.?/g, "").replace(/^([A-Z]{2})\.\.\./, "$1: ").replace(/\s+$/, ""));
   }
-  return { office, when, sections: sections.map((s) => ({ head: s.head, blocks: wxBlocks(s.raw) })).filter((s) => s.blocks.length) };
+  return sections.map((s) => ({ head: s.head, blocks: wxBlocks(s.raw) })).filter((s) => s.blocks.length);
+}
+// "...LAKE WIND ADVISORY IN EFFECT..." headlines at the start of a piece of text
+function wxHeadlines(text) {
+  const out = [];
+  let body = String(text || "").replace(/\s+/g, " ").trim();
+  while (body.startsWith("...")) {
+    const end = body.indexOf("...", 3);
+    if (end < 0) break;
+    out.push(wxSentence(body.slice(3, end).trim()));
+    body = body.slice(end + 3).trim();
+  }
+  return out;
+}
+// a discussion (AFD, or the fire weather forecast's opening) → { office, when, heads, sections }
+function afdParse(text) {
+  const t = String(text || "").split(/^\$\$\s*$/m)[0];
+  const office = (/^National Weather Service (.+)$/m.exec(t) || [])[1]?.trim() || "";
+  const when = (/^National Weather Service .+\n(\d{3,4} [AP]M [A-Z]{3} .+)$/m.exec(t) || [])[1]?.trim() || "";
+  const lines = t.split("\n");
+  const start = Math.max(0, lines.findIndex((l) => l.trim() === when) + 1);
+  const rest = lines.slice(start);
+  const first = rest.findIndex((l) => /^\.[A-Z]/.test(l) || WX_ZONE_LINE.test(l.trim()));
+  const heads = wxHeadlines(rest.slice(0, first < 0 ? rest.length : first).join(" "));
+  return { office, when, heads, sections: wxSections(rest) };
+}
+// the Hazardous Weather Outlook → { office, when, parts: [{ area, sections }] }, one part per group of zones
+function hwoParse(text) {
+  const t = String(text || "");
+  const office = (/^National Weather Service (.+)$/m.exec(t) || [])[1]?.trim() || "";
+  const when = (/^National Weather Service .+\n(\d{3,4} [AP]M [A-Z]{3} .+)$/m.exec(t) || [])[1]?.trim() || "";
+  const parts = [];
+  for (const seg of t.split(/^\$\$\s*$/m)) {
+    const lines = seg.split("\n");
+    const z = lines.findIndex((l) => WX_ZONE_LINE.test(l.trim()));
+    if (z < 0) continue;
+    const at = lines.findIndex((l, i) => i > z && WX_TIME_LINE.test(l.trim()));
+    const body = lines.slice(at > 0 ? at + 1 : z + 1);
+    const area = (/This Hazardous Weather Outlook is for (.+?)\.(?:\s|$)/i.exec(body.join(" ").replace(/\s+/g, " ")) || [])[1] || "";
+    const sections = wxSections(body).filter((s) => !(/^Spotter/i.test(s.head)
+      && s.blocks.every((b) => /not (?:expected|anticipated|requested|needed)/i.test(b.text || ""))));
+    const sig = JSON.stringify(sections);
+    if (sections.length && !parts.some((p) => JSON.stringify(p.sections) === sig)) parts.push({ area: wxSentence(area).replace(/^\w/, (c) => c.toUpperCase()), sections });
+  }
+  return { office, when, parts };
+}
+const WX_NONE = /no hazardous weather is (?:expected|anticipated)/i;
+// the first hazard the outlook names, for the row: [when, what], or null when it names none
+function hwoFirst(h) {
+  for (const p of h.parts) for (const s of p.sections) {
+    if (/^Spotter/i.test(s.head)) continue;
+    const b = s.blocks.find((x) => !WX_NONE.test(x.t === "ul" ? x.items.join(" ") : x.text));
+    if (b) return [s.head.replace(/^Days? (?:one|two through seven)\s*/i, "").replace(/^\((.*)\)$/, "$1"), b.t === "ul" ? b.items.join(" ") : b.text];
+  }
+  return null;
 }
 // the Lake Recreation Forecast → { note, lakes: [{ name, heads, periods: [{ n, t }], level }] }
 function recParse(text) {
@@ -899,18 +956,13 @@ function recParse(text) {
   const note = (/(Wave height forecasts[\s\S]*?)(?:\n\s*\n|$)/.exec(String(text || "")) || [])[1]?.replace(/\s+/g, " ").trim() || "";
   for (const seg of segs) {
     const lines = seg.split("\n");
-    const z = lines.findIndex((l) => /^[A-Z]{2}Z\d{3}.*-\s*$/.test(l.trim()));
+    const z = lines.findIndex((l) => WX_ZONE_LINE.test(l.trim()));
     if (z < 0) continue;
     const name = (lines.slice(z + 1).find((l) => l.trim()) || "").trim().replace(/-$/, "").replace(/\s+at Lake Level$/i, "");
-    const timeAt = lines.findIndex((l, i) => i > z + 1 && /^\d{3,4} [AP]M [A-Z]{3} /.test(l.trim()));
+    const timeAt = lines.findIndex((l, i) => i > z + 1 && WX_TIME_LINE.test(l.trim()));
     let body = lines.slice(timeAt > 0 ? timeAt + 1 : z + 2).join(" ").replace(/\s+/g, " ").trim();
-    const heads = [];
-    while (body.startsWith("...")) {
-      const end = body.indexOf("...", 3);
-      if (end < 0) break;
-      heads.push(wxSentence(body.slice(3, end).trim()));
-      body = body.slice(end + 3).trim();
-    }
+    const heads = wxHeadlines(body);
+    while (body.startsWith("...")) { const end = body.indexOf("...", 3); if (end < 0) break; body = body.slice(end + 3).trim(); }
     let level = "";
     body = body.replace(/Lake Level for (.+?)\.{2,}\s*([\d.,]+)\s*feet\.?/i, (m, at, ft) => { level = `${ft} feet at ${at.trim().replace(/^.*?\bat\s+/i, "")}`; return ""; });
     const parts = body.split(/\.([A-Z][A-Z ]{2,30}?)\.\.\./).slice(1);
@@ -923,91 +975,242 @@ function recParse(text) {
   }
   return { note, lakes };
 }
-const wxProdUrl = (type, office) => `https://forecast.weather.gov/product.php?site=${office}&issuedby=${office}&product=${type}`;
+// the Daily Climate Report (CLI) → yesterday's temperatures and precipitation against normal and record,
+// today's normals and records, and sunrise and sunset. Columns are read as tokens: after the observed
+// value (and its time), five values are record, year, normal, departure and last year; three are normal,
+// departure and last year.
+function cliParse(text) {
+  const t = String(text || "").replace(/\r/g, "");
+  const lines = t.split("\n");
+  const title = /\.\.\.THE (.+?) CLIMATE SUMMARY FOR (.+?)\.\.\./.exec(t.replace(/\s+/g, " "));
+  const num = (x) => (x == null || /^(?:MM|M)$/.test(x) ? null : x === "T" ? "T" : x.replace(/R$/, ""));
+  const block = (head) => {
+    const i = lines.findIndex((l) => l.trim().startsWith(head));
+    if (i < 0) return [];
+    const out = [];
+    for (const l of lines.slice(i + 1)) { if (!l.trim() || /^[A-Z][A-Z ]+\(/.test(l.trim())) break; out.push(l); }
+    return out;
+  };
+  const row = (blk, label) => {
+    const l = blk.find((x) => new RegExp(`^\\s*${label}\\s`).test(x));
+    if (!l) return null;
+    const tok = l.trim().slice(label.length).trim().split(/\s+/);
+    const obs = tok.shift();
+    let time = "";
+    if (tok[0] === "MM" && tok.length >= 6) tok.shift();            // no time for it
+    if (/^\d{3,4}$/.test(tok[0] || "") && /^[AP]M$/.test(tok[1] || "")) { const [hm, ap] = tok.splice(0, 2); time = `${hm.slice(0, -2)}:${hm.slice(-2)} ${ap}`; }
+    else if (/^\d{1,2}:\d\d$/.test(tok[0] || "") && /^[AP]M$/.test(tok[1] || "")) time = tok.splice(0, 2).join(" ");
+    const r = { obs: num(obs), rec: /R$/.test(obs || ""), time };
+    if (tok.length >= 5) Object.assign(r, { record: num(tok[0]), year: num(tok[1]), normal: num(tok[2]) });
+    else if (tok.length >= 3) r.normal = num(tok[0]);
+    return r.obs == null ? null : r;
+  };
+  const temp = block("TEMPERATURE (F)"), prec = block("PRECIPITATION (IN)"), snow = block("SNOWFALL (IN)");
+  const sinceLabel = (label) => label.replace(/^SINCE ([A-Z])([A-Z]{2}) (\d{1,2})$/, (m, a, b, d) => `Since ${a}${b.toLowerCase()} ${d}`);
+  const since = prec.map((l) => /^\s*(SINCE [A-Z]{3} \d{1,2})\s/.exec(l)?.[1]).filter(Boolean)
+    .map((label) => ({ label: sinceLabel(label), ...row(prec, label) }))
+    .filter((x) => x.obs != null);
+  const norm = (label) => {
+    const m = new RegExp(`${label} TEMPERATURE \\(F\\)\\s+(-?\\d+|MM)\\s+(-?\\d+|MM)\\s+(\\d{4}|MM)`).exec(t);
+    return m ? { normal: num(m[1]), record: num(m[2]), year: num(m[3]) } : null;
+  };
+  const sun = [...t.matchAll(/^([A-Z]+ \d{1,2} \d{4})\.{2,}SUNRISE\s+(\d{1,2}:?\d\d [AP]M) [A-Z]{3}\s+SUNSET\s+(\d{1,2}:?\d\d [AP]M)/gm)]
+    .map((m) => ({ day: wxSentence(m[1]).replace(/ \d{4}$/, ""), rise: m[2].replace(/^(\d{1,2})(\d\d) /, "$1:$2 "), set: m[3].replace(/^(\d{1,2})(\d\d) /, "$1:$2 ") }));
+  return {
+    place: title ? wxSentence(title[1]).replace(/ (Nv|Ca)$/i, (m) => m.toUpperCase()) : "",
+    day: title ? wxSentence(title[2]).replace(/ \d{4}$/, "") : "",
+    hi: row(temp, "MAXIMUM"), lo: row(temp, "MINIMUM"),
+    prec: row(prec, "YESTERDAY"), mtd: row(prec, "MONTH TO DATE"), since,
+    snow: row(snow, "YESTERDAY"), snowSince: (snow.map((l) => /^\s*(SINCE [A-Z]{3} \d{1,2})\s/.exec(l)?.[1]).filter(Boolean)
+      .map((label) => ({ label: sinceLabel(label), ...row(snow, label) }))[0]) || null,
+    today: { hi: norm("MAXIMUM"), lo: norm("MINIMUM") }, sun };
+}
+const deg = (v) => (v == null ? "" : `${String(v).replace(/^-/, "−")}°`);
+const inch = (v) => (v == null ? "" : v === "T" ? "a trace" : `${v} in`);
+const wxProdUrl = (type, office) => `https://forecast.weather.gov/product.php?site=${office}&issuedby=${type === "CLI" ? "RNO" : office}&product=${type}`;
 const wxWhen = (d) => (d?.issued && !Number.isNaN(Date.parse(d.issued))
   ? new Date(d.issued).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }) : "");
-// the weather sheet's rows: the why behind the forecast, and the lakes; each opens the whole product
+const clip = (s, n = 260) => (s.length > n ? `${s.slice(0, n - 3).replace(/\s+\S*$/, "")}…` : s);
+
+// ── the Sierra snowpack (the roads job's copy of NRCS SNOTEL, October to May) ──
+let wxSnow = null, wxSnowAt = 0;
+function wxSnowGet() {
+  if (wxSnow && Date.now() - wxSnowAt < 30 * 60e3) return Promise.resolve(wxSnow);
+  return fetch("data/snow.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (d && Array.isArray(d.basins) && d.basins.length) { wxSnow = d; wxSnowAt = Date.now(); } return wxSnow; })
+    .catch(() => wxSnow);
+}
+// fresh enough to show: from the last three days
+const wxSnowFresh = (d) => !!d && Date.now() - (Date.parse(`${d.asof || ""}T12:00:00Z`) || 0) < 3.5 * 864e5;
+const snowPct = (b) => (b.pct == null ? "" : `${b.pct}% of median`);
+
+// the weather sheet's rows: the why behind the forecast, hazards ahead, the lakes, fire weather, yesterday,
+// the snowpack and a strong-storm aurora; each opens its whole product
 function wxTextRows() {
-  const office = wxOffice(), lakes = office === "REV";
-  const why = el("span", { class: "news-title" }, "Why the forecast says what it does, in the forecasters’ words.");
-  const whySrc = el("span", {}, "");
-  const lake = el("span", { class: "news-title" }, "Winds, waves and the lake level.");
-  const lakeSrc = el("span", {}, "");
-  const fillWhy = (d) => {
-    if (!d || !why.isConnected) return;
-    const a = afdParse(d.text);
-    const first = a.sections[0];
-    const pick = first?.blocks[0];
-    const line = pick ? (pick.t === "ul" ? pick.items.slice(0, 2).join(" ") : pick.text) : "";
-    if (line) why.textContent = line.length > 260 ? `${line.slice(0, 257).replace(/\s+\S*$/, "")}…` : line;
-    whySrc.textContent = [a.office ? `NWS ${a.office}` : "", wxWhen(d)].filter(Boolean).join(", ");
+  const office = wxOffice(), reno = office === "REV";
+  const rows = [];
+  const mk = (key, label, idle, open) => {
+    const title = el("span", { class: "news-title" }, idle), src = el("span", {}, "");
+    const btn = el("button", { class: "w-row", onclick: open }, el("span", { class: "news-src" }, el("b", {}, label), src), title);
+    rows.push(btn);
+    return { title, src, btn, set: (kids, s = "") => { title.replaceChildren(...kids.filter((k) => k != null && k !== "")); src.textContent = s; } };
   };
-  const fillLake = (d) => {
-    if (!d || !lake.isConnected) return;
-    const r = recParse(d.text);
-    const adv = r.lakes.flatMap((l) => l.heads.map((h) => `${l.name}: ${h}`));
-    const waves = r.lakes.map((l) => { const w = (/Wave heights? ([^.]+)/i.exec(l.periods[0]?.t || "") || [])[1]; return w ? `${l.name.replace(/^Lake /, "")} ${w.toLowerCase()}` : ""; }).filter(Boolean);
-    const say = waves.length ? `Waves ${(r.lakes[0]?.periods[0]?.n || "today").toLowerCase()}: ${waves.join("; ")}.` : "";
-    lake.replaceChildren(...[adv.length ? el("span", { class: "wx-adv" }, `${adv[0]}.`) : null, adv.length && say ? " " : null,
-      say || (adv.length ? null : "Winds, waves and the lake level.")].filter(Boolean));
-    lakeSrc.textContent = wxWhen(d);
+  const adv = (s) => el("span", { class: "wx-adv" }, s);
+  const afd = mk("AFD", WX_PROD.AFD, "Why the forecast says what it does, in the forecasters’ words.", () => openWxText("AFD", office));
+  const hwo = mk("HWO", WX_PROD.HWO, "Hazards the forecasters see coming over the next seven days.", () => openWxText("HWO", office));
+  // a strong geomagnetic storm in Coming up's sky forecast (NOAA's Kp): Reno only, and only then
+  const aur = reno && typeof hzEvents === "function" ? hzEvents(3).find((e) => String(e.id || "").startsWith("aurora-")) : null;
+  if (aur) {
+    const r = mk("AUR", "Aurora possible", "", () => openHzEvent(aur));
+    r.set([adv(`${new Date(`${aur.start}T12:00:00`).toLocaleDateString("en-US", { weekday: "long" })} night: `), aur.sub || ""], "NOAA space weather");
+  }
+  const rec = reno ? mk("REC", WX_PROD.REC, "Winds, waves and the lake level.", () => openWxText("REC", office)) : null;
+  const fwf = mk("FWF", WX_PROD.FWF, "Humidity, wind and the chance of fires spreading, for the region.", () => openWxText("FWF", office));
+  const cli = reno ? mk("CLI", WX_PROD.CLI, "High and low against normal and record, and the water year’s rain and snow.", () => openWxText("CLI", "RNO")) : null;
+  const snow = reno ? mk("SNOW", "Sierra snowpack", "", () => openWxSnow()) : null;
+  if (snow) snow.btn.hidden = true;
+  const fill = {
+    AFD: (d) => {
+      const a = afdParse(d.text), b = a.sections[0]?.blocks[0];
+      const line = b ? (b.t === "ul" ? b.items.slice(0, 2).join(" ") : b.text) : "";
+      afd.set([line ? clip(line) : null], [a.office ? `NWS ${a.office}` : "", wxWhen(d)].filter(Boolean).join(", "));
+    },
+    HWO: (d) => {
+      const h = hwoParse(d.text), f = hwoFirst(h);
+      hwo.set(f ? [adv(`${f[0] ? `${f[0]}: ` : ""}`), clip(f[1], 220)] : ["No hazardous weather expected in the next seven days."], wxWhen(d));
+    },
+    REC: (d) => {
+      const r = recParse(d.text);
+      const ad = r.lakes.flatMap((l) => l.heads.map((h) => `${l.name}: ${h}`));
+      const waves = r.lakes.map((l) => { const w = (/Wave heights? ([^.]+)/i.exec(l.periods[0]?.t || "") || [])[1]; return w ? `${l.name.replace(/^Lake /, "")} ${w.toLowerCase()}` : ""; }).filter(Boolean);
+      const say = waves.length ? `Waves ${(r.lakes[0]?.periods[0]?.n || "today").toLowerCase()}: ${waves.join("; ")}.` : "";
+      rec.set([ad.length ? adv(`${ad[0]}.`) : null, ad.length && say ? " " : null, say || (ad.length ? null : "Winds, waves and the lake level.")], wxWhen(d));
+    },
+    FWF: (d) => {
+      const a = afdParse(d.text), b = a.sections.find((s) => /discussion/i.test(s.head))?.blocks[0] || a.sections[0]?.blocks[0];
+      const line = b ? (b.t === "ul" ? b.items.join(" ") : b.text) : "";
+      const red = a.heads.find((h) => /red flag|fire weather watch|critical/i.test(h));
+      fwf.set([red ? adv(`${red}.`) : null, red && line ? " " : null, line ? clip((/^[^.]+\./.exec(line) || [line])[0], 200) : null], wxWhen(d));
+    },
+    CLI: (d) => {
+      const c = cliParse(d.text);
+      if (!c.hi && !c.lo) return;
+      const nh = c.hi?.normal, nl = c.lo?.normal, wy = c.since[0];
+      cli.set([c.hi?.rec || c.lo?.rec ? adv("A record. ") : null,
+        `High ${deg(c.hi?.obs)}, low ${deg(c.lo?.obs)}${nh != null && nl != null ? ` (normal ${deg(nh)} and ${deg(nl)})` : ""}.`,
+        wy ? ` ${wy.label}: ${inch(wy.obs)}${wy.normal != null ? ` of ${inch(wy.normal)} normal` : ""}.` : null], c.day);
+    },
   };
-  if (wxText[`AFD:${office}`]) fillWhy(wxText[`AFD:${office}`]);
-  if (lakes && wxText[`REC:${office}`]) fillLake(wxText[`REC:${office}`]);
+  const want = [["AFD", office], ["HWO", office], ...(reno ? [["REC", office], ["CLI", "RNO"]] : []), ["FWF", office]];
+  for (const [type, where] of want) if (wxText[`${type}:${where}`]) fill[type](wxText[`${type}:${where}`]);
   // after the sheet is in the page, so the rows can be filled when the answers come
   setTimeout(() => {
-    wxTextGet("AFD", office).then(fillWhy);
-    if (lakes) wxTextGet("REC", office).then(fillLake);
+    for (const [type, where] of want) wxTextGet(type, where).then((d) => d && fill[type](d));
+    if (snow) wxSnowGet().then((d) => {
+      if (!wxSnowFresh(d)) return;
+      snow.btn.hidden = false;
+      const withPct = d.basins.filter((b) => b.pct != null), bare = d.basins.filter((b) => b.pct == null);
+      const list = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0] || "");
+      snow.set([[withPct.length ? `${list(withPct.map((b) => `${b.name} ${b.pct}%`))} of median` : "",
+        bare.length ? `${list(bare.map((b) => `${b.name} ${b.swe} in`))} of water in the snow` : ""].filter(Boolean).join("; ") + "."],
+      `NRCS, ${new Date(`${d.asof}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`);
+    });
   }, 0);
-  return el("div", { class: "wx-texts" },
-    el("button", { class: "w-row", onclick: () => openWxText("AFD", office) },
-      el("span", { class: "news-src" }, el("b", {}, WX_PROD.AFD), whySrc), why),
-    lakes ? el("button", { class: "w-row", onclick: () => openWxText("REC", office) },
-      el("span", { class: "news-src" }, el("b", {}, WX_PROD.REC), lakeSrc), lake) : null);
+  return el("div", { class: "wx-texts" }, rows);
 }
 let wxTextOpen = 0;
-function openWxText(type, office = wxOffice()) {
+const WX_ABOUT = {
+  AFD: "The forecasters’ reasoning behind the forecast and how sure they are, written twice a day (about 3 AM and 3 PM) and when things change. National Weather Service, public domain.",
+  HWO: "What the forecasters expect could turn hazardous over the next seven days, ahead of any watch or warning: winter storms, wind, heat, thunderstorms, smoke. National Weather Service, public domain.",
+  REC: "Lake Tahoe and Pyramid Lake at lake level, for boaters: winds, wave heights and lake wind advisories. Issued about 3 AM and 3 PM by NWS Reno. Public domain.",
+  FWF: "The fire weather forecasters’ outlook for the region: humidity, wind, dryness and thunderstorms, and any Red Flag Warning. Issued about 7:30 AM, and 3:30 PM in fire season. The zone-by-zone tables are on weather.gov. Public domain.",
+  CLI: "The National Weather Service’s daily climate report for the Reno-Tahoe airport, issued after midnight for the day before. Normals are 1991–2020. Public domain.",
+};
+function openWxText(type, where = wxOffice()) {
   const token = ++wxTextOpen;
+  const office = type === "CLI" ? "REV" : where;
   const body = el("div", { class: "wx-prod", "aria-live": "polite" });
   const meta = el("p", { class: "sheet-meta" });
+  const metaSet = (...xs) => meta.replaceChildren(...xs.filter(Boolean).map((x) => el("span", {}, x)));
+  const secs = (sections, openAll = false) => sections.map((s, i) => el("details", { class: "wx-sec", ...(i === 0 || openAll ? { open: true } : {}) },
+    el("summary", {}, s.head),
+    s.blocks.map((b) => (b.t === "ul" ? el("ul", {}, b.items.map((x) => el("li", {}, x))) : el("p", {}, b.text)))));
+  const raw = (d) => el("details", { class: "wx-sec" }, el("summary", {}, "The whole report"), el("pre", { class: "wx-raw" }, d.text));
   const draw = (d) => {
     if (token !== wxTextOpen || !body.isConnected) return;
-    if (!d) {
-      body.replaceChildren(el("p", {}, "Couldn’t reach the National Weather Service. It’s also on weather.gov."));
-      return;
-    }
-    if (type === "AFD") {
+    if (!d) { body.replaceChildren(el("p", {}, "Couldn’t reach the National Weather Service. It’s also on weather.gov.")); return; }
+    const stale = d.stale ? "the last copy on this phone" : "";
+    let kids = [];
+    if (type === "AFD" || type === "FWF") {
       const a = afdParse(d.text);
-      meta.replaceChildren(...[a.office ? `NWS ${a.office}` : "", a.when || wxWhen(d), d.stale ? "the last copy on this phone" : ""].filter(Boolean).map((x) => el("span", {}, x)));
-      body.replaceChildren(...(a.sections.length ? a.sections.map((s, i) => el("details", { class: "wx-sec", ...(i === 0 ? { open: true } : {}) },
-        el("summary", {}, s.head),
-        s.blocks.map((b) => (b.t === "ul" ? el("ul", {}, b.items.map((x) => el("li", {}, x))) : el("p", {}, b.text)))))
-        : [el("pre", { class: "wx-raw" }, d.text)]));
-    } else {
+      metaSet(a.office ? `NWS ${a.office}` : "", a.when || wxWhen(d), stale);
+      kids = [...a.heads.map((h) => el("p", { class: "wx-adv" }, h)), ...(a.sections.length ? secs(a.sections) : [raw(d)])];
+    } else if (type === "HWO") {
+      const h = hwoParse(d.text);
+      metaSet(h.office ? `NWS ${h.office}` : "", h.when || wxWhen(d), stale);
+      kids = h.parts.length ? h.parts.flatMap((p) => [h.parts.length > 1 && p.area ? el("h3", {}, p.area) : null, ...secs(p.sections, true)]) : [raw(d)];
+    } else if (type === "REC") {
       const r = recParse(d.text);
-      meta.replaceChildren(...[wxWhen(d) ? `Issued ${wxWhen(d)}` : "", d.stale ? "the last copy on this phone" : ""].filter(Boolean).map((x) => el("span", {}, x)));
-      body.replaceChildren(...(r.lakes.length ? r.lakes.map((l) => el("section", { class: "wx-lake" },
+      metaSet(wxWhen(d) ? `Issued ${wxWhen(d)}` : "", stale);
+      kids = r.lakes.length ? r.lakes.map((l) => el("section", { class: "wx-lake" },
         el("h3", {}, l.name),
-        l.heads.map((h) => el("p", { class: "wx-adv" }, h)),
+        l.heads.map((x) => el("p", { class: "wx-adv" }, x)),
         el("ul", { class: "rows" }, l.periods.map((p) => el("li", { class: "wx-per" }, el("b", {}, p.n), " ", p.t))),
-        l.level ? el("p", { class: "wx-lvl" }, `Lake level: ${l.level}.`) : null)) : [el("pre", { class: "wx-raw" }, d.text)]),
-      ...(r.note ? [el("p", { class: "fine" }, r.note)] : []));
+        l.level ? el("p", { class: "wx-lvl" }, `Lake level: ${l.level}.`) : null)) : [raw(d)];
+      if (r.note) kids.push(el("p", { class: "fine" }, r.note));
+    } else if (type === "CLI") {
+      const c = cliParse(d.text);
+      metaSet(c.place ? `${c.place}` : "Reno-Tahoe airport", c.day ? `for ${c.day}` : "", stale);
+      const t = (label, x) => (x ? el("li", { class: "wx-per" }, el("b", {}, label), " ", `${deg(x.obs)}${x.time ? ` at ${x.time}` : ""}`,
+        x.rec ? el("span", { class: "wx-adv" }, " (a record)") : null,
+        [x.normal != null ? `normal ${deg(x.normal)}` : "", x.record != null ? `record ${deg(x.record)}${x.year ? ` in ${x.year}` : ""}` : ""].filter(Boolean).length
+          ? el("span", { class: "wx-norm" }, `; ${[x.normal != null ? `normal ${deg(x.normal)}` : "", x.record != null ? `record ${deg(x.record)}${x.year ? ` in ${x.year}` : ""}` : ""].filter(Boolean).join(", ")}`) : null) : null);
+      const p = (label, x) => (x && x.obs != null ? el("li", { class: "wx-per" }, el("b", {}, label), " ", inch(x.obs),
+        x.normal != null ? el("span", { class: "wx-norm" }, `; normal ${inch(x.normal)}`) : null) : null);
+      const tn = c.today;
+      kids = (c.hi || c.lo || c.prec) ? [
+        el("h3", {}, "Temperature"), el("ul", { class: "rows" }, t("High", c.hi), t("Low", c.lo)),
+        el("h3", {}, "Rain and snow (water)"), el("ul", { class: "rows" }, p("That day", c.prec), p("This month", c.mtd), c.since.map((x) => p(x.label, x))),
+        c.snow && (Number(c.snow.obs) > 0 || Number(c.snowSince?.obs) > 0) ? [el("h3", {}, "Snowfall"),
+          el("ul", { class: "rows" }, p("That day", c.snow), c.snowSince ? p(c.snowSince.label, c.snowSince) : null)] : null,
+        tn.hi || tn.lo ? [el("h3", {}, "Today"), el("ul", { class: "rows" },
+          tn.hi ? el("li", { class: "wx-per" }, el("b", {}, "Normal high"), ` ${deg(tn.hi.normal)}`, el("span", { class: "wx-norm" }, `; record ${deg(tn.hi.record)}${tn.hi.year ? ` in ${tn.hi.year}` : ""}`)) : null,
+          tn.lo ? el("li", { class: "wx-per" }, el("b", {}, "Normal low"), ` ${deg(tn.lo.normal)}`, el("span", { class: "wx-norm" }, `; record ${deg(tn.lo.record)}${tn.lo.year ? ` in ${tn.lo.year}` : ""}`)) : null,
+          c.sun[0] ? el("li", { class: "wx-per" }, el("b", {}, "Sun"), ` up ${c.sun[0].rise}, down ${c.sun[0].set}`) : null)] : null,
+        raw(d)].flat().filter(Boolean) : [raw(d)];
     }
+    body.replaceChildren(...kids.filter(Boolean));
   };
   openSheet(
-    el("h2", { id: "sheet-title" }, type === "AFD" ? WX_PROD.AFD : WX_PROD.REC),
+    el("h2", { id: "sheet-title" }, WX_PROD[type]),
     meta,
     body,
-    el("p", { class: "fine" }, type === "AFD"
-      ? "The forecasters’ reasoning behind the forecast and how sure they are, written twice a day (about 3 AM and 3 PM) and when things change. National Weather Service, public domain."
-      : "Lake Tahoe and Pyramid Lake at lake level, for boaters: winds, wave heights and lake wind advisories. Issued about 3 AM and 3 PM by NWS Reno. Public domain."),
+    el("p", { class: "fine" }, WX_ABOUT[type]),
     el("div", { class: "link-row" },
       el("button", { class: "act", onclick: openWx }, "Back to the forecast"),
       el("a", { class: "act", href: wxProdUrl(type, office), target: "_blank", rel: "noopener" }, "On weather.gov")));
-  const have = wxText[`${type}:${office}`];
+  const have = wxText[`${type}:${where}`];
   if (have) draw(have);
   else body.replaceChildren(el("p", { class: "fine" }, "Getting it from the National Weather Service…"));
-  wxTextGet(type, office).then(draw);
+  wxTextGet(type, where).then(draw);
+}
+// the snowpack by basin, and each station
+function openWxSnow() {
+  const d = wxSnow;
+  if (!d) return;
+  const asof = new Date(`${d.asof}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  openSheet(
+    el("h2", { id: "sheet-title" }, "Sierra snowpack"),
+    el("p", { class: "sheet-meta" }, el("span", {}, `As of ${asof}`), el("span", {}, "NRCS SNOTEL")),
+    el("div", { class: "wx-prod" }, d.basins.map((b) => el("section", { class: "wx-lake" },
+      el("h3", {}, `${b.name}: ${snowPct(b) || "no median yet"}`),
+      el("p", { class: "wx-lvl" }, `${b.swe} in of water in the snow on average${b.median != null ? `, against a median of ${b.median} in for the date` : " (no median for the date yet: the season’s first snow)"}, across ${plural(b.n, "station")}.`),
+      el("ul", { class: "rows" }, (b.sites || []).map((s) => el("li", { class: "wx-per" }, el("b", {}, s.name), ` ${s.swe} in`,
+        el("span", { class: "wx-norm" }, s.median > 0 ? `; ${Math.round((100 * s.swe) / s.median)}% of its median` : s.elev ? `; ${s.elev.toLocaleString()} ft` : ""))))))),
+    el("p", { class: "fine" }, "Snow water equivalent: how much water the snowpack holds, measured daily at SNOTEL stations of the USDA Natural Resources Conservation Service, against each station’s 1991–2020 median for the date. A basin’s figure adds up its stations, the way the NRCS reports it. The roads job copies it a few times a day, October to May. Public domain."),
+    el("div", { class: "link-row" },
+      el("button", { class: "act", onclick: openWx }, "Back to the forecast"),
+      el("a", { class: "act", href: "https://nwcc-apps.sc.egov.usda.gov/imap/", target: "_blank", rel: "noopener" }, "NRCS snow map")));
 }
 
 // ── the place: home, one you used lately, your phone's location, or a U.S. city you search for ──

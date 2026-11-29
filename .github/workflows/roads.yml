@@ -2,7 +2,7 @@ name: Update roads
 
 on:
   schedule:
-    - cron: "11,41 * * 10-12,1-5 *"   # every half hour, October to May: Sierra chain controls (pipeline/build_roads.py)
+    - cron: "11,41 * * 10-12,1-5 *"   # every half hour, October to May: Sierra chain controls and the snowpack (pipeline/build_roads.py)
   workflow_dispatch: {}
 
 permissions: {}                 # each job below asks for only what it needs
@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install --require-hashes -r requirements.txt   # exact versions, checked against their published hashes
-      - name: Read Caltrans chain controls
+      - name: Read Caltrans chain controls and the NRCS snowpack
         run: python -m pipeline.build_roads
       - name: Pack what changed           # the files only; the save job checks every one before using it
         id: pack
@@ -74,7 +74,7 @@ jobs:
           path: ${{ runner.temp }}/in
       - name: Check and apply the results
         env:
-          ALLOW: '^docs/data/roads\.json$'
+          ALLOW: '^docs/data/(?:roads|snow)\.json$'
           IN: ${{ runner.temp }}/in
         run: |
           python3 -I - <<'PY'

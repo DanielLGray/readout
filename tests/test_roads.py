@@ -50,3 +50,56 @@ def test_job_writes_the_file_and_keeps_it_when_caltrans_fails(tmp_path, monkeypa
     bad = Http(transport=lambda m, u, p: (503, "busy"), sleep=lambda s: None, retries=1)
     assert build_roads.main(bad, now + timedelta(hours=8)) == 0
     assert read_json(tmp_path / "roads.json") == saved
+
+
+# ── the Sierra snowpack (NRCS SNOTEL) ──────────────────────────────────────
+STATIONS = [
+    {"stationTriplet": "809:CA:SNTL", "name": "Tahoe City Cross", "huc": "160501010203", "elevation": 6750.0},
+    {"stationTriplet": "652:NV:SNTL", "name": "Mt Rose Ski Area", "huc": "160501020101", "elevation": 8801},
+    {"stationTriplet": "462:CA:SNTL", "name": "Ebbetts Pass", "huc": "160502010102", "elevation": 8765},
+    {"stationTriplet": "1000:CA:SNTL", "name": "Somewhere Else", "huc": "180201250101", "elevation": 5000},
+    {"stationTriplet": "2000:NV:SCAN", "name": "Not SNOTEL", "huc": "160501020101"},
+]
+DATA_ = [
+    {"stationTriplet": "809:CA:SNTL", "data": [{"stationElement": {"elementCode": "WTEQ"}, "values": [
+        {"date": "2026-11-27", "value": 1.0, "median": 1.5}, {"date": "2026-11-28", "value": 1.2, "median": 1.6}, {"date": "2026-11-29", "value": None}]}]},
+    {"stationTriplet": "652:NV:SNTL", "data": [{"stationElement": {"elementCode": "WTEQ"}, "values": [
+        {"date": "2026-11-28", "value": 3.0, "median": 2.4}]}]},
+    {"stationTriplet": "462:CA:SNTL", "data": [{"stationElement": {"elementCode": "WTEQ"}, "values": [
+        {"date": "2026-11-28", "value": -0.1, "median": 0.0}]}]},
+]
+
+
+def test_snowpack_stations_values_and_basins():
+    from pipeline import snow
+    st = snow.pick_stations(STATIONS)
+    assert [(s["name"], s["basin"]) for s in st] == [("Tahoe City Cross", "Lake Tahoe"), ("Mt Rose Ski Area", "Truckee"), ("Ebbetts Pass", "Carson")]
+    vals = snow.latest(DATA_)
+    assert vals["809:CA:SNTL"] == ("2026-11-28", 1.2, 1.6) and vals["462:CA:SNTL"][1] == 0.0   # newest real reading; no negative water
+    now = datetime(2026, 11, 29, 14, tzinfo=timezone.utc)
+    s = snow.summarize(st, vals, now)
+    b = {x["name"]: x for x in s["basins"]}
+    assert s["asof"] == "2026-11-28" and b["Lake Tahoe"]["pct"] == 75 and b["Truckee"]["pct"] == 125
+    assert b["Carson"]["pct"] is None and b["Carson"]["n"] == 1             # a zero median: no percentage
+    assert "beginDate=2026-11-25" in snow.data_url(["809:CA:SNTL"], now) and "centralTendencyType=MEDIAN" in snow.data_url([], now)
+    assert snow.pick_stations({"error": "x"}) == [] and snow.latest(None) == {}
+
+
+def test_snowpack_every_six_hours_and_kept_on_failure(tmp_path, monkeypatch):
+    import json
+    from pipeline import snow
+    monkeypatch.setattr(build_roads, "DATA", tmp_path)
+    def transport(m, u, p):
+        if "/stations?" in u:
+            return 200, json.dumps(STATIONS)
+        if "/data?" in u:
+            return 200, json.dumps(DATA_)
+        return 200, json.dumps(FEED)
+    now = datetime(2026, 11, 29, 14, tzinfo=timezone.utc)
+    build_roads.main(Http(transport=transport, sleep=lambda s: None, retries=1), now)
+    first = read_json(tmp_path / "snow.json")
+    assert first["asof"] == "2026-11-28" and len(first["basins"]) == 3 and first["source"].startswith("USDA NRCS")
+    assert snow.update(None, first, now + timedelta(hours=2)) is None                           # not due: nothing asked
+    bad = Http(transport=lambda m, u, p: (503, "busy") if "awdb" in u else (200, json.dumps(FEED)), sleep=lambda s: None, retries=1)
+    build_roads.main(bad, now + timedelta(hours=7))
+    assert read_json(tmp_path / "snow.json") == first                                           # NRCS down: the last file stays

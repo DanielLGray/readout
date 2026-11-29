@@ -640,6 +640,10 @@ span.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
 .wx-per:last-child { border-bottom: 0; }
 .wx-prod p.wx-lvl { font: inherit; font-size: 13.5px; color: var(--muted); }
 .wx-prod p.fine { font: inherit; font-size: 13px; color: var(--faint); margin-top: 12px; }
+.wx-prod h3 { margin: 16px 0 2px; font-size: 16px; }
+.wx-prod > h3:first-child { margin-top: 4px; }
+.wx-norm { color: var(--muted); }
+.wx-prod p.wx-adv { margin: 4px 0 8px; }
 .wx-raw { white-space: pre-wrap; font-size: 12.5px; overflow-x: auto; }
 @media (prefers-reduced-motion: reduce) { .wx-sec > summary::after { transition: none; } }
 
