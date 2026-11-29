@@ -119,6 +119,7 @@ groups:
       - label: O-RADS US risk stratification
         why: The ultrasound lexicon and risk categories for adnexal lesions.
         find: '"O-RADS"[ti] AND stratification[ti] AND management[ti] AND consensus[ti] AND Radiology[ta]'
+        pmid: "31687921"
       - label: O-RADS MRI risk stratification
         why: How MRI sorts sonographically indeterminate adnexal masses.
         find: '"O-RADS MRI Risk Stratification System"[ti]'
@@ -316,6 +317,7 @@ groups:
       - label: PET nuclear cardiology procedure standard (ASNC/SNMMI)
         why: Myocardial perfusion and blood flow PET, from tracer to report.
         find: 'ASNC[ti] AND SNMMI[ti] AND "positron emission tomography"[ti] AND "nuclear cardiology procedures"[ti]'
+        pmid: "27392702"
       - label: Coronary microvascular dysfunction on perfusion PET
         why: Reading and reporting myocardial blood flow when the arteries look normal.
         find: '"Myocardial Perfusion PET for the Detection and Reporting of Coronary Microvascular Dysfunction"[ti]'
@@ -323,6 +325,7 @@ groups:
       - label: Nonbiopsy diagnosis of cardiac ATTR amyloidosis
         why: "Bone-tracer scintigraphy with a negative light-chain screen: diagnosis without a biopsy."
         find: 'Nonbiopsy[ti] AND "Cardiac Transthyretin Amyloidosis"[ti]'
+        pmid: "27143678"
 
   - id: nm_more
     part: nm
@@ -357,9 +360,11 @@ groups:
       - label: Chest pain guideline (AHA/ACC 2021)
         why: Where coronary CTA now sits for acute and stable chest pain.
         find: 'chest[ti] AND pain[ti] AND guideline[ti] AND evaluation[ti] AND diagnosis[ti] AND 2021[dp] AND (Circulation[ta] OR "J Am Coll Cardiol"[ta])'
+        pmid: "34709879"
       - label: PROMISE trial
         why: Anatomic testing with CTA against functional testing in stable chest pain.
         find: 'Douglas PS[au] AND anatomical[ti] AND functional[ti] AND testing[ti] AND "N Engl J Med"[ta] AND 2015[dp]'
+        pmid: "25773919"
       - label: SCOT-HEART five-year outcomes
         why: Coronary CTA in stable chest pain lowered heart attacks over five years.
         find: 'coronary[ti] AND angiography[ti] AND risk[ti] AND "myocardial infarction"[ti] AND "N Engl J Med"[ta] AND 2018[dp]'
@@ -372,9 +377,11 @@ groups:
       - label: The Agatston score
         why: The original method for scoring coronary calcium on CT.
         find: 'Agatston AS[au] AND calcium[ti] AND ultrafast[ti] AND 1990[dp]'
+        pmid: "2407762"
       - label: MESA, calcium and coronary events
         why: Calcium predicts events in four racial and ethnic groups, beyond risk factors.
         find: 'Detrano R[au] AND calcium[ti] AND racial[ti] AND 2008[dp]'
+        pmid: "18367736"
       - label: Calcium on non-gated chest CT (SCCT/STR)
         why: Reporting coronary calcium on every chest CT, gated or not.
         find: 'SCCT[ti] AND STR[ti] AND "coronary artery calcium scoring"[ti] AND noncardiac[ti]'
@@ -416,6 +423,7 @@ groups:
       - label: CT for left atrial appendage occlusion
         why: Sizing, landing zones and leaks for LAA closure devices.
         find: 'Korsholm K[au] AND appendage[ti] AND occlusion[ti] AND computed[ti] AND 2020[dp]'
+        pmid: "31678086"
       - label: CT and MRI for transcatheter mitral replacement (ESCR)
         why: Neo-LVOT, landing zone and access before TMVR.
         find: '"transcatheter mitral valve replacement"[ti] AND "expert recommendations"[ti]'
