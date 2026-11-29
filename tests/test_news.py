@@ -530,20 +530,13 @@ def test_wine_country_places_topics_and_outlets():
     assert tag("Reno and Santa Rosa trade wildfire crews")[1] == "reno"          # a Reno place comes first
     assert tag("Napa cabbage prices climb")[1] == "wine" and tag("the napa cabbage")[1] == ""   # places as written
     src = {s["name"]: s for s in cfg["sources"]}
-    lnm, sonoma, cal = src["Local News Matters"], src["County of Sonoma"], src["CalMatters"]
-    assert lnm["kind"] == sonoma["kind"] == "local" and lnm["place"] == sonoma["place"] == "wine"
-    assert lnm["no_pictures"] and sonoma["no_pictures"] and not lnm.get("link_only")
+    lnm, cal = src["Local News Matters"], src["CalMatters"]
+    assert lnm["kind"] == "local" and lnm["place"] == "wine" and lnm["no_pictures"] and not lnm.get("link_only")
     need, skip = re.compile(lnm["require"], re.I), re.compile(lnm["skip"], re.I)
     assert need.search("Sonoma County supervisors place SMART tax on ballot") and need.search("St. Helena vintners")
     assert not need.search("Oakland council approves budget") and skip.search("Catch Me Up: Daily news roundup for July 8")
     assert re.compile(cal["require"], re.I).search("Wildfire insurance in wine country") and not re.compile(cal["require"], re.I).search("LA rents rise")
-    links = re.compile(sonoma["links"])
-    assert links.search("/sonoma-county-invites-neighbors-to-celebrate-wohler-bridge-reopening")
-    assert not links.search("/view-all-county-news-and-press-releases") and not links.search("/terms-of-use")
-    assert not links.search("/administrative-support-and-fiscal-services") and not links.search("/natural-resources")
-    skip2 = re.compile(sonoma["skip"], re.I)
-    assert skip2.search("https://sonomacounty.gov/administrative-support-and-fiscal-services Administrative Support & Fiscal Services")
-    assert not skip2.search("https://sonomacounty.gov/calfire-to-lift-burn-permit-suspension-in-sonoma-county-x193083 CalFire to lift burn permit")
+    assert "County of Sonoma" not in src             # public domain, but nothing a program can read
 
 
 def test_an_outlets_place_comes_first_and_wine_is_tagged(tmp_path, monkeypatch):

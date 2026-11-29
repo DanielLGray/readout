@@ -596,9 +596,6 @@ sources:
   #     for personal, noncommercial use only, with clear attribution to Local News Matters / Bay City
   #     News Foundation"; Bay Area-wide, so kept to stories naming Napa or Sonoma places. No pictures:
   #     the feed terms don't say whose its photos are
-  #   County of Sonoma: its terms of use say the site's information "is considered in the public domain"
-  #     and "may be distributed or copied" (photographs excepted, so no_pictures). No feed: its press
-  #     releases page, each release read once for its headline and date
   # Left out: Reno News & Review (no reuse without written permission), KOLO 8 (Gray's terms bar linking
   # to its content from other sites), The Nevada Independent (republishing only through partner
   # agreements), KUNR and This Is Reno (no terms for their content or feeds; NPR's feed terms don't cover
@@ -607,7 +604,9 @@ sources:
   # site only and bar republishing or displaying its content), The Press Democrat, the Sonoma
   # Index-Tribune, the Petaluma Argus-Courier and the North Bay Business Journal (Sonoma Media's terms
   # cover subscriptions, not reuse), KRCB/NorCal Public Media, the Napa Valley Register, the St. Helena
-  # Star, Napa County and the City of Santa Rosa (no terms found that allow it). Add one here if that
+  # Star, Napa County and the City of Santa Rosa (no terms found that allow it), and the County of
+  # Sonoma (its site's information is public domain, but its press releases have no feed, and neither
+  # its releases page nor its sitemap lists them for a program to read). Add one here if that
   # changes. Where each story is, and what it's about, is in local: below; place: puts every story
   # from an outlet in one area.
   - name: Nevada Current
@@ -689,23 +688,6 @@ sources:
       - https://localnewsmatters.org/tag/sonoma-county/feed/
       - https://localnewsmatters.org/tag/napa-county/feed/
       - https://localnewsmatters.org/feed/
-
-  - name: County of Sonoma
-    kind: local
-    place: wine
-    no_pictures: true          # its photographs may need permission
-    style: listing             # no feed: the press releases page and the sitemap's recently changed releases,
-                               # each read once for its headline and date
-    merge: true
-    scan: "/[a-z0-9]+(?:-[a-z0-9]+){5,}"     # in case its list is drawn by script from page data
-    links: "^/(?!view-all)[a-z0-9]+(?:-[a-z0-9]+){5,}/?$"    # a release is one long address (/sonoma-county-invites-…)
-    skip: "services\\s*$|/administrative-support|/health-and-human|/natural-resources|/development-services"   # the site's sections
-    pages_per_run: 12
-    max_per_day: 3
-    home: https://sonomacounty.gov
-    urls:
-      - https://sonomacounty.gov/view-all-county-news-and-press-releases/view-all-county-press-releases?&type=PressRelease
-      - https://sonomacounty.gov/sitemap.xml
 
   # ── Sci-fi & fantasy ─────────────────────────────────────────────────────
   - name: Reactor
