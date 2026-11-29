@@ -366,3 +366,9 @@ def test_twice_escaped_pubmed_text_reads_as_characters():
     el = ET.fromstring("<AbstractText>5-yr OS for PSMA-TTV &amp;gt;=72 ml versus &amp;lt;72 ml</AbstractText>")
     assert pubmed._text(el) == "5-yr OS for PSMA-TTV >=72 ml versus <72 ml"
     assert clean("OS for &lt;72 ml was 36%.") == "OS for <72 ml was 36%."
+
+
+def test_clean_tidies_spaces_before_punctuation():
+    from pipeline.abstracts import clean
+    assert clean("Intense activity (SUV max , 13) and nodes ( n = 4 ) were seen .") == "Intense activity (SUV max, 13) and nodes (n = 4) were seen."
+    assert clean("Lower doses were safe (p < .05).") == "Lower doses were safe (p < .05)."

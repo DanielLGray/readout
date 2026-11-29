@@ -1121,10 +1121,13 @@ function cutLines(p, lines, tail = null) {
     const wr = r.getBoundingClientRect();
     if (tail ? wr.top < top + (lines - 1) * lh + lh / 2 : wr.bottom <= textLimit) { best = mid; lo = mid + 1; } else hi = mid - 1;     // inline text: by its line, not its glyphs' height
   }
+  const cutAt = (n) => { t.data = full.slice(0, words[n].index + words[n][0].length).replace(/[\s,;:.—–-]+$/, "") + "…"; };
+  let ok = false;
   for (let n = best; n >= Math.max(0, best - (tail ? 14 : 4)); n--) {        // the "…" (and the buttons) can push the last word down a line
-    t.data = full.slice(0, words[n].index + words[n][0].length).replace(/[\s,;:.—–-]+$/, "") + "…";
-    if (fits()) break;
+    cutAt(n);
+    if ((ok = fits())) break;
   }
+  if (!ok && tail && best >= 0) cutAt(best);      // the buttons can't come up beside it (a picture in the way): keep the text, they go under
   if (best < 0) t.data = "…";
   p.classList.add("cut");
   return true;

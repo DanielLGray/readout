@@ -416,7 +416,7 @@ function backupSection() {
 async function backupNow() {
   const data = { app: "readout", version: 1, exported: new Date().toISOString(),
     saved: S.saved, tune: store.get("tune", {}), stats, pos: store.get("pos", {}), fdRead, quiz: QUIZ, cleared, whyTally,
-    review: typeof review === "object" ? review : {}, readLog: typeof readLog === "object" ? readLog : [] };
+    review: typeof review === "object" ? review : {}, readLog: typeof readLog === "object" ? readLog : null };
   const name = `readout-backup-${localDay()}.json`;
   const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   try {
@@ -455,16 +455,7 @@ async function restoreFrom(file) {
     }
     reviewSave();
   }
-  if (Array.isArray(d.readLog) && typeof readLog === "object") {
-    const have = new Set(readLog.map((x) => `${x.d}|${x.p}|${x.a}`));
-    for (const x of d.readLog) {
-      if (x && /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") && /^\d{1,9}$/.test(x.p || "") && LOG_ACT[x.a] && !have.has(`${x.d}|${x.p}|${x.a}`)) {
-        readLog.push({ d: x.d, p: x.p, a: x.a, t: String(x.t || "").slice(0, 300), j: String(x.j || "").slice(0, 120), doi: String(x.doi || "").slice(0, 120) });
-      }
-    }
-    readLog.sort((a, b) => (a.d < b.d ? -1 : 1));
-    store.set("readLog", readLog.slice(-5000));
-  }
+  if (d.readLog && typeof d.readLog === "object" && typeof logMerge === "function") logMerge(d.readLog);
   if (d.quiz?.by && typeof d.quiz.by === "object") {
     for (const [k, v] of Object.entries(d.quiz.by)) if (["r", "p", "w"].includes(v) && !QUIZ.by[k]) QUIZ.by[k] = v;
     for (const [k, v] of Object.entries(d.quiz.days || {})) if (Array.isArray(v) && !QUIZ.days[k]) QUIZ.days[k] = v.slice(0, 3).map((n) => Math.max(0, Number(n) || 0));

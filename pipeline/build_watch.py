@@ -15,6 +15,14 @@ from . import watch as W
 from .common import CACHE, DATA, load_yaml, now_iso, read_json, write_json
 from .http import Http, HttpError, log
 
+
+def _tidy(e: dict) -> dict:
+    """Events kept from earlier runs get today's text rules too: no space before a comma ("Pvt. , Ltd.")."""
+    for k in ("title", "sub", "what"):
+        if isinstance(e.get(k), str):
+            e[k] = re.sub(r"(\w) +\.(?=\s|$)", r"\1.", re.sub(r"(\S) +([,;!?)\]])", r"\1\2", e[k]))
+    return e
+
 CTGOV = "https://clinicaltrials.gov/api/v2/studies"
 FDA_510K = "https://api.fda.gov/device/510k.json"
 FDA_PMA = "https://api.fda.gov/device/pma.json"
@@ -90,7 +98,7 @@ def build(http: Http, cfg: dict, state: dict, now: datetime) -> "tuple[dict, dic
     first_run = not state.get("trials") or not last
     span = int(st.get("first_days", 30)) if first_run else max(3, min(int(st.get("first_days", 30)), (today - last).days + 2))
     since = today - timedelta(days=span)
-    events: dict = {e["id"]: e for e in state.get("events") or [] if isinstance(e, dict) and e.get("id")}
+    events: dict = {e["id"]: _tidy(e) for e in state.get("events") or [] if isinstance(e, dict) and e.get("id")}
     trials: dict = dict(state.get("trials") or {})
     fr_dates: dict = {e["id"]: e for e in state.get("dates") or [] if isinstance(e, dict) and e.get("id")}
     sources: list[dict] = []

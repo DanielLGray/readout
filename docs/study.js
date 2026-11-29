@@ -128,17 +128,46 @@ function noteEl(it, { edit: startEdit = false, prompt = "" } = {}) {
 
 // ── a reading log: the papers you opened, saved or reviewed, by day ─────────
 // For your own records (self-reported CME, a teaching file): kept for 400 days, from when this started.
-let readLog = store.get("readLog", null);
-if (!Array.isArray(readLog)) readLog = [];
+// Kept small (this phone's storage is shared): each event is [day, PMID, what], and each paper's title,
+// journal and DOI are kept once.
 const LOG_ACT = { open: "Opened", save: "Saved", listen: "Listened", review: "Reviewed", practice: "Changed practice" };
+function logLoad(d) {
+  const day = /^\d{4}-\d{2}-\d{2}$/, pm = /^\d{1,9}$/, str = (v, n) => String(v || "").slice(0, n);
+  const out = { v: 2, papers: {}, events: [] };
+  if (Array.isArray(d)) {                     // the first version: an object per event
+    for (const x of d) {
+      if (!x || !day.test(x.d || "") || !pm.test(x.p || "") || !LOG_ACT[x.a]) continue;
+      out.events.push([x.d, x.p, x.a]);
+      out.papers[x.p] ||= [str(x.t, 200), str(x.j, 80), str(x.doi, 100)];
+    }
+  } else if (d && typeof d === "object" && Array.isArray(d.events)) {
+    out.events = d.events.filter((e) => Array.isArray(e) && day.test(e[0] || "") && pm.test(e[1] || "") && LOG_ACT[e[2]]).map((e) => [e[0], e[1], e[2]]);
+    for (const [p, v] of Object.entries(d.papers || {})) if (pm.test(p) && Array.isArray(v)) out.papers[p] = [str(v[0], 200), str(v[1], 80), str(v[2], 100)];
+  }
+  return out;
+}
+let readLog = logLoad(store.get("readLog", null));
+function logSave() {
+  const cut = localDay(daysAgo(400));
+  readLog.events = readLog.events.filter((e) => e[0] >= cut).slice(-6000);
+  const used = new Set(readLog.events.map((e) => e[1]));
+  for (const p of Object.keys(readLog.papers)) if (!used.has(p)) delete readLog.papers[p];
+  store.set("readLog", readLog);
+}
 function logRead(type, it) {
   if (!it?.pmid || !LOG_ACT[type]) return;
   const d = localDay(), pmid = String(it.pmid);
-  if (readLog.some((x) => x.d === d && x.p === pmid && x.a === type)) return;
-  readLog.push({ d, p: pmid, a: type, t: String(it.title || "").slice(0, 300), j: String(it.journal || "").slice(0, 120), doi: String(it.doi || "").slice(0, 120) });
-  const cut = localDay(daysAgo(400));
-  readLog = readLog.filter((x) => x.d >= cut).slice(-5000);
-  store.set("readLog", readLog);
+  if (readLog.events.some((e) => e[0] === d && e[1] === pmid && e[2] === type)) return;
+  readLog.events.push([d, pmid, type]);
+  readLog.papers[pmid] = [String(it.title || "").slice(0, 200), String(it.journal || "").slice(0, 80), String(it.doi || "").slice(0, 100)];
+  logSave();
+}
+// merge a backup's log into this one (either version)
+function logMerge(d) {
+  const add = logLoad(d), have = new Set(readLog.events.map((e) => e.join("|")));
+  for (const e of add.events) if (!have.has(e.join("|"))) { readLog.events.push(e); readLog.papers[e[1]] ||= add.papers[e[1]] || ["", "", ""]; }
+  readLog.events.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  logSave();
 }
 
 // ── exports ────────────────────────────────────────────────────────────────
@@ -180,13 +209,13 @@ function exportRis() {
 // the reading log for one month, as a spreadsheet (CSV)
 const csvCell = (v) => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 function exportLog(month) {
-  const rows = readLog.filter((x) => x.d.startsWith(month)).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const rows = readLog.events.filter((e) => e[0].startsWith(month)).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   if (!rows.length) { toast("Nothing logged that month"); return; }
   const byPaper = new Map();
-  for (const x of rows) {                        // one line per paper per day: what you did with it
-    const k = `${x.d}|${x.p}`;
-    const r = byPaper.get(k) || { ...x, acts: [] };
-    if (!r.acts.includes(LOG_ACT[x.a])) r.acts.push(LOG_ACT[x.a]);
+  for (const [d, p, a] of rows) {                // one line per paper per day: what you did with it
+    const k = `${d}|${p}`, [t, j, doi] = readLog.papers[p] || ["", "", ""];
+    const r = byPaper.get(k) || { d, p, t, j, doi, acts: [] };
+    if (!r.acts.includes(LOG_ACT[a])) r.acts.push(LOG_ACT[a]);
     byPaper.set(k, r);
   }
   const head = ["Date", "Title", "Journal", "PMID", "DOI", "What you did", "Teaching point", "PubMed link"];
@@ -195,7 +224,7 @@ function exportLog(month) {
 }
 function openReadingLog() {
   const months = {};
-  readLog.forEach((x) => { const m = x.d.slice(0, 7); (months[m] ||= new Set()).add(x.p); });
+  readLog.events.forEach(([d, p]) => { (months[d.slice(0, 7)] ||= new Set()).add(p); });
   const list = Object.keys(months).sort().reverse();
   const name = (m) => new Date(`${m}-15T12:00:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
   openSheet(

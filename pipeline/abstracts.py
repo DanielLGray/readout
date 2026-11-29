@@ -48,6 +48,11 @@ def clean(text: str) -> str:
     text = re.sub(r"(?<=[^.!?:;\s])\s*•\s*", ". ", text)
     text = re.sub(r"\s*•\s*", " ", text).strip()
     text = re.sub(r"(?<!\.)\.\.(?!\.)", ".", text)            # "alone.." (a typo in the record)
+    # spaces the record put before punctuation, usually around a subscript ("SUV max , 13" → "SUV max, 13");
+    # a decimal like "p < .05" keeps its space
+    text = re.sub(r"(\S) +([,;)\]])", r"\1\2", text)
+    text = re.sub(r"([(\[]) +", r"\1", text)
+    text = re.sub(r"(\w) +\.(?=\s|$)", r"\1.", text)
     kept = []
     dropped = False
     for s0 in sentences(text):
