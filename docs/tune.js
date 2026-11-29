@@ -252,7 +252,7 @@ function foldSection(node) {
     ontoggle: (e) => {
       const d = e.currentTarget, tapped = TU.tapped === key;
       TU.tapped = null;
-      if (d.open) { TU.open.add(key); foldOthers(d); if (tapped) { showOpened(d); tuneMark(id); } } else TU.open.delete(key);
+      if (d.open) { TU.open.add(key); runShownIn(d); foldOthers(d); if (tapped) { showOpened(d); tuneMark(id); } } else TU.open.delete(key);
     } },
     el("summary", { onclick: () => { TU.tapped = key; } }, el("span", { class: "tf-title" }, title), el("span", { class: "tf-sum" }, sum)), node);
 }
@@ -719,10 +719,13 @@ function papersSection() {
         onclick: () => setPlan("toc", T.plan.toc.includes(j) ? T.plan.toc.filter((x) => x !== j) : [...T.plan.toc, j].slice(0, 8)) }, jrShort(j))))),
     slider({ id: "plan-flags", label: "Papers to flag each month", sub: "From the tables of contents, to read in full (the plan asks for 2 to 4).",
       value: T.plan.flags, min: 0, max: 6, fmt: (v) => (v ? String(v) : "Off"), impact: flagsImpact, commit: (v) => setPlan("flags", v) }),
-    slider({ id: "world-quota", label: "World: stories from each kind", sub: "Lights at the top of World and Today; stories from kinds still dark come first.",
-      value: T.worldQuota.n, min: 0, max: 5, fmt: (v) => (v ? `${v} a ${T.worldQuota.per}` : "Off"), impact: worldImpact,
+    slider({ id: "world-quota", label: "World: national and markets", sub: "Stories each from U.S. & World and Business. Lights at the top of World and Today; stories from kinds still dark come first.",
+      value: T.worldQuota.n, min: 0, max: 5, fmt: (v) => (v ? `${v} each a ${T.worldQuota.per}` : "Off"), impact: worldImpact("n"),
       commit: (v) => { setTune({ worldQuota: { ...T.worldQuota, n: v } }); rerender(); } }),
-    T.worldQuota.n ? segPick(null, [["day", "Each day"], ["week", "Each week"]], T.worldQuota.per, (v) => { setTune({ worldQuota: { ...T.worldQuota, per: v } }); rerender(); }) : null,
+    slider({ id: "world-rest", label: "World: everything else", sub: "Stories each from Science, Reno & NV and Sci-fi.",
+      value: T.worldQuota.rest, min: 0, max: 3, fmt: (v) => (v ? `${v} each a ${T.worldQuota.per}` : "Off"), impact: worldImpact("rest"),
+      commit: (v) => { setTune({ worldQuota: { ...T.worldQuota, rest: v } }); rerender(); } }),
+    T.worldQuota.n || T.worldQuota.rest ? segPick(null, [["day", "Each day"], ["week", "Each week"]], T.worldQuota.per, (v) => { setTune({ worldQuota: { ...T.worldQuota, per: v } }); rerender(); }) : null,
     slider({ id: "goal", label: "A count of papers a week (optional)", value: T.goal, min: 0, max: 60, fmt: (v) => (v ? `${v} a week` : "None"), impact: goalImpact,
       commit: (v) => { setTune({ goal: v }); rerender(); } }),
     slider({ id: "cited", label: "Highly cited papers in Papers", sub: "Papers from Most important you haven’t opened, best first.", value: T.cited,
@@ -888,7 +891,14 @@ function alertsSection() {
 // ── what your filters hid ──────────────────────────────────────────────────
 // Each paper and story from the last week that a filter kept out of Everything, under the first
 // filter that caught it, so a mute or rating that hides too much is easy to see and undo.
+// what your filters kept out (the same for a while: Tune asks several times as it draws)
+let hidMemo = { key: null, days: {} };
 function hiddenReport(days = 7) {
+  const key = [T, S.news?.generated, S.feed?.generated, S.watch?.generated, localDay(), clearedCount()].map((x) => (typeof x === "object" ? (x === T ? "T" : "") : x)).join("|");
+  if (hidMemo.key !== key || hidMemo.t !== T) hidMemo = { key, t: T, days: {} };
+  return (hidMemo.days[days] ||= hiddenReportNow(days));
+}
+function hiddenReportNow(days = 7) {
   const cut = Date.now() - days * 864e5;
   const groups = new Map();
   const add = (key, label, kind, it, undo) => {
@@ -1072,7 +1082,7 @@ function mixSection() {
       el("p", { class: "fine", style: "margin:4px 0 4px" }, `The next 24 cards in ${GROUP_NAME[g]}`), live.strip[g],
       ks.filter((k) => kindGroup(k) === g).map((k) => { const s = turnsSlider(k, { draft }); live.data[k] = s.querySelector(".sl-data"); return s; })];
   });
-  ["field", "world"].forEach((g) => paintStrip(g, simList({}, g === "field" ? "all" : "world").list));
+  whenShown(live.strip.field, () => { ["field", "world"].forEach((g) => paintStrip(g, simList({}, g === "field" ? "all" : "world").list)); });
   live.ready = true;
   return tsec("Feed mix", "Field (papers and news about your work) and World (everything else) take turns by kind. Drag to set each kind’s turns per round; the strip and the figures show the result before you let go.",
     groups,

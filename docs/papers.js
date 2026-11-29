@@ -412,7 +412,14 @@ const jrShort = (j) => JR_SHORT[j] || j;
 const thisMonth = () => localDay().slice(0, 7);
 const tocPapers = (j, ym = thisMonth()) => (S.feed?.items || []).filter((p) => p.journal === j && (p.added || "").startsWith(ym))
   .sort((a, b) => (a.added || "").localeCompare(b.added || ""));
+let planMemo = { key: "" }, planVer = 0;
 function planState() {
+  const key = [readLog.events.length, planVer, localDay(), S.feed?.generated, Object.keys(S.saved).length].join("|");
+  if (planMemo.t === T && planMemo.key === key) return planMemo.v;
+  planMemo = { t: T, key, v: planStateNow() };
+  return planMemo.v;
+}
+function planStateNow() {
   const P = T.plan, mon = localDay(mondayOf()), ym = thisMonth();
   let r = 0, s = 0;
   for (const p of papersRead(mon)) { const k = readKind(p); if (k === "r") r++; else if (k === "p") s++; }
@@ -422,18 +429,27 @@ function planState() {
   return { P, r, s, toc, flags, ym, any, lit: any && (!P.review || r >= P.review) && (!P.studies || s >= P.studies) && toc.every((t) => t.done) && (!P.flags || flags >= P.flags) };
 }
 // World: each kind's stories read (opened or listened to) today, or this week
+let wqMemo = {};
 function worldQuota() {
+  const key = `${S.statsVer || 0}|${localDay()}`;
+  if (wqMemo.t === T && wqMemo.news === S.news && wqMemo.key === key) return wqMemo.v;
+  wqMemo = { t: T, news: S.news, key, v: worldQuotaNow() };
+  return wqMemo.v;
+}
+function worldQuotaNow() {
   const q = T.worldQuota;
-  if (!q?.n || !S.news) return null;
+  if ((!q?.n && !q?.rest) || !S.news) return null;
   const days = [];
   const first = q.per === "week" ? mondayOf() : new Date();
   for (let d = new Date(first.getFullYear(), first.getMonth(), first.getDate()); localDay(d) <= localDay(); d = addDays(d, 1)) days.push(localDay(d));
-  const kinds = presentKinds().filter((k) => kindGroup(k) === "world" && k !== "deals" && (T.mix[k] ?? 1) > 0);
+  const kinds = presentKinds().filter((k) => kindGroup(k) === "world" && k !== "deals" && (T.mix[k] ?? 1) > 0)
+    .sort((a, b) => (WORLD_FOCUS.includes(b) ? 1 : 0) - (WORLD_FOCUS.includes(a) ? 1 : 0));        // national and markets first
   const rows = kinds.map((k) => {
+    const of = WORLD_FOCUS.includes(k) ? q.n : q.rest || 0;
     const got = days.reduce((a, d) => a + (stats.days[d]?.k?.[k]?.[0] || 0), 0);       // a story counts once you've read its card: scrolled past it, or opened it
-    return { k, got: Math.min(q.n, got), need: Math.max(0, q.n - got) };
-  });
-  return { n: q.n, per: q.per, rows, lit: rows.every((r) => !r.need) };
+    return { k, of, focus: WORLD_FOCUS.includes(k), got: Math.min(of, got), need: Math.max(0, of - got) };
+  }).filter((r) => r.of > 0);
+  return { n: q.n, rest: q.rest, per: q.per, rows, lit: rows.length > 0 && rows.every((r) => !r.need) };
 }
 const lightsSig = () => { const p = planState(), w = worldQuota(); return [p.r, p.s, p.flags, p.toc.filter((t) => t.done).length, w ? w.rows.map((r) => r.got).join("") : ""].join(","); };
 
@@ -457,7 +473,7 @@ function planLightGroups(p = planState()) {
 function worldLightGroups(w = worldQuota()) {
   if (!w) return [];
   const go = (k) => () => { closeSheet(); if (S.tab !== "feed") switchTab("feed"); S.kind = k; refreshFeed(); };
-  return w.rows.map((r) => ({ label: kindLabel(r.k), on: r.got, of: w.n, open: go(r.k) }));
+  return w.rows.map((r) => ({ label: kindLabel(r.k), on: r.got, of: r.of, open: go(r.k) }));
 }
 function coverLightsEl() {
   const p = planState(), w = worldQuota();
@@ -487,8 +503,9 @@ function refreshLights(force = false) {
 // a light that just came on says so (once)
 let litSaid = store.get("litSaid", null);
 if (!litSaid || typeof litSaid !== "object") litSaid = {};
+let lightsT = 0;
 function lightCheck(it, type = "open") {
-  refreshLights();
+  clearTimeout(lightsT); lightsT = setTimeout(() => refreshLights(), 120);      // a burst of cards scrolled past redraws the lights once
   const say = (key, msg) => { if (litSaid[key]) return; litSaid = Object.fromEntries(Object.entries(litSaid).filter(([, d]) => d >= localDay(daysAgo(40)))); litSaid[key] = localDay(); store.set("litSaid", litSaid); toast(msg); };
   if (it.pmid) {
     const p = planState(), k = planKind(it), wk = localDay(mondayOf());
@@ -529,7 +546,7 @@ function worldFront(mixed) {
   const head = { type: "world-head", key: "world:head", sig: w.rows.map((r) => r.got).join("") };
   const want = w.rows.filter((r) => r.need), front = [], used = new Set();
   const seen = (i) => !!S.readSet?.has(listKey(i));
-  for (let round = 0; round < w.n; round++) {
+  for (let round = 0; round < Math.max(...w.rows.map((r) => r.of), 0); round++) {
     for (const r of want) {
       if (round >= r.need) continue;
       const i = mixed.find((x) => x.type === "news" && x.kind === r.k && !used.has(x) && !seen(x));
@@ -542,11 +559,14 @@ function worldHeadEl() {
   const w = worldQuota();
   if (!w) return el("article", { class: "card brief-card" });
   const left = w.rows.filter((r) => r.need);
+  const mk = typeof hzEvents === "function" && T.horizon.kinds.markets !== false ? hzEvents(14).filter((e) => e.kind === "markets").slice(0, 3) : [];
+  const when = (e) => { const d = hzStart(e), days = dayDiff(d); return days <= 0 ? "today" : days === 1 ? "tomorrow" : days < 7 ? d.toLocaleDateString("en-US", { weekday: "short" }) : d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
   return el("article", { class: "card brief-card world-head" + (w.lit ? " all-lit" : ""), "data-key": "world:head" },
     el("div", { class: "ph-row" }, el("b", {}, w.per === "week" ? "World this week" : "World today"),
-      el("span", {}, w.lit ? "Every light on" : `${w.n} from each kind · ${left.length} to go`)),
+      el("span", {}, w.lit ? "Every light on" : `National and markets first · ${left.reduce((a, r) => a + r.need, 0)} to go`)),
     lightsEl(worldLightGroups(w), { label: "World", all: w.lit }),
-    left.length ? el("p", { class: "fine", style: "margin:0" }, `Next up: ${left.map((r) => `${r.need} ${kindLabel(r.k)}`).join(", ")}. They’re first below.`) : null);
+    mk.length ? el("button", { class: "wh-mk", onclick: () => (typeof openHorizon === "function" ? openHorizon() : null) },
+      el("span", { class: "ph-step" }, "Markets ahead"), el("span", {}, mk.map((e) => `${e.title} ${when(e)}`).join(" · "))) : null);
 }
 
 // ── a month's tables of contents ────────────────────────────────────────────
@@ -569,6 +589,7 @@ function setFlag(it, on) {
   if (on && !S.saved[k]) toggleSave({ ...it, type: "paper" });
   if (!S.saved[k]) return false;
   if (on) S.saved[k].toread = localDay(); else delete S.saved[k].toread;      // (ft is the paper's full-text link)
+  planVer++;
   if (!store.set("saved", S.saved)) { toast("Couldn’t flag it: this phone’s storage is full."); return false; }
   setTimeout(() => refreshLights(), 0);
   const n = planState().flags, want = T.plan.flags;
@@ -618,7 +639,7 @@ function floaterModel() {
   if (!T.floater || S.tab !== "feed") return null;
   if (S.kind === "world") {
     const w = worldQuota();
-    return w?.rows.length ? { label: w.per === "week" ? "World this week" : "World today", groups: w.rows.map((r) => ({ name: kindLabel(r.k), lit: Array.from({ length: w.n }, (_, i) => i < r.got) })) } : null;
+    return w?.rows.length ? { label: w.per === "week" ? "World this week" : "World today", groups: w.rows.map((r) => ({ name: kindLabel(r.k), lit: Array.from({ length: r.of }, (_, i) => i < r.got) })) } : null;
   }
   if (S.kind === "papers") {
     const groups = planLightGroups().filter((g) => g.of > 0);
@@ -691,6 +712,7 @@ function setScanned(j, on, auto = false) {
   const key = `${thisMonth()}|${j}`;
   if (!on) { delete TOC.seen[key]; TOC.off[key] = true; } else if (!auto) delete TOC.off[key];
   if (on) tocDone[key] = localDay(); else delete tocDone[key];
+  planVer++;
   for (const k of Object.keys(tocDone)) if (k.slice(0, 7) < localDay(daysAgo(400)).slice(0, 7)) delete tocDone[k];
   store.set("tocDone", tocDone); S.feedDirty = true;
   const p = planState();

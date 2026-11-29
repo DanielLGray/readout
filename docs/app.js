@@ -179,7 +179,7 @@ const ALERT_GROUPS = {
 
 // ── tuning: the settings that drive the feed, kept on this phone (Tune tab) ──
 const TUNE_DEFAULTS = {
-  mix: { paper: 4, industry: 1, societies: 1, science: 1, health: 1, general: 1, local: 1, business: 1, sff: 1, deals: 1 },   // turns per round in Everything
+  mix: { paper: 4, industry: 1, societies: 1, science: 1, health: 1, general: 3, local: 1, business: 3, sff: 0.5, deals: 1 },   // turns per round in Field and World (World: national and markets three each)
   dealsDay: 1,          // Deals in Everything: at most this many a day (the Deals chip has them all)
   areas: { body: 3, nm: 2, cardiac: 2, general: 1 },   // interest areas: 0 off, 1 less, 2 normal, 3 more
   follow: [],           // words and phrases you follow (the Following chip)
@@ -198,7 +198,7 @@ const TUNE_DEFAULTS = {
   rank: { fresh: 14, impact: 2, evidence: 1, size: 0.5, concl: 0.5, systems: 1, route: 1.5 },   // half-life in days; weights (impact: citations, or the journal's record)
   goal: 0,              // a plain count of papers a week (0: none; the reading plan below is the default)
   plan: { review: 1, studies: 2, flags: 2, toc: ["Radiology", "Radiographics", "AJR Am J Roentgenol", "Abdom Radiol (NY)"] },   // a high-yield week: reviews or practice-changers, primary studies; a month: tables of contents scanned, papers flagged to read in full
-  worldQuota: { n: 2, per: "day" },   // World: read this many from each kind, a day or a week; lights at the top show it
+  worldQuota: { n: 3, rest: 1, per: "day" },   // World: read n from national and markets each and `rest` from each other kind, a day or a week; lights at the top show it
   cited: 6,             // in Papers, one highly cited paper you haven't read after every this many (0: none)
   fav: [],              // your organ systems (a ranking boost)
   hidePending: true,    // hide papers whose abstract isn't in PubMed yet (the conclusion is the card)
@@ -235,7 +235,7 @@ const TUNE_DEFAULTS = {
   learnRate: 1,         // how much: 1 a little, 2 twice that
   fade: 120,            // learned leanings halve over this many days (30, 120 or 365); 0: they don't fade
   reacts: {},           // card → 1 (more like this) or -1 (less like this)
-  v: 5,
+  v: 6,
 };
 // stored settings are checked field by field, so an old or damaged copy can't break the app
 function loadTune() {
@@ -247,6 +247,7 @@ function loadTune() {
   const tenth = (v, hi) => Math.max(0, Math.min(hi, Math.round(v * 10) / 10));     // sliders: tenths
   for (const [k, v] of Object.entries({ ...TUNE_DEFAULTS.mix, ...obj(t.mix) })) if (k in TUNE_DEFAULTS.mix) mix[k] = tenth(num(v, 1), 6);
   if ((t.v ?? 1) < 3 && mix.paper === 2) mix.paper = TUNE_DEFAULTS.mix.paper;      // v3: papers' share of Everything doubled
+  if ((t.v ?? 1) < 6) for (const k of ["general", "business", "science", "local", "sff"]) mix[k] = TUNE_DEFAULTS.mix[k];   // v6: World refocused on national and market news
   const ints = (v, lo, hi) => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => typeof k === "string" && k.length <= 120 && Number.isInteger(x) && x >= lo && x <= hi).slice(0, 300));
   const within = (v, lo, hi, d) => (Number.isInteger(v) && v >= lo && v <= hi ? v : d);
   const areas = {};
@@ -278,7 +279,8 @@ function loadTune() {
     plan: (() => { const p = obj(t.plan), d = TUNE_DEFAULTS.plan;
       return { review: within(p.review, 0, 3, d.review), studies: within(p.studies, 0, 5, d.studies), flags: within(p.flags, 0, 6, d.flags),
         toc: Array.isArray(p.toc) ? [...new Set(strs(p.toc).filter((j) => j.length <= 80))].slice(0, 8) : d.toc.slice() }; })(),
-    worldQuota: { n: within(obj(t.worldQuota).n, 0, 5, 2), per: obj(t.worldQuota).per === "week" ? "week" : "day" },
+    worldQuota: (t.v ?? 1) < 6 ? { ...TUNE_DEFAULTS.worldQuota, per: obj(t.worldQuota).per === "week" ? "week" : "day" }
+      : { n: within(obj(t.worldQuota).n, 0, 5, 3), rest: within(obj(t.worldQuota).rest, 0, 3, 1), per: obj(t.worldQuota).per === "week" ? "week" : "day" },
     fav: strs(t.fav), hidePending: typeof t.hidePending === "boolean" ? t.hidePending : TUNE_DEFAULTS.hidePending,
     readLast: t.readLast !== false,
     weather: t.weather !== false, floater: t.floater !== false,
@@ -327,7 +329,7 @@ function loadTune() {
     learnImplicit: t.learnImplicit !== false,
     learnRate: t.learnRate === 2 ? 2 : 1,
     fade: [0, 30, 120, 365].includes(t.fade) ? t.fade : 120,
-    v: 5,
+    v: 6,
   };
 }
 let T = loadTune();
@@ -362,6 +364,7 @@ function bump(type, it) {
   if (done.includes(key)) return;
   if (type !== "seen") bump("seen", it);        // opening, saving or listening means you saw it
   done.push(key);
+  S.statsVer = (S.statsVer || 0) + 1;
   if (type === "open" || type === "save" || type === "listen") learnFrom(it, type);   // learn.js: a small nudge toward cards like it
   if (type !== "seen" && typeof logRead === "function") logRead(type, it);          // study.js: your reading log
   if (type === "seen") seenRecent[key] = d;
@@ -448,7 +451,8 @@ function topicName(id) {
   return S.feed?.topics?.[id]?.name || S.explore?.topics?.find((t) => t.id === id)?.name || id;
 }
 
-const MIX_ORDER = ["paper", "industry", "societies", "science", "health", "general", "local", "business", "sff"];   // ties go in this order
+const MIX_ORDER = ["paper", "industry", "societies", "health", "general", "business", "science", "local", "sff"];   // ties go in this order (World: national and markets first)
+const WORLD_FOCUS = ["general", "business"];       // World is about national and market news first
 
 // Everything takes turns: a kind with weight w gets w turns per round, spread evenly.
 // Card j of a kind sits in round r = ⌊j / w⌋ at r + (j mod w + phase) / w, so a kind's turns in a
@@ -997,24 +1001,51 @@ function refreshFeed(keepKey, keepIdx) {
   let at = keepKey ? S.list.findIndex((it) => listKey(it) === keepKey) : -1;
   if (at < 0 && keepIdx > 0) at = Math.min(keepIdx, S.list.length - 1);      // that card left (you hid it): stay where you were
   if (at > 0 && at < 200) {
-    while (S.rendered <= at + 1 && S.rendered < S.list.length) appendCards(10);
+    while (S.rendered <= at + 1 && S.rendered < S.list.length) appendCards(10, true);
     const c = feedCards()[at];
     const d = S.keepAt?.key === keepKey && c ? Math.max(-24, Math.min(S.keepAt.delta, c.offsetHeight - 40)) : 0;
     view.scrollTop = c ? c.offsetTop + d : at * view.clientHeight;
   }
 }
 
-function appendCards(n) {
-  const view = $("#view-feed");
-  if (!S.list?.length || !view.querySelector(":scope > .sentinel")) return;      // an empty feed shows its own note
-  const sentinel = view.lastElementChild;
-  const batch = S.list.slice(S.rendered, S.rendered + n);
+// Cards come in batches as you near the end of what's drawn. The first screen is drawn at once; later
+// batches are made and fitted two a frame, well below the screen, so a batch never stalls the scroll.
+const appendQ = { items: [], raf: 0, list: null };
+function placeCards(batch) {
+  const view = $("#view-feed"), sentinel = view.querySelector(":scope > .sentinel");
+  if (!sentinel) return;
   const made = batch.map((it) => { const c = cardEl(it); c._it = it; return c; });
   made.forEach((c) => { view.insertBefore(c, sentinel); seenObserver?.observe(c); gridRO?.observe(c); });
-  S.rendered += batch.length;
   // compact cards are fitted (and, in columns, given their height) at once, so positions are right straight away
   if (isFlow()) made.forEach((c) => { fitCard(c); gridSpan(c); });
   else requestAnimationFrame(() => made.forEach(fitCard));
+}
+function drainCards() {
+  appendQ.raf = 0;
+  if (appendQ.list !== S.list) { appendQ.items = []; return; }        // the list started over
+  placeCards(appendQ.items.splice(0, 2));
+  if (appendQ.items.length) appendQ.raf = requestAnimationFrame(drainCards);
+  else feedEnd();
+}
+function appendCards(n, now = false) {
+  const view = $("#view-feed");
+  if (!S.list?.length || !view.querySelector(":scope > .sentinel")) return;      // an empty feed shows its own note
+  if (appendQ.list !== S.list) { appendQ.items = []; appendQ.list = S.list; }
+  const batch = S.list.slice(S.rendered, S.rendered + n);
+  S.rendered += batch.length;
+  if (now || appendQ.items.length === 0 && S.rendered - batch.length < 6) {     // the first screen, or a jump that needs the cards now
+    if (appendQ.items.length) placeCards(appendQ.items.splice(0));
+    placeCards(batch);
+    feedEnd();
+  } else {
+    appendQ.items.push(...batch);
+    appendQ.raf ||= requestAnimationFrame(drainCards);
+  }
+}
+function feedEnd() {
+  const view = $("#view-feed");
+  if (appendQ.items.length || !view.querySelector(":scope > .sentinel")) return;
+  const sentinel = view.lastElementChild;
   if (S.rendered >= S.list.length && S.kind === "today") feedObserver?.disconnect();      // Today ends on its own card
   else if (S.rendered >= S.list.length && !view.querySelector(".feed-end")) {
     feedObserver?.disconnect();
@@ -2648,7 +2679,7 @@ function clearCard(card, it) {
   const top = card.offsetTop, keep = view.scrollTop;
   card.remove();
   if (idx >= 0) { S.list.splice(idx, 1); if (idx < S.rendered) S.rendered--; }
-  if (S.rendered < S.list.length && S.rendered < idx + 3) appendCards(5);      // the next ones ready
+  if (S.rendered < S.list.length && S.rendered < idx + 3) appendCards(5, true);      // the next ones ready
   view.scrollTop = Math.min(keep, top);     // the next card where this one was (the browser would snap back a card)
   updateHeadNote();
   const listNow = S.list;

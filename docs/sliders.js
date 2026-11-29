@@ -104,11 +104,25 @@ function slider(o) {
     if (kb && o.id) SL.focus = o.id;                 // arrow keys: stay on the slider after the page redraws
     o.commit(cur);
   });
-  paint(); work();
+  paint(); whenShown(box, work);          // the figures are worked out once the slider is on screen (a folded section waits until it opens)
   if (SL.focus && SL.focus === o.id) requestAnimationFrame(() => { if (inp.isConnected) { SL.focus = null; inp.focus({ preventScroll: true }); } });
   box.setValue = (v) => { cur = v; inp.value = String(toPos(v)); paint(); work(); };
   return box;
 }
+
+// work that only matters once something is on screen: now if it is, or when its folded section opens
+function whenShown(node, fn) {
+  node._shown = fn;
+  node.classList.add("when-shown");
+  requestAnimationFrame(() => runShown(node));
+}
+function runShown(node) {
+  if (!node._shown || !node.isConnected || node.closest("details:not([open])")) return;
+  const f = node._shown;
+  node._shown = null;
+  try { f(); } catch (e) { console.warn(e); }
+}
+const runShownIn = (root) => root.querySelectorAll(".when-shown").forEach(runShown);
 
 // ── what a change would do ──────────────────────────────────────────────────────────────────────────
 
@@ -293,9 +307,14 @@ function flagsImpact(v, moved) {
   const dataLine = `${p.flags} flagged this month · ${plural(n, "paper")} in your tables of contents`;
   return [dataLine, moved ? (v ? `${v} of ${n} is about 1 in ${Math.max(1, Math.round(n / v))}.` : "Off: no Flagged light.") : null];
 }
-function worldImpact(v, moved) {
-  const w = worldQuota(), kinds = presentKinds().filter((k) => kindGroup(k) === "world" && k !== "deals" && (T.mix[k] ?? 1) > 0);
-  const got = w ? w.rows.reduce((a, r) => a + r.got, 0) : 0;
-  const dataLine = `${kinds.length} kinds in World · ${got} read ${T.worldQuota.per === "week" ? "this week" : "today"}`;
-  return [dataLine, moved ? (v ? `${v * kinds.length} stories a ${T.worldQuota.per}: ${v} each from ${orList(kinds.map(kindLabel)).replace(/ or ([^,]*)$/, " and $1")}.` : "Off: no World lights, and World keeps its usual mix.") : null];
+function worldImpact(which) {
+  return (v, moved) => {
+    const w = worldQuota(), kinds = presentKinds().filter((k) => kindGroup(k) === "world" && k !== "deals" && (T.mix[k] ?? 1) > 0);
+    const mine = kinds.filter((k) => (which === "n") === WORLD_FOCUS.includes(k));
+    const got = w ? w.rows.filter((r) => mine.includes(r.k)).reduce((a, r) => a + r.got, 0) : 0;
+    const per = T.worldQuota.per === "week" ? "this week" : "today";
+    const dataLine = `${orList(mine.map(kindLabel)).replace(/ or ([^,]*)$/, " and $1")} · ${got} read ${per}`;
+    const other = which === "n" ? T.worldQuota.rest * (kinds.length - mine.length) : T.worldQuota.n * (kinds.length - mine.length);
+    return [dataLine, moved ? (v ? `${v * mine.length + other} stories a ${T.worldQuota.per} in all: ${v} each here, ${which === "n" ? T.worldQuota.rest : T.worldQuota.n} each from the rest.` : `Off: no lights for ${which === "n" ? "national and markets" : "the rest"}.`) : null];
+  };
 }

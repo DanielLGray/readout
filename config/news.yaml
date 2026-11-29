@@ -77,14 +77,15 @@ alerts:
       title: ['{societies}', '\b(?:guideline\w*|guidance|appropriate use|appropriateness criteria|consensus|white paper|position statement|recommendation\w*|\w*-?RADS)\b']
       text: ['\b(?:new|updat\w*|chang\w*|revis\w*|releas\w*|issu\w*|publish\w*|first|now)\b']
 
+# in this order on the chips and the Top stories card: World leads with national and market news
 kinds:
   industry: Industry news
   societies: ACR & societies
   health: Health & medicine
-  science: Science
   general: U.S. & world news
-  local: Reno & Nevada
   business: Business & markets
+  science: Science
+  local: Reno & Nevada
   sff: Sci-fi & fantasy
   deals: Deals
 

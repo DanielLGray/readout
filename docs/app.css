@@ -1363,7 +1363,7 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .cl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
 .cl-h { font-size: 12px; font-weight: 700; color: var(--faint); white-space: nowrap; }
 .cover-lights .lights { gap: 0 10px; }
-.cover-lights .lt { min-height: 26px; font-size: 12.5px; gap: 5px; }
+.cover-lights .lt { min-height: 32px; font-size: 12.5px; gap: 5px; }
 .cover-lights .lt-dots i { width: 9px; height: 9px; }
 .ph-plan { display: grid; gap: 6px; }
 .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 2px; }
@@ -1403,3 +1403,5 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .toc-prog-n { font-size: 13px; font-weight: 700; color: var(--muted); }
 .toc-prog .progress i { background: var(--h4); transition: width .2s; }
 .toc-prog.done .progress i { background: var(--k-deal); }
+.wh-mk { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border-radius: 10px; background: var(--raise); font-size: 14px; line-height: 1.35; color: var(--ink); }
+.wh-mk .ph-step, .ph-next .ph-step { color: var(--muted); }     /* on the raised background, faint is too faint */
