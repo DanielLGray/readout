@@ -6,27 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:sale-blackfriday-2026@readout
-DTSTAMP:20261127T000000Z
-DTSTART;VALUE=DATE:20261127
-DTEND;VALUE=DATE:20261128
-SUMMARY:Black Friday
-DESCRIPTION:TVs\, electronics\, toys and small appliances: often the year'
- s lowest prices on TVs Source: Retail calendar.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:nyse-2026-11-27@readout
-DTSTAMP:20261127T000000Z
-DTSTART;VALUE=DATE:20261127
-DTEND;VALUE=DATE:20261128
-SUMMARY:Stock market closes early
-DESCRIPTION:1:00 pm ET\, the day after Thanksgiving Source: NYSE holiday r
- ules.
-URL:https://www.nyse.com/markets/hours-calendars
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:meeting-rsna2026@readout
 DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261129
@@ -1025,11 +1004,12 @@ DTSTAMP:20270326T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Godzilla x Kong: Supernova
-DESCRIPTION:Science Fiction\, Action\, Adventure Godzilla and Kong return 
- in an all-new adventure as Earth's greatest titans face an unthinkable th
- reat from beyond the stars. When an Apex cosmic predator sets its sights 
- on Earth\, only the combined might of monsters and humanity can avert tot
- al extinction. Source: TMDB.
+DESCRIPTION:Science Fiction\, Action\, Adventure Godzilla and Kong are bac
+ k\, bigger than ever. When a mysterious cosmic threat crashes on Earth\, 
+ nature is turned on itself and catastrophic Titan activity breaks out all
+  over the world. Kong is infected and turned into a foe\, while Godzilla 
+ is faced with his deadliest opponent to date. Now people and the Titans m
+ ust join forces to prevent a global disaster. Source: TMDB.
 URL:https://www.imdb.com/title/tt32561550/
 TRANSP:TRANSPARENT
 END:VEVENT
