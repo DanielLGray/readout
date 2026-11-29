@@ -694,7 +694,10 @@ sources:
     kind: local
     place: wine
     no_pictures: true          # its photographs may need permission
-    style: listing             # no feed: the press releases page, each release read once for its headline and date
+    style: listing             # no feed: the press releases page and the sitemap's recently changed releases,
+                               # each read once for its headline and date
+    merge: true
+    scan: "/[a-z0-9]+(?:-[a-z0-9]+){5,}"     # in case its list is drawn by script from page data
     links: "^/(?!view-all)[a-z0-9]+(?:-[a-z0-9]+){5,}/?$"    # a release is one long address (/sonoma-county-invites-…)
     skip: "services\\s*$|/administrative-support|/health-and-human|/natural-resources|/development-services"   # the site's sections
     pages_per_run: 12
@@ -702,6 +705,7 @@ sources:
     home: https://sonomacounty.gov
     urls:
       - https://sonomacounty.gov/view-all-county-news-and-press-releases/view-all-county-press-releases?&type=PressRelease
+      - https://sonomacounty.gov/sitemap.xml
 
   # ── Sci-fi & fantasy ─────────────────────────────────────────────────────
   - name: Reactor
