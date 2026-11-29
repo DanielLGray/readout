@@ -356,10 +356,10 @@ groups:
         pmid: "35864070"
       - label: Chest pain guideline (AHA/ACC 2021)
         why: Where coronary CTA now sits for acute and stable chest pain.
-        find: 'guideline[ti] AND "Evaluation and Diagnosis of Chest Pain"[ti] AND 2021[dp]'
+        find: 'chest[ti] AND pain[ti] AND guideline[ti] AND evaluation[ti] AND diagnosis[ti] AND 2021[dp] AND (Circulation[ta] OR "J Am Coll Cardiol"[ta])'
       - label: PROMISE trial
         why: Anatomic testing with CTA against functional testing in stable chest pain.
-        find: '"Outcomes of anatomical versus functional testing for coronary artery disease"[ti]'
+        find: 'Douglas PS[au] AND anatomical[ti] AND functional[ti] AND testing[ti] AND "N Engl J Med"[ta] AND 2015[dp]'
       - label: SCOT-HEART five-year outcomes
         why: Coronary CTA in stable chest pain lowered heart attacks over five years.
         find: 'coronary[ti] AND angiography[ti] AND risk[ti] AND "myocardial infarction"[ti] AND "N Engl J Med"[ta] AND 2018[dp]'
@@ -371,10 +371,10 @@ groups:
     items:
       - label: The Agatston score
         why: The original method for scoring coronary calcium on CT.
-        find: '"Quantification of coronary artery calcium using ultrafast computed tomography"[ti]'
+        find: 'Agatston AS[au] AND calcium[ti] AND ultrafast[ti] AND 1990[dp]'
       - label: MESA, calcium and coronary events
         why: Calcium predicts events in four racial and ethnic groups, beyond risk factors.
-        find: '"Coronary calcium as a predictor of coronary events in four racial or ethnic groups"[ti]'
+        find: 'Detrano R[au] AND calcium[ti] AND racial[ti] AND 2008[dp]'
       - label: Calcium on non-gated chest CT (SCCT/STR)
         why: Reporting coronary calcium on every chest CT, gated or not.
         find: 'SCCT[ti] AND STR[ti] AND "coronary artery calcium scoring"[ti] AND noncardiac[ti]'
@@ -415,7 +415,7 @@ groups:
         pmid: "29555836"
       - label: CT for left atrial appendage occlusion
         why: Sizing, landing zones and leaks for LAA closure devices.
-        find: '"Cardiac Computed Tomography for Planning Transcatheter Left Atrial Appendage Occlusion"[ti]'
+        find: 'Korsholm K[au] AND appendage[ti] AND occlusion[ti] AND computed[ti] AND 2020[dp]'
       - label: CT and MRI for transcatheter mitral replacement (ESCR)
         why: Neo-LVOT, landing zone and access before TMVR.
         find: '"transcatheter mitral valve replacement"[ti] AND "expert recommendations"[ti]'
