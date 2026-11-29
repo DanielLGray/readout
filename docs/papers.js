@@ -429,7 +429,7 @@ function worldQuota() {
   for (let d = new Date(first.getFullYear(), first.getMonth(), first.getDate()); localDay(d) <= localDay(); d = addDays(d, 1)) days.push(localDay(d));
   const kinds = presentKinds().filter((k) => kindGroup(k) === "world" && k !== "deals" && (T.mix[k] ?? 1) > 0);
   const rows = kinds.map((k) => {
-    const got = days.reduce((a, d) => { const v = stats.days[d]?.k?.[k]; return a + (v ? (v[1] || 0) + (v[3] || 0) : 0); }, 0);
+    const got = days.reduce((a, d) => a + (stats.days[d]?.k?.[k]?.[0] || 0), 0);       // a story counts once you've read its card: scrolled past it, or opened it
     return { k, got: Math.min(q.n, got), need: Math.max(0, q.n - got) };
   });
   return { n: q.n, per: q.per, rows, lit: rows.every((r) => !r.need) };
@@ -467,7 +467,7 @@ function coverLightsEl() {
 // a light that just came on says so (once)
 let litSaid = store.get("litSaid", null);
 if (!litSaid || typeof litSaid !== "object") litSaid = {};
-function lightCheck(it) {
+function lightCheck(it, type = "open") {
   const say = (key, msg) => { if (litSaid[key]) return; litSaid = Object.fromEntries(Object.entries(litSaid).filter(([, d]) => d >= localDay(daysAgo(40)))); litSaid[key] = localDay(); store.set("litSaid", litSaid); toast(msg); };
   if (it.pmid) {
     const p = planState(), k = planKind(it), wk = localDay(mondayOf());
@@ -481,7 +481,7 @@ function lightCheck(it) {
   if (!row || row.need) return;
   const stamp = w.per === "week" ? localDay(mondayOf()) : localDay();
   if (w.lit) say(`world:${stamp}:all`, `All World lights on${w.per === "week" ? " this week" : " today"}`);
-  else say(`world:${stamp}:${k}`, `${kindLabel(k)} lit · ${w.rows.filter((r) => r.need).length} to go`);
+  else if (type !== "seen") say(`world:${stamp}:${k}`, `${kindLabel(k)} lit · ${w.rows.filter((r) => r.need).length} to go`);     // while you scroll, the floater shows it
 }
 
 // the picks that would light the plan: the best review and the best primary study you haven't opened
@@ -585,3 +585,77 @@ function drawToc() {
     el("p", { class: "fine" }, "Papers PubMed added this month from the journal, from your feed. Flagged papers are saved, under To read in full in Saved.")));
   body.scrollTop = keep;
 }
+
+// ── the floater ─────────────────────────────────────────────────────────────
+// Scroll down World or Today and the weather strip gives way to a row of squares, one for each
+// card you mean to get through (World: your share of each kind; Today: each card in the stack).
+// A square lights once you've scrolled past its card. When they're all lit, the row folds into a
+// thin red band; back at the top, the weather returns.
+let passed = store.get("passed", null);
+if (!passed || typeof passed !== "object" || !Array.isArray(passed.k)) passed = { d: "", k: [] };
+const FL = { on: false, sig: "", saveT: 0 };
+const todayKeys = () => (S.list || []).filter((i) => !["brief-cover", "brief-end"].includes(i.type)).map(listKey);
+function floaterModel() {
+  if (!T.floater || S.tab !== "feed") return null;
+  if (S.kind === "world") {
+    const w = worldQuota();
+    return w?.rows.length ? { label: w.per === "week" ? "World this week" : "World today", groups: w.rows.map((r) => ({ name: kindLabel(r.k), lit: Array.from({ length: w.n }, (_, i) => i < r.got) })) } : null;
+  }
+  if (S.kind === "today") {
+    const keys = todayKeys(), done = new Set(passed.d === localDay() ? passed.k : []);
+    return keys.length ? { label: "Today", groups: [{ name: "cards", lit: keys.map((k) => done.has(k)) }] } : null;
+  }
+  return null;
+}
+function paintFloater() {
+  const box = $("#floater"), view = $("#view-feed"), head = $(".head");
+  if (!box || !view || !head) return;
+  const m = floaterModel();
+  const down = view.scrollTop > (FL.on ? 24 : 72);         // a little give, so it doesn't flicker at the edge
+  const on = !!m && down && S.tab === "feed";
+  if (on) {
+    const all = m.groups.every((g) => g.lit.every(Boolean)), n = m.groups.reduce((a, g) => a + g.lit.filter(Boolean).length, 0), of = m.groups.reduce((a, g) => a + g.lit.length, 0);
+    const sig = `${all}|${m.groups.map((g) => g.lit.map(Number).join("")).join(",")}`;
+    if (sig !== FL.sig) {
+      FL.sig = sig;
+      box.classList.toggle("done", all);
+      box.setAttribute("aria-label", all ? `${m.label}: every card read. Back to the top.` : `${m.label}: ${n} of ${of} read. Back to the top.`);
+      box.replaceChildren(...(all ? [] : [el("span", { class: "fl-l" }, m.label),
+        el("span", { class: "fl-sq", "aria-hidden": "true" }, m.groups.map((g) => el("span", { class: "fl-g" + (g.lit.every(Boolean) ? " lit" : ""), title: g.name },
+          g.lit.map((x) => el("i", { class: x ? "on" : "" }))))),
+        el("span", { class: "fl-n" }, `${n}/${of}`)]));
+    }
+  }
+  if (on === FL.on) return;
+  const h0 = head.offsetHeight;                // the swap can change the header's height: keep the cards where they were
+  FL.on = on; box.hidden = !on; head.classList.toggle("floating", on);
+  if (!on) FL.sig = "";
+  const dh = head.offsetHeight - h0;
+  if (dh && view.scrollTop > 0) view.scrollTop = Math.max(0, view.scrollTop + dh);
+}
+// cards scrolled past: a World story counts as read; Today remembers which cards you got through
+function notePassed() {
+  const view = $("#view-feed");
+  if (!view || S.tab !== "feed" || !T.floater || !["world", "today"].includes(S.kind)) return;
+  const top = view.getBoundingClientRect().top + 2;
+  let changed = false;
+  if (passed.d !== localDay()) passed = { d: localDay(), k: [] };
+  for (const c of feedCards()) {
+    if (c._passed || c.getBoundingClientRect().bottom > top) continue;
+    c._passed = true;
+    const it = c._it;
+    if (S.kind === "today") {
+      const k = listKey(it);
+      if (!passed.k.includes(k)) { passed.k.push(k); changed = true; }
+    }
+    if (!SPECIAL.has(it.type)) bump("seen", it);
+  }
+  if (changed) { clearTimeout(FL.saveT); FL.saveT = setTimeout(() => store.set("passed", { d: passed.d, k: passed.k.slice(-300) }), 600); }
+}
+(function floaterInit() {
+  const view = document.getElementById("view-feed"), box = document.getElementById("floater");
+  if (!view || !box) return;
+  let raf = 0;
+  view.addEventListener("scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; notePassed(); paintFloater(); }); }, { passive: true });
+  box.addEventListener("click", () => view.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+})();

@@ -1380,3 +1380,19 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .fd-part { display: grid; gap: 8px; margin: 22px 0 4px; }
 .fd-part h2 { margin: 0; font: 600 21px/1.25 var(--serif); display: flex; justify-content: space-between; align-items: baseline; }
 .ph-acts .act { padding: 0 12px; white-space: nowrap; }
+
+/* the floater (papers.js): squares in the weather's place while you scroll World or Today */
+.head.floating .wx { display: none; }
+.floater { display: flex; align-items: center; gap: 10px; width: calc(100% + 32px); margin: 0 -16px; padding: 3px 16px; min-height: 30px;
+  border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); text-align: left; overflow: hidden;
+  transition: min-height .35s ease, padding .35s ease, background-color .35s ease; }
+.floater[hidden] { display: none; }
+.fl-l { font-weight: 700; color: var(--faint); white-space: nowrap; }
+.fl-sq { display: flex; flex-wrap: nowrap; gap: 7px; min-width: 0; overflow: hidden; }
+.fl-g { display: inline-flex; gap: 3px; }
+.fl-g i { width: 10px; height: 10px; border-radius: 2px; background: var(--h0); box-shadow: inset 0 0 0 1px var(--line); transition: background .25s, box-shadow .25s; }
+.fl-g i.on { background: var(--h4); box-shadow: 0 0 5px var(--h4); }
+.fl-g.lit i { background: var(--h5); box-shadow: 0 0 7px var(--h4); }
+.fl-n { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.floater.done { min-height: 4px; height: 4px; padding: 0; border-top: 0; background: var(--h2); }
+@media (prefers-reduced-motion: reduce) { .floater, .fl-g i { transition: none; } }

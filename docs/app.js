@@ -204,6 +204,7 @@ const TUNE_DEFAULTS = {
   hidePending: true,    // hide papers whose abstract isn't in PubMed yet (the conclusion is the card)
   readLast: true,       // cards you've already seen go to the end of each list
   weather: true,        // today's and tomorrow's forecast for Reno under the chips
+  floater: true,        // scrolling down World or Today: lights in the weather's place, one for each card to get through
   near: { quakes: true, fires: true, mi: 100, mag: 3, days: 2, acres: 10, rx: false, contained: false, alerts: true, roads: true, air: true, aqi: 101 },   // Today's Near Reno card (near.js)
   swipe: true,          // swipe a card left to save it, right to clear it
   horizon: { kinds: Object.fromEntries(Object.keys(HZ_KINDS).map((k) => [k, true])), watch: WATCH_DEFAULT, range: 90 },   // Coming up (range: days Explore shows)
@@ -280,7 +281,7 @@ function loadTune() {
     worldQuota: { n: within(obj(t.worldQuota).n, 0, 5, 2), per: obj(t.worldQuota).per === "week" ? "week" : "day" },
     fav: strs(t.fav), hidePending: typeof t.hidePending === "boolean" ? t.hidePending : TUNE_DEFAULTS.hidePending,
     readLast: t.readLast !== false,
-    weather: t.weather !== false,
+    weather: t.weather !== false, floater: t.floater !== false,
     swipe: t.swipe !== false,
     cardLayout: t.cardLayout === "paged" ? "paged" : "compact",
     obits: ["wide", "all", "none"].includes(t.obits) ? t.obits : "wide",
@@ -368,7 +369,7 @@ function bump(type, it) {
   const i = STAT_IDX[type];
   const inc = (obj, key) => { const a = obj[key] || (obj[key] = [0, 0, 0, 0, 0]); a[i] = (a[i] || 0) + 1; };
   inc(day.k, itemKind(it));
-  if ((type === "open" || type === "listen") && typeof lightCheck === "function") setTimeout(() => lightCheck(it), 0);     // a light that just came on says so
+  if ((type === "open" || type === "listen" || (type === "seen" && !it.pmid)) && typeof lightCheck === "function") setTimeout(() => lightCheck(it, type), 0);     // a light that just came on says so
   const src = it.pmid ? it.journal : it.source;
   if (src) inc(day.s, src);
   if (it.pmid) (it.systems || []).forEach((y) => inc(day.y, y));
@@ -942,6 +943,7 @@ function refreshFeed(keepKey, keepIdx) {
   gridRO?.disconnect();
   view.replaceChildren();
   view.scrollTop = 0;
+  if (typeof paintFloater === "function") paintFloater();
   if (!S.feed && !S.news) {
     view.append(el("section", { class: "empty" },
       el("h2", { text: "No papers yet" }),
@@ -2451,6 +2453,7 @@ function switchTab(tab) {
   const tv = $("#view-tune");
   if (tv) tv.hidden = tab !== "tune";
   $("#chips").hidden = tab !== "feed";
+  if (typeof paintFloater === "function") paintFloater();
   renderBanner();
   $("#title").textContent = { feed: "Readout", explore: "Explore", saved: "Saved", tune: "Tune" }[tab];
   updateHeadNote();
