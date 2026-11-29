@@ -540,7 +540,10 @@ def test_wine_country_places_topics_and_outlets():
     links = re.compile(sonoma["links"])
     assert links.search("/sonoma-county-invites-neighbors-to-celebrate-wohler-bridge-reopening")
     assert not links.search("/view-all-county-news-and-press-releases") and not links.search("/terms-of-use")
-    assert not links.search("/administrative-support/fiscal-services") and not links.search("/natural-resources")
+    assert not links.search("/administrative-support-and-fiscal-services") and not links.search("/natural-resources")
+    skip2 = re.compile(sonoma["skip"], re.I)
+    assert skip2.search("https://sonomacounty.gov/administrative-support-and-fiscal-services Administrative Support & Fiscal Services")
+    assert not skip2.search("https://sonomacounty.gov/calfire-to-lift-burn-permit-suspension-in-sonoma-county-x193083 CalFire to lift burn permit")
 
 
 def test_an_outlets_place_comes_first_and_wine_is_tagged(tmp_path, monkeypatch):

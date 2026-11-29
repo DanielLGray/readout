@@ -695,7 +695,8 @@ sources:
     place: wine
     no_pictures: true          # its photographs may need permission
     style: listing             # no feed: the press releases page, each release read once for its headline and date
-    links: "^/(?!view-all)[a-z0-9]+(?:-[a-z0-9]+){4,}/?$"    # a release is one long address (/sonoma-county-invites-…)
+    links: "^/(?!view-all)[a-z0-9]+(?:-[a-z0-9]+){5,}/?$"    # a release is one long address (/sonoma-county-invites-…)
+    skip: "services\\s*$|/administrative-support|/health-and-human|/natural-resources|/development-services"   # the site's sections
     pages_per_run: 12
     max_per_day: 3
     home: https://sonomacounty.gov
