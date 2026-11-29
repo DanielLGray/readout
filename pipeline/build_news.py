@@ -339,6 +339,7 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         drop_shared_images(lst)
     link_only = {src["name"] for src in cfg.get("sources", []) if src.get("link_only")}
     no_pictures = {src["name"] for src in cfg.get("sources", []) if src.get("no_pictures")}
+    place_of = {src["name"]: str(src["place"]) for src in cfg.get("sources", []) if src.get("place") in news.LOCAL_PLACES}
     for it in items.values():                  # every run, so word-list changes reach stored stories too
         it["kind"] = kind_of.get(it["source"], it.get("kind", "industry"))     # an outlet moved to another kind
         if deals.hit(it["title"], it["kind"]):
@@ -360,8 +361,9 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
             it["summary"] = news.clean_text(it["summary"])
         it["categories"] = news.categorize(it, compiled) if it.get("kind", "industry") == "industry" else []
         it.pop("place", None)
-        if it.get("kind") in local["kinds"]:   # Reno & Nevada: its topics, and where it is
+        if it.get("kind") in local["kinds"]:   # Local: its topics, and where it is (an outlet's place: first)
             it["categories"], place = news.tag_local(it, local)
+            place = place_of.get(it["source"]) or place
             if place:
                 it["place"] = place
         it["systems"] = tag_systems({"title": it["title"], "sections": [{"text": it.get("summary", "")}]}, systems)

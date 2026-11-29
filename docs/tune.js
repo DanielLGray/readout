@@ -135,7 +135,7 @@ const TUNE_INDEX = [
   ["tune-horizon", "today", "Coming up", "events calendar earnings stocks alpha vantage fed movies night sky moon meteors aurora"],
   ["tune-radar", "today", "Radar", "emerging early developments fusion quantum robots"],
   ["tune-watch", "today", "Watch", "trials fda devices drugs shortages rules follow trial"],
-  ["tune-local", "today", "Reno & Nevada", "local news scope reno nevada"],
+  ["tune-local", "today", "Local", "local news scope reno nevada napa sonoma wine country"],
   ["tune-near", "today", "Near Reno", "quakes earthquakes fires smoke roads chains snow tahoe air quality aqi weather alerts"],
   ["tune-meetings", "today", "Meetings", "rsna snmmi conference banner chip"],
   ["tune-stats", "you", "Your reading", "stats history opened read clear"],
@@ -190,7 +190,7 @@ const TUNE_SUM = {
   "tune-horizon": () => `${onCount(T.horizon.kinds, Object.keys(HZ_KINDS))} of ${Object.keys(HZ_KINDS).length} kinds`,
   "tune-radar": () => ({ early: "Early", two: "2+ sources", three: "3+ sources" }[T.radar.level] || T.radar.level),
   "tune-watch": () => `${onCount(T.watch.kinds, Object.keys(WATCH_KINDS))} of ${Object.keys(WATCH_KINDS).length} kinds`,
-  "tune-local": () => ({ reno: "Reno area", nevada: "Nevada", all: "All" }[T.local.scope] || ""),
+  "tune-local": () => [{ reno: "Reno area", nevada: "Nevada", all: "All" }[T.local.scope], T.local.wine !== false ? "Napa & Sonoma" : null].filter(Boolean).join(" · "),
   "tune-near": () => ["alerts", "roads", "air", "quakes", "fires"].filter((k) => T.near[k]).map((k) => ({ alerts: "alerts", roads: "roads", air: "air", quakes: "quakes", fires: "fires" }[k])).join(", ") || "Off",
   "tune-meetings": () => `${(S.news?.meetings || []).filter((m) => meetingOn(m)).length} on`,
   "tune-practice": () => (typeof practiceList === "function" ? `${practiceList(localDay(daysAgo(30))).length} this month` : ""),
@@ -722,7 +722,7 @@ function papersSection() {
     slider({ id: "world-quota", label: "World: national and markets", sub: "Stories each from U.S. & World and Business. Lights at the top of World and Today; stories from kinds still dark come first.",
       value: T.worldQuota.n, min: 0, max: 5, fmt: (v) => (v ? `${v} each a ${T.worldQuota.per}` : "Off"), impact: worldImpact("n"),
       commit: (v) => { setTune({ worldQuota: { ...T.worldQuota, n: v } }); rerender(); } }),
-    slider({ id: "world-rest", label: "World: everything else", sub: "Stories each from Science, Reno & NV and Sci-fi.",
+    slider({ id: "world-rest", label: "World: everything else", sub: "Stories each from Science, Local and Sci-fi.",
       value: T.worldQuota.rest, min: 0, max: 3, fmt: (v) => (v ? `${v} each a ${T.worldQuota.per}` : "Off"), impact: worldImpact("rest"),
       commit: (v) => { setTune({ worldQuota: { ...T.worldQuota, rest: v } }); rerender(); } }),
     T.worldQuota.n || T.worldQuota.rest ? segPick(null, [["day", "Each day"], ["week", "Each week"]], T.worldQuota.per, (v) => { setTune({ worldQuota: { ...T.worldQuota, per: v } }); rerender(); }) : null,
@@ -932,7 +932,8 @@ function hiddenReportNow(days = 7) {
       }
     }
     if (isNews && typeof localInScope === "function" && !localInScope(it)) {
-      add("far", `Reno & Nevada stories outside ${T.local.scope === "reno" ? "the Reno area" : "Nevada"}`, "kind", it, () => setTune({ local: { ...T.local, scope: "all" } }));
+      if (it.place === "wine") add("wine", "Napa & Sonoma stories (turned off)", "kind", it, () => setTune({ local: { ...T.local, wine: true } }));
+      else add("far", `Local stories outside ${T.local.scope === "reno" ? "the Reno area" : "Nevada"}`, "kind", it, () => setTune({ local: { ...T.local, scope: "all" } }));
       continue;
     }
     if (isNews && tooOld(it)) { add(`age:${it.kind}`, `${kindLabel(it.kind)} older than ${plural(T.maxAge[it.kind], "day")}`, "kind", it, () => { const m = { ...T.maxAge }; delete m[it.kind]; setTune({ maxAge: m }); }); continue; }

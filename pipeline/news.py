@@ -549,7 +549,7 @@ def categorize(item: dict, compiled: dict) -> list[str]:
     return [k for k, pats in compiled.items() if any(p.search(text) for p in pats)]
 
 
-# ── Reno & Nevada: where a story is, and what it's about ─────────────────────
+# ── Local: where a story is, and what it's about ─────────────────────────────
 def _word_pats(words: list, cased: bool) -> list:
     """Whole words (and plurals). Place names (cased) match as written; topic words any case, except
     short acronyms (ICE, UNR), which match only in capitals."""
@@ -560,6 +560,9 @@ def _word_pats(words: list, cased: bool) -> list:
         exact = cased or (w.isupper() and len(w) <= 5)
         out.append(re.compile(r"(?<![A-Za-z0-9])" + esc + r"(?:e?s)?(?![A-Za-z])", 0 if exact else re.I))
     return out
+
+
+LOCAL_PLACES = ("reno", "nevada", "wine")     # the areas a local story can be in, first named first
 
 
 def compile_local(cfg: dict) -> dict:
@@ -573,13 +576,14 @@ def compile_local(cfg: dict) -> dict:
 
 def tag_local(item: dict, L: dict) -> "tuple[list[str], str]":
     """A local story's topics (nv_gov…, and nv_opinion for opinion and commentary) and place: "reno"
-    (Reno and northern Nevada), "nevada" (elsewhere in the state) or "" (neither named)."""
+    (Reno and northern Nevada), "nevada" (elsewhere in the state), "wine" (Napa and Sonoma) or ""
+    (none named). A story naming more than one area goes to the first of those, in that order."""
     text = item["title"] + " " + item.get("summary", "")
     cats = [k for k, pats in L["topics"].items() if any(p.search(text) for p in pats)]
     op = L.get("opinion")
     if op and (op.search(urlparse(item.get("link", "")).path or "") or op.search(item["title"])):
         cats.append("nv_opinion")
-    place = next((k for k in ("reno", "nevada") if any(p.search(text) for p in L["places"].get(k, []))), "")
+    place = next((k for k in LOCAL_PLACES if any(p.search(text) for p in L["places"].get(k, []))), "")
     return cats, place
 
 

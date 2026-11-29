@@ -85,7 +85,7 @@ kinds:
   general: U.S. & world news
   business: Business & markets
   science: Science
-  local: Reno & Nevada
+  local: Local
   sff: Sci-fi & fantasy
   deals: Deals
 
@@ -574,7 +574,8 @@ sources:
       - https://feeds.npr.org/510289/podcast.xml
 
 
-  # Reno & Nevada. Only outlets whose stories may be reused non-commercially, credited and linked:
+  # Local: Reno & Nevada, and Napa & Sonoma. Only outlets whose stories may be reused non-commercially,
+  # credited and linked:
   #   Nevada Current (States Newsroom): its site footer says its stories "may be republished online or in
   #     print under Creative Commons license CC BY-NC-ND 4.0" (States Newsroom's policy for all its sites)
   #   Sierra Nevada Ally (Reno nonprofit): noncommercial Creative Commons republishing guidelines, as Our
@@ -584,18 +585,31 @@ sources:
   #     their stories, HCN's need written permission, and the Ally states nothing about its pictures
   #   CalMatters: "All of the articles at CalMatters are available to republish for free" with credit,
   #     unedited, not sold; wire photos excluded (no_pictures). California-wide, so kept to Tahoe,
-  #     Truckee, the Sierra and stories naming Nevada or Reno
+  #     Truckee, the Sierra, stories naming Nevada or Reno, and Napa and Sonoma
   #   Nevada Public Radio (KNPR, Las Vegas): "happy for users to link to our online content with proper
   #     attribution", but not to embed it: headlines and links only (link_only), no summary or audio
   #   Renown Health: its site says reproducing or redistributing its material needs written consent and
   #     says nothing about links; headlines and links only (link_only), as chosen Nov 27, 2026. Asking
   #     news@renown.org for consent would allow summaries too
+  #   Napa & Sonoma (wine country):
+  #   Local News Matters (Bay City News Foundation, a Bay Area nonprofit): "Our RSS feeds are available
+  #     for personal, noncommercial use only, with clear attribution to Local News Matters / Bay City
+  #     News Foundation"; Bay Area-wide, so kept to stories naming Napa or Sonoma places. No pictures:
+  #     the feed terms don't say whose its photos are
+  #   County of Sonoma: its terms of use say the site's information "is considered in the public domain"
+  #     and "may be distributed or copied" (photographs excepted, so no_pictures). No feed: its press
+  #     releases page, each release read once for its headline and date
   # Left out: Reno News & Review (no reuse without written permission), KOLO 8 (Gray's terms bar linking
   # to its content from other sites), The Nevada Independent (republishing only through partner
   # agreements), KUNR and This Is Reno (no terms for their content or feeds; NPR's feed terms don't cover
   # member stations' own), Washoe County (non-media use by permission), the Tahoe Daily Tribune and
-  # KTVN (no terms found that allow it). Add one here if that changes. Where each story is, and what
-  # it's about, is in local: below.
+  # KTVN (no terms found that allow it). For Napa & Sonoma: KQED (its terms allow personal use of the
+  # site only and bar republishing or displaying its content), The Press Democrat, the Sonoma
+  # Index-Tribune, the Petaluma Argus-Courier and the North Bay Business Journal (Sonoma Media's terms
+  # cover subscriptions, not reuse), KRCB/NorCal Public Media, the Napa Valley Register, the St. Helena
+  # Star, Napa County and the City of Santa Rosa (no terms found that allow it). Add one here if that
+  # changes. Where each story is, and what it's about, is in local: below; place: puts every story
+  # from an outlet in one area.
   - name: Nevada Current
     group: statesnewsroom
     kind: local
@@ -618,10 +632,10 @@ sources:
   - name: CalMatters
     kind: local
     credit_writers: true       # "Give prominent credit to our journalists"
-    max_per_day: 3
+    max_per_day: 4
     no_pictures: true          # its wire photos aren't free to show
     home: https://calmatters.org
-    require: "\\b(?:Tahoe|Truckee|Donner|Sierra Nevada|Nevada|Reno)\\b"
+    require: "\\b(?:Tahoe|Truckee|Donner|Sierra Nevada|Nevada|Reno|Napa|Sonoma|Santa Rosa|Petaluma|Healdsburg|Calistoga|St\\.? Helena|Yountville|American Canyon|Sebastopol|Rohnert Park|Cotati|Cloverdale|Guerneville|Bodega Bay|Glen Ellen|Kenwood|Geyserville|Carneros|Russian River|Lake Berryessa|wine country)\\b"
     urls:
       - https://calmatters.org/feed/
 
@@ -660,6 +674,33 @@ sources:
     urls:
       - https://www.hcn.org/feed/
       - https://www.hcn.org/feeds/rss/
+
+  - name: Local News Matters
+    kind: local
+    place: wine                # Napa & Sonoma only (require), whatever else a story names
+    credit_writers: true       # "clear attribution": the outlet, and its writers' bylines
+    no_pictures: true          # the feed terms don't say whose its photos are
+    merge: true
+    max_per_day: 4
+    home: https://localnewsmatters.org
+    skip: "catch me up|catch-me-up|experiments-with-ai"     # its AI-written daily roundups
+    require: "\\b(?:Napa|Sonoma|Santa Rosa|Petaluma|Healdsburg|Calistoga|St\\.? Helena|Yountville|American Canyon|Sebastopol|Rohnert Park|Cotati|Cloverdale|Guerneville|Bodega Bay|Glen Ellen|Kenwood|Geyserville|Carneros|Russian River|Lake Berryessa|wine country|Town of Windsor)\\b"
+    urls:
+      - https://localnewsmatters.org/tag/sonoma-county/feed/
+      - https://localnewsmatters.org/tag/napa-county/feed/
+      - https://localnewsmatters.org/feed/
+
+  - name: County of Sonoma
+    kind: local
+    place: wine
+    no_pictures: true          # its photographs may need permission
+    style: listing             # no feed: the press releases page, each release read once for its headline and date
+    links: "^/(?!view-all)[a-z0-9]+(?:-[a-z0-9]+){4,}/?$"    # a release is one long address (/sonoma-county-invites-…)
+    pages_per_run: 12
+    max_per_day: 3
+    home: https://sonomacounty.gov
+    urls:
+      - https://sonomacounty.gov/view-all-county-news-and-press-releases/view-all-county-press-releases?&type=PressRelease
 
   # ── Sci-fi & fantasy ─────────────────────────────────────────────────────
   - name: Reactor
@@ -740,10 +781,11 @@ categories:
     label: Equipment & tech
     words: [scanner, photon-counting, MRI, CT, PET, SPECT, ultrasound, X-ray, mammography, theranostics, radiopharmaceutical, tracer, installation, installs, launches, unveils, debuts, helium-free, low-field]
 
-# Reno & Nevada stories: where each is (Tune → Interests → Reno & Nevada can keep to Reno and northern
-# Nevada, all of Nevada, or everything the outlets carry) and what it's about (each topic can be
-# hidden, moved down or up there, and in Rate). Place names match as written (capitalized); topic
-# words match any case.
+# Local stories: where each is (Tune → Today → Local can keep to Reno and northern Nevada, all of
+# Nevada, or everything the outlets carry, and turns Napa & Sonoma on or off) and what it's about (each
+# topic can be hidden, moved down or up there, and in Rate). Place names match as written
+# (capitalized); topic words match any case. A story naming places in more than one area goes to the
+# first: reno, then nevada, then wine (an outlet's place: comes before all three).
 local:
   kinds: [local]
   places:
@@ -753,11 +795,15 @@ local:
            Sparks City Council, Sparks Police, TMCC, Reno-Sparks, RTC Washoe, Biggest Little City]
     nevada: [Nevada, Nevadans, Nevadan, Las Vegas, Henderson, Clark County, Elko, Winnemucca, Ely, Pahrump, Mesquite,
              Lombardo, Nevada Legislature, Carson City, Lake Mead, UNLV, CCSD, Silver State]
+    wine: [Napa, Sonoma, Santa Rosa, Petaluma, Healdsburg, Calistoga, St. Helena, Yountville, American Canyon, Angwin,
+           Sebastopol, Rohnert Park, Cotati, Town of Windsor, Cloverdale, Guerneville, Forestville, Bodega Bay, Glen Ellen,
+           Kenwood, Geyserville, Carneros, Russian River, Alexander Valley, Dry Creek Valley, Lake Berryessa, SRJC,
+           Wine Country, wine country]
   opinion: "/(?:commentary|opinion|op-?ed|columns?)/|(?i:^(?:opinion|commentary|op-?ed|column|guest column|letter to the editor|editorial|analysis)\\b)"
   topics:
     nv_gov:
       label: Government & politics
-      words: [Legislature, lawmakers, legislator, governor, Lombardo, county commission, commissioners, city council, council,
+      words: [Legislature, lawmakers, legislator, governor, Lombardo, county commission, commissioners, supervisors, city council, council,
               mayor, election, elections, ballot, voters, campaign, candidate, budget, ordinance, attorney general, secretary of state,
               Congress, congressional, senator, Cortez Masto, Jacky Rosen, Amodei, Dina Titus, Horsford, Susie Lee, veto, bills]
     nv_health:
@@ -772,11 +818,11 @@ local:
       label: Environment, water & land
       words: [water, drought, wildfire, fire, snowpack, Lake Tahoe, Truckee River, lithium, mining, mine, mines, public lands,
               BLM, climate, air quality, wildlife, Pyramid Lake, groundwater, Colorado River, heat wave, extreme heat, wild horses, sagebrush,
-              solar, geothermal, transmission line]
+              solar, geothermal, transmission line, flood, flooding, atmospheric river, evacuation, evacuations, PG&E]
     nv_schools:
       label: Schools & universities
       words: [school, schools, students, student, teachers, teacher, school district, WCSD, CCSD, superintendent, UNR, UNLV,
-              university, TMCC, education, classroom, college]
+              university, TMCC, Sonoma State, SRJC, education, classroom, college]
     nv_economy:
       label: Business & economy
       words: [jobs, economy, economic, business, businesses, casino, casinos, gaming, tourism, tax, taxes, wages,
@@ -785,6 +831,11 @@ local:
       label: Courts & public safety
       words: [police, sheriff, deputies, arrest, arrested, shooting, crash, killed, court, judge, trial, lawsuit, sued,
               sentenced, crime, prison, jail, inmate, RPD, ICE, deportation, immigration]
+    nv_wine:
+      label: Wine & farming
+      words: [wine, wines, winery, wineries, vineyard, vineyards, vintner, vintners, winemaker, winemakers, grape, grapes,
+              grapevine, grapevines, grape growers, growers, tasting room, harvest, farm, farms, farmworkers,
+              agriculture, agricultural, dairy, ranch, ranchers]
     nv_culture:
       label: Arts & community
       words: [art, arts, artist, museum, music, festival, Burning Man, theater, theatre, film, book, books, culture,

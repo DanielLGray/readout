@@ -503,7 +503,7 @@ def test_origin_in():
     assert news.origin_in({"author": "Jane Doe"}, "A plain summary about AP courses (AP Biology).") == ""
 
 
-# ── Reno & Nevada, and one outlet's re-worded headlines ────────────────────
+# ── Local, and one outlet's re-worded headlines ────────────────────────────
 def test_local_places_topics_and_opinion():
     from pipeline.common import load_base
     L = news.compile_local(load_base("news.yaml")["local"])
@@ -517,6 +517,51 @@ def test_local_places_topics_and_opinion():
     assert tag("Tennessee redraws its congressional maps")[1] == ""                      # another state's story
     assert "nv_culture" not in tag("Artificial intelligence and the article that started it")[0]   # whole words: not "art"
     assert tag("Decision sparks outrage in the capital")[1] == ""                        # "sparks" isn't the city
+
+
+def test_wine_country_places_topics_and_outlets():
+    from pipeline.common import load_base
+    cfg = load_base("news.yaml")
+    L = news.compile_local(cfg["local"])
+    tag = lambda t, s="": news.tag_local({"title": t, "summary": s, "link": "https://localnewsmatters.org/2026/11/20/x/"}, L)
+    cats, place = tag("Napa County supervisors weigh new limits on winery tasting rooms")
+    assert place == "wine" and {"nv_gov", "nv_wine"} <= set(cats)
+    assert tag("Healdsburg crews clear Russian River flooding")[1] == "wine"
+    assert tag("Reno and Santa Rosa trade wildfire crews")[1] == "reno"          # a Reno place comes first
+    assert tag("Napa cabbage prices climb")[1] == "wine" and tag("the napa cabbage")[1] == ""   # places as written
+    src = {s["name"]: s for s in cfg["sources"]}
+    lnm, sonoma, cal = src["Local News Matters"], src["County of Sonoma"], src["CalMatters"]
+    assert lnm["kind"] == sonoma["kind"] == "local" and lnm["place"] == sonoma["place"] == "wine"
+    assert lnm["no_pictures"] and sonoma["no_pictures"] and not lnm.get("link_only")
+    need, skip = re.compile(lnm["require"], re.I), re.compile(lnm["skip"], re.I)
+    assert need.search("Sonoma County supervisors place SMART tax on ballot") and need.search("St. Helena vintners")
+    assert not need.search("Oakland council approves budget") and skip.search("Catch Me Up: Daily news roundup for July 8")
+    assert re.compile(cal["require"], re.I).search("Wildfire insurance in wine country") and not re.compile(cal["require"], re.I).search("LA rents rise")
+    links = re.compile(sonoma["links"])
+    assert links.search("/sonoma-county-invites-neighbors-to-celebrate-wohler-bridge-reopening")
+    assert not links.search("/view-all-county-news-and-press-releases") and not links.search("/terms-of-use")
+    assert not links.search("/administrative-support/fiscal-services") and not links.search("/natural-resources")
+
+
+def test_an_outlets_place_comes_first_and_wine_is_tagged(tmp_path, monkeypatch):
+    now = datetime(2026, 11, 25, 12, tzinfo=timezone.utc)
+    cfg = {"settings": {}, "kinds": {"local": "Local"},
+           "local": {"kinds": ["local"], "places": {"reno": ["Reno"], "nevada": ["Nevada"], "wine": ["Napa"]}, "topics": {}},
+           "sources": [{"name": "LNM", "kind": "local", "place": "wine", "home": "https://localnewsmatters.org", "urls": ["https://x.test/feed"]},
+                       {"name": "Cal", "kind": "local", "home": "https://calmatters.org", "urls": ["https://y.test/feed"]}]}
+    monkeypatch.setattr(build_news, "load_yaml", lambda name: cfg if name == "news.yaml" else {})
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
+    old = {"items": [{"id": "l1", "title": "Reno firm buys a Napa winery", "link": "https://localnewsmatters.org/2026/11/24/a/",
+                      "source": "LNM", "kind": "local", "date": "2026-11-24T10:00:00Z", "summary": "S."},
+                     {"id": "c1", "title": "Napa growers count a smaller harvest", "link": "https://calmatters.org/2026/11/b/",
+                      "source": "Cal", "kind": "local", "date": "2026-11-24T11:00:00Z", "summary": "S."},
+                     {"id": "c2", "title": "Reno and Napa share a fire crew", "link": "https://calmatters.org/2026/11/c/",
+                      "source": "Cal", "kind": "local", "date": "2026-11-24T12:00:00Z", "summary": "S."}]}
+    (tmp_path / "data" / "news.json").write_text(__import__("json").dumps(old))
+    out = build_news.run(Http(transport=lambda m, u, p: (404, "gone"), sleep=lambda s: None, retries=0), now=now)
+    assert {i["id"]: i.get("place") for i in out["items"]} == {"l1": "wine", "c1": "wine", "c2": "reno"}
 
 
 def test_near_duplicates_from_one_outlet():
@@ -537,7 +582,7 @@ def test_local_outlets_and_filler_rules_in_the_config():
     from pipeline.common import load_base
     cfg = load_base("news.yaml")
     src = {s["name"]: s for s in cfg["sources"]}
-    assert cfg["kinds"]["local"] == "Reno & Nevada" and {"Nevada Current", "Sierra Nevada Ally", "High Country News"} <= set(src)
+    assert cfg["kinds"]["local"] == "Local" and {"Nevada Current", "Sierra Nevada Ally", "High Country News"} <= set(src)
     assert all(src[n]["kind"] == "local" for n in ("Nevada Current", "Sierra Nevada Ally", "High Country News"))
     hcn = re.compile(src["High Country News"]["require"], re.I)
     assert hcn.search("Drought on the Great Basin") and not hcn.search("Wolves return to Colorado")
