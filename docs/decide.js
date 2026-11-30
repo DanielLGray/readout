@@ -2,7 +2,9 @@
    From your reading: kinds of news you open far more or far less than the rest, outlets you keep
    clearing or saving from, papers you clear as weak (the last 30 days on this phone). What Readout
    learned: strong leanings it picked up from what you opened, saved and rated, to keep as your
-   own choice (it then never fades) or to forget. Needs attention: a key that stopped working.
+   own choice (it then never fades) or to forget. Needs attention: a news outlet the job hasn't
+   been able to read for a day or more, or whose feed stopped bringing stories (30 days), and a
+   key that stopped working.
    Nothing changes until you tap; Not now puts one off for a month. When something has waited a
    while and you haven't looked (a week, or what you choose), Today brings it up, and a dot on
    the Tune tab says something new is waiting. Loaded last. */
@@ -29,9 +31,32 @@ function learnedDecisions() {
         alt: ["Forget it", () => { const l = { ...T.learned }; delete l[f]; setTune({ learned: l }); toast(`Readout forgot what it learned about ${name}`); }] };
     });
 }
-// a key that stopped working
+// an outlet the news job can't read (a day or more), or whose feed stopped bringing stories, and a
+// key that stopped working
+const openNewsJob = () => { switchTab("tune"); setPane("you", "tune-job-news"); };
+// what the last try said, in a few words: "the site answered 403", "its feed was empty"
+function feedWhy(s) {
+  const t = (s.tried || []).join(" ");
+  const code = t.match(/HTTP (\d{3})|\b(\d{3}) from\b/);
+  if (code) return ` (the site answered ${code[1] || code[2]})`;
+  if (/no (?:matching )?stories/.test(t)) return " (its feed was empty)";
+  return "";
+}
 function attentionDecisions() {
   const out = [], cut = localDay(daysAgo(30));
+  for (const s of S.news?.sources || []) {
+    if (s.phone) continue;                                              // the Guardian: its own line below
+    const since = Date.parse(s.failing_since || "");
+    if (!s.ok && since && Date.now() - since >= 864e5) {
+      out.push({ id: `feed:${s.name}:down`, group: "attention", stay: true,
+        text: `The news job hasn’t been able to read ${srcName(s.name)} since ${fmtDate(s.failing_since.slice(0, 10))}${feedWhy(s)}. Its address may have changed, or the site may be turning the job away; its stories have stopped coming in.`,
+        label: "See the outlets", apply: openNewsJob });
+    } else if (s.ok && s.stale && s.newest) {
+      out.push({ id: `feed:${s.name}:stale`, group: "attention", stay: true,
+        text: `${srcName(s.name)}’s newest story is from ${fmtDate(s.newest.slice(0, 10))}. Its feed still answers but brings nothing new, so it may have moved.`,
+        label: "See the outlets", apply: openNewsJob });
+    }
+  }
   const g = typeof guCache === "function" && store.get("guKey", "") ? guCache() : null;
   if (g?.err && (!g.at || g.errAt > g.at)) {
     out.push({ id: "fix:guardian", group: "attention", text: `The Guardian’s stories aren’t coming in: ${g.err}`,

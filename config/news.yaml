@@ -619,7 +619,8 @@ sources:
 
 
   # Reno & Tahoe (kind: local). Only outlets whose stories may be reused non-commercially, credited
-  # and linked; Las Vegas, the rest of the West and wine country were taken out Nov 30, 2026:
+  # and linked; Las Vegas and wine country were taken out Nov 30, 2026, and the wider West kept to
+  # what reaches Reno and Tahoe:
   #   Nevada Current (States Newsroom): its site footer says its stories "may be republished online or in
   #     print under Creative Commons license CC BY-NC-ND 4.0". Statewide, so kept to stories naming the
   #     Reno area or Tahoe
@@ -629,9 +630,12 @@ sources:
   #     needs written consent and says nothing about links; headlines and links only (link_only)
   #   CalMatters: "All of the articles at CalMatters are available to republish for free" with credit,
   #     unedited, not sold; California-wide, so kept to Tahoe and Truckee stories
+  #   High Country News: CC BY-NC-ND 4.0 (on each story). The West's water, wildfire, public lands and
+  #     energy, kept to stories naming northern Nevada, Tahoe, the Truckee River, Pyramid Lake or the
+  #     Great Basin (not Las Vegas or Lake Mead), at most one a day
   #   Tahoe: at most one Tahoe story a day across these outlets (local: tahoe_per_day below)
   #   Pictures: none (no_pictures). States Newsroom allows only its own photos with its stories, the Ally
-  #     states nothing about its pictures and CalMatters' are often wire photos
+  #     states nothing about its pictures, CalMatters' are often wire photos and HCN's need its permission
   # Left out: This Is Reno, KUNR, Our Town Reno, Moonshine Ink and the Tahoe Daily Tribune (no terms
   # that allow it), Reno News & Review (no reuse without written permission), KOLO 8 (Gray's terms bar
   # linking to its content from other sites), the RGJ (no usable feed), The Nevada Independent
@@ -682,6 +686,19 @@ sources:
     require: "\\b(?:Lake Tahoe|Tahoe|Truckee|Incline Village|Kings Beach|Tahoe City|Olympic Valley|Donner)\\b"
     urls:
       - https://calmatters.org/feed/
+
+  - name: High Country News
+    kind: local
+    credit_writers: true       # CC BY-NC-ND: attribution names the writer
+    no_pictures: true          # photos need its written permission
+    max_per_day: 1
+    home: https://www.hcn.org
+    # the West's stories that reach Reno and Tahoe: their places, rivers and lakes, the Great Basin
+    require: "\\b(?:Reno|Washoe|(?-i:Sparks)|Carson City|Northern Nevada|northern Nevada|Tahoe|Truckee|Pyramid Lake|Walker Lake|Lahontan|Great Basin|Thacker Pass|Humboldt River|Black Rock|Sierra Nevada)\\b"
+    skip: "Las Vegas|Lake Mead|Colorado River"
+    urls:
+      - https://www.hcn.org/feed/
+      - https://www.hcn.org/feeds/rss/
 
   # ── Sci-fi & fantasy ─────────────────────────────────────────────────────
   - name: Reactor

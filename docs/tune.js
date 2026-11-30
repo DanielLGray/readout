@@ -146,6 +146,7 @@ const TUNE_INDEX = [
   ["tune-setup", "you", "Set up", "github notifications push secrets"],
   ["tune-token", "you", "Start updates from this phone", "github token run jobs"],
   ["tune-guardian", "you", "The Guardian", "guardian open platform key world news uk"],
+  ["tune-job-news", "you", "News job", "news outlets feeds working not updating broken stale"],
   ["tune-decide", "decide", "Decisions", "decide decisions suggestions notifications inbox waiting learned leanings keep forget mix turns today"],
 ];
 // anchors inside a section: which one to open
@@ -534,7 +535,7 @@ function displaySection() {
       (on) => { setTune({ floater: on }); paintFloater(); rerender(); }),
     switchRow("Pictures", "Open-access paper figures (credited) and the outlets’ own pictures. Off: less data.", T.pictures,
       (on) => { setTune({ pictures: on }); rerender(); }),
-    switchRow("Every byline", "Off: writers named only where an outlet’s terms ask for it (KFF Health News, The Conversation, Stateline, Nevada Current, Sierra Nevada Ally, CalMatters).", T.allBylines,
+    switchRow("Every byline", "Off: writers named only where an outlet’s terms ask for it (KFF Health News, The Conversation, Stateline, Nevada Current, Sierra Nevada Ally, CalMatters, HCN).", T.allBylines,
       (on) => { setTune({ allBylines: on }); rerender(); }),
     switchRow("Why this card", "What put each card there, in its top line; tap it for the whole account.", T.why,
       (on) => { setTune({ why: on }); rerender(); }));
@@ -1616,7 +1617,8 @@ function newsJob() {
         el("dt", {}, "Podcast episodes"), el("dd", {}, String(items.filter((i) => i.audio).length))),
       stack(parts), legend(parts),
       failing.length ? el("div", {}, el("div", { class: "ctl-label warn-text" }, "Not working"),
-        el("ul", { class: "settings-list" }, failing.map((x) => el("li", {}, el("b", {}, x.name), ": ", (x.tried || [])[0] || "no feed answered")))) : null,
+        el("ul", { class: "settings-list" }, failing.map((x) => el("li", {}, el("b", {}, x.name),
+          x.failing_since ? ` (since ${fmtDate(String(x.failing_since).slice(0, 10))})` : "", ": ", (x.tried || [])[0] || "no feed answered")))) : null,
       stale.length ? el("div", {}, el("div", { class: "ctl-label warn-text" }, "Not updating"),
         el("ul", { class: "settings-list" }, stale.map((x) => el("li", {}, el("b", {}, x.name), `: newest story is from ${fmtDate(x.newest.slice(0, 10))}. The outlet may have moved its feed.`)))) : null,
       sources.some((x) => x.offsite) ? el("div", {}, el("div", { class: "ctl-label warn-text" }, "Links to other sites dropped"),

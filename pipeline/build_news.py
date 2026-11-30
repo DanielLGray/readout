@@ -288,8 +288,12 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     deals = Deals(cfg)
     dpath = CACHE / "page_dates.json"
     dated = read_json(dpath, {}) or {}
+    was = {s.get("name"): s for s in old.get("sources", []) if isinstance(s, dict)}
     for src in cfg.get("sources", []):
         got, status = fetch_source(http, src, now, dated)
+        if not status["ok"]:                   # since when no address has answered (the app flags it after a day)
+            since = (was.get(src["name"]) or {}).get("failing_since")
+            status["failing_since"] = since if isinstance(since, str) and since[:2] == "20" else news._utc(now)
         if junk and src.get("kind", "industry") not in DEAL_KINDS:    # shopping / promotional posts: a deal may yet be one
             got = [i for i in got if not junk.search(i["title"]) or deals.hit(i["title"], src.get("kind", "industry"))]
         drop_shared_images(got)

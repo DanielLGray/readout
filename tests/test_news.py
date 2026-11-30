@@ -532,8 +532,13 @@ def test_reno_and_tahoe_outlets_in_the_config():
     cfg = load_base("news.yaml")
     src = {s["name"]: s for s in cfg["sources"]}
     assert cfg["kinds"]["local"] == "Reno & Tahoe" and cfg["local"]["tahoe_per_day"] == 1 and set(cfg["local"]["places"]) == {"reno", "tahoe"}
-    assert {n for n, s in src.items() if s.get("kind") == "local"} == {"Nevada Current", "Sierra Nevada Ally", "Renown Health", "CalMatters"}
-    assert not {"Nevada Public Radio", "High Country News", "Local News Matters"} & set(src)     # Las Vegas, the West, wine country: out
+    assert {n for n, s in src.items() if s.get("kind") == "local"} == {"Nevada Current", "Sierra Nevada Ally", "Renown Health", "CalMatters", "High Country News"}
+    assert not {"Nevada Public Radio", "Local News Matters"} & set(src)     # Las Vegas and wine country: out
+    hcn = src["High Country News"]
+    need, skip = re.compile(hcn["require"], re.I), re.compile(hcn["skip"], re.I)
+    assert hcn["max_per_day"] == 1 and hcn["no_pictures"] and hcn["credit_writers"]             # the West, only what reaches Reno and Tahoe
+    assert need.search("Drought on the Great Basin tests ranchers") and need.search("A Truckee River water deal")
+    assert not need.search("Wolves return to Colorado") and skip.search("Lake Mead hits a new low")
     cur = re.compile(src["Nevada Current"]["require"], re.I)
     assert cur.search("Washoe County approves shelter budget") and cur.search("Sparks council weighs rent rules") and cur.search("Lake Tahoe clarity")
     assert not cur.search("Las Vegas casino workers strike") and not cur.search("Decision sparks outrage in Henderson")
@@ -852,3 +857,22 @@ def test_the_times_is_preferred_and_leads_top_stories():
              T("b", "New York Times", "Sanchez loses Spain election to conservatives", "Short.")]
     lead = lambda prefer: news.top_stories(items, NOW, prefer=prefer)[0]["title"]
     assert lead(None).startswith("Spain's") and lead({"New York Times": 1}).startswith("Sanchez")
+
+
+def test_an_outlet_that_cant_be_read_carries_when_it_started(tmp_path, monkeypatch):
+    import json
+    cfg = {"settings": {}, "kinds": {"general": "U.S. & world news"},
+           "sources": [{"name": "Gone", "kind": "general", "home": "https://gone.test", "urls": ["https://gone.test/feed"]}]}
+    monkeypatch.setattr(build_news, "load_yaml", lambda name: cfg if name == "news.yaml" else {})
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
+    http = Http(transport=lambda m, u, p: (404, "gone"), sleep=lambda s: None, retries=0)
+    first = build_news.run(http, now=datetime(2026, 11, 28, 6, tzinfo=timezone.utc))
+    assert first["sources"][0]["failing_since"] == "2026-11-28T06:00:00Z"
+    later = build_news.run(http, now=datetime(2026, 11, 30, 6, tzinfo=timezone.utc))
+    assert later["sources"][0]["failing_since"] == "2026-11-28T06:00:00Z"        # kept from the run it started
+    ok = Http(transport=lambda m, u, p: (200, '<rss version="2.0"><channel><item><title>Back</title><link>https://gone.test/a</link>'
+                                                 '<pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>'), sleep=lambda s: None, retries=1)
+    back = build_news.run(ok, now=datetime(2026, 11, 30, 12, tzinfo=timezone.utc))
+    assert back["sources"][0]["ok"] and "failing_since" not in back["sources"][0]
