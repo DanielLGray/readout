@@ -270,8 +270,9 @@ sources:
     kind: health
     group: nyt
     verbatim: true
-    max_per_day: 6
-    everything_per_day: 3
+    prefer: 1                  # Readout leans toward the Times (as More in Rate) until you choose
+    max_per_day: 8
+    everything_per_day: 4
     home: https://www.nytimes.com
     urls:
       - https://rss.nytimes.com/services/xml/rss/nyt/Health.xml
@@ -377,7 +378,9 @@ sources:
     kind: science
     group: nyt
     verbatim: true
-    max_per_day: 3
+    prefer: 1                  # Readout leans toward the Times (as More in Rate) until you choose
+    max_per_day: 5
+    everything_per_day: 3
     home: https://www.nytimes.com
     urls:
       - https://rss.nytimes.com/services/xml/rss/nyt/Science.xml
@@ -495,7 +498,9 @@ sources:
     group: nyt
     verbatim: true
     merge: true
-    max_per_day: 5
+    prefer: 1                  # Readout leans toward the Times (as More in Rate) until you choose
+    max_per_day: 10
+    everything_per_day: 3
     skip: " Here’s the latest\\.?$|/opinion/|/(?:dining|style|well|crosswords|games|realestate|travel|t-magazine|fashion|smarter-living|wirecutter|parenting)/"   # live-blog stubs, opinion, and lifestyle sections
     home: https://www.nytimes.com
     urls:
@@ -573,7 +578,9 @@ sources:
     group: nyt
     verbatim: true
     merge: true
-    max_per_day: 4
+    prefer: 1                  # Readout leans toward the Times (as More in Rate) until you choose
+    max_per_day: 6
+    everything_per_day: 3
     skip: "/opinion/|/podcasts/"
     home: https://www.nytimes.com
     urls:

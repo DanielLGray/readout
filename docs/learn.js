@@ -22,8 +22,19 @@ const DESIGN_NAMES = { "Randomized trial": "Randomized trials", "Meta-analysis":
   "Prospective + retrospective data": "Studies with prospective and retrospective data" };
 const HIDE = -2;
 const isNewsItem = (it) => it.type === "news" || (!it.pmid && !!it.source);
+// outlets Readout leans toward until you choose otherwise (config/news.yaml prefer:, The New York Times):
+// as if you'd picked More for them in Rate; your own choice there, Same included, replaces it
+let prefMemo = [undefined, new Map()];
+function outletPrefs() {
+  const src = S.news?.sources;
+  if (prefMemo[0] === src) return prefMemo[1];
+  const m = new Map((src || []).filter((s) => typeof s.prefer === "number" && s.prefer).map((s) => [`src:${s.name}`, Math.max(-2, Math.min(2, s.prefer))]));
+  prefMemo = [src, m];
+  return m;
+}
 const hasTaste = () => Object.keys(T.taste).length > 0 || Object.keys(T.learned).length > 0;
-const tasteW = (f) => (T.taste[f] != null ? T.taste[f] : T.learned[f] || 0);
+const hasNewsTaste = () => hasTaste() || outletPrefs().size > 0;          // news: the default leans count too
+const tasteW = (f) => (T.taste[f] != null ? T.taste[f] : T.learned[f] || outletPrefs().get(f) || 0);
 function designOf(it) {
   return (it.design?.badges || []).filter((b) => b.strength > 0).sort((a, b) => b.strength - a.strength)[0]?.label || null;
 }
@@ -57,7 +68,7 @@ let byMemo = [null, false];
 const byTasteOn = () => (byMemo[0] === T.taste ? byMemo[1] : (byMemo = [T.taste, Object.keys(T.taste).some((k) => k.startsWith("by:"))])[1]);
 // −Infinity: hidden. Otherwise the sum, kept within ±3.
 function tasteOf(it) {
-  if (!hasTaste()) return 0;
+  if (!(isNewsItem(it) ? hasNewsTaste() : hasTaste())) return 0;
   let s = 0;
   for (const f of byTasteOn() ? featuresOf(it).concat(byFeatures(it)) : featuresOf(it)) {
     if (T.taste[f] === HIDE) return -Infinity;
@@ -94,10 +105,10 @@ function featureName(f) {
 // Same clears your choice; if 👍/👎 taught Readout a leaning for it, Same also overrides that (stored as 0)
 function setTaste(f, v) {
   const taste = { ...T.taste };
-  if (v || T.learned[f]) taste[f] = v; else delete taste[f];
+  if (v || T.learned[f] || outletPrefs().has(f)) taste[f] = v; else delete taste[f];     // Same over a default lean: kept, so it stays Same
   setTune({ taste });
 }
-const tastePressed = (f, x) => (T.taste[f] != null ? T.taste[f] === x : x === 0 && !T.learned[f]);
+const tastePressed = (f, x) => (T.taste[f] != null ? T.taste[f] === x : !T.learned[f] && x === (outletPrefs().get(f) || 0));
 function react(it, dir) {
   const key = saveKey(it);
   const was = T.reacts[key] || 0;
@@ -321,7 +332,7 @@ function whyParts(it) {
   for (const [f, w] of rated.slice(0, 4)) {
     const [name, kind] = featureName(f);
     out.push({ s: `${name} ${w > 0 ? "↑" : "↓"}`, w, f,
-      l: `${kind}: ${name}. ${T.taste[f] != null ? `You chose ${w > 0 ? "More" : "Less"} in Rate` : `Learned from what you rated, opened and saved (${w > 0 ? "+" : ""}${w})`}.` });
+      l: `${kind}: ${name}. ${T.taste[f] != null ? `You chose ${w > 0 ? "More" : "Less"} in Rate` : !T.learned[f] && outletPrefs().has(f) ? "Readout leans toward it until you choose otherwise in Rate" : `Learned from what you rated, opened and saved (${w > 0 ? "+" : ""}${w})`}.` });
   }
   if (!news) {
     const a = homeArea(it);
@@ -348,7 +359,7 @@ function whyParts(it) {
 const ownFeature = (it) => (isNewsItem(it) ? (it.source ? `src:${it.source}` : null) : it.journal ? `jr:${it.journal}` : null);
 function leanEl(it) {
   const f = T.why ? ownFeature(it) : null, w = f ? tasteW(f) : 0;
-  return w ? el("span", { class: "lean" + (w > 0 ? " up" : " down"), title: w > 0 ? "You lean toward it" : "You lean away from it",
+  return w ? el("span", { class: "lean" + (w > 0 ? " up" : " down"), title: w > 0 ? (T.taste[f] == null && !T.learned[f] ? "Readout leans toward it" : "You lean toward it") : "You lean away from it",
     "aria-label": w > 0 ? ", which you lean toward" : ", which you lean away from" }, w > 0 ? " ↑" : " ↓") : null;
 }
 function whyInline(it, lead = null, kind = null) {
@@ -366,7 +377,7 @@ function openWhy(it) {
   const news = isNewsItem(it);
   const parts = whyParts(it);
   const sc = news ? null : paperScore(it);
-  const t = hasTaste() ? tasteOf(it) : 0;
+  const t = tasteOf(it);
   const n2 = (x) => (Math.round(x * 100) / 100).toString();
   const row = (k, v, note) => [el("dt", {}, k), el("dd", {}, v, note ? el("span", { class: "fine" }, ` ${note}`) : null)];
   openSheet(

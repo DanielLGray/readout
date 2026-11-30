@@ -156,7 +156,9 @@ def test_skip_https_upgrade_and_stale_outlets():
     assert st["ok"] and not st["stale"] and st["offsite"] == 1
     _, st2 = build_news.fetch_source(http, {"name": "Old", "home": "https://mag.test", "urls": ["https://old.test/feed"]}, NOW)
     assert st2["ok"] and st2["stale"]
-    assert "group" not in st                    # the app learns each outlet's newsroom (one card per story)
+    assert "group" not in st and "prefer" not in st   # the app learns each outlet's newsroom (one card per story)
+    _, stp = build_news.fetch_source(http, {"name": "Mag3", "prefer": 1, "urls": ["https://www.mag.test/feed"]}, NOW)
+    assert stp["prefer"] == 1                   # the app leans toward it (The New York Times)
     _, st3 = build_news.fetch_source(http, {"name": "Mag2", "group": "mag", "urls": ["https://www.mag.test/feed"]}, NOW)
     assert st3["group"] == "mag"
 
@@ -837,3 +839,16 @@ def test_meetings_carry_their_journals(monkeypatch):
         {"id": "old", "name": "Old", "start": "2024-01-01", "end": "2024-01-02", "match": "Old"}]})
     got = build_news.load_meetings(NOW)
     assert [m["id"] for m in got] == ["rsna"] and got[0]["journals"] == ["Radiology", "Radiographics"]
+
+
+def test_the_times_is_preferred_and_leads_top_stories():
+    from pipeline.common import load_base
+    src = {s["name"]: s for s in load_base("news.yaml")["sources"]}
+    nyt = [src[n] for n in ("New York Times", "New York Times Business", "New York Times Health", "New York Times Science")]
+    assert all(s.get("prefer") == 1 and s["everything_per_day"] >= 3 for s in nyt)
+    assert not any(s.get("prefer") for n, s in src.items() if not n.startswith("New York Times"))
+    T = lambda i, src, t, s: {"id": i, "title": t, "source": src, "date": "2026-11-22T10:00:00Z", "summary": s}
+    items = [T("a", "BBC News", "Spain's conservatives win election as Sanchez loses power", "A long summary from the BBC about the vote and what comes next."),
+             T("b", "New York Times", "Sanchez loses Spain election to conservatives", "Short.")]
+    lead = lambda prefer: news.top_stories(items, NOW, prefer=prefer)[0]["title"]
+    assert lead(None).startswith("Spain's") and lead({"New York Times": 1}).startswith("Sanchez")

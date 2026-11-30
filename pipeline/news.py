@@ -744,8 +744,9 @@ def lineage(items: list[dict], group_of: Optional[dict] = None, releases: frozen
 
 def top_stories(items: list[dict], now: datetime, days: int = 7, limit: int = 8,
                 group_of: Optional[dict] = None, min_outlets: int = 2, match: float = 0.5,
-                releases: frozenset = frozenset()) -> list[dict]:
+                releases: frozenset = frozenset(), prefer: Optional[dict] = None) -> list[dict]:
     """Stories several independent sources covered in the last `days` days, most-covered first.
+    `prefer` (outlet → weight, config prefer:) picks whose headline a story goes by.
     `group_of` maps sister outlets to one publisher; `releases` names the outlets that mostly carry
     press releases, so copies of one count once (see lineage)."""
     group_of = group_of or {}
@@ -792,7 +793,7 @@ def top_stories(items: list[dict], now: datetime, days: int = 7, limit: int = 8,
         lin = lineage(c["items"], group_of, releases) if len(sources) > 1 else [{"sources": sources, "why": []}]
         if len(lin) < min_outlets:
             continue
-        lead = max(c["items"], key=lambda i: (len(i.get("summary", "")), i["date"]))
+        lead = max(c["items"], key=lambda i: ((prefer or {}).get(i["source"], 0), len(i.get("summary", "")), i["date"]))
         story = {"title": lead["title"], "date": max(i["date"] for i in c["items"]), "sources": sources, "n": len(lin),
                  "items": [i["id"] for i in sorted(c["items"], key=lambda i: i["date"], reverse=True)]}
         copies = [g for g in lin if g["why"]]

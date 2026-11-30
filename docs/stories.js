@@ -171,7 +171,8 @@ function storiesNow() {
 }
 const byNewest = (a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
 // one card per story: each story's pieces in `list` folded into one, the lead, at the place of the
-// story's newest piece. The lead is the most typical of the last day's pieces; the rest ride along
+// story's newest piece. The lead is, of the last day's pieces, one from the outlet you lean toward most
+// (The New York Times, unless you've rated outlets), then the most typical; the rest ride along
 // (`_more`). A story you swiped away stays away unless pieces came out after that day; one you hid
 // in its sheet stays away for two weeks.
 function foldStories(list, drop = () => {}) {
@@ -188,8 +189,9 @@ function foldStories(list, drop = () => {}) {
     const cand = its.filter((i) => !isCleared(saveKey(i)) && (!gone || localDay(new Date(i.date)) > gone));
     if (!cand.length || topHidden[its[its.length - 1].id]) { card.set(k, null); continue; }
     const newest = Date.parse(cand[0].date);
+    const lean = (i) => (typeof tasteW === "function" ? tasteW(`src:${i.source}`) : 0);    // an outlet you (or Readout) lean toward leads
     const lead = cand.filter((i) => newest - Date.parse(i.date) <= 24 * 36e5)
-      .sort((a, b) => (fit.get(b.id) || 0) - (fit.get(a.id) || 0) || (b.summary || "").length - (a.summary || "").length)[0];
+      .sort((a, b) => lean(b) - lean(a) || (fit.get(b.id) || 0) - (fit.get(a.id) || 0) || (b.summary || "").length - (a.summary || "").length)[0];
     card.set(k, { at: its[0].id, it: { ...lead, _more: its.filter((i) => i.id !== lead.id), _story: k } });
   }
   const out = [];
