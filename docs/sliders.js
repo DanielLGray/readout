@@ -2,7 +2,7 @@
    Each slider shows its value and, while you drag, what the new value would do to your lists. That is
    worked out by building the lists again with the new value, from the cards on this phone now, the
    same way the feed builds them. Nothing is saved until you let go, and Undo puts it back.
-   Loaded after tune.js; Tune, the Rate sheet and Coming up use it. */
+   Loaded after tune.js; Tune, the Rate sheet, Reno & Tahoe and Coming up use it. */
 
 const SL = { memoT: null, memo: new Map(), last: null, focus: null };     // last: the change just made, to show and undo
 
@@ -257,6 +257,8 @@ const todayImpact = {
     return [`${plural(n, "event")} in the next ${fmtDays(v)}`, moved ? `The card would cover ${plural(n, "event")} (now ${n0}).` : null]; },
   watchRows: (v, moved) => { const wcut = localDay(daysAgo(7)), n = (S.watch?.events || []).filter((e) => (e.seen || e.date || "") >= wcut).length;
     return [`${Math.min(v, n)} of ${plural(n, "change")} this week`, moved ? `The Watch card would list ${Math.min(v, n)} (the rest are in Explore → Watch).` : null]; },
+  local: (v, moved) => { const cut = Date.now() - 7 * 864e5, n = (S.news?.items || []).filter((i) => kindOf(i) === "local" && (Date.parse(i.date || "") || 0) >= cut).length;
+    return [`${plural(n, "Reno & Tahoe story", "Reno & Tahoe stories")} this week`, moved ? (v ? `The card would show up to ${v} new ones.` : "Off: no Reno & Tahoe card in Today.") : null]; },
 };
 const TODAY_LADDER = { hzDays: [1, 2, 3, 4, 5, 6, 7, 10, 14, 21, 30] };
 // one of Today's counts as a slider: key in T.brief, with its range

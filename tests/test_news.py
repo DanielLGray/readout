@@ -344,7 +344,7 @@ def test_every_outlet_has_a_listed_kind():
     assert all(s.get("kind", "industry") in kinds for s in cfg["sources"])
     assert all("news.google.com" not in u for s in cfg["sources"] for u in s["urls"])
     keep = cfg["settings"]["kind_keep_days"]
-    assert keep["general"] < cfg["settings"]["other_keep_days"] and "local" not in kinds and "local" not in cfg
+    assert keep["general"] < cfg["settings"]["other_keep_days"] < keep["local"]
 
 
 def test_one_picture_per_story_from_the_feed():
@@ -506,7 +506,42 @@ def test_origin_in():
     assert news.origin_in({"author": "Jane Doe"}, "A plain summary about AP courses (AP Biology).") == ""
 
 
-# ── one outlet's re-worded headlines ────────────────────────────────────────
+# ── Local, and one outlet's re-worded headlines ────────────────────────────
+def test_local_places_topics_and_opinion():
+    from pipeline.common import load_base
+    L = news.compile_local(load_base("news.yaml")["local"])
+    tag = lambda t, link="https://nevadacurrent.com/2026/11/20/x/": news.tag_local({"title": t, "summary": "", "link": link}, L)
+    assert tag("Washoe County commissioners approve new homeless shelter budget") == (["nv_gov", "nv_housing"], "reno")
+    cats, place = tag("Lombardo's veto hurts renters", "https://nevadacurrent.com/commentary/lombardo-veto/")
+    assert "nv_opinion" in cats and place == ""                                         # statewide: no place
+    assert tag("Incline Village crews clear snow from Tahoe roads")[1] == "tahoe"
+    assert tag("Reno and Lake Tahoe share snowplows")[1] == "reno"                       # both: Reno first
+    assert tag("Truckee Meadows water rates rise")[1] == "reno" and tag("Truckee council debates parking")[1] == "tahoe"
+    assert tag("OPINION: A better way to fund schools")[0][-1] == "nv_opinion"
+    assert tag("Commentary: Democrats swept Nevada. Now protect all workers.")[0][-1] == "nv_opinion"
+    assert "nv_opinion" not in tag("Letter carriers rally in Reno")[0] and "nv_env" not in tag("US economy heats up on AI investment")[0]
+    assert tag("Tennessee redraws its congressional maps")[1] == ""                      # another state's story
+    assert "nv_culture" not in tag("Artificial intelligence and the article that started it")[0]   # whole words: not "art"
+    assert tag("Decision sparks outrage in the capital")[1] == ""                        # "sparks" isn't the city
+
+
+def test_reno_and_tahoe_outlets_in_the_config():
+    from pipeline.common import load_base
+    cfg = load_base("news.yaml")
+    src = {s["name"]: s for s in cfg["sources"]}
+    assert cfg["kinds"]["local"] == "Reno & Tahoe" and cfg["local"]["tahoe_per_day"] == 1 and set(cfg["local"]["places"]) == {"reno", "tahoe"}
+    assert {n for n, s in src.items() if s.get("kind") == "local"} == {"Nevada Current", "Sierra Nevada Ally", "Renown Health", "CalMatters"}
+    assert not {"Nevada Public Radio", "High Country News", "Local News Matters"} & set(src)     # Las Vegas, the West, wine country: out
+    cur = re.compile(src["Nevada Current"]["require"], re.I)
+    assert cur.search("Washoe County approves shelter budget") and cur.search("Sparks council weighs rent rules") and cur.search("Lake Tahoe clarity")
+    assert not cur.search("Las Vegas casino workers strike") and not cur.search("Decision sparks outrage in Henderson")
+    assert not cur.search("This story was originally published by Stateline")         # Stateline isn't the Tahoe town here
+    cal = src["CalMatters"]
+    need = re.compile(cal["require"], re.I)
+    assert cal["place"] == "tahoe" and need.search("Lake Tahoe clarity fund shifts") and need.search("Truckee housing")
+    assert not need.search("L.A. Unified superintendent resigns") and not need.search("Napa vintners brace for tariffs")
+
+
 def test_world_outlets_stateline_and_the_conversations_sections():
     from pipeline.common import load_base
     cfg = load_base("news.yaml")
@@ -514,7 +549,7 @@ def test_world_outlets_stateline_and_the_conversations_sections():
     st = src["Stateline"]
     conv = [src[n] for n in ("The Conversation", "The Conversation Politics", "The Conversation Economy")]
     assert "The Guardian" not in src                    # its site turns the news job away
-    assert st["kind"] == "general" and st["credit_writers"] and st["no_pictures"] and st["group"] == "statesnewsroom"
+    assert st["kind"] == "general" and st["credit_writers"] and st["no_pictures"] and st["group"] == src["Nevada Current"]["group"]
     assert [c["kind"] for c in conv] == ["health", "general", "business"] and all(c["credit_writers"] for c in conv)
     assert len({c["group"] for c in conv}) == 1
     # an article republished from The Conversation counts once with any of its sections
@@ -522,6 +557,27 @@ def test_world_outlets_stateline_and_the_conversations_sections():
     items = [{"id": "a", "title": "Why the Senate's filibuster fight matters", "source": "The Conversation Politics", "summary": ""},
              {"id": "b", "title": "What the filibuster fight means", "source": "NPR News", "summary": "", "via": "The Conversation"}]
     assert len(news.lineage(items, group_of)) == 1
+
+
+def test_an_outlets_place_comes_first_and_tahoe_is_one_a_day(tmp_path, monkeypatch):
+    now = datetime(2026, 11, 25, 12, tzinfo=timezone.utc)
+    cfg = {"settings": {}, "kinds": {"local": "Reno & Tahoe"},
+           "local": {"kinds": ["local"], "tahoe_per_day": 1, "places": {"reno": ["Reno"], "tahoe": ["Tahoe", "Truckee"]}, "topics": {}},
+           "sources": [{"name": "Cal", "kind": "local", "place": "tahoe", "home": "https://calmatters.org", "urls": ["https://x.test/feed"]},
+                       {"name": "Ally", "kind": "local", "home": "https://sierranevadaally.org", "urls": ["https://y.test/feed"]}]}
+    monkeypatch.setattr(build_news, "load_yaml", lambda name: cfg if name == "news.yaml" else {})
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
+    it = lambda i, src, t, d, s="S.": {"id": i, "title": t, "link": f"https://{'calmatters.org' if src == 'Cal' else 'sierranevadaally.org'}/2026/11/{i}/",
+                                     "source": src, "kind": "local", "date": d, "summary": s}
+    old = {"items": [it("c1", "Cal", "Reno firm buys a Tahoe marina", "2026-11-24T10:00:00Z"),            # the outlet's place: Tahoe
+                     it("a1", "Ally", "Truckee crews ready snowplows", "2026-11-24T11:00:00Z", "A longer summary of the snowplow story."),
+                     it("a2", "Ally", "Reno council approves budget", "2026-11-24T12:00:00Z"),
+                     it("a3", "Ally", "Tahoe beaches close for the winter", "2026-11-23T12:00:00Z")]}
+    (tmp_path / "data" / "news.json").write_text(__import__("json").dumps(old))
+    out = build_news.run(Http(transport=lambda m, u, p: (404, "gone"), sleep=lambda s: None, retries=0), now=now)
+    assert {i["id"]: i.get("place") for i in out["items"]} == {"a1": "tahoe", "a2": "reno", "a3": "tahoe"}   # one Tahoe story a day: the fuller
 
 
 def test_near_duplicates_from_one_outlet():
@@ -538,13 +594,10 @@ def test_near_duplicates_from_one_outlet():
     assert news.near_duplicates(items, {}) == {"a"}                     # three days apart: not merged
 
 
-def test_filler_rules_in_the_config_and_local_news_gone():
+def test_filler_rules_in_the_config():
     from pipeline.common import load_base
     cfg = load_base("news.yaml")
     src = {s["name"]: s for s in cfg["sources"]}
-    assert not {"Nevada Current", "Sierra Nevada Ally", "CalMatters", "Nevada Public Radio", "Renown Health", "High Country News",
-                "Local News Matters"} & set(src)                       # Local news taken out Nov 30, 2026
-    assert all(s.get("kind", "industry") != "local" for s in cfg["sources"])
     assert not {"Popular Science", "MedTech Dive", "Healthcare Dive"} & set(src)   # Light reading gone; the Dives' terms don't allow it
     nyt = re.compile(src["New York Times"]["skip"], re.I)
     assert nyt.search("https://www.nytimes.com/2026/11/26/dining/leftovers.html How to Use Your Leftovers")
@@ -556,6 +609,9 @@ def test_link_only_outlets_keep_just_headline_byline_and_link():
     it = {"title": "State of Nevada: housing", "link": "https://knpr.org/x", "summary": "Long description", "img": "https://knpr.org/a.jpg",
           "audio": "https://knpr.org/a.mp3", "duration": 30, "by": ["Joe Schoenmann"]}
     assert build_news.headline_only(it) == {"title": "State of Nevada: housing", "link": "https://knpr.org/x", "summary": "", "by": ["Joe Schoenmann"]}
+    from pipeline.common import load_base
+    src = {s["name"]: s for s in load_base("news.yaml")["sources"]}
+    assert src["Renown Health"]["link_only"] and not src["CalMatters"].get("link_only")
 
 
 def test_link_only_and_no_pictures_when_fetched():
@@ -578,9 +634,9 @@ def test_link_only_and_no_pictures_when_fetched():
     assert st["credit"] is True                     # the app shows this outlet's bylines
     from pipeline.common import load_base
     src = {s["name"]: s for s in load_base("news.yaml")["sources"]}
-    assert src["Stateline"]["no_pictures"] and not src["Stateline"].get("link_only")
+    assert src["CalMatters"]["no_pictures"] and not src["CalMatters"].get("link_only")
     credit = {n for n, s in src.items() if s.get("credit_writers")}
-    assert {"The Conversation", "KFF Health News", "Stateline"} <= credit and "New York Times" not in credit
+    assert {"The Conversation", "KFF Health News", "Nevada Current"} <= credit and "New York Times" not in credit
 
 
 NEWSROOM = """<html><body><nav><a href="/about/newsroom/featured">Featured News</a><a href="/about/newsroom?pg=2">Next</a></nav>
@@ -624,7 +680,7 @@ def test_listing_source_reads_each_story_page_once():
                  "<h1>Renown Opens the Roseview Cancer Tower Today</h1><p>Published: November 22, 2026</p>"}
     asked = []
     http = Http(transport=lambda m, u, p: (asked.append(u), (200, pages[u]) if u in pages else (404, ""))[1], sleep=lambda s: None, retries=1)
-    src = {"name": "Renown Health", "link_only": True, "style": "listing", "links": r"^/about/newsroom/[a-z0-9-]+/?$",
+    src = {"name": "Renown Health", "kind": "local", "link_only": True, "style": "listing", "links": r"^/about/newsroom/[a-z0-9-]+/?$",
            "home": "https://www.renown.org", "urls": ["https://www.renown.org/about/newsroom"]}
     dated = {}
     got, st = build_news.fetch_source(http, src, NOW, dated)

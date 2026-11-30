@@ -1672,6 +1672,7 @@ function briefList() {
   const soon = T.brief.horizon && typeof hzEvents === "function" ? hzEvents(T.brief.hzDays || 7) : [];
   const rd = typeof radarCardItem === "function" ? radarCardItem() : null;
   const wt = typeof watchCardItem === "function" ? watchCardItem() : null;
+  const lc = typeof localCardItem === "function" ? localCardItem() : null;
   const nc = typeof nearCardItem === "function" ? nearCardItem() : null;
   const ct = typeof citeCardItem === "function" ? citeCardItem() : null;
   const wk = typeof weekCardItem === "function" ? weekCardItem() : null;
@@ -1681,7 +1682,7 @@ function briefList() {
   const storiesCard = { type: "brief-stories", key: "brief:stories", sig: stories.map((s) => s.title).join("|"), stories };
   if (T.brief.order) {                       // your order: each part whole, one after another
     const parts = { near: nc ? [nc] : [], horizon: soon.length ? [{ type: "brief-horizon", key: "brief:horizon", sig: soon.map((e) => e.id).join(","), events: soon }] : [],
-      radar: rd ? [rd] : [], watch: wt ? [wt] : [], cites: ct ? [ct] : [], papers, review: reviews, stories: stories.length ? [storiesCard] : [],
+      radar: rd ? [rd] : [], watch: wt ? [wt] : [], local: lc ? [lc] : [], cites: ct ? [ct] : [], papers, review: reviews, stories: stories.length ? [storiesCard] : [],
       classic: classic ? [classic] : [], wide: wide ? [wide] : [],
       foundations: rn ? [rn] : fd?.next ? [{ type: "fd-next", key: "fd:next", sig: `${fd.next}|${fd.read}`, fd }] : [] };
     const missing = Object.keys(BRIEF_PARTS).filter((k) => !T.brief.order.includes(k));
@@ -1693,7 +1694,7 @@ function briefList() {
   // the usual order: the papers, with the other parts spread between them
   const cards = [stories.length ? storiesCard : null, ...reviews,
     soon.length ? { type: "brief-horizon", key: "brief:horizon", sig: soon.map((e) => e.id).join(","), events: soon } : null,
-    rd, classic, wt, wide, ct].filter(Boolean);
+    rd, classic, wt, lc, wide, ct].filter(Boolean);
   if (!papers.length) out.push(...cards);
   else {
     const after = papers.map(() => []);
@@ -1711,6 +1712,7 @@ function briefCardEl(it) {
   if (it.type === "brief-horizon") return hzCardEl(it);
   if (it.type === "brief-radar") return radarCardEl(it);
   if (it.type === "brief-watch") return watchCardEl(it);
+  if (it.type === "brief-local") return localCardEl(it);
   if (it.type === "brief-near") return nearCardEl(it);
   if (it.type === "brief-week") return weekCardEl(it);
   if (it.type === "brief-cites") return citeCardEl(it);

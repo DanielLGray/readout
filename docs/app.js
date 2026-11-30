@@ -165,7 +165,7 @@ const WATCH_NAMES = { AAPL: "Apple", MSFT: "Microsoft", NVDA: "Nvidia", AMZN: "A
 const HZ_KINDS = { markets: "Markets & economy", money: "Personal finance", medicine: "Medicine & imaging", science: "Science & space",
   sky: "Night sky", movies: "Sci-fi & fantasy movies", culture: "Culture & awards", news: "Big scheduled news", sales: "Gear sales", flights: "Flights from Reno" };
 // Today's parts, in their usual order (Tune → Today → Advanced can put them in yours)
-const BRIEF_PARTS = { near: "Near Reno", horizon: "Coming up", radar: "Radar", watch: "Watch", cites: "New citations", papers: "New papers", review: "Reviews", stories: "Stories",
+const BRIEF_PARTS = { near: "Near Reno", horizon: "Coming up", radar: "Radar", watch: "Watch", local: "Reno & Tahoe", cites: "New citations", papers: "New papers", review: "Reviews", stories: "Stories",
   classic: "Classic of the day", wide: "Outside your areas", foundations: "Next Foundations paper" };
 // alerts: which switch in Tune → Today → Alerts turns each kind off
 const ALERT_GROUPS = {
@@ -179,7 +179,7 @@ const ALERT_GROUPS = {
 
 // ── tuning: the settings that drive the feed, kept on this phone (Tune tab) ──
 const TUNE_DEFAULTS = {
-  mix: { paper: 4, industry: 1, societies: 1, science: 1, health: 1, general: 3, business: 3, sff: 0.5, deals: 1 },   // turns per round in Field and World (World: national and markets three each)
+  mix: { paper: 4, industry: 1, societies: 1, science: 1, health: 1, general: 3, local: 1, business: 3, sff: 0.5, deals: 1 },   // turns per round in Field and World (World: national and markets three each)
   dealsDay: 1,          // Deals in Everything: at most this many a day (the Deals chip has them all)
   areas: { body: 3, nm: 2, cardiac: 2, general: 1 },   // interest areas: 0 off, 1 less, 2 normal, 3 more
   follow: [],           // words and phrases you follow (the Following chip)
@@ -224,7 +224,7 @@ const TUNE_DEFAULTS = {
   trend: null,          // null: the weekly job's rules; else { breakout, rising, cooling, minScale }
   impReviews: false,    // Most important: also reviews, meta-analyses and guidelines
   startOn: "today",     // the view the app opens on: today, all, papers or important
-  brief: { papers: 5, stories: 2, review: 2, classic: true, foundations: true, horizon: true, wide: true, radar: true, watch: true, week: 6, hzDays: 7, watchRows: 4, order: null },
+  brief: { papers: 5, stories: 2, review: 2, classic: true, foundations: true, horizon: true, wide: true, radar: true, watch: true, week: 6, hzDays: 7, watchRows: 4, local: 3, order: null },
   // what Today holds (week: the day of the week brief, 0 Sunday…6 Saturday, -1 off)
   guess: "brief",       // guess the result: "off", "brief" (two a day in Today) or "all" (also every few papers elsewhere)
   pictures: true,       // open-access figures on cards
@@ -248,7 +248,7 @@ function loadTune() {
   const tenth = (v, hi) => Math.max(0, Math.min(hi, Math.round(v * 10) / 10));     // sliders: tenths
   for (const [k, v] of Object.entries({ ...TUNE_DEFAULTS.mix, ...obj(t.mix) })) if (k in TUNE_DEFAULTS.mix) mix[k] = tenth(num(v, 1), 6);
   if ((t.v ?? 1) < 3 && mix.paper === 2) mix.paper = TUNE_DEFAULTS.mix.paper;      // v3: papers' share of Everything doubled
-  if ((t.v ?? 1) < 6) for (const k of ["general", "business", "science", "sff"]) mix[k] = TUNE_DEFAULTS.mix[k];   // v6: World refocused on national and market news
+  if ((t.v ?? 1) < 6) for (const k of ["general", "business", "science", "local", "sff"]) mix[k] = TUNE_DEFAULTS.mix[k];   // v6: World refocused on national and market news
   const ints = (v, lo, hi) => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => typeof k === "string" && k.length <= 120 && Number.isInteger(x) && x >= lo && x <= hi).slice(0, 300));
   const within = (v, lo, hi, d) => (Number.isInteger(v) && v >= lo && v <= hi ? v : d);
   const areas = {};
@@ -308,7 +308,7 @@ function loadTune() {
     library: typeof t.library === "string" && /^https?:\/\/\S{4,300}$/i.test(t.library.trim()) ? t.library.trim() : "",
     // Today came in with v2: a phone that opened on Everything only because that was the default now opens on Today
     startOn: (t.v ?? 1) < 2 && startOn === "all" ? "today" : startOn,
-    brief: { papers: within(b.papers, 1, 12, 5), stories: within(b.stories, 0, 8, 2), review: within(b.review, 0, 5, 2), watchRows: within(b.watchRows, 1, 12, 4),
+    brief: { papers: within(b.papers, 1, 12, 5), stories: within(b.stories, 0, 8, 2), review: within(b.review, 0, 5, 2), watchRows: within(b.watchRows, 1, 12, 4), local: within(b.local, 0, 8, 3),
       // your order of Today's parts; a part that no longer exists (Something lighter) just leaves it
       order: (() => { const o = Array.isArray(b.order) ? [...new Set(b.order.filter((x) => typeof x === "string" && BRIEF_PARTS[x]))] : []; return o.length ? o : null; })(),
       classic: b.classic !== false, foundations: b.foundations !== false, horizon: b.horizon !== false, radar: b.radar !== false, watch: b.watch !== false,
@@ -355,7 +355,7 @@ const itemKind = (it) => (it.pmid ? "paper" : (it.kind || "industry"));
 let statsTimer;
 let seenRecent = store.get("seenRecent", null);
 if (!seenRecent || typeof seenRecent !== "object" || Array.isArray(seenRecent)) seenRecent = {};   // card → the day it was read
-const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "route-next", "papers-head", "world-head", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-near", "alert", "deals-head", "brief-meeting"]);
+const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "route-next", "papers-head", "world-head", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head", "brief-meeting"]);
 function bump(type, it) {
   if (!it || SPECIAL.has(it.type)) return;
   const d = localDay();
@@ -452,7 +452,7 @@ function topicName(id) {
   return S.feed?.topics?.[id]?.name || S.explore?.topics?.find((t) => t.id === id)?.name || id;
 }
 
-const MIX_ORDER = ["paper", "industry", "societies", "health", "general", "business", "science", "sff"];   // ties go in this order (World: national and markets first)
+const MIX_ORDER = ["paper", "industry", "societies", "health", "general", "business", "science", "local", "sff"];   // ties go in this order (World: national and markets first)
 const WORLD_FOCUS = ["general", "business"];       // World is about national and market news first
 
 // Everything takes turns: a kind with weight w gets w turns per round, spread evenly.
@@ -656,12 +656,14 @@ const SRC_SHORT = { "New York Times": "NYT", "New York Times Business": "NYT Bus
   "New York Times Science": "NYT Science", "Wall Street Journal": "WSJ", "BBC News": "BBC", "NPR News": "NPR",
   "Scientific American": "SciAm", "Imaging Technology News": "ITN",
   "Medical Xpress Radiology": "Medical Xpress", "MedPage Today": "MedPage", "Planet Money and The Indicator": "Planet Money",
-  "Quanta Magazine": "Quanta", "Science Friday": "SciFri", "The Imaging Wire": "Imaging Wire",
+  "Quanta Magazine": "Quanta", "Science Friday": "SciFri", "The Imaging Wire": "Imaging Wire", "Renown Health": "Renown",
   "FDA press releases": "FDA", "FDA safety alerts": "FDA safety", "NIH News": "NIH",
   "The Conversation Politics": "The Conversation", "The Conversation Economy": "The Conversation" };
 const srcName = (s) => SRC_SHORT[s] || String(s || "").replace(/ \(via ([^)]+)\)$/, " via $1");
-const KIND_SHORT = { industry: "Industry", health: "Health & Med", general: "U.S. & World", business: "Business", sff: "Sci-fi", deals: "Deals" };
-const CAT_SHORT = { policy: "Policy", ai_industry: "AI", deals: "Deals", regulatory: "FDA", technology: "Tech" };
+const KIND_SHORT = { industry: "Industry", health: "Health & Med", general: "U.S. & World", local: "Reno & Tahoe", business: "Business", sff: "Sci-fi", deals: "Deals" };
+const CAT_SHORT = { policy: "Policy", ai_industry: "AI", deals: "Deals", regulatory: "FDA", technology: "Tech", nv_gov: "Gov & Politics",
+  nv_health: "Health", nv_housing: "Housing", nv_env: "Environment", nv_schools: "Schools", nv_economy: "Economy",
+  nv_safety: "Courts & Safety", nv_culture: "Arts", nv_opinion: "Opinion" };
 const catLabel = (c) => (S.news?.categories?.[c] ? CAT_SHORT[c] || S.news.categories[c] : "");
 let kindsMemo = [null, {}];
 function newsKinds() {
@@ -2029,7 +2031,7 @@ function openInfo() {
     el("h3", {}, "Explore"),
     el("p", {}, "Topic trends compare paper counts in PubMed for the last 1, 2 or 5 years with the same span before, adjusted for how fast imaging research grew overall. Citation figures come from NIH iCite; new trial counts from ClinicalTrials.gov. Citations take a year or two to build up, so the 1-year view leans on paper counts."),
     el("h3", {}, "News in the feed"),
-    el("p", {}, "The feed mixes papers with news of several kinds: radiology industry (AuntMinnie, Radiology Business, ITN, The Imaging Wire…), ACR & societies, health & medicine (STAT, KFF Health News, NPR Health, MedPage Today…), science (NPR Short Wave and Science, Science Friday, Radiolab, Quanta, Live Science, NASA…), U.S. & world news (NPR, The New York Times, The Wall Street Journal, BBC, Stateline, The Conversation, and The Guardian with your key), business & markets (WSJ, MarketWatch, NYT Business, NPR, Planet Money, The Conversation) and sci-fi & fantasy (Reactor, Locus, File 770, Strange Horizons…), plus Deals: a sale or fare deal two or more independent outlets reported (one site’s shopping roundup never shows), at most one a day in World and all on the Deals chip, which opens with the gear sales and Reno flights ahead and links to the stores’ deal pages. The full list is in config/news.yaml. Field has the papers and the news about your work (industry, societies, health and medicine); World has the rest. In each they take turns (papers get four turns per round, each news kind one, in an order that changes from round to round and day to day), each busy outlet adds at most two stories a day, and a kind’s outlets, like the papers’ journals and organ systems, take turns rather than coming in runs; tap a chip to see one kind in full. You can change the mix, the outlet limit and the paper order in the Tune tab. Cards show the outlet, its section and why the card is there on one line, the picture the outlet supplies (small, beside the headline), the headline and the outlet’s own short summary; the writers are named only where an outlet’s terms ask for it, unless you turn on Every byline in Tune → Today → Display. Outlets and sections go by their usual short names (NYT, WSJ, Health & Med). Read or the headline opens the article (tapping the summary shows the whole of it first), and podcast episodes have Listen, which keeps playing while you scroll. The first card lists stories more than one independent source covered this week (✕ hides one for two weeks; tap one to rate it): sister outlets of one publisher (NPR’s feeds, The New York Times’s sections), copies of one press release (ScienceDaily, Medical Xpress, Phys.org), wire copies and articles republished from another outlet count once, and a story’s page says which were counted together. Alerts and the Radar count the same way."),
+    el("p", {}, "The feed mixes papers with news of several kinds: radiology industry (AuntMinnie, Radiology Business, ITN, The Imaging Wire…), ACR & societies, health & medicine (STAT, KFF Health News, NPR Health, MedPage Today…), science (NPR Short Wave and Science, Science Friday, Radiolab, Quanta, Live Science, NASA…), Reno & Tahoe (the Sierra Nevada Ally, the Nevada Current, Renown Health, CalMatters’ Tahoe stories), U.S. & world news (NPR, The New York Times, The Wall Street Journal, BBC, Stateline, The Conversation, and The Guardian with your key), business & markets (WSJ, MarketWatch, NYT Business, NPR, Planet Money, The Conversation) and sci-fi & fantasy (Reactor, Locus, File 770, Strange Horizons…), plus Deals: a sale or fare deal two or more independent outlets reported (one site’s shopping roundup never shows), at most one a day in World and all on the Deals chip, which opens with the gear sales and Reno flights ahead and links to the stores’ deal pages. The full list is in config/news.yaml. Field has the papers and the news about your work (industry, societies, health and medicine); World has the rest. In each they take turns (papers get four turns per round, each news kind one, in an order that changes from round to round and day to day), each busy outlet adds at most two stories a day, and a kind’s outlets, like the papers’ journals and organ systems, take turns rather than coming in runs; tap a chip to see one kind in full. You can change the mix, the outlet limit and the paper order in the Tune tab. Cards show the outlet, its section and why the card is there on one line, the picture the outlet supplies (small, beside the headline), the headline and the outlet’s own short summary; the writers are named only where an outlet’s terms ask for it, unless you turn on Every byline in Tune → Today → Display. Outlets and sections go by their usual short names (NYT, WSJ, Health & Med). Read or the headline opens the article (tapping the summary shows the whole of it first), and podcast episodes have Listen, which keeps playing while you scroll. The first card lists stories more than one independent source covered this week (✕ hides one for two weeks; tap one to rate it): sister outlets of one publisher (NPR’s feeds, The New York Times’s sections), copies of one press release (ScienceDaily, Medical Xpress, Phys.org), wire copies and articles republished from another outlet count once, and a story’s page says which were counted together. Alerts and the Radar count the same way."),
     el("h3", {}, "Your interests"),
     el("p", {}, "Papers come from four areas: nuclear medicine (every paper in the NM journals), body imaging, cardiac & vascular CT (TAVR planning, CCTA, CT-FFR, calcium), and general radiology (Radiology, AJR, RadioGraphics, JACR). In Tune → Feed you turn areas on or off, set how much of the feed each gets, follow words like “TAVR” (they get their own chip), and pick which organ-system chips show. ACR, SNMMI, RSNA and SCCT news arrive as “ACR & societies”, along with industry stories that mention them."),
     el("h3", {}, "Radar"),
@@ -2047,7 +2049,7 @@ function openInfo() {
     el("h3", {}, "Tune"),
     el("p", {}, "The Tune tab shows what you read (counted only on this phone), lets you change how the feed and Explore are put together, and reports how each update job is doing, with links to edit its settings on GitHub. Text size, your library’s off-campus link and Back up and restore are under Tune → You."),
     el("h3", {}, "Today"),
-    el("p", {}, "Readout opens on Today: a short stack with the best new papers for your areas, the stories most outlets covered, the classic of the day and your next Foundations paper, with Coming up, the Radar and Watch cards spread between the papers, ending with “You’re caught up.” Two of the papers are Guess the result: the card shows the question and methods, and the authors’ conclusion appears when you tap. The classic of the day is a highly cited paper at least five years old from your areas (NIH iCite), different each day. Foundations, under Explore, is a reading path of the guidelines and landmark studies of body imaging, with your progress."),
+    el("p", {}, "Readout opens on Today: a short stack with the best new papers for your areas, the stories most outlets covered, the classic of the day and your next Foundations paper, with Coming up, the Radar, Watch and Reno & Tahoe cards spread between the papers, ending with “You’re caught up.” Two of the papers are Guess the result: the card shows the question and methods, and the authors’ conclusion appears when you tap. The classic of the day is a highly cited paper at least five years old from your areas (NIH iCite), different each day. Foundations, under Explore, is a reading path of the guidelines and landmark studies of body imaging, with your progress."),
     el("h3", {}, "General and business news"),
     el("p", {}, "U.S. & world news is the day’s top and national stories from NPR, The New York Times, The Wall Street Journal and the BBC, with Stateline on the states and The Conversation’s academics on politics (and The Guardian’s world and US news, fetched by this phone with your Open Platform key: Tune → You); Business & markets comes from WSJ, MarketWatch, NYT Business, NPR and The Conversation. AP and Reuters no longer publish feeds Readout may use. Each has its own chip, takes one turn per round in Field or World, and can be turned up, down or off in Tune → Feed → Feed mix."),
     el("h3", {}, "Pictures"),
@@ -2069,6 +2071,7 @@ function openInfo() {
     el("h3", {}, "Moving around"),
     el("p", {}, "Cards are compact: each is as tall as what it holds, so the next one starts right below, and very long conclusions continue in the abstract. One line on top says where a card is from and why it’s here; a picture sits at the right of the headline, and when the headline is short the summary comes up beside it. Tune → Today → Display → Cards switches a phone back to one card per screen. On an iPad or a computer, Readout lays the feed out in columns by itself, with the tabs down the left side on wide screens; with a mouse, a small ✕ on the card you point at clears it."),
     el("p", {}, "Swipe a card left to save it, right to clear it: the next card takes its place, and Undo brings it back. Why? after a clear lets you say why: Already know it, Not for me (fewer like this, the same as Less in Rate), Weak study, or Not now (back in 3 days); only Not for me changes what you see (Tune → Feed → Feed mix can bring back every card you cleared). Tap a headline to open it: a story opens the article, a paper its abstract. Pull the feed down from the first card to check for new papers and news; with a GitHub token in Tune → You, that also runs the news update on GitHub (about 2 minutes). Cards you’ve already seen go to the end of each list, marked Seen, whenever a list starts fresh (opening the app, a chip, a refresh); turn that off in Tune → Feed → Feed mix."),
+    el("p", {}, "Reno & Tahoe is local news from outlets whose terms let Readout show it: the Sierra Nevada Ally (Reno), the Nevada Current’s stories about the Reno area and Tahoe, Renown Health’s news releases (headlines only) and CalMatters’ Lake Tahoe and Truckee stories, with at most one Tahoe story a day. Each story is tagged with where it is and what it’s about; Tune → Today → Reno & Tahoe sets its turns in World and Today’s card, and moves each topic and outlet up, down or out."),
     el("p", {}, "Tune has two levels. Each section’s main switches are up front; Advanced, under them, holds exact numbers: how many papers and stories Today holds and the order of its parts, each outlet’s stories a day and rating, the oldest story shown per kind, how long alerts stay pinned, how far Coming up looks. What the jobs on GitHub do (outlets, what counts as a top story or an alert, Watch’s trial topics, the Radar’s topics, including ones of your own) is in Tune → You → each job → Change settings; changes are sent to GitHub, checked, and used from each job’s next run."),
     el("h3", {}, "Full text, citations and notifications"),
     el("p", {}, "Full text on a paper opens a free copy when there is one (PubMed Central, the journal’s own free version, or a repository copy Unpaywall knows, found nightly through Europe PMC and marked Free full text), else your library’s link (Tune → You), else PubMed. Saved papers are watched for new papers citing them: once a day your phone asks NIH iCite (PubMed’s links if iCite doesn’t answer), sending only their PubMed IDs, and new ones show in Today and at the top of Saved. Alerts can also arrive as notifications on this phone: turn them on in Tune → Today → Alerts and paste the setup into GitHub once. Tune → Feed → Topic filters hides a subject everywhere unless it mentions what you choose (Heart valves, unless CT or radiology, comes on): no AI, just lists of the words, abbreviations and device names each subject goes by. Tune → Feed → What your filters hid lists what each filter, mute, Hide rating and death-notice setting kept out in the last week, with a one-tap undo."),

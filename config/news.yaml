@@ -24,6 +24,7 @@ settings:
   kind_keep_days:         # kinds that post rarely keep their stories longer; news goes stale fast
     societies: 180
     general: 4
+    local: 30
     business: 7
     deals: 10
   max_items: 4000
@@ -84,6 +85,7 @@ kinds:
   general: U.S. & world news
   business: Business & markets
   science: Science
+  local: Reno & Tahoe
   sff: Sci-fi & fantasy
   deals: Deals
 
@@ -503,8 +505,8 @@ sources:
   # The Guardian isn't here: its site turns the news job away (HTTP 403 on every feed). With your free
   # Open Platform developer key the phone fetches it instead (docs/guardian.js), keeping each story at
   # most 24 hours as those terms require, so its stories are never written to this repository.
-  # Stateline (States Newsroom): every States Newsroom story is free to republish, credited and
-  # linked, and not sold (CC BY-NC-ND 4.0). No pictures: its Getty and AP photos aren't free to show.
+  # Stateline (States Newsroom, the Nevada Current's publisher): every States Newsroom story is free
+  # to republish, credited and linked, and not sold (CC BY-NC-ND 4.0). No pictures, as for the Current.
   - name: Stateline
     kind: general
     group: statesnewsroom
@@ -609,6 +611,70 @@ sources:
       - https://theconversation.com/us/economy/articles.atom
 
 
+  # Reno & Tahoe (kind: local). Only outlets whose stories may be reused non-commercially, credited
+  # and linked; Las Vegas, the rest of the West and wine country were taken out Nov 30, 2026:
+  #   Nevada Current (States Newsroom): its site footer says its stories "may be republished online or in
+  #     print under Creative Commons license CC BY-NC-ND 4.0". Statewide, so kept to stories naming the
+  #     Reno area or Tahoe
+  #   Sierra Nevada Ally (Reno nonprofit): noncommercial Creative Commons republishing guidelines, as Our
+  #     Town Reno reports; its own site turned away automated reading, so this rests on that report
+  #   Renown Health (Reno's hospital system): its site says reproducing or redistributing its material
+  #     needs written consent and says nothing about links; headlines and links only (link_only)
+  #   CalMatters: "All of the articles at CalMatters are available to republish for free" with credit,
+  #     unedited, not sold; California-wide, so kept to Tahoe and Truckee stories
+  #   Tahoe: at most one Tahoe story a day across these outlets (local: tahoe_per_day below)
+  #   Pictures: none (no_pictures). States Newsroom allows only its own photos with its stories, the Ally
+  #     states nothing about its pictures and CalMatters' are often wire photos
+  # Left out: This Is Reno, KUNR, Our Town Reno, Moonshine Ink and the Tahoe Daily Tribune (no terms
+  # that allow it), Reno News & Review (no reuse without written permission), KOLO 8 (Gray's terms bar
+  # linking to its content from other sites), the RGJ (no usable feed), The Nevada Independent
+  # (republishing only through partner agreements) and Washoe County (non-media use by permission).
+  # Where each story is, and what it's about, is in local: below.
+  - name: Nevada Current
+    group: statesnewsroom
+    kind: local
+    credit_writers: true       # CC BY-NC-ND: attribution names the writer
+    no_pictures: true          # its Getty and AP photos aren't free to show
+    max_per_day: 4
+    home: https://nevadacurrent.com
+    require: "\\b(?:Reno|(?-i:Sparks)|Washoe|Truckee Meadows|Carson City|Carson Valley|Minden|Gardnerville|Fernley|Dayton|Douglas County|Storey County|Virginia City|Verdi|Sun Valley|Spanish Springs|Pyramid Lake|Lemmon Valley|Cold Springs|Northern Nevada|northern Nevada|UNR|University of Nevada, Reno|TMCC|Renown|RTC Washoe|Biggest Little City|Tahoe|Truckee|Incline Village|Crystal Bay|Zephyr Cove|Kings Beach|Tahoe City|Olympic Valley|Palisades Tahoe|Northstar|Donner|Emerald Bay|Heavenly Mountain|Mount Rose|Mt\\.? Rose)\\b"
+    urls:
+      - https://nevadacurrent.com/feed/
+
+  - name: Sierra Nevada Ally
+    kind: local
+    credit_writers: true       # Creative Commons: attribution names the writer
+    no_pictures: true          # no stated terms for its pictures
+    max_per_day: 6
+    home: https://sierranevadaally.org
+    urls:
+      - https://sierranevadaally.org/feed/
+
+  - name: Renown Health
+    kind: local
+    link_only: true            # headlines and links only (see the notes above Nevada Current)
+    style: listing             # no feed for its press releases: the newsroom page's links and the sitemap's
+                               # recently changed newsroom addresses, each read once for its headline and date
+    merge: true
+    links: "^/about/newsroom/[a-z0-9-]+/?$"
+    scan: "/about/newsroom/[a-z0-9-]{8,}"     # its list is drawn by script: the addresses are in the page data
+    pages_per_run: 12
+    max_per_day: 3
+    home: https://www.renown.org
+    urls:
+      - https://www.renown.org/about/newsroom
+      - https://www.renown.org/sitemap.xml        # robots.txt names it; the newsroom page shows only some releases
+
+  - name: CalMatters
+    kind: local
+    place: tahoe               # its stories here are Tahoe's (require), whatever else they name
+    credit_writers: true       # "Give prominent credit to our journalists"
+    max_per_day: 2
+    no_pictures: true          # its wire photos aren't free to show
+    home: https://calmatters.org
+    require: "\\b(?:Lake Tahoe|Tahoe|Truckee|Incline Village|Kings Beach|Tahoe City|Olympic Valley|Donner)\\b"
+    urls:
+      - https://calmatters.org/feed/
 
   # ── Sci-fi & fantasy ─────────────────────────────────────────────────────
   - name: Reactor
@@ -688,3 +754,55 @@ categories:
   technology:
     label: Equipment & tech
     words: [scanner, photon-counting, MRI, CT, PET, SPECT, ultrasound, X-ray, mammography, theranostics, radiopharmaceutical, tracer, installation, installs, launches, unveils, debuts, helium-free, low-field]
+
+# Reno & Tahoe stories: where each is and what it's about (each topic can be hidden, moved down or up in
+# Tune → Today → Reno & Tahoe, and in Rate). Place names match as written (capitalized); topic words
+# match any case. A story naming both goes to Reno; an outlet's place: comes first. Tahoe stories are
+# kept to tahoe_per_day a day (the one with the fullest summary, then the newest).
+local:
+  kinds: [local]
+  tahoe_per_day: 1
+  places:
+    reno: [Reno, Sparks, Washoe, Truckee Meadows, Truckee River, Carson City, Carson Valley, Minden, Gardnerville, Fernley,
+           Dayton, Douglas County, Storey County, Virginia City, Verdi, Sun Valley, Spanish Springs, Pyramid Lake,
+           Lemmon Valley, Cold Springs, Northern Nevada, northern Nevada, UNR, TMCC, Renown, Reno-Sparks, RTC Washoe,
+           Biggest Little City, Nevada Legislature]
+    tahoe: [Lake Tahoe, Tahoe, Truckee, Incline Village, Crystal Bay, Zephyr Cove, Kings Beach, Tahoe City, Olympic Valley,
+            Palisades Tahoe, Northstar, Donner, Emerald Bay, Heavenly Mountain, Mount Rose, Mt. Rose]
+  opinion: "/(?:commentary|opinion|op-?ed|columns?)/|(?i:^(?:opinion|commentary|op-?ed|column|guest column|letter to the editor|editorial|analysis)\\b)"
+  topics:
+    nv_gov:
+      label: Government & politics
+      words: [Legislature, lawmakers, legislator, governor, Lombardo, county commission, commissioners, supervisors, city council, council,
+              mayor, election, elections, ballot, voters, campaign, candidate, budget, ordinance, attorney general, secretary of state,
+              Congress, congressional, senator, Cortez Masto, Jacky Rosen, Amodei, Dina Titus, Horsford, Susie Lee, veto, bills]
+    nv_health:
+      label: Health & healthcare
+      words: [hospital, hospitals, Renown, health, healthcare, health care, Medicaid, clinic, doctor, doctors, nurse, nurses,
+              mental health, overdose, public health, health district, patients, insurance, measles, flu, vaccine]
+    nv_housing:
+      label: Housing & growth
+      words: [housing, homeless, homelessness, rent, rents, renters, development, developer, apartments, zoning, growth,
+              affordable, eviction, evictions, data center, data centers, Tesla, industrial park, land swap, sprawl]
+    nv_env:
+      label: Environment, water & land
+      words: [water, drought, wildfire, fire, snowpack, Lake Tahoe, Truckee River, lithium, mining, mine, mines, public lands,
+              BLM, climate, air quality, wildlife, Pyramid Lake, groundwater, Colorado River, heat wave, extreme heat, wild horses, sagebrush,
+              solar, geothermal, transmission line, flood, flooding, atmospheric river, evacuation, evacuations, PG&E]
+    nv_schools:
+      label: Schools & universities
+      words: [school, schools, students, student, teachers, teacher, school district, WCSD, CCSD, superintendent, UNR, UNLV,
+              university, TMCC, education, classroom, college]
+    nv_economy:
+      label: Business & economy
+      words: [jobs, economy, economic, business, businesses, casino, casinos, gaming, tourism, tax, taxes, wages,
+              unemployment, workers, union, strike, minimum wage, prices, inflation]
+    nv_safety:
+      label: Courts & public safety
+      words: [police, sheriff, deputies, arrest, arrested, shooting, crash, killed, court, judge, trial, lawsuit, sued,
+              sentenced, crime, prison, jail, inmate, RPD, ICE, deportation, immigration]
+    nv_culture:
+      label: Arts & community
+      words: [art, arts, artist, museum, music, festival, Burning Man, theater, theatre, film, book, books, culture,
+              community, history, Indigenous, tribe, tribal]
+

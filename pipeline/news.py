@@ -549,6 +549,44 @@ def categorize(item: dict, compiled: dict) -> list[str]:
     return [k for k, pats in compiled.items() if any(p.search(text) for p in pats)]
 
 
+# ── Local: where a story is, and what it's about ─────────────────────────────
+def _word_pats(words: list, cased: bool) -> list:
+    """Whole words (and plurals). Place names (cased) match as written; topic words any case, except
+    short acronyms (ICE, UNR), which match only in capitals."""
+    out = []
+    for w in words or []:
+        w = str(w)
+        esc = re.escape(w).replace(r"\ ", r"[\s-]")
+        exact = cased or (w.isupper() and len(w) <= 5)
+        out.append(re.compile(r"(?<![A-Za-z0-9])" + esc + r"(?:e?s)?(?![A-Za-z])", 0 if exact else re.I))
+    return out
+
+
+LOCAL_PLACES = ("reno", "tahoe")     # the areas a local story can be in, first named first
+
+
+def compile_local(cfg: dict) -> dict:
+    """config/news.yaml local: → patterns for places, topics and opinion pieces."""
+    cfg = cfg or {}
+    return {"kinds": set(cfg.get("kinds") or ["local"]),
+            "places": {k: _word_pats(v, True) for k, v in (cfg.get("places") or {}).items()},
+            "topics": {k: _word_pats(v.get("words"), False) for k, v in (cfg.get("topics") or {}).items()},
+            "opinion": re.compile(cfg["opinion"]) if cfg.get("opinion") else None}
+
+
+def tag_local(item: dict, L: dict) -> "tuple[list[str], str]":
+    """A local story's topics (nv_gov…, and nv_opinion for opinion and commentary) and place: "reno"
+    (Reno and the towns around it), "tahoe" (Lake Tahoe and Truckee) or "" (neither named). A story
+    naming both goes to Reno."""
+    text = item["title"] + " " + item.get("summary", "")
+    cats = [k for k, pats in L["topics"].items() if any(p.search(text) for p in pats)]
+    op = L.get("opinion")
+    if op and (op.search(urlparse(item.get("link", "")).path or "") or op.search(item["title"])):
+        cats.append("nv_opinion")
+    place = next((k for k in LOCAL_PLACES if any(p.search(text) for p in L["places"].get(k, []))), "")
+    return cats, place
+
+
 _OPPOSITES = [tuple(p.split("/")) for p in """rise/fall rises/falls rising/falling rose/fell up/down gain/loss gains/losses gain/lose
 higher/lower high/low win/lose wins/loses won/lost win/loss approve/reject approves/rejects approved/rejected open/close
 opens/closes opened/closed more/less more/fewer increase/decrease increases/decreases boost/cut boosts/cuts raise/cut
