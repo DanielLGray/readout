@@ -727,6 +727,78 @@
       "t": "2026-11-28",
       "why": "no picture among 4 figures",
       "v": 3
+    },
+    "PMC13816302": {
+      "t": "2026-11-30",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC13815115": {
+      "t": "2026-11-30",
+      "fig": {
+        "src": "figs/PMC13815115.webp",
+        "w": 515,
+        "h": 960,
+        "n": "Fig. 5",
+        "cap": "Colour-coded CT scan of the cartridge system at the end of the study. Urine enters at the bottom of the lower cartridge, flows upward, and exits at the top to enter the upper cartridge, from which it also exits at the top (black = not loaded with iodine; white = highly loaded with iodine)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13814979": {
+      "t": "2026-11-30",
+      "fig": {
+        "src": "figs/PMC13814979.webp",
+        "w": 960,
+        "h": 289,
+        "n": "Fig. 2",
+        "cap": "Calculation of the TAPSE on PET images. (a) A straight line connecting the basal end of the RV endocardium (magenta point) to the apical end of the LV endocardium (cyan point). (b) PET-TAPSE is defined as the total displacement of the RV endocardium along the line profile across all frames, as indicated by the magenta double-headed arrow. LV, left ventricular; RV, right ventricular; TAPSE, tricuspid annular plane systolic excursion",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13815016": {
+      "t": "2026-11-30",
+      "fig": {
+        "src": "figs/PMC13815016.webp",
+        "w": 960,
+        "h": 608,
+        "n": "Fig. 1",
+        "cap": "Regional R1 measurements in tau PET staging ROIs I-VI. Bars represent group means ± SD, with individual data points overlaid (CU Aβ− in red, CU Aβ+ in blue and MCI/AD Aβ+ in yellow). P-values reflect regional comparisons derived from Friedman test with Wilcoxon signed-rank post hoc comparisons and FDR correction. The top panels show subgroup analyses for (A) CU Aβ− (B) CU Aβ+ and (C) MCI/AD Aβ+; the bottom panel (D) summarizes regional R₁ values across ROIs I–VI regions for CU Aβ⁻ (red), CU Aβ⁺ (blue), and MCI/AD Aβ+ (yellow) participants. Between-group differences within each ROI were assessed using two-tailed Mann–Whitney U tests with FDR correction across ROIs",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13815003": {
+      "t": "2026-11-30",
+      "why": "no picture among 5 figures",
+      "v": 3
+    },
+    "PMC13815006": {
+      "t": "2026-11-30",
+      "fig": {
+        "src": "figs/PMC13815006.webp",
+        "w": 960,
+        "h": 656,
+        "n": "Fig. 2",
+        "cap": "Test-retest 18F-DCFPyL PSMA-PET/CT maximum intensity projection images from a patient with high metastatic burden, illustrating AI-guided lesion segmentation on (a) baseline and (b) follow-up images. Blue indicates lesions automatically matched between baseline and follow-up scans, green indicates baseline lesions without an automatically detected match on follow-up, and red indicates follow-up lesions without an automatically detected match on baseline",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13815054": {
+      "t": "2026-11-30",
+      "why": "no picture among 5 figures",
+      "v": 3
+    },
+    "PMC13815332": {
+      "t": "2026-11-30",
+      "why": "not in the open-access dataset",
+      "v": 3
     }
   },
   "idconv": {
@@ -1141,44 +1213,44 @@
     "43078996": "2026-11-29",
     "43078994": "2026-11-29",
     "43078937": "2026-11-29",
-    "43086523": "2026-11-26",
-    "43086517": "2026-11-26",
+    "43086523": "2026-11-30",
+    "43086517": "2026-11-30",
     "43086506": "2026-11-26",
-    "43086483": "2026-11-26",
+    "43086483": "2026-11-30",
     "43086482": "2026-11-26",
     "43086476": "2026-11-26",
     "43086471": "2026-11-26",
-    "43086457": "2026-11-26",
-    "43086118": "2026-11-26",
-    "43084433": "2026-11-26",
-    "43084432": "2026-11-26",
-    "43084431": "2026-11-26",
-    "43084270": "2026-11-26",
-    "43084269": "2026-11-26",
-    "43084268": "2026-11-26",
-    "43084267": "2026-11-26",
+    "43086457": "2026-11-30",
+    "43086118": "2026-11-30",
+    "43084433": "2026-11-30",
+    "43084432": "2026-11-30",
+    "43084431": "2026-11-30",
+    "43084270": "2026-11-30",
+    "43084269": "2026-11-30",
+    "43084268": "2026-11-30",
+    "43084267": "2026-11-30",
     "43084169": "2026-11-26",
     "43084083": "2026-11-26",
-    "43084073": "2026-11-26",
-    "43084072": "2026-11-26",
-    "43084071": "2026-11-26",
+    "43084073": "2026-11-30",
+    "43084072": "2026-11-30",
+    "43084071": "2026-11-30",
     "43084070": "2026-11-26",
-    "43084066": "2026-11-26",
-    "43084062": "2026-11-26",
-    "43083961": "2026-11-26",
+    "43084066": "2026-11-30",
+    "43084062": "2026-11-30",
+    "43083961": "2026-11-30",
     "43083904": "2026-11-26",
-    "43083903": "2026-11-26",
+    "43083903": "2026-11-30",
     "43083897": "2026-11-26",
-    "43083875": "2026-11-26",
-    "43083529": "2026-11-26",
-    "43097261": "2026-11-26",
-    "43097260": "2026-11-26",
-    "43097146": "2026-11-26",
+    "43083875": "2026-11-30",
+    "43083529": "2026-11-30",
+    "43097261": "2026-11-30",
+    "43097260": "2026-11-30",
+    "43097146": "2026-11-30",
     "43097144": "2026-11-26",
-    "43097113": "2026-11-26",
-    "43097044": "2026-11-26",
+    "43097113": "2026-11-30",
+    "43097044": "2026-11-30",
     "43097043": "2026-11-26",
-    "43097024": "2026-11-26",
+    "43097024": "2026-11-30",
     "43097018": "2026-11-26",
     "43099238": "2026-11-27",
     "43099226": "2026-11-27",
@@ -1198,6 +1270,13 @@
     "43104163": "2026-11-28",
     "43104130": "2026-11-28",
     "43103462": "2026-11-28",
-    "43103461": "2026-11-28"
+    "43103461": "2026-11-28",
+    "43108273": "2026-11-30",
+    "43108271": "2026-11-30",
+    "43108236": "2026-11-30",
+    "43108181": "2026-11-30",
+    "43106328": "2026-11-30",
+    "43106304": "2026-11-30",
+    "43106299": "2026-11-30"
   }
 }
