@@ -1685,19 +1685,22 @@ function briefList() {
   const wt = typeof watchCardItem === "function" ? watchCardItem() : null;
   const lc = typeof localCardItem === "function" ? localCardItem() : null;
   const nc = typeof nearCardItem === "function" ? nearCardItem() : null;
+  const dc = typeof decideCardItem === "function" ? decideCardItem() : null;       // decisions you haven't looked at in a while
   const ct = typeof citeCardItem === "function" ? citeCardItem() : null;
   const wk = typeof weekCardItem === "function" ? weekCardItem() : null;
   if (nc && !T.brief.order) out.push(nc);       // Near Reno right after the cover
+  if (dc && !T.brief.order) out.push(dc);       // then decisions waiting
   out.push(...meetingDigestItems());             // a meeting that just ended: what it brought
   if (wk) out.push(wk);
   const storiesCard = { type: "brief-stories", key: "brief:stories", sig: stories.map((s) => s.title).join("|"), stories };
   if (T.brief.order) {                       // your order: each part whole, one after another
-    const parts = { near: nc ? [nc] : [], horizon: soon.length ? [{ type: "brief-horizon", key: "brief:horizon", sig: soon.map((e) => e.id).join(","), events: soon }] : [],
+    const parts = { near: nc ? [nc] : [], decide: dc ? [dc] : [], horizon: soon.length ? [{ type: "brief-horizon", key: "brief:horizon", sig: soon.map((e) => e.id).join(","), events: soon }] : [],
       radar: rd ? [rd] : [], watch: wt ? [wt] : [], local: lc ? [lc] : [], cites: ct ? [ct] : [], papers, review: reviews, stories: stories.length ? [storiesCard] : [],
       classic: classic ? [classic] : [], wide: wide ? [wide] : [],
       foundations: rn ? [rn] : fd?.next ? [{ type: "fd-next", key: "fd:next", sig: `${fd.next}|${fd.read}`, fd }] : [] };
     const missing = Object.keys(BRIEF_PARTS).filter((k) => !T.brief.order.includes(k));
-    const order = [...missing.filter((k) => k === "near"), ...T.brief.order, ...missing.filter((k) => k !== "near")];   // a new part: quakes first, the rest last
+    const first = (k) => k === "near" || k === "decide";
+    const order = [...missing.filter(first), ...T.brief.order, ...missing.filter((k) => !first(k))];   // a new part: quakes and decisions first, the rest last
     order.forEach((k) => out.push(...(parts[k] || [])));
     out.push({ type: "brief-end", key: "brief:end", sig, plan });
     return out;
@@ -1725,6 +1728,7 @@ function briefCardEl(it) {
   if (it.type === "brief-watch") return watchCardEl(it);
   if (it.type === "brief-local") return localCardEl(it);
   if (it.type === "brief-near") return nearCardEl(it);
+  if (it.type === "brief-decide") return decideCardEl(it);
   if (it.type === "brief-week") return weekCardEl(it);
   if (it.type === "brief-cites") return citeCardEl(it);
   if (it.type === "brief-cover") return briefCoverEl(it);
@@ -1808,6 +1812,6 @@ function briefEndEl(it) {
       el("div", { class: "link-row", style: "justify-content:center" },
         el("button", { class: "act", onclick: () => { S.kind = "all"; S.topic = null; refreshFeed(); } }, "Keep reading: Field"),
         fdState() ? el("button", { class: "act", onclick: openFoundations }, "Foundations") : null),
-      readingHints().length ? el("p", { class: "fine" }, "Readout noticed something in your reading. ",
-        el("button", { class: "inline-link", onclick: () => { switchTab("tune"); setPane("reading", "tune-hints"); } }, "See the suggestion")) : null));
+      typeof pendingDecisions === "function" && pendingDecisions().length ? el("p", { class: "fine" }, `${plural(pendingDecisions().length, "decision")} waiting. `,
+        el("button", { class: "inline-link", onclick: () => { switchTab("tune"); setPane("decide"); } }, "Decide")) : null));
 }

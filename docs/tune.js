@@ -111,7 +111,7 @@ function twoTap(id, label, confirmLabel, action) {
 function linkBtn(href, label) { return el("a", { class: "act", href, target: "_blank", rel: "noopener" }, label); }
 
 // ── tabs: Quick, then Feed, Today and You, each a list of folded sections ──
-const TUNE_TABS = [["quick", "Quick"], ["feed", "Feed"], ["today", "Today"], ["you", "You"]];
+const TUNE_TABS = [["quick", "Quick"], ["feed", "Feed"], ["today", "Today"], ["you", "You"], ["decide", "Decide"]];
 const OLD_PANE = { reading: "quick", interests: "feed", algorithms: "feed", pipeline: "you" };
 // every section: [id, tab, title, words to find it by]
 const TUNE_INDEX = [
@@ -146,10 +146,11 @@ const TUNE_INDEX = [
   ["tune-setup", "you", "Set up", "github notifications push secrets"],
   ["tune-token", "you", "Start updates from this phone", "github token run jobs"],
   ["tune-guardian", "you", "The Guardian", "guardian open platform key world news uk"],
+  ["tune-decide", "decide", "Decisions", "decide decisions suggestions notifications inbox waiting learned leanings keep forget mix turns today"],
 ];
 // anchors inside a section: which one to open
 const TUNE_INNER = { "tune-weather": "tune-display", "tune-text": "tune-display", "tune-layout": "tune-display", "tune-hints": null };
-const tuneTab = (id) => (id === "tune-hints" ? "quick" : TUNE_INDEX.find((x) => x[0] === (TUNE_INNER[id] || id))?.[1]);
+const tuneTab = (id) => (id === "tune-hints" ? "decide" : TUNE_INDEX.find((x) => x[0] === (TUNE_INNER[id] || id))?.[1]);
 // every section starts folded: on coming to Tune and on changing tabs, so the list is short enough to find
 // what you need; one stays open while you work in it (a redraw keeps it), and opening another folds the rest
 TU.open = new Set();
@@ -296,10 +297,10 @@ function renderTune(keepScroll) {
   if (!keepScroll && typeof SL === "object") SL.last = null;        // a change's note and Undo last until you leave Tune
   const top = view.scrollTop;
   if (OLD_PANE[TU.pane]) TU.pane = OLD_PANE[TU.pane];
-  const panes = { quick: quickPane, feed: feedPane, today: todayPane, you: youPane };
+  const panes = { quick: quickPane, feed: feedPane, today: todayPane, you: youPane, decide: typeof decidePane === "function" ? decidePane : quickPane };
   if (!panes[TU.pane]) TU.pane = "quick";
   let body;
-  try { body = [panes[TU.pane]()].flat(3).filter(Boolean); if (TU.pane !== "quick") body = moreFold(body.map(foldSection)); } catch (err) {
+  try { body = [panes[TU.pane]()].flat(3).filter(Boolean); if (TU.pane !== "quick" && TU.pane !== "decide") body = moreFold(body.map(foldSection)); } catch (err) {
     body = el("section", { class: "sect" }, el("h2", {}, "This page didn’t draw"),
       el("p", { class: "sub" }, `${err?.message || err}. Resetting the feed rules usually fixes it; your saved items stay.`),
       el("div", { class: "link-row" }, el("button", { class: "act wide", onclick: () => {
@@ -308,10 +309,15 @@ function renderTune(keepScroll) {
   }
   view.replaceChildren(el("div", { class: "tune" },
     el("div", { class: "seg pane-seg", role: "tablist", "aria-label": "Tune sections" },
-      TUNE_TABS.map(([k, l]) => el("button", { role: "tab", "aria-selected": String(TU.pane === k), "aria-pressed": String(TU.pane === k), onclick: () => setPane(k) }, l))),
+      TUNE_TABS.map(([k, l]) => {
+        const n = k === "decide" && typeof pendingDecisions === "function" ? pendingDecisions().length : 0;      // how many are waiting
+        return el("button", { role: "tab", "aria-selected": String(TU.pane === k), "aria-pressed": String(TU.pane === k), onclick: () => setPane(k),
+          "aria-label": n ? `${l}, ${n} waiting` : l }, l, n ? el("span", { class: "pane-n" }, String(n)) : null);
+      })),
     tuneSearchEl(),
     body));
   view.scrollTop = keepScroll ? top : 0;
+  if (typeof updateDecideDot === "function") updateDecideDot();
 }
 const rerender = () => renderTune(true);
 // a folded explanation (two lines) opens to its full length when tapped, and closes again
@@ -620,7 +626,7 @@ function statsSection() {
 // Nothing changes until you tap; Not now hides one for a month.
 let hintsOff = store.get("hintsOff", null);
 if (!hintsOff || typeof hintsOff !== "object" || Array.isArray(hintsOff)) hintsOff = {};
-function readingHints() {
+function readingHints(limit = 3) {
   const agg = statsFor(30);
   const cut = localDay(daysAgo(30));
   const off = (id) => hintsOff[id] && hintsOff[id] >= cut;
@@ -633,7 +639,7 @@ function readingHints() {
     const avg = opened / seen;
     for (const k of kinds.filter((x) => x !== "paper")) {
       const v = agg.k[k] || [];
-      const s = v[0] || 0, o = (v[1] || 0) + (v[2] || 0) + (v[3] || 0), w = T.mix[k] ?? 1, name = kindLabel(k).toLowerCase();
+      const s = v[0] || 0, o = (v[1] || 0) + (v[2] || 0) + (v[3] || 0), w = T.mix[k] ?? 1, name = kindLabel(k);
       if (s >= 12 && o / s >= 1.6 * avg && w < 4) {
         out.push({ id: `more:${k}`, text: `You open ${name} ${(o / s / avg).toFixed(1)}× as often as the rest of the feed.`,
           label: `Give ${name} more turns`, apply: () => { setTune({ mix: { ...T.mix, [k]: w + 1 } }); toast(`${kindLabel(k)}: ${w + 1} turns per round`); } });
@@ -664,18 +670,16 @@ function readingHints() {
     out.push({ id: "rank", text: `You’ve cleared ${whyTally.weak} papers as weak studies.`,
       label: "Put stronger evidence first", apply: () => { setTune({ order: "ranked" }); toast("Papers ranked: evidence, size and freshness"); } });
   }
-  return out.filter((h) => !off(h.id)).slice(0, 3);
+  return out.filter((h) => !off(h.id)).slice(0, limit);
 }
+// Quick: a line when decisions are waiting (they live in Tune → Decide, decide.js)
 function hintsSection() {
-  const hints = readingHints();
-  if (!hints.length) return null;
-  return el("section", { class: "sect", id: "tune-hints" }, el("h2", {}, "Suggestions from your reading"),
-    el("p", { class: "sub" }, "From the last 30 days on this phone. Nothing changes until you tap."),
-    el("div", { class: "hints" }, hints.map((h) => el("div", { class: "hint" },
-      el("p", {}, h.text),
-      el("div", { class: "link-row", style: "margin:0" },
-        el("button", { class: "act", onclick: () => { h.apply(); rerender(); } }, h.label),
-        el("button", { class: "act", onclick: () => { hintsOff[h.id] = localDay(); store.set("hintsOff", hintsOff); rerender(); } }, "Not now"))))));
+  const n = typeof pendingDecisions === "function" ? pendingDecisions().length : 0;
+  if (!n) return null;
+  return el("section", { class: "sect", id: "tune-hints" },
+    el("div", { class: "link-row", style: "margin:0;align-items:center;justify-content:space-between" },
+      el("span", {}, `${plural(n, "decision")} waiting`),
+      el("button", { class: "act", onclick: () => setPane("decide") }, "Decide")));
 }
 
 function feedNowSection() {

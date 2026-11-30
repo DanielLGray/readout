@@ -165,7 +165,7 @@ const WATCH_NAMES = { AAPL: "Apple", MSFT: "Microsoft", NVDA: "Nvidia", AMZN: "A
 const HZ_KINDS = { markets: "Markets & economy", money: "Personal finance", medicine: "Medicine & imaging", science: "Science & space",
   sky: "Night sky", movies: "Sci-fi & fantasy movies", culture: "Culture & awards", news: "Big scheduled news", sales: "Gear sales", flights: "Flights from Reno" };
 // Today's parts, in their usual order (Tune → Today → Advanced can put them in yours)
-const BRIEF_PARTS = { near: "Near Reno", horizon: "Coming up", radar: "Radar", watch: "Watch", local: "Reno & Tahoe", cites: "New citations", papers: "New papers", review: "Reviews", stories: "Stories",
+const BRIEF_PARTS = { near: "Near Reno", decide: "Decisions", horizon: "Coming up", radar: "Radar", watch: "Watch", local: "Reno & Tahoe", cites: "New citations", papers: "New papers", review: "Reviews", stories: "Stories",
   classic: "Classic of the day", wide: "Outside your areas", foundations: "Next Foundations paper" };
 // alerts: which switch in Tune → Today → Alerts turns each kind off
 const ALERT_GROUPS = {
@@ -189,6 +189,7 @@ const TUNE_DEFAULTS = {
   cap: 2,               // most stories per outlet per day in Everything (industry news exempt); 0 = no limit
   topCard: true,        // open the feed with stories several outlets covered
   oneStory: true,       // several outlets' pieces on the same news: one card (stories.js)
+  decideAfter: 7,       // decisions waiting this many days, unlooked at: Today brings them up (0: never; decide.js)
   topPer: 0,            // top stories per kind in that card: 0 = 3, or 2 when there are three kinds or more
   topAgain: 36,         // hours before a top story you were shown leads the card again (12, 36 or 72)
   allBylines: false,    // every story's writers; off: only outlets whose terms ask that writers be credited
@@ -270,6 +271,7 @@ function loadTune() {
     dealsDay: within(t.dealsDay, 0, 5, TUNE_DEFAULTS.dealsDay),
     topCard: typeof t.topCard === "boolean" ? t.topCard : TUNE_DEFAULTS.topCard,
     oneStory: typeof t.oneStory === "boolean" ? t.oneStory : TUNE_DEFAULTS.oneStory,
+    decideAfter: [0, 3, 7, 14].includes(t.decideAfter) ? t.decideAfter : TUNE_DEFAULTS.decideAfter,
     topPer: within(t.topPer, 0, 8, 0),
     topAgain: within(t.topAgain, 6, 168, 36),
     allBylines: t.allBylines === true,
@@ -355,7 +357,7 @@ const itemKind = (it) => (it.pmid ? "paper" : (it.kind || "industry"));
 let statsTimer;
 let seenRecent = store.get("seenRecent", null);
 if (!seenRecent || typeof seenRecent !== "object" || Array.isArray(seenRecent)) seenRecent = {};   // card → the day it was read
-const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "route-next", "papers-head", "world-head", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-near", "alert", "deals-head", "brief-meeting"]);
+const SPECIAL = new Set(["top", "brief-cover", "brief-stories", "brief-end", "fd-next", "route-next", "papers-head", "world-head", "brief-horizon", "brief-radar", "brief-watch", "brief-week", "brief-cites", "brief-local", "brief-decide", "brief-near", "alert", "deals-head", "brief-meeting"]);
 function bump(type, it) {
   if (!it || SPECIAL.has(it.type)) return;
   const d = localDay();
@@ -2504,6 +2506,7 @@ function switchTab(tab) {
   if (typeof paintFloater === "function") paintFloater();
   renderBanner();
   $("#title").textContent = { feed: "Readout", explore: "Explore", saved: "Saved", tune: "Tune" }[tab];
+  if (typeof updateDecideDot === "function") updateDecideDot();
   updateHeadNote();
   if (tab === "feed") {
     if (S.feedDirty) refreshFeed(S.lastKey);
@@ -2570,6 +2573,7 @@ async function reload(announce) {
   if (!feed && !newsData && navigator.onLine === false) S.offline = true;
   updateHeadNote();
   renderBanner();
+  if (typeof updateDecideDot === "function") updateDecideDot();          // something new to decide: a dot on Tune (decide.js)
   if (typeof wxRefresh === "function") wxRefresh(announce ? 5 : 30);      // minutes before a forecast counts as old
   if (typeof nearRefresh === "function") nearRefresh(announce ? 2 : 15);   // Near Reno: alerts, roads, air, quakes and fires (near.js)
   if (announce) {

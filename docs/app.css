@@ -199,7 +199,7 @@ a { color: inherit; }
 .area:first-of-type { border-top: 1px solid var(--line); }
 .area-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .area .ctl { margin-top: 8px; }
-.pane-seg { grid-template-columns: repeat(4, 1fr) !important; }
+.pane-seg { grid-template-columns: repeat(5, 1fr) !important; }
 .pane-seg button { font-size: 13px; }
 .impact { font-size: 13px; color: var(--muted); line-height: 1.35; }
 .impact b { color: var(--heat-text); font-weight: 700; }
@@ -521,6 +521,12 @@ span.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
 .hint { border: 1px solid var(--line); border-left: 3px solid var(--heat-text); border-radius: 10px; padding: 12px 14px; background: var(--panel); }
 .hint p { margin: 0 0 10px; font-size: 15px; }
 .hint .act { padding: 0 14px; height: 38px; }
+.decide-card .hints { margin-top: 10px; }
+/* something new to decide: a dot on the Tune tab, and the count on Tune's Decide tab */
+.tab { position: relative; }
+.tab.has-dot::after { content: ""; position: absolute; top: 6px; left: calc(50% + 9px); width: 8px; height: 8px; border-radius: 50%; background: var(--heat-text); }
+.pane-seg .pane-n { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 4px; border-radius: 9px; background: var(--heat-text); color: var(--bg);
+  font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; }
 
 /* the mix strip: the one bold thing here — the next 24 cards, as colour */
 .strip { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; height: 40px; margin-top: 12px; }
