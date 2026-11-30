@@ -12713,12 +12713,6 @@
     "Nature",
     "science"
   ],
-  "83d04c1fa9bc": [
-    "2026-11-25T17:11:42Z",
-    "Renown Health Becomes First in Northern Nevada to Offer CAR T-Cell Therapy",
-    "Renown Health",
-    "local"
-  ],
   "18a1c7d51caf": [
     "2026-11-20T13:38:06Z",
     "NV would join growing push for plug-in solar power under proposed legislation",
@@ -12729,12 +12723,6 @@
     "2026-11-19T12:55:16Z",
     "Rosen introduces bill to limit ICE operations at airports",
     "Nevada Current",
-    "local"
-  ],
-  "94a04b15561e": [
-    "2026-11-18T16:20:48Z",
-    "Dr. Peter C. Lim Named Section Chief of Gynecologic Oncology",
-    "Renown Health",
     "local"
   ],
   "c710aee10ff9": [
@@ -12749,18 +12737,6 @@
     "Sierra Nevada Ally",
     "local"
   ],
-  "75be9d6450db": [
-    "2026-11-12T21:20:18Z",
-    "Renown Crisis Care Center Marks One Year of Impact Providing Crisis and Behavioral Health Services",
-    "Renown Health",
-    "local"
-  ],
-  "beb4cd76cc15": [
-    "2026-11-06T20:17:03Z",
-    "Renown Expands Access to Breast Cancer Care with Two New Breast Surgical Oncologists",
-    "Renown Health",
-    "local"
-  ],
   "9ef036a13c37": [
     "2026-11-06T18:20:19Z",
     "Democrats ride blue wave to California victories",
@@ -12771,12 +12747,6 @@
     "2026-11-03T15:46:05Z",
     "Most Likely to Secede",
     "Sierra Nevada Ally",
-    "local"
-  ],
-  "50515fc17137": [
-    "2026-11-02T18:00:00Z",
-    "Renown Health Opens Expanded Pediatric Rehabilitation and Therapy Gym",
-    "Renown Health",
     "local"
   ],
   "cb01a5a99d79": [
@@ -13441,7 +13411,7 @@
   ],
   "dd6728c60f32": [
     "2026-11-30T20:00:00Z",
-    "The Yellowjackets Can’t Beat a Good “Human Interest” Story",
+    "Yellowjackets Can’t Beat a Good “Human Interest” Story",
     "Reactor",
     "sff"
   ],
@@ -13612,5 +13582,125 @@
     "Will stocks go up in December? What history shows for the Dow, S&P 500 and Nasdaq.",
     "MarketWatch",
     "business"
+  ],
+  "e4224b3c00f8": [
+    "2026-11-30T23:41:03Z",
+    "Judge Delays Execution of Fort Hood Shooter",
+    "New York Times",
+    "general"
+  ],
+  "edc7e8fa6b31": [
+    "2026-11-30T23:40:01Z",
+    "Flashing hologram demonstrates a new type of optical meta-atom",
+    "Phys.org",
+    "science"
+  ],
+  "707926b67f6e": [
+    "2026-11-30T23:35:00Z",
+    "Los Angeles Rain Isn’t Rare, but This Storm’s Intensity Might Be",
+    "New York Times",
+    "general"
+  ],
+  "35f016b144a0": [
+    "2026-11-30T23:33:13Z",
+    "Researchers use seabirds as spies to learn how many are being killed by fishing boats",
+    "NPR Science",
+    "science"
+  ],
+  "f12613030c7c": [
+    "2026-11-30T23:29:00Z",
+    "U.S. Judge Temporarily Halts Pentagon Execution of Fort Hood Shooter",
+    "Wall Street Journal",
+    "general"
+  ],
+  "60462c94dfdc": [
+    "2026-11-30T23:25:30Z",
+    "A White House Ally Could Soon Assume Watchdog Role",
+    "New York Times Business",
+    "business"
+  ],
+  "f688eea77066": [
+    "2026-11-30T23:21:42Z",
+    "Alabama Reaches Deal With Justice Department to Fix Violent Prisons",
+    "New York Times",
+    "general"
+  ],
+  "7c8923971243": [
+    "2026-11-30T23:20:06Z",
+    "Modeling raindrops of all sizes—a quantum computing approach",
+    "Phys.org",
+    "science"
+  ],
+  "ab1756b786aa": [
+    "2026-11-30T23:20:01Z",
+    "Raman-guided cell sorting uncovers hidden phosphorus hoarders in wastewater",
+    "Phys.org",
+    "science"
+  ],
+  "8c46ffa67fdb": [
+    "2026-11-30T23:19:23Z",
+    "What the Senate Rumble Between Schumer and Van Hollen Means for Democrats",
+    "New York Times",
+    "general"
+  ],
+  "1874cc3ddf86": [
+    "2026-11-30T23:05:56Z",
+    "An Earthquake Rattled Nerves in L.A. Now Comes a ‘Life-Threatening’ Storm.",
+    "New York Times",
+    "general"
+  ],
+  "743e01256c4d": [
+    "2026-11-30T23:04:33Z",
+    "Pete Hegseth Is Reviving Firing Squads. Here’s What Happened the Last Time.",
+    "New York Times",
+    "general"
+  ],
+  "6e205d4f0f97": [
+    "2026-11-30T23:00:01Z",
+    "Sinking Sargassum brings unexpected amounts of carbon to the deep seafloor",
+    "Phys.org",
+    "science"
+  ],
+  "1bcd4644dee8": [
+    "2026-11-30T23:00:00Z",
+    "Private Cygnus XL spacecraft delivering 11,000 pounds of cargo to the ISS early on Dec. 1: Watch it live",
+    "Space.com",
+    "science"
+  ],
+  "f35204e23245": [
+    "2026-11-30T22:57:00Z",
+    "Anthropic Research Suggests Quantum-Proof Encryption Standards Are Less Robust Than Hoped",
+    "WSJ Markets",
+    "business"
+  ],
+  "42fa504a3727": [
+    "2026-11-30T22:55:00Z",
+    "STAT+: RSNA 2026: AI draft reporting, more breast cancer prediction, and PowerScribe shakeups",
+    "STAT",
+    "health"
+  ],
+  "01a4bfa05a7f": [
+    "2026-11-30T22:50:00Z",
+    "Anthropic AI challenges the math behind quantum-safe encryption",
+    "Scientific American",
+    "science"
+  ],
+  "3521f74f8d02": [
+    "2026-11-30T22:43:16Z",
+    "'One-in-a-million match' donor saves woman 4,000 miles away after transplant",
+    "BBC Health",
+    "health"
+  ],
+  "7837ca3c39fc": [
+    "2026-11-30T22:27:00Z",
+    "Clarion 2027 Instructors Announced",
+    "File 770",
+    "sff"
+  ],
+  "c72ba6467726": [
+    "2026-11-30T22:12:15Z",
+    "School buses, hazmats wouldn't have to stop at many rail crossings under DOT plan",
+    "NPR News",
+    "general"
   ]
 }
