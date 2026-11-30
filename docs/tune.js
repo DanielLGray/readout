@@ -527,7 +527,7 @@ function displaySection() {
       (on) => { setTune({ floater: on }); paintFloater(); rerender(); }),
     switchRow("Pictures", "Open-access paper figures (credited) and the outlets’ own pictures. Off: less data.", T.pictures,
       (on) => { setTune({ pictures: on }); rerender(); }),
-    switchRow("Every byline", "Off: writers named only where an outlet’s terms ask for it (KFF Health News, The Conversation, Nevada Current, HCN, CalMatters, Sierra Nevada Ally).", T.allBylines,
+    switchRow("Every byline", "Off: writers named only where an outlet’s terms ask for it (KFF Health News, The Conversation, Nevada Current, Stateline, HCN, CalMatters, Sierra Nevada Ally).", T.allBylines,
       (on) => { setTune({ allBylines: on }); rerender(); }),
     switchRow("Why this card", "What put each card there, in its top line; tap it for the whole account.", T.why,
       (on) => { setTune({ why: on }); rerender(); }));

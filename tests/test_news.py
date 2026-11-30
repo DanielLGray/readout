@@ -539,6 +539,34 @@ def test_wine_country_places_topics_and_outlets():
     assert "County of Sonoma" not in src             # public domain, but nothing a program can read
 
 
+def test_world_outlets_guardian_stateline_and_the_conversations_sections():
+    from pipeline.common import load_base
+    cfg = load_base("news.yaml")
+    src = {s["name"]: s for s in cfg["sources"]}
+    g, st = src["The Guardian"], src["Stateline"]
+    conv = [src[n] for n in ("The Conversation", "The Conversation Politics", "The Conversation Economy")]
+    assert g["kind"] == "general" and g["no_pictures"] and not g.get("credit_writers")        # agency photos stay out
+    skip = re.compile(g["skip"], re.I)
+    assert skip.search("https://www.theguardian.com/commentisfree/2026/nov/30/x") and skip.search("https://www.theguardian.com/world/live/2026/nov/30/x")
+    assert not skip.search("https://www.theguardian.com/world/2026/nov/30/ceasefire-talks") and not skip.search("https://www.theguardian.com/us-news/2026/nov/30/x")
+    assert news.site_of("https://www.theguardian.com/world/2026/nov/30/x") in news.link_sites(g)
+    assert st["kind"] == "general" and st["credit_writers"] and st["no_pictures"] and st["group"] == src["Nevada Current"]["group"]
+    assert [c["kind"] for c in conv] == ["health", "general", "business"] and all(c["credit_writers"] for c in conv)
+    assert len({c["group"] for c in conv}) == 1
+    # an article republished from The Conversation counts once with any of its sections
+    group_of = {s["name"]: s.get("group", s["name"]) for s in cfg["sources"]}
+    items = [{"id": "a", "title": "Why the Senate's filibuster fight matters", "source": "The Conversation Politics", "summary": ""},
+             {"id": "b", "title": "What the filibuster fight means", "source": "NPR News", "summary": "", "via": "The Conversation"}]
+    assert len(news.lineage(items, group_of)) == 1
+    # The Guardian's feed ends its summary with a link: the summary stops before it
+    rss = """<rss version="2.0"><channel><title>World news | The Guardian</title>
+<item><title>Ceasefire talks resume in Cairo</title><link>https://www.theguardian.com/world/2026/nov/30/ceasefire-talks</link>
+<description>&lt;p&gt;Negotiators meet again after a week-long pause.&lt;/p&gt; &lt;a href="https://www.theguardian.com/world/2026/nov/30/ceasefire-talks"&gt;Continue reading...&lt;/a&gt;</description>
+<pubDate>Sun, 30 Nov 2026 09:00:00 GMT</pubDate></item></channel></rss>"""
+    got = news.parse_feed(rss, "The Guardian", datetime(2026, 11, 30, 12, tzinfo=timezone.utc))
+    assert got[0]["summary"] == "Negotiators meet again after a week-long pause."
+
+
 def test_an_outlets_place_comes_first_and_wine_is_tagged(tmp_path, monkeypatch):
     now = datetime(2026, 11, 25, 12, tzinfo=timezone.utc)
     cfg = {"settings": {}, "kinds": {"local": "Local"},

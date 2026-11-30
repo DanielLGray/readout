@@ -342,7 +342,8 @@ sources:
 
   - name: The Conversation
     kind: health
-    credit_writers: true       # CC BY-ND: credit authors and their institutions, ideally in the byline
+    group: The Conversation    # with its politics and economy sections under World
+    credit_writers: true      # CC BY-ND: credit authors and their institutions, ideally in the byline
     max_per_day: 6
     home: https://theconversation.com/us/health
     urls:
@@ -501,6 +502,45 @@ sources:
       - https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
       - https://rss.nytimes.com/services/xml/rss/nyt/US.xml
 
+  # The Guardian: its feeds come under its terms of service, which limit use to personal,
+  # non-commercial use, as the NYT's and NPR's do; its Open Platform terms likewise allow showing its
+  # content on a website for readers' personal, non-commercial use, credited and linked. Its pictures
+  # are mostly agency photos (Getty, Reuters, AP), so none are shown.
+  - name: The Guardian
+    kind: general
+    group: guardian
+    merge: true
+    no_pictures: true
+    max_per_day: 4
+    skip: "/commentisfree/|/live/|/(?:sport|football|lifeandstyle|fashion|food|travel|tv-and-radio|film|music|games|crosswords|books|culture|stage|artanddesign)/"   # opinion, live blogs, and lifestyle and arts sections
+    home: https://www.theguardian.com
+    urls:
+      - https://www.theguardian.com/world/rss
+      - https://www.theguardian.com/us-news/rss
+
+  # Stateline (States Newsroom, the Nevada Current's publisher): every States Newsroom story is free
+  # to republish, credited and linked, and not sold (CC BY-NC-ND 4.0). No pictures, as for the Current.
+  - name: Stateline
+    kind: general
+    group: statesnewsroom
+    credit_writers: true       # CC BY-NC-ND: attribution names the writer
+    no_pictures: true          # its Getty and AP photos aren't free to show
+    max_per_day: 3
+    home: https://stateline.org
+    urls:
+      - https://stateline.org/feed/
+
+  # The Conversation (academics writing for the public): CC BY-ND, credited to the writers and their
+  # universities, as for its health section above. One publisher, so its sections count once.
+  - name: The Conversation Politics
+    kind: general
+    group: The Conversation
+    credit_writers: true
+    max_per_day: 2
+    home: https://theconversation.com/us/politics
+    urls:
+      - https://theconversation.com/us/politics/articles.atom
+
   # Dow Jones (WSJ, MarketWatch) allows its feeds for individual, personal, non-commercial use, as
   # NPR does. Most WSJ articles need a subscription to read in full.
   - name: Wall Street Journal
@@ -572,6 +612,16 @@ sources:
     urls:
       - https://feeds.npr.org/510325/podcast.xml    # The Indicator: ten minutes, weekdays
       - https://feeds.npr.org/510289/podcast.xml
+
+  - name: The Conversation Economy
+    kind: business
+    group: The Conversation
+    credit_writers: true
+    max_per_day: 2
+    home: https://theconversation.com/us/business
+    urls:
+      - https://theconversation.com/us/business/articles.atom
+      - https://theconversation.com/us/economy/articles.atom
 
 
   # Local: Reno & Nevada, and Napa & Sonoma. Only outlets whose stories may be reused non-commercially,
