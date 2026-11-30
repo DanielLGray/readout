@@ -502,22 +502,9 @@ sources:
       - https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
       - https://rss.nytimes.com/services/xml/rss/nyt/US.xml
 
-  # The Guardian: its feeds come under its terms of service, which limit use to personal,
-  # non-commercial use, as the NYT's and NPR's do; its Open Platform terms likewise allow showing its
-  # content on a website for readers' personal, non-commercial use, credited and linked. Its pictures
-  # are mostly agency photos (Getty, Reuters, AP), so none are shown.
-  - name: The Guardian
-    kind: general
-    group: guardian
-    merge: true
-    no_pictures: true
-    max_per_day: 4
-    skip: "/commentisfree/|/live/|/(?:sport|football|lifeandstyle|fashion|food|travel|tv-and-radio|film|music|games|crosswords|books|culture|stage|artanddesign)/"   # opinion, live blogs, and lifestyle and arts sections
-    home: https://www.theguardian.com
-    urls:
-      - https://www.theguardian.com/world/rss
-      - https://www.theguardian.com/us-news/rss
-
+  # The Guardian was added Nov 30, 2026 (its feed terms allow personal, non-commercial use) and taken
+  # out the same day: its site turns the news job away (HTTP 403 on every feed). Its Open Platform
+  # offers a free developer key for non-commercial sites, which a program may use instead.
   # Stateline (States Newsroom, the Nevada Current's publisher): every States Newsroom story is free
   # to republish, credited and linked, and not sold (CC BY-NC-ND 4.0). No pictures, as for the Current.
   - name: Stateline
