@@ -502,9 +502,9 @@ sources:
       - https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
       - https://rss.nytimes.com/services/xml/rss/nyt/US.xml
 
-  # The Guardian was added Nov 30, 2026 (its feed terms allow personal, non-commercial use) and taken
-  # out the same day: its site turns the news job away (HTTP 403 on every feed). Its Open Platform
-  # offers a free developer key for non-commercial sites, which a program may use instead.
+  # The Guardian isn't here: its site turns the news job away (HTTP 403 on every feed). With your free
+  # Open Platform developer key the phone fetches it instead (docs/guardian.js), keeping each story at
+  # most 24 hours as those terms require, so its stories are never written to this repository.
   # Stateline (States Newsroom, the Nevada Current's publisher): every States Newsroom story is free
   # to republish, credited and linked, and not sold (CC BY-NC-ND 4.0). No pictures, as for the Current.
   - name: Stateline

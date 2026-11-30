@@ -145,6 +145,7 @@ const TUNE_INDEX = [
   ["tune-backup", "you", "Back up and restore", "backup restore export new phone"],
   ["tune-setup", "you", "Set up", "github notifications push secrets"],
   ["tune-token", "you", "Start updates from this phone", "github token run jobs"],
+  ["tune-guardian", "you", "The Guardian", "guardian open platform key world news uk"],
 ];
 // anchors inside a section: which one to open
 const TUNE_INNER = { "tune-weather": "tune-display", "tune-text": "tune-display", "tune-layout": "tune-display", "tune-hints": null };
@@ -1369,7 +1370,7 @@ function setupSection() {
     btns.length ? el("div", { class: "link-row", style: "margin-top:8px" }, btns) : null);
   const ext = (href, label) => el("a", { class: "act", href, target: "_blank", rel: "noopener" }, label);
   return el("section", { class: "sect", id: "tune-setup" }, el("h2", {}, "Set up"),
-    el("p", { class: "sub" }, "Everything Readout can use. The first four are secrets on GitHub (Settings → Secrets and variables → Actions → New repository secret: type the name exactly as shown, paste the value). The last two stay on this phone."),
+    el("p", { class: "sub" }, "Everything Readout can use. The first four are secrets on GitHub (Settings → Secrets and variables → Actions → New repository secret: type the name exactly as shown, paste the value). The last three stay on this phone."),
     row("Contact email (NCBI_EMAIL)",
       f.ncbi_contact === true ? state(true, "Set") : f.ncbi_contact === false ? state(false, "Not set") : state(null, "Shows after the next papers update"),
       "Your email address. PubMed asks automated tools to include one so NCBI can contact you instead of blocking the job. The Coming up job sends it to the Bureau of Labor Statistics too.",
@@ -1394,6 +1395,9 @@ function setupSection() {
       store.get("avKey", "") ? (earn?.err && (!earn.at || earn.errAt > earn.at) ? state(false, "Not working") : state(true, "On this phone")) : state(false, "Not set"),
       "Exact earnings dates for the companies you watch, fetched by this phone once a day.",
       null, el("button", { class: "act", onclick: () => setPane("interests", "tune-horizon") }, "Add it in Interests")),
+    typeof guKeySection === "function" ? row("The Guardian (Open Platform key)", state(...guStateText()),
+      "The Guardian’s world and US news in U.S. & World, fetched by this phone every couple of hours. Free for personal, non-commercial use.",
+      null, el("button", { class: "act", onclick: () => document.getElementById("tune-guardian")?.scrollIntoView({ block: "start" }) }, "Set it up below")) : null,
     row("GitHub token, optional",
       ghToken() ? state(true, "On this phone") : state(null, "Not set"),
       "Lets pull-to-refresh update the news on GitHub, and Run now start any job from here.",
@@ -1527,7 +1531,7 @@ function pipelinePane() {
     el("h3", { class: "tune-group" }, "Update jobs"),
     el("p", { class: "fine", style: "margin:2px 0 0" }, "The jobs on GitHub that build what you read. Change settings, in News, Watch, Radar and Coming up, applies at the next run."),
     typeof jobPendingTop === "function" ? jobPendingTop() : null,
-    setupSection(), tokenSection(), papersJob(), importantJob(), newsJob(), exploreJob(), libraryJob(), horizonJob(), radarJob(), watchJob(), roadsJob(),
+    setupSection(), tokenSection(), typeof guKeySection === "function" ? guKeySection() : null, papersJob(), importantJob(), newsJob(), exploreJob(), libraryJob(), horizonJob(), radarJob(), watchJob(), roadsJob(),
     el("p", { class: "fine" }, ghToken() ? "Edit opens the settings file on GitHub. Run now starts the job on GitHub from here." : "Edit opens the settings file on GitHub. Sign in, tap the pencil, change a value and commit. Run now opens the job; tap Run workflow to start it instead of waiting."),
   ];
 }
