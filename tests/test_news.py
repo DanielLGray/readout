@@ -538,7 +538,8 @@ def test_reno_and_tahoe_outlets_in_the_config():
     need, skip = re.compile(hcn["require"], re.I), re.compile(hcn["skip"], re.I)
     assert hcn["max_per_day"] == 1 and hcn["no_pictures"] and hcn["credit_writers"]             # the West, only what reaches Reno and Tahoe
     assert need.search("Drought on the Great Basin tests ranchers") and need.search("A Truckee River water deal")
-    assert not need.search("Wolves return to Colorado") and skip.search("Lake Mead hits a new low")
+    assert need.search("Nevada voters approve a ballot measure") and not need.search("Wolves return to Colorado")
+    assert skip.search("Lake Mead hits a new low") and skip.search("southern Nevada solar farms")
     cur = re.compile(src["Nevada Current"]["require"], re.I)
     assert cur.search("Washoe County approves shelter budget") and cur.search("Sparks council weighs rent rules") and cur.search("Lake Tahoe clarity")
     assert not cur.search("Las Vegas casino workers strike") and not cur.search("Decision sparks outrage in Henderson")

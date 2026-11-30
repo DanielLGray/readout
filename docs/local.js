@@ -55,7 +55,7 @@ function localSection() {
   const reno = week.filter((i) => i.place === "reno").length, tahoe = week.filter((i) => i.place === "tahoe").length;
   const redraw = () => rerender();
   return el("section", { class: "sect", id: "tune-local" }, el("h2", {}, "Reno & Tahoe"),
-    el("p", { class: "sub" }, "Local news from outlets whose terms let Readout show it: the Sierra Nevada Ally (Reno), the Nevada Current’s stories about the Reno area and Tahoe, Renown Health’s news releases (headlines only), CalMatters’ Lake Tahoe and Truckee stories, and High Country News’ stories on the water, wildfire and public lands around Reno and Tahoe (one a day at most). Tahoe is kept to one story a day. Each topic and each outlet can be hidden, moved down or moved up."),
+    el("p", { class: "sub" }, "Local news from outlets whose terms let Readout show it: the Sierra Nevada Ally (Reno), the Nevada Current’s stories about the Reno area and Tahoe, Renown Health’s news releases (headlines only), CalMatters’ Lake Tahoe and Truckee stories, and High Country News’ stories on Nevada and the water, wildfire and public lands around Reno and Tahoe (one a day at most). Tahoe is kept to one story a day. Each topic and each outlet can be hidden, moved down or moved up."),
     el("p", { class: "fine" }, `Last 7 days: ${plural(week.length, "story", "stories")}; ${reno} about Reno and the towns around it, ${tahoe} about Tahoe and Truckee, ${week.length - reno - tahoe} naming neither (statewide stories from Reno’s outlets).`),
     turnsSlider("local", { id: "local-turns", label: "Turns in World" }),
     todaySlider("local", "Stories on Today’s card", 0, 8, "New ones since the card last showed, best-rated first. Off turns the card off."),

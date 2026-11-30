@@ -693,9 +693,9 @@ sources:
     no_pictures: true          # photos need its written permission
     max_per_day: 1
     home: https://www.hcn.org
-    # the West's stories that reach Reno and Tahoe: their places, rivers and lakes, the Great Basin
-    require: "\\b(?:Reno|Washoe|(?-i:Sparks)|Carson City|Northern Nevada|northern Nevada|Tahoe|Truckee|Pyramid Lake|Walker Lake|Lahontan|Great Basin|Thacker Pass|Humboldt River|Black Rock|Sierra Nevada)\\b"
-    skip: "Las Vegas|Lake Mead|Colorado River"
+    # the West's stories that reach Reno and Tahoe: Nevada (not Las Vegas), their places, rivers and lakes, the Great Basin
+    require: "\\b(?:Nevada|Reno|Washoe|(?-i:Sparks)|Carson City|Tahoe|Truckee|Pyramid Lake|Walker Lake|Lahontan|Great Basin|Thacker Pass|Humboldt River|Black Rock|Sierra Nevada)\\b"
+    skip: "Las Vegas|Lake Mead|Colorado River|Clark County|Henderson|Southern Nevada"
     urls:
       - https://www.hcn.org/feed/
       - https://www.hcn.org/feeds/rss/
