@@ -161,6 +161,14 @@ def test_skip_https_upgrade_and_stale_outlets():
     assert stp["prefer"] == 1                   # the app leans toward it (The New York Times)
     _, st3 = build_news.fetch_source(http, {"name": "Mag2", "group": "mag", "urls": ["https://www.mag.test/feed"]}, NOW)
     assert st3["group"] == "mag"
+    # an outlet kept to a few places: a quiet month for them isn't a feed that stopped
+    mixed = feed.replace("A review of a novel", "A Reno review").replace("Sun, 22 Nov 2026 10", "Sun, 18 Oct 2026 10")
+    pages["https://mixed.test/feed"] = mixed
+    narrow = {"name": "Narrow", "home": "https://mag.test", "require": "Reno", "urls": ["https://mixed.test/feed"]}
+    got4, st4 = build_news.fetch_source(http, narrow, NOW)
+    assert len(got4) == 1 and st4["ok"] and not st4["stale"]
+    _, st5 = build_news.fetch_source(http, dict(narrow, urls=["https://old.test/feed"]), NOW)
+    assert st5["ok"] and st5["stale"] and st5["newest"].startswith("2023-11-22") and not st5["count"]   # nothing matches, and the feed itself is old
 
 
 def test_trending_ignores_archived_promos(env, monkeypatch, tmp_path):

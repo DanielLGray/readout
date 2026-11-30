@@ -91,6 +91,7 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
     skip = re.compile(src["skip"], re.I) if src.get("skip") else None     # e.g. a magazine's poetry section
     found: dict[str, dict] = {}
     used = []
+    feed_newest = ""                               # the feed's newest story, matching or not
     for url in src.get("urls", []):
         try:
             text = http.request("GET", url, {}, expect_json=False)
@@ -104,6 +105,7 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
             continue
         if items:
             status["ok"] = True                    # the feed works, even if nothing passes the filter today
+            feed_newest = max([feed_newest] + [i["date"] for i in items if isinstance(i.get("date"), str)])
         host = (urlparse(url).hostname or "").removeprefix("www.")
         safe = []
         sites = news.link_sites(src)
@@ -168,10 +170,17 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
             elif src.get("no_pictures"):           # photos it may not let others show (wire photos)
                 i.pop("img", None)
         status.update(ok=True, url=" + ".join(used), count=len(got), newest=max(i["date"] for i in got))
-        # answers, but nothing new in a month: the outlet probably moved its feed
-        status["stale"] = status["newest"] < news._utc(now - timedelta(days=int(src.get("stale_days", STALE_DAYS))))
     elif status["ok"]:
         status["url"] = "works; no matching stories right now"
+    if status["ok"]:
+        # answers, but nothing new in a month: the outlet probably moved its feed. Judged on the feed's
+        # own newest story, so an outlet kept to a few places or topics isn't flagged for a quiet month
+        latest = max(status.get("newest") or "", feed_newest)
+        if latest and latest < news._utc(now - timedelta(days=int(src.get("stale_days", STALE_DAYS)))):
+            status["stale"] = True
+            status["newest"] = status.get("newest") or latest
+        elif "newest" in status and status.get("count"):
+            status["stale"] = False
     return list(found.values()), status
 
 
