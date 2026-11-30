@@ -278,7 +278,6 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     old = read_json(path, {}) or {}
     items = {i["id"]: i for i in old.get("items", [])}
     compiled = news.compile_categories(cfg.get("categories", {}))
-    local = news.compile_local(cfg.get("local"))
     systems = compile_systems((load_yaml("feeds.yaml") or {}).get("systems", {}))
 
     statuses = []
@@ -341,7 +340,6 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         drop_shared_images(lst)
     link_only = {src["name"] for src in cfg.get("sources", []) if src.get("link_only")}
     no_pictures = {src["name"] for src in cfg.get("sources", []) if src.get("no_pictures")}
-    place_of = {src["name"]: str(src["place"]) for src in cfg.get("sources", []) if src.get("place") in news.LOCAL_PLACES}
     for it in items.values():                  # every run, so word-list changes reach stored stories too
         it["kind"] = kind_of.get(it["source"], it.get("kind", "industry"))     # an outlet moved to another kind
         if deals.hit(it["title"], it["kind"]):
@@ -362,12 +360,7 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         if it.get("summary"):                  # and summary clean-up changes (already a teaser: just tidy it)
             it["summary"] = news.clean_text(it["summary"])
         it["categories"] = news.categorize(it, compiled) if it.get("kind", "industry") == "industry" else []
-        it.pop("place", None)
-        if it.get("kind") in local["kinds"]:   # Local: its topics, and where it is (an outlet's place: first)
-            it["categories"], place = news.tag_local(it, local)
-            place = place_of.get(it["source"]) or place
-            if place:
-                it["place"] = place
+        it.pop("place", None)                   # where a local story was (Local news was taken out Nov 30, 2026)
         it["systems"] = tag_systems({"title": it["title"], "sections": [{"text": it.get("summary", "")}]}, systems)
 
     # one copy per headline per publisher (sister sites syndicate): keep the one with a summary
@@ -431,11 +424,7 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
             "trending": {"week": spans["week"], "month": spans["month"], "phrases": n_terms},
         },
         "sources": statuses,
-        "categories": {**{k: v["label"] for k, v in cfg.get("categories", {}).items()},
-                       **{k: v["label"] for k, v in ((cfg.get("local") or {}).get("topics") or {}).items()},
-                       **({"nv_opinion": "Opinion & commentary"} if (cfg.get("local") or {}).get("opinion") else {})},
-        "local": {"kinds": sorted(local["kinds"]), "topics": list(((cfg.get("local") or {}).get("topics") or {}).keys())
-                  + (["nv_opinion"] if (cfg.get("local") or {}).get("opinion") else [])},
+        "categories": {k: v["label"] for k, v in cfg.get("categories", {}).items()},
         "kinds": cfg.get("kinds") or {"industry": "Industry news", "science": "Science & health"},
         "deals": {"days": deals.days, "min_outlets": deals.min_outlets, "links": deals.links},
         "meetings": [{k: v for k, v in m.items() if not k.startswith("_")} for m in meetings],
