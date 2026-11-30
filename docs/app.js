@@ -188,6 +188,7 @@ const TUNE_DEFAULTS = {
   library: "",          // your library's off-campus link prefix (EZproxy, OpenAthens), for Journal links
   cap: 2,               // most stories per outlet per day in Everything (industry news exempt); 0 = no limit
   topCard: true,        // open the feed with stories several outlets covered
+  oneStory: true,       // several outlets' pieces on the same news: one card (stories.js)
   topPer: 0,            // top stories per kind in that card: 0 = 3, or 2 when there are three kinds or more
   topAgain: 36,         // hours before a top story you were shown leads the card again (12, 36 or 72)
   allBylines: false,    // every story's writers; off: only outlets whose terms ask that writers be credited
@@ -268,6 +269,7 @@ function loadTune() {
     cap: Math.max(0, Math.round(num(t.cap, TUNE_DEFAULTS.cap))),
     dealsDay: within(t.dealsDay, 0, 5, TUNE_DEFAULTS.dealsDay),
     topCard: typeof t.topCard === "boolean" ? t.topCard : TUNE_DEFAULTS.topCard,
+    oneStory: typeof t.oneStory === "boolean" ? t.oneStory : TUNE_DEFAULTS.oneStory,
     topPer: within(t.topPer, 0, 8, 0),
     topAgain: within(t.topAgain, 6, 168, 36),
     allBylines: t.allBylines === true,
@@ -822,6 +824,7 @@ function buildList(f = {}, report = null) {
   if (taste) news = byTaste(news.filter((i) => (i._t = tasteOf(i)) > -Infinity || (drop("taste"), false)),
     (n) => Date.parse(n.date) || 0, 6 * 36e5);                       // an outlet you like: its stories a few hours higher
   if (system !== "all") news = news.filter((i) => (i.systems || []).includes(system));
+  if (T.oneStory && typeof foldStories === "function") news = foldStories(news, drop);    // several outlets on one story: one card
   const only = group || kind;
   const tops = T.topCard && system === "all" && store.get("topOff", "") !== localDay() && topStoryLists(only).length ? [{ type: "top", key: "top", only }] : [];
   const sameTitle = new Set();               // one press release (or wire story) under two names: one card
@@ -1215,7 +1218,7 @@ const tapMore = (it, label) => ({ role: "button", tabindex: "0", "aria-expanded"
   onclick: (e) => teaserTap(e.currentTarget, it),
   onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); teaserTap(e.currentTarget, it); } } });
 function newsCardEl(it) {
-  const isNew = S.newsNew.has(it.id);
+  const isNew = S.newsNew.has(it.id) || (it._more || []).some((m) => S.newsNew.has(m.id));
   const cats = (it.categories || []).map(catLabel).filter(Boolean);
   // one line above: outlet, time, section and why, the byline where it must be credited, the outlet's own sections;
   // what doesn't fit goes down beside the buttons (spill)
@@ -1235,7 +1238,8 @@ function newsCardEl(it) {
       el("span", { class: "spacer" }),
       isNew ? el("span", { class: "tag-new" }, "New") : null),
     leadEl(newsImgEl(it), el("h2", { class: "news-headline" }, el("a", { class: "head-link", href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }, it.title)),
-      el("div", { class: "concl" }, el("div", { class: "concl-inner" }, teaser, typeof guCreditEl === "function" ? guCreditEl(it) : null))),
+      el("div", { class: "concl" }, el("div", { class: "concl-inner" }, teaser, typeof guCreditEl === "function" ? guCreditEl(it) : null,
+        typeof moreOnEl === "function" ? moreOnEl(it) : null))),
     footEl(null,
       it.audio ? icBtn(ICONS.listen, "Listen", { onclick: () => play(it) }) : null,
       icBtn(ICONS.read, `Read at ${srcName(it.source)}`, { href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) }),
@@ -1308,8 +1312,17 @@ function topStoryLists(only, withDeals = false) {
   if (Array.isArray(t)) return keep(t).length ? [["Industry news", keep(t)]] : [];
   const inOnly = (k) => (only === "field" || only === "world" ? kindGroup(k) === only && (withDeals || k !== "deals")
     : only ? k === only : withDeals || k !== "deals");
+  // one card per story: headlines the news job counted as two stories that are one (and the same story
+  // under two kinds) show once
+  const st = T.oneStory && typeof storiesNow === "function" ? storiesNow() : null, used = new Set();
+  const once = (l) => (!st ? l : l.filter((s) => {
+    const ks = (s.items || []).map((id) => st.of.get(id)).filter(Boolean);
+    if (ks.some((k) => used.has(k))) return false;
+    ks.forEach((k) => used.add(k));
+    return true;
+  }));
   return Object.entries(newsKinds()).filter(([k]) => inOnly(k))
-    .map(([k, label]) => [label, keep(t[k] || []), k]).filter(([, l]) => l.length);
+    .map(([k, label]) => [label, once(keep(t[k] || [])), k]).filter(([, l]) => l.length);
 }
 
 // The Top stories card shows a few stories per kind. Each fresh start (opening the app, a refresh,
@@ -1408,9 +1421,10 @@ function openStory(st, byId) {
     copiesNote(st),
     el("ul", { class: "rows" }, st.items.map((id) => byId[id]).filter(Boolean).map((it) =>
       el("li", { class: "news-item" }, el("a", { href: safeUrl(it.link), target: "_blank", rel: "noopener", onclick: () => bump("open", it) },
-        el("span", { class: "news-src" }, el("b", {}, srcName(it.source)), el("span", {}, agoShort(it.date))),
+        el("span", { class: "news-src" }, el("b", {}, srcName(it.source)), el("span", {}, agoShort(it.date)), bylineEl(it)),
         el("span", { class: "news-title" }, it.title),
-        it.summary ? el("span", { class: "news-teaser" }, it.summary) : null)))),
+        it.summary ? el("span", { class: "news-teaser" }, it.summary) : null,
+        it.gu ? el("span", { class: "gu-credit" }, "Powered by The Guardian") : null)))),
     el("div", { class: "sheet-acts story-acts" },
       lead && st.items.length === 1 ? el("a", { class: "act", href: safeUrl(lead.link), target: "_blank", rel: "noopener", onclick: () => bump("open", lead) }, icon(ICONS.read), "Read") : null,
       asNews ? el("button", { class: "act", onclick: () => { const on = react(asNews, -1); toast(on ? "Got it: a little less like this" : "Taken back"); } }, icon(ICONS.down), "Less like this") : null,

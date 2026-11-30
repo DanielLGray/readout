@@ -156,6 +156,9 @@ def test_skip_https_upgrade_and_stale_outlets():
     assert st["ok"] and not st["stale"] and st["offsite"] == 1
     _, st2 = build_news.fetch_source(http, {"name": "Old", "home": "https://mag.test", "urls": ["https://old.test/feed"]}, NOW)
     assert st2["ok"] and st2["stale"]
+    assert "group" not in st                    # the app learns each outlet's newsroom (one card per story)
+    _, st3 = build_news.fetch_source(http, {"name": "Mag2", "group": "mag", "urls": ["https://www.mag.test/feed"]}, NOW)
+    assert st3["group"] == "mag"
 
 
 def test_trending_ignores_archived_promos(env, monkeypatch, tmp_path):

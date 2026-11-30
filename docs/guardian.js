@@ -113,7 +113,7 @@ let guRemix = () => {};
     const add = items.filter((i) => !have.has(i.link));
     const status = { name: GU.name, home: "https://www.theguardian.com", ok: true, url: "Guardian Open Platform, from this phone",
       count: add.length, newest: add.reduce((m, i) => (i.date > m ? i.date : m), "") || null, tried: [], credit: true,
-      stale: false, kind: "general", phone: true };
+      stale: false, kind: "general", group: "guardian", phone: true };
     return { ...raw, items: [...raw.items, ...add].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)),
       sources: [...(raw.sources || []).filter((s) => s.name !== GU.name), status] };
   };

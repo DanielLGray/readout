@@ -83,6 +83,8 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
               "newest": None, "tried": []}
     if src.get("credit_writers"):              # its license or terms ask that writers be credited: the app shows bylines
         status["credit"] = True
+    if src.get("group"):                       # sister outlets: the app's one-card-per-story keeps a newsroom's series apart
+        status["group"] = str(src["group"])
     need = re.compile(src["require"], re.I) if src.get("require") else None
     skip = re.compile(src["skip"], re.I) if src.get("skip") else None     # e.g. a magazine's poetry section
     found: dict[str, dict] = {}
