@@ -540,8 +540,8 @@ def test_reno_and_tahoe_outlets_in_the_config():
     cfg = load_base("news.yaml")
     src = {s["name"]: s for s in cfg["sources"]}
     assert cfg["kinds"]["local"] == "Reno & Tahoe" and cfg["local"]["tahoe_per_day"] == 1 and set(cfg["local"]["places"]) == {"reno", "tahoe"}
-    assert {n for n, s in src.items() if s.get("kind") == "local"} == {"Nevada Current", "Sierra Nevada Ally", "Renown Health", "CalMatters", "High Country News"}
-    assert not {"Nevada Public Radio", "Local News Matters"} & set(src)     # Las Vegas and wine country: out
+    assert {n for n, s in src.items() if s.get("kind") == "local"} == {"Nevada Current", "Sierra Nevada Ally", "CalMatters", "High Country News"}
+    assert not {"Nevada Public Radio", "Local News Matters", "Renown Health"} & set(src)     # Las Vegas and wine country out; Renown's terms need consent
     hcn = src["High Country News"]
     need, skip = re.compile(hcn["require"], re.I), re.compile(hcn["skip"], re.I)
     assert hcn["max_per_day"] == 1 and hcn["no_pictures"] and hcn["credit_writers"]             # the West, only what reaches Reno and Tahoe
@@ -627,7 +627,7 @@ def test_link_only_outlets_keep_just_headline_byline_and_link():
     assert build_news.headline_only(it) == {"title": "State of Nevada: housing", "link": "https://knpr.org/x", "summary": "", "by": ["Joe Schoenmann"]}
     from pipeline.common import load_base
     src = {s["name"]: s for s in load_base("news.yaml")["sources"]}
-    assert src["Renown Health"]["link_only"] and not src["CalMatters"].get("link_only")
+    assert "Renown Health" not in src and not src["CalMatters"].get("link_only")     # Renown is linked, not shown
 
 
 def test_link_only_and_no_pictures_when_fetched():

@@ -624,10 +624,9 @@ sources:
   #   Nevada Current (States Newsroom): its site footer says its stories "may be republished online or in
   #     print under Creative Commons license CC BY-NC-ND 4.0". Statewide, so kept to stories naming the
   #     Reno area or Tahoe
-  #   Sierra Nevada Ally (Reno nonprofit): noncommercial Creative Commons republishing guidelines, as Our
-  #     Town Reno reports; its own site turned away automated reading, so this rests on that report
-  #   Renown Health (Reno's hospital system): its site says reproducing or redistributing its material
-  #     needs written consent and says nothing about links; headlines and links only (link_only)
+  #   Sierra Nevada Ally (Reno nonprofit): its "Use our stories" page offers its original stories to
+  #     not-for-profit, no-paywall publications under guidelines "consistent with noncommercial Creative
+  #     Commons licensing"; stories by its third-party partners aren't covered
   #   CalMatters: "All of the articles at CalMatters are available to republish for free" with credit,
   #     unedited, not sold; California-wide, so kept to Tahoe and Truckee stories
   #   High Country News: CC BY-NC-ND 4.0 (on each story). The West's water, wildfire, public lands and
@@ -636,10 +635,13 @@ sources:
   #   Tahoe: at most one Tahoe story a day across these outlets (local: tahoe_per_day below)
   #   Pictures: none (no_pictures). States Newsroom allows only its own photos with its stories, the Ally
   #     states nothing about its pictures, CalMatters' are often wire photos and HCN's need its permission
-  # Left out: This Is Reno, KUNR, Our Town Reno, Moonshine Ink and the Tahoe Daily Tribune (no terms
-  # that allow it), Reno News & Review (no reuse without written permission), KOLO 8 (Gray's terms bar
-  # linking to its content from other sites), the RGJ (no usable feed), The Nevada Independent
-  # (republishing only through partner agreements) and Washoe County (non-media use by permission).
+  # Left out (rechecked Nov 30, 2026): This Is Reno, KUNR, Our Town Reno, Moonshine Ink, KTVN 2, the
+  # Nevada Sagebrush and the Tahoe Daily Tribune (no terms that allow it), Reno News & Review (no reuse
+  # without written permission), KOLO 8 (Gray's terms bar reproducing or linking to its content on other
+  # sites, and automated reading), the RGJ (no usable feed), The Nevada Independent (partner agreements
+  # only), Carson Now (only readers' own posts are CC BY; its staff stories state nothing), Washoe
+  # County (non-media use by permission) and Renown Health (reproducing its material needs written
+  # consent: the app links to its newsroom instead of showing its headlines, since Nov 30, 2026).
   # Where each story is, and what it's about, is in local: below.
   - name: Nevada Current
     group: statesnewsroom
@@ -660,21 +662,6 @@ sources:
     home: https://sierranevadaally.org
     urls:
       - https://sierranevadaally.org/feed/
-
-  - name: Renown Health
-    kind: local
-    link_only: true            # headlines and links only (see the notes above Nevada Current)
-    style: listing             # no feed for its press releases: the newsroom page's links and the sitemap's
-                               # recently changed newsroom addresses, each read once for its headline and date
-    merge: true
-    links: "^/about/newsroom/[a-z0-9-]+/?$"
-    scan: "/about/newsroom/[a-z0-9-]{8,}"     # its list is drawn by script: the addresses are in the page data
-    pages_per_run: 12
-    max_per_day: 3
-    home: https://www.renown.org
-    urls:
-      - https://www.renown.org/about/newsroom
-      - https://www.renown.org/sitemap.xml        # robots.txt names it; the newsroom page shows only some releases
 
   - name: CalMatters
     kind: local
