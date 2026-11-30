@@ -3,8 +3,9 @@
    clearing or saving from, papers you clear as weak (the last 30 days on this phone). What Readout
    learned: strong leanings it picked up from what you opened, saved and rated, to keep as your
    own choice (it then never fades) or to forget. Needs attention: a news outlet the job hasn't
-   been able to read for a day or more, or whose feed stopped bringing stories (30 days), and a
-   key that stopped working.
+   been able to read for a day or more, or whose feed stopped bringing stories (30 days), a key
+   that stopped working, and a saved paper retracted or flagged since (cites.js), which Today
+   brings up right away.
    Nothing changes until you tap; Not now puts one off for a month. When something has waited a
    while and you haven't looked (a week, or what you choose), Today brings it up, and a dot on
    the Tune tab says something new is waiting. Loaded last. */
@@ -43,7 +44,7 @@ function feedWhy(s) {
   return "";
 }
 function attentionDecisions() {
-  const out = [], cut = localDay(daysAgo(30));
+  const out = typeof retractDecisions === "function" ? retractDecisions() : [], cut = localDay(daysAgo(30));
   for (const s of S.news?.sources || []) {
     if (s.phone) continue;                                              // the Guardian: its own line below
     const since = Date.parse(s.failing_since || "");
@@ -97,9 +98,10 @@ function decisionEl(d, done) {
   return el("div", { class: "hint" },
     el("p", {}, d.text),
     el("div", { class: "link-row", style: "margin:0" },
+      d.link ? el("a", { class: "act", href: d.link[1], target: "_blank", rel: "noopener" }, d.link[0]) : null,
       el("button", { class: "act", onclick: () => { d.apply(); if (!d.stay) done(); } }, d.label),
       d.alt ? el("button", { class: "act", onclick: () => { d.alt[1](); done(); } }, d.alt[0]) : null,
-      el("button", { class: "act", onclick: notNow }, "Not now")));
+      d.noLater ? null : el("button", { class: "act", onclick: notNow }, "Not now")));
 }
 
 // ── Tune → Decide ──────────────────────────────────────────────────────────
@@ -133,9 +135,10 @@ function decidePane() {
 // ── Today: decisions you haven't looked at in a while ────────────────────
 function decideCardItem() {
   const after = T.decideAfter;
-  if (!after) return null;
   const list = pendingDecisions();
   if (!list.length) return null;
+  if (list.some((d) => d.urgent)) return { type: "brief-decide", key: "brief:decide", sig: list.map((d) => d.id).join(","), list, last: decidedAt() };
+  if (!after) return null;
   const cut = Date.now() - after * 864e5;
   const last = decidedAt();
   if (last > cut) return null;                                            // you looked recently
@@ -145,7 +148,7 @@ function decideCardItem() {
 function decideCardEl(it) {
   const card = el("article", { class: "card brief-card decide-card", "data-key": "brief:decide" });
   const draw = () => {
-    const list = pendingDecisions();
+    const list = pendingDecisions().sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0));     // a retracted paper first
     if (!list.length) { card.replaceWith(el("div", { hidden: true })); updateDecideDot(); return; }
     card.replaceChildren(
       el("div", { class: "card-meta" }, el("span", { class: "card-journal" }, "Decisions"),

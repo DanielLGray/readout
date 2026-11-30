@@ -1,7 +1,9 @@
 /* Readout — new papers that cite the ones you saved. Once a day this phone asks NIH iCite (or,
    if that doesn't answer, PubMed's own "cited in" links) which papers cite each saved paper, and
-   keeps the list to compare with next time. Only the saved papers' PubMed IDs are sent.
-   Loaded after week.js. */
+   keeps the list to compare with next time. Also once a day, PubMed is asked whether any saved
+   paper has been retracted, partly retracted or given an expression of concern since: it's marked
+   on its card and comes up in Decide and Today until you remove it or keep it. Only the saved
+   papers' PubMed IDs are sent. Loaded after week.js. */
 "use strict";
 
 const ICITE = "https://icite.od.nih.gov/api/pubs";
@@ -112,6 +114,98 @@ async function citeCheck(force = false) {
   }
 }
 
+// ── retracted since you saved it ──────────────────────────────────────────
+// PubMed marks a retracted paper "Retracted Publication" and links it to the notice ("Retraction
+// in"); a partial retraction or an expression of concern is linked the same way.
+let retractWatch = store.get("retractWatch", null);
+if (!retractWatch || typeof retractWatch !== "object" || Array.isArray(retractWatch)) retractWatch = {};
+retractWatch = {
+  found: retractWatch.found && typeof retractWatch.found === "object" && !Array.isArray(retractWatch.found) ? retractWatch.found : {},
+  at: typeof retractWatch.at === "string" ? retractWatch.at : "", err: typeof retractWatch.err === "string" ? retractWatch.err : "",
+};
+const RETRACT_RANK = { concern: 1, partial: 2, retracted: 3 };
+const RETRACT_WORDS = { retracted: "was retracted", partial: "was partly retracted", concern: "has an expression of concern" };
+// what PubMed's summary of one paper says: [kind, the notice's PubMed ID]
+function retractionOf(rec) {
+  const pts = Array.isArray(rec?.pubtype) ? rec.pubtype.map(String) : [];
+  const refs = (Array.isArray(rec?.references) ? rec.references : []).filter((r) => r && typeof r === "object");
+  const ref = (re) => refs.find((r) => re.test(String(r.reftype || "").trim()));
+  const notice = (r) => (r && isPmid(r.pmid) ? String(r.pmid) : "");
+  const full = ref(/^retraction in$/i), part = ref(/^partial retraction in$/i), eoc = ref(/^expression of concern in$/i);
+  if (pts.includes("Retracted Publication") || full || /^\s*retracted\b/i.test(String(rec?.title || ""))) return ["retracted", notice(full)];
+  if (part) return ["partial", notice(part)];
+  if (eoc) return ["concern", notice(eoc)];
+  return ["", ""];
+}
+const savedCopies = (pmid) => Object.entries(S.saved).filter(([, i]) => String(i.pmid || "") === String(pmid));
+const MARK = { retracted: "retracted", partial: "partial", concern: "concern" };
+let retractBusy = false;
+async function retractCheck(force = false) {
+  if (!T.retractAlerts || retractBusy || !navigator.onLine) return;
+  const today = localDay();
+  if (!force && retractWatch.at === today) return;
+  const pmids = savedPmids().slice(0, 400);
+  if (!pmids.length) return;
+  retractBusy = true;
+  try {
+    const now = {};
+    for (let i = 0; i < pmids.length; i += 200) {
+      const j = await citeJSON(`${EUTILS}/esummary.fcgi?db=pubmed&retmode=json&id=${pmids.slice(i, i + 200).join(",")}`);
+      const r = j?.result || {};
+      for (const u of r.uids || []) { const [kind, notice] = retractionOf(r[u]); if (kind && isPmid(u)) now[String(u)] = { kind, notice }; }
+      if (i + 200 < pmids.length) await new Promise((res) => setTimeout(res, 400));    // NCBI asks for at most 3 a second
+    }
+    let fresh = 0, savedChanged = false;
+    for (const [p, f] of Object.entries(now)) {
+      const was = retractWatch.found[p];
+      const copies = savedCopies(p);
+      if (!was || RETRACT_RANK[f.kind] > RETRACT_RANK[was.kind]) {
+        // already marked when you saved it: you saw the warning, so it's noted, not brought up
+        const known = copies.length && copies.every(([, i]) => i[MARK[f.kind]]);
+        retractWatch.found[p] = { kind: f.kind, notice: f.notice, day: today, ok: !!known };
+        if (!known) fresh++;
+      } else if (f.notice && !was.notice) was.notice = f.notice;
+      for (const [, i] of copies) if (!i[MARK[f.kind]]) { i[MARK[f.kind]] = true; savedChanged = true; }
+    }
+    const mine = new Set(pmids);
+    for (const p of Object.keys(retractWatch.found)) if (!mine.has(p)) delete retractWatch.found[p];
+    Object.assign(retractWatch, { at: today, err: "" });
+    store.set("retractWatch", retractWatch);
+    if (savedChanged) store.set("saved", S.saved);
+    if (fresh || savedChanged) {
+      if (typeof updateDecideDot === "function") updateDecideDot();
+      if (S.tab === "feed" && S.kind === "today") updateFeedQuietly(1e9); else S.feedDirty = true;
+      if (S.tab === "saved") renderSaved();
+    }
+  } catch (e) {
+    Object.assign(retractWatch, { at: today, err: String(e?.message || e).slice(0, 120) });
+    store.set("retractWatch", retractWatch);
+  } finally {
+    retractBusy = false;
+  }
+}
+// for Decide (Needs attention), first in line and in Today right away: remove it, or keep it marked
+function retractDecisions() {
+  if (!T.retractAlerts) return [];
+  return Object.entries(retractWatch.found).filter(([p, f]) => !f.ok && savedCopies(p).length)
+    .sort((a, b) => RETRACT_RANK[b[1].kind] - RETRACT_RANK[a[1].kind])
+    .map(([p, f]) => {
+      const it = savedCopies(p)[0][1];
+      const keep = () => { if (retractWatch.found[p]) { retractWatch.found[p].ok = true; store.set("retractWatch", retractWatch); } };
+      return { id: `paper:${p}:${f.kind}`, group: "attention", urgent: true, noLater: true,
+        text: `“${shortTitle(String(it.title || `PMID ${p}`).replace(/[.\s]+$/, ""), 110)}”, which you saved, ${RETRACT_WORDS[f.kind]}${it.journal ? ` (${it.journal})` : ""}. ${
+          f.kind === "retracted" ? "Its findings shouldn’t be relied on." : "Read the notice before relying on it."}`,
+        link: [f.notice ? "See the notice" : "See it on PubMed", pubmedUrl(f.notice || p)],
+        label: "Remove from Saved",
+        apply: () => {
+          for (const [k] of savedCopies(p)) { delete S.saved[k]; if (typeof review === "object" && review[k]?.from === "save") reviewDrop(k); }
+          store.set("saved", S.saved); delete retractWatch.found[p]; store.set("retractWatch", retractWatch);
+          toast("Removed from Saved"); if (S.tab === "saved") renderSaved();
+        },
+        alt: ["Keep it, marked", () => { keep(); toast("Kept in Saved, marked on its card"); }] };
+    });
+}
+
 // ── showing them ───────────────────────────────────────────────────────────
 const savedTitle = (pmid) => { const s = Object.values(S.saved).find((i) => String(i.pmid) === String(pmid)); return s?.title || `PMID ${pmid}`; };
 const shortTitle = (t, n = 70) => (t.length > n ? `${t.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : t);
@@ -182,5 +276,16 @@ function citeSettingEl() {
   return el("div", {},
     switchRow("New papers citing ones you saved", "Once a day this phone asks NIH iCite which papers cite your saved ones (only their PubMed IDs are sent) and shows new ones in Today and Saved. iCite adds citations about once a month.",
       T.citeAlerts, (on) => { setTune({ citeAlerts: on }); if (on) citeCheck(true); rerender(); }),
+    status ? el("p", { class: "fine", style: "margin-top:-4px" }, status) : null,
+    retractSettingEl());
+}
+function retractSettingEl() {
+  const n = savedPmids().length, marked = Object.keys(retractWatch.found).length;
+  const status = !T.retractAlerts ? "" : retractWatch.err ? `Last check (${retractWatch.at}) couldn’t reach PubMed: ${retractWatch.err}.`
+    : retractWatch.at ? `Checked ${retractWatch.at === localDay() ? "today" : retractWatch.at}: ${plural(n, "saved paper")}, ${marked ? `${marked} marked` : "none retracted or flagged"}.`
+      : n ? "First check when the app next opens." : "Save a paper to start.";
+  return el("div", {},
+    switchRow("Saved papers that are retracted", "Once a day this phone asks PubMed whether a saved paper has been retracted, partly retracted or given an expression of concern (only their PubMed IDs are sent). One that has is marked on its card and comes up in Today and Decide until you remove it or keep it.",
+      T.retractAlerts, (on) => { setTune({ retractAlerts: on }); if (on) retractCheck(true); updateDecideDot(); rerender(); }),
     status ? el("p", { class: "fine", style: "margin-top:-4px" }, status) : null);
 }

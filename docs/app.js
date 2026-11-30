@@ -195,6 +195,7 @@ const TUNE_DEFAULTS = {
   allBylines: false,    // every story's writers; off: only outlets whose terms ask that writers be credited
   why: true,            // a line on each card saying what put it there
   citeAlerts: true,     // new papers citing ones you saved (this phone asks NIH iCite once a day)
+  retractAlerts: true,  // saved papers retracted or flagged since (this phone asks PubMed once a day)
   muteIn: "text",       // muted words: "title" (headlines only) or "text" (headlines and the text on the card)
   order: "ranked",      // papers: "ranked" (Best first) or "newest"
   rank: { fresh: 14, impact: 2, evidence: 1, size: 0.5, concl: 0.5, systems: 1, route: 1.5 },   // half-life in days; weights (impact: citations, or the journal's record)
@@ -277,6 +278,7 @@ function loadTune() {
     allBylines: t.allBylines === true,
     why: t.why !== false,
     citeAlerts: t.citeAlerts !== false,
+    retractAlerts: t.retractAlerts !== false,
     muteIn: t.muteIn === "title" ? "title" : "text",
     order: t.order === "newest" && (t.v ?? 1) >= 4 ? "newest" : "ranked",      // v4: Best first became the default
     goal: (t.v ?? 1) < 5 && t.goal === 20 ? 0 : within(t.goal, 0, 100, TUNE_DEFAULTS.goal), cited: within(t.cited, 0, 20, TUNE_DEFAULTS.cited),   // v5: the reading plan replaced the count
@@ -1458,6 +1460,7 @@ function paperCardEl(it) {
       el("span", { class: "spacer" }),
       isNew ? el("span", { class: "tag-new" }, "New") : null),
     it.retracted ? el("div", { class: "warn" }, "Retracted. See the notice on PubMed before using this.") : null,
+    !it.retracted && it.partial ? el("div", { class: "warn" }, "Partly retracted. See the notice on PubMed before using this.") : null,
     it.concern ? el("div", { class: "warn" }, "Expression of concern published for this paper.") : null,
     leadEl(fig, el("h2", { class: "card-title clamp" }, el("a", { class: "head-link", href: pubmedUrl(it.pmid),
       onclick: (e) => { e.preventDefault(); openAbstract(it); } }, it.title)),
@@ -1992,7 +1995,9 @@ async function openAbstract(it) {
     el("p", { class: "sheet-meta" },
       [it.authors, it.journal, fmtDate(it.epub || it.added || it.ppub), `PMID ${it.pmid}`,
         it.translated ? `${it.language ? `Article in ${it.language}; ` : ""}title translated by PubMed` : null].filter(Boolean).map((t) => el("span", {}, t))),
-    it.retracted ? el("div", { class: "warn", style: "margin-bottom:14px" }, "Retracted. Check the retraction notice on PubMed.") : null,
+    it.retracted ? el("div", { class: "warn", style: "margin-bottom:14px" }, "Retracted. Check the retraction notice on PubMed.")
+      : it.partial ? el("div", { class: "warn", style: "margin-bottom:14px" }, "Partly retracted. Check the notice on PubMed.") : null,
+    it.concern ? el("div", { class: "warn", style: "margin-bottom:14px" }, "Expression of concern published for this paper.") : null,
     evidenceEl(it.design),
     it.sample ? el("p", { class: "sample", style: "margin:6px 0 0;font-size:14px" }, `Sample: ${it.sample} (read from the abstract)`) : null,
     S.saved[saveKey(it)] ? noteEl(it) : el("div", { class: "note-slot" }),
@@ -2317,7 +2322,8 @@ function paperEl(p, opts = {}) {
   const c = p.conclusion || {};
   return el("article", { class: "paper", "data-pmid": p.pmid },
     el("div", { class: "paper-meta" }, el("b", {}, p.journal), el("span", {}, fmtDate(p.epub || p.ppub || p.added))),
-    p.retracted ? el("div", { class: "warn" }, "Retracted") : null,
+    p.retracted ? el("div", { class: "warn" }, "Retracted") : p.partial ? el("div", { class: "warn" }, "Partly retracted") : null,
+    p.concern ? el("div", { class: "warn" }, "Expression of concern") : null,
     el("h3", { class: "paper-title" }, p.title),
     c.text ? el("div", { class: "concl-label" + (c.kind === "structured" ? "" : " soft") }, conclLabel(c)) : null,
     c.text ? el("p", { class: "paper-concl" }, c.text) : null,
@@ -2513,7 +2519,7 @@ function switchTab(tab) {
     else requestAnimationFrame(fitAll);       // the screen may have turned while you were away
   }
   if (tab === "explore") renderExplore();
-  if (tab === "saved") { renderSaved(); if (typeof citeCheck === "function") citeCheck(); }
+  if (tab === "saved") { renderSaved(); if (typeof citeCheck === "function") { citeCheck(); retractCheck(); } }
   if (tab === "tune" && typeof renderTune === "function") { if (typeof foldAll === "function") foldAll(); renderTune(); }
 }
 
@@ -2536,7 +2542,7 @@ async function reload(announce) {
   if (rd) S.radar = rd;
   if (wt) S.watch = wt;
   const hzChanged = !!S.horizon && S.horizon.generated !== wasHz;
-  if (typeof citeCheck === "function") setTimeout(() => citeCheck(), 2500);
+  if (typeof citeCheck === "function") setTimeout(() => { citeCheck(); retractCheck(); }, 2500);
   if (typeof earnRefresh === "function") earnRefresh(false);      // earnings dates, with your key, at most once a day
   if (typeof guRefresh === "function") guRefresh(announce ? "pull" : false);   // the Guardian, with your key (guardian.js)
   if (library) S.library = library;
@@ -2598,7 +2604,7 @@ async function showKept() {
   if (hz && !S.horizon) S.horizon = hz;
   if (rd && !S.radar) S.radar = rd;
   if (wt && !S.watch) S.watch = wt;
-  if (typeof citeCheck === "function") setTimeout(() => citeCheck(), 4000);     // new papers citing your saved ones, once a day
+  if (typeof citeCheck === "function") setTimeout(() => { citeCheck(); retractCheck(); }, 4000);     // citations and retractions of your saved papers, once a day
   renderBanner();
   S.loadedAt = Date.now();
   markNewsNew(); markNew();

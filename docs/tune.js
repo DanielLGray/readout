@@ -131,7 +131,7 @@ const TUNE_INDEX = [
   ["tune-x-start-over", "feed", "Start over", "reset defaults"],
   ["tune-today", "today", "Today", "open the app on start papers stories classic outside foundations week guess result order watch card"],
   ["tune-display", "today", "Display", "text size font cards compact one per screen paged layout pictures images figures bylines writers why this card weather"],
-  ["tune-alerts", "today", "Alerts", "pinned fda uspstf cancer society guidelines notifications push phone"],
+  ["tune-alerts", "today", "Alerts", "pinned fda uspstf cancer society guidelines notifications push phone citing retracted retraction expression of concern saved papers"],
   ["tune-horizon", "today", "Coming up", "events calendar earnings stocks alpha vantage fed movies night sky moon meteors aurora"],
   ["tune-radar", "today", "Radar", "emerging early developments fusion quantum robots"],
   ["tune-watch", "today", "Watch", "trials fda devices drugs shortages rules follow trial"],
