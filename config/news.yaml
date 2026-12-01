@@ -254,10 +254,16 @@ sources:
   - name: STAT
     kind: health
     max_per_day: 10
-    # its newsletters' editions (The Readout, Morning Rounds, Pharmalittle, Health Tech, AI Prognosis,
-    # conference newsletters, the jobs roundup) lead with a story it also runs on its own, then add others
-    skip: "/biotech-news-|-readout-newsletter|/health-news-|-morning-rounds/|-health-tech/\\s|-ai-prognosis/|-in-30-seconds-|Pharmalittle|We[’']re reading about|Up and down the ladder"
-    skip_summary: "^(?:Welcome to STAT[’']s newsletter|In this edition of STAT)"
+    # Pharmalittle (what other outlets wrote) and the jobs roundup: left out
+    skip: "Pharmalittle|We[’']re reading about|Up and down the ladder"
+    # its newsletters' editions usually lead with a story it also runs on its own, or one others covered:
+    # those are left out, and an edition whose news is its own shows, marked with the newsletter's name
+    newsletters:
+      The Readout: "/biotech-news-|-readout-newsletter"
+      Morning Rounds: "/health-news-|-morning-rounds/"
+      Health Tech: "-health-tech/\\s|In this edition of STAT Health Tech"
+      AI Prognosis: "-ai-prognosis/|In this edition of STAT[’']s AI Prognosis"
+      Conference newsletter: "-in-30-seconds-|Welcome to STAT[’']s newsletter"
     home: https://www.statnews.com
     urls:
       - https://www.statnews.com/feed/
@@ -329,7 +335,9 @@ sources:
   - name: Nature
     kind: science
     max_per_day: 6
-    skip: "Daily briefing:|Briefing Chat:"     # its newsletter and its staff's chat about the week's news
+    skip: "Briefing Chat:"     # its staff's chat about the week's news
+    newsletters:
+      Daily briefing: "Daily briefing:"        # shows only when its lead isn't already in the list
     home: https://www.nature.com/news
     urls:
       - https://www.nature.com/nature.rss

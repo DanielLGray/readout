@@ -91,6 +91,9 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
     skip = re.compile(src["skip"], re.I) if src.get("skip") else None     # e.g. a magazine's poetry section
     # skip_summary: by what the summary says (a newsletter's digest: one story's headline, "Plus, …" the rest)
     skip_sum = re.compile(src["skip_summary"], re.I) if src.get("skip_summary") else None
+    # newsletters: name → pattern (address, headline, then the summary) for the outlet's newsletter editions;
+    # each is marked, and kept only if no story of the week already has its news (news.newsletter_repeats)
+    letters = [(str(k), re.compile(v, re.I)) for k, v in (src.get("newsletters") or {}).items() if isinstance(v, str) and v]
     found: dict[str, dict] = {}
     used = []
     feed_newest = ""                               # the feed's newest story, matching or not
@@ -139,6 +142,11 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
             items = [i for i in items if not skip.search(i["link"] + " " + i["title"])]
         if skip_sum:
             items = [i for i in items if not skip_sum.search(i.get("summary", ""))]
+        for i in items:
+            what = i["link"] + " " + i["title"] + " \n" + i.get("summary", "")
+            name = next((k for k, p in letters if p.search(what)), None)
+            if name:
+                i["newsletter"] = name
         if src.get("google_news") or "news.google.com" in url:   # "Headline - Publisher": keep the headline, credit the publisher
             for i in items:
                 m = re.match(r"^(.*\S)\s+[-–]\s+([^-–]{2,60})$", i["title"])
@@ -413,6 +421,8 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     unique = sorted(best.values(), key=lambda i: i["date"], reverse=True)
     again = news.near_duplicates(unique, group_of)             # one outlet's re-worded headline for the same story
     unique = [i for i in unique if i["id"] not in again]
+    repeats = news.newsletter_repeats(unique, group_of)        # a newsletter leading with a story already in the list
+    unique = [i for i in unique if i["id"] not in repeats]
 
     kinds = list((cfg.get("kinds") or {"industry": "Industry news", "science": "Science & health"}).keys())
     other_days = int(settings.get("other_keep_days", settings.get("science_keep_days", 30)))

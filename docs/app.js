@@ -1237,6 +1237,8 @@ function newsCardEl(it) {
       el("span", {}, agoShort(it.date)),
       whyInline(it, newsKinds()[it.kind] || "News", it.kind),
       it.audio ? el("span", { class: "pod", "data-spill": "1" }, `Podcast${it.duration ? `, ${it.duration} min` : ""}`) : null,
+      it.newsletter ? el("span", { class: "pod", "data-spill": "1", title: "From the outlet’s newsletter: news that no other story this week has" },
+        /newsletter|briefing/i.test(it.newsletter) ? String(it.newsletter) : `${it.newsletter} newsletter`) : null,
       spill(3, bylineEl(it)),
       followHit(it) ? el("span", { class: "lang follow", "data-spill": "2" }, "Following") : null,
       isRead(it) ? el("span", { class: "lang seen", "data-spill": "4" }, "Seen") : null,

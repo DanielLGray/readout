@@ -596,6 +596,49 @@ guilty/innocent convicted/acquitted dies/survives died/survived yes/no strong/we
 surges/slumps hike/cut hikes/cuts expands/shrinks expand/shrink in/out""".split()]
 
 
+def newsletter_repeats(items: list[dict], group_of: Optional[dict] = None, days: int = 5,
+                       same: float = 0.22, other: float = 0.3) -> set:
+    """A newsletter edition (marked "newsletter" by its outlet's rules) usually leads with a story the
+    outlet also runs on its own, or one other outlets covered too: the ids of those editions. What's
+    left is the newsletter's own news (a short item no one else wrote up), which stays.
+    Alike means the headlines (counted twice) and summaries share telling words, weighed by how rare
+    each word is this week (cosine of the weighted words): 0.22 against the same publisher's stories
+    within five days, 0.3 against any other outlet's."""
+    words = lambda t: list(_words(re.sub(r"^\s*STAT\+:\s*", "", t or "")))
+    blurb = lambda s: re.sub(r"^\s*(?:In this (?:edition|issue) of [^:]{2,60}:|Welcome to [^.:]{2,140}[.:])\s*", "", s or "", flags=re.I)
+    raw = {i["id"]: (words(i["title"]), words(blurb(i.get("summary", "")))) for i in items}
+    seen = Counter(w for a, b in raw.values() for w in set(a) | set(b))
+    def norm(w):                               # "Alaskan" and "Alaska" are one word when both appear
+        return w[:-1] if w.endswith("n") and len(w) > 5 and seen.get(w[:-1]) else w
+    bags = {k: Counter([norm(w) for w in a] * 2 + [norm(w) for w in b]) for k, (a, b) in raw.items()}
+    df = Counter(w for c in bags.values() for w in c)
+    n = len(items) or 1
+    def unit(c):
+        v = {w: k * math.log(n / (1 + df[w])) for w, k in c.items()}
+        size = math.sqrt(sum(x * x for x in v.values())) or 1.0
+        return {w: x / size for w, x in v.items()}
+    when = {i["id"]: parse_date(i["date"]) for i in items}
+    letters = [i for i in items if i.get("newsletter")]
+    if not letters:
+        return set()
+    vec = {i["id"]: unit(bags[i["id"]]) for i in items}
+    pub = lambda i: publisher_of(i, group_of)
+    out = set()
+    for nl in letters:
+        a, t0 = vec[nl["id"]], when[nl["id"]]
+        for it in items:
+            if it.get("newsletter") or it["id"] == nl["id"] or not t0 or not when[it["id"]]:
+                continue
+            if abs((when[it["id"]] - t0).total_seconds()) > days * 86400:
+                continue
+            b = vec[it["id"]]
+            cos = sum(x * b.get(w, 0.0) for w, x in a.items())
+            if cos >= (same if pub(it) == pub(nl) else other):
+                out.add(nl["id"])
+                break
+    return out
+
+
 def near_duplicates(items: list[dict], group_of: dict, hours: int = 36, share: float = 0.75, min_words: int = 7) -> set:
     """One outlet's re-worded headline for the same story ("Zelensky criticises…", then "Zelensky
     questions…"): the ids of the older copies. Only within one publisher, a day and a half apart, for

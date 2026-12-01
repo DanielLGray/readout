@@ -927,26 +927,59 @@ def test_newsletter_editions_and_roundups_are_dropped_but_their_stories_stay():
         sk = re.compile(s["skip"], re.I) if s.get("skip") else None
         ss = re.compile(s["skip_summary"], re.I) if s.get("skip_summary") else None
         return bool((sk and sk.search(link + " " + title)) or (ss and ss.search(summary)))
+    def letter(name, link, title, summary=""):
+        what = link + " " + title + " \n" + summary
+        return next((k for k, v in (src[name].get("newsletters") or {}).items() if re.search(v, what, re.I)), None)
     st = "https://www.statnews.com/2026/11/"
-    for link, title, summary in [
-            (st + "23/biotech-news-a-big-win-for-potential-dupixent-competitor-eczema-treatment/", "STAT+: A big win for a potential competitor", ""),
-            (st + "30/health-news-why-its-so-hard-to-see-a-primary-care-doctor/", "Why it’s harder than ever to see a primary care doctor", ""),
-            (st + "24/alaskan-hospitals-using-ai-rsna-2026-peptides-health-tech/", "STAT+: Alaskan hospitals use AI", "In this edition of STAT Health Tech: …"),
-            ("https://www.statnews.com/pharmalot/2026/11/30/clinical-trials-trump/", "STAT+: Pharmalittle: We’re reading about trust in clinical trials", ""),
-            (st + "30/rsna-in-30-seconds-ai-draft-reporting/", "STAT+: RSNA 2026: AI draft reporting", "Welcome to STAT's newsletter from RSNA"),
-            (st + "27/health-ai-conversation-starters-for-holidays-ai-prognosis/", "STAT+: Health AI conversation starters", "")]:
-        assert gone("STAT", link, title, summary), title
+    for link, title, summary, which in [
+            (st + "23/biotech-news-a-big-win-for-potential-dupixent-competitor-eczema-treatment/", "STAT+: A big win for a potential competitor", "", "The Readout"),
+            (st + "30/health-news-why-its-so-hard-to-see-a-primary-care-doctor/", "Why it’s harder than ever to see a primary care doctor", "", "Morning Rounds"),
+            (st + "24/alaskan-hospitals-using-ai-rsna-2026-peptides-health-tech/", "STAT+: Alaskan hospitals use AI", "In this edition of STAT Health Tech: …", "Health Tech"),
+            (st + "30/rsna-in-30-seconds-ai-draft-reporting/", "STAT+: RSNA 2026: AI draft reporting", "Welcome to STAT's newsletter from RSNA", "Conference newsletter"),
+            (st + "27/health-ai-conversation-starters-for-holidays-ai-prognosis/", "STAT+: Health AI conversation starters", "", "AI Prognosis")]:
+        assert not gone("STAT", link, title, summary) and letter("STAT", link, title, summary) == which, title   # marked, then weighed
+    assert gone("STAT", "https://www.statnews.com/pharmalot/2026/11/30/clinical-trials-trump/", "STAT+: Pharmalittle: We’re reading about trust in clinical trials")
+    assert gone("STAT", st + "20/up-and-down-the-ladder-latest-comings-and-goings-jobs-2/", "STAT+: Up and down the ladder: The latest comings and goings")
     for link, title in [(st + "23/kymera-therapeutics-eczema-trial-success-potential-dupixent-rival/", "STAT+: Kymera reports eczema trial success"),
                         (st + "24/alaskan-hospitals-artificial-intelligence-bet-improve-stroke-care/", "How AI is offering new hope for stroke patients"),
-                        (st + "26/primary-care-appointment-times-doctor-shortage/", "The grueling struggle to find a primary care doctor"),
                         ("https://www.statnews.com/pharmalot/2026/11/24/fda-cites-two-drugmakers/", "STAT+: FDA cites two drugmakers")]:
-        assert not gone("STAT", link, title), title                  # the stories themselves stay
+        assert not gone("STAT", link, title) and not letter("STAT", link, title), title       # the stories themselves are stories
+    assert letter("Nature", "https://www.nature.com/articles/d1", "Daily briefing: A guide to the Riemann hypothesis") == "Daily briefing"
     assert gone("AuntMinnie", "https://www.auntminnie.com/x/week-in-review-rsna-2026", "Week in Review: RSNA 2026 | CT lowers mortality")
     assert gone("AuntMinnie Europe", "https://www.auntminnieeurope.com/y", "Week in Review: Theranostics access")
     assert not gone("AuntMinnie", "https://www.auntminnie.com/x/ct-lowers-mortality", "CT lowers mortality in long-term cancer survivors")
-    assert gone("Nature", "https://www.nature.com/articles/d1", "Daily briefing: A guide to the Riemann hypothesis")
     assert gone("Nature", "https://www.nature.com/articles/d2", "Briefing Chat: Voyager 1 is now one light day from Earth")
     assert gone("MedPage Today", "https://www.medpagetoday.com/opinion/what-we-heard/123982", "What We Heard This Week")
     assert gone("MarketWatch", "https://www.marketwatch.com/story/x", "The warnings behind this week’s rally", "Also in Weekend Reads: Medicare tips")
     assert not gone("MarketWatch", "https://www.marketwatch.com/story/y", "Will stocks go up in December?", "What history shows.")
     assert gone("KFF Health News", "https://kffhealthnews.org/news/listen-kff-health-news-minute-2026/", "Listen to the Latest ‘KFF Health News Minute’")
+
+
+def test_a_newsletter_shows_only_when_its_news_is_its_own():
+    day = lambda d, h=12: f"2026-11-{d:02d}T{h:02d}:00:00Z"
+    items = [
+        {"id": "k", "source": "STAT", "date": day(23, 12), "title": "STAT+: Kymera Therapeutics reports mid-stage eczema trial success for would-be Dupixent rival",
+         "summary": "Kymera Therapeutics announced on Monday that its experimental therapy effectively and safely treated eczema."},
+        {"id": "kn", "source": "STAT", "date": day(23, 14), "newsletter": "The Readout", "title": "STAT+: A big win for a potential competitor for Dupixent eczema treatment",
+         "summary": "Kymera Therapeutics has a shot at giving eczema patients Dupixent-like relief in a pill."},
+        {"id": "a", "source": "STAT", "date": day(24, 9), "title": "How artificial intelligence is offering new hope for stroke patients in the Last Frontier",
+         "summary": "In Alaska, a small network of hospitals is betting on AI tools to triage stroke patients."},
+        {"id": "an", "source": "STAT", "date": day(24, 14), "newsletter": "Health Tech", "title": "STAT+: Alaskan hospitals use AI to improve stroke care, peptides go mainstream",
+         "summary": "In this edition of STAT Health Tech: Alaskan hospitals using AI to improve stroke care."},
+        {"id": "m", "source": "Science News", "date": day(24, 8), "title": "U.S. demand for menopause hormone therapy has more than doubled",
+         "summary": "Prescriptions for menopause hormone therapy jumped after the FDA removed warnings."},
+        {"id": "mn", "source": "STAT", "date": day(24, 14), "newsletter": "Morning Rounds", "title": "Menopause hormone therapy med popularity increases 141% compared to previous year",
+         "summary": "In June 2026, 4.9M menopause hormone therapy medications were dispensed."},
+        {"id": "pn", "source": "STAT", "date": day(30, 14), "newsletter": "The Readout", "title": "STAT+: Particle accelerator sales on the rise",
+         "summary": "Ion Beam Applications is already making money on the radiopharma boom by selling the machines that make isotopes."},
+        {"id": "x", "source": "New York Times", "date": day(30, 10), "title": "Black Friday deals and holiday sales are big money for retailers",
+         "summary": "Shoppers spent more online than ever, retailers said."},
+        {"id": "y", "source": "STAT", "date": day(30, 9), "title": "STAT+: BioNTech hires GSK's top oncology researcher", "summary": "BioNTech has hired GSK's top oncology researcher."},
+    ]
+    topics = ("budget vote senate", "wildfire evacuation county", "vaccine trial results", "chip export rules", "rail strike talks",
+              "museum reopens downtown", "drought water rights", "bank merger approved", "school board recall", "satellite launch delayed")
+    items += [{"id": f"f{n}", "source": f"Outlet {n % 7}", "date": day(20 + n % 10, 8 + n % 9),
+               "title": f"{topics[n % 10].title()} {['Ohio', 'Texas', 'Maine', 'Utah', 'Iowa', 'Peru', 'Kenya'][n % 7]} {n}",
+               "summary": f"Officials said {topics[(n + 3) % 10]} would follow."} for n in range(80)]      # a week of other news
+    gone = news.newsletter_repeats(items, {"STAT": "STAT"})
+    assert gone == {"kn", "an", "mn"}           # its own story, its own story, another outlet's: the particle accelerators stay
