@@ -155,6 +155,7 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
             if wait:                               # it asked us to come back later: the job leaves it until then
                 status["retry_until"] = news._utc(now + timedelta(seconds=min(float(wait), 7 * 86400)))
             continue
+        answered = bool(items)                     # this address gave a feed with stories in it
         if items:
             status["ok"] = True                    # the feed works, even if nothing passes the filter today
             feed_newest = max([feed_newest] + [i["date"] for i in items if isinstance(i.get("date"), str)])
@@ -208,6 +209,8 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
             items = date_listing(http, items, dated, int(src.get("pages_per_run", 12)), now)
         if not items:
             status["tried"].append(f"{url} → no {'matching ' if need else ''}stories")
+            if answered and not src.get("merge"):  # it works, nothing passed the filter today: no need for the backup address
+                break
             continue
         used.append(url)
         for i in items:

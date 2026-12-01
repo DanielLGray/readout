@@ -1094,3 +1094,13 @@ def test_overnight_the_busiest_wait_and_a_run_with_nothing_due_leaves_the_file(t
     assert asked == [] and out["generated"] == iso(3)              # 3 hours since its last check: overnight it waits for 6
     out = build_news.run(http, night + timedelta(hours=3))         # 5 AM: day again, and 6 hours since
     assert asked == ["https://busy.test/feed"] and out["generated"] != iso(3)
+
+
+def test_a_working_feed_with_nothing_matching_does_not_try_the_backup_address():
+    feed = ('<rss version="2.0"><channel><item><title>Wolves return to Colorado</title><link>https://hcn.test/a</link>'
+            '<pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate></item></channel></rss>')
+    asked = []
+    http = Http(transport=lambda m, u, p: (asked.append(u), (200, feed))[1], sleep=lambda s: None, retries=1)
+    got, st = build_news.fetch_source(http, {"name": "HCN", "require": "Reno", "home": "https://hcn.test",
+                                             "urls": ["https://hcn.test/feed/", "https://hcn.test/feeds/rss/"]}, NOW)
+    assert got == [] and st["ok"] and asked == ["https://hcn.test/feed/"]
