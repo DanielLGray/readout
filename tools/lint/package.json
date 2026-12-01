@@ -4,7 +4,7 @@
   "description": "Checks the app's scripts for undefined names and other mistakes (Tests workflow; never part of the app).",
   "scripts": { "lint": "node run.mjs" },
   "devDependencies": {
-    "eslint": "9.39.5",
+    "eslint": "10.16.0",
     "globals": "17.14.0"
   }
 }
