@@ -917,3 +917,36 @@ def test_wsj_newsletter_digests_and_market_talk_roundups_are_dropped(tmp_path, m
     (tmp_path / "data" / "news.json").write_text(__import__("json").dumps(old))
     out = build_news.run(Http(transport=lambda m, u, p: (404, ""), sleep=lambda s: None, retries=0), NOW)
     assert [i["id"] for i in out["items"]] == ["s1"]
+
+
+def test_newsletter_editions_and_roundups_are_dropped_but_their_stories_stay():
+    from pipeline.common import load_base
+    src = {s["name"]: s for s in load_base("news.yaml")["sources"]}
+    def gone(name, link, title, summary=""):
+        s = src[name]
+        sk = re.compile(s["skip"], re.I) if s.get("skip") else None
+        ss = re.compile(s["skip_summary"], re.I) if s.get("skip_summary") else None
+        return bool((sk and sk.search(link + " " + title)) or (ss and ss.search(summary)))
+    st = "https://www.statnews.com/2026/11/"
+    for link, title, summary in [
+            (st + "23/biotech-news-a-big-win-for-potential-dupixent-competitor-eczema-treatment/", "STAT+: A big win for a potential competitor", ""),
+            (st + "30/health-news-why-its-so-hard-to-see-a-primary-care-doctor/", "Why it’s harder than ever to see a primary care doctor", ""),
+            (st + "24/alaskan-hospitals-using-ai-rsna-2026-peptides-health-tech/", "STAT+: Alaskan hospitals use AI", "In this edition of STAT Health Tech: …"),
+            ("https://www.statnews.com/pharmalot/2026/11/30/clinical-trials-trump/", "STAT+: Pharmalittle: We’re reading about trust in clinical trials", ""),
+            (st + "30/rsna-in-30-seconds-ai-draft-reporting/", "STAT+: RSNA 2026: AI draft reporting", "Welcome to STAT's newsletter from RSNA"),
+            (st + "27/health-ai-conversation-starters-for-holidays-ai-prognosis/", "STAT+: Health AI conversation starters", "")]:
+        assert gone("STAT", link, title, summary), title
+    for link, title in [(st + "23/kymera-therapeutics-eczema-trial-success-potential-dupixent-rival/", "STAT+: Kymera reports eczema trial success"),
+                        (st + "24/alaskan-hospitals-artificial-intelligence-bet-improve-stroke-care/", "How AI is offering new hope for stroke patients"),
+                        (st + "26/primary-care-appointment-times-doctor-shortage/", "The grueling struggle to find a primary care doctor"),
+                        ("https://www.statnews.com/pharmalot/2026/11/24/fda-cites-two-drugmakers/", "STAT+: FDA cites two drugmakers")]:
+        assert not gone("STAT", link, title), title                  # the stories themselves stay
+    assert gone("AuntMinnie", "https://www.auntminnie.com/x/week-in-review-rsna-2026", "Week in Review: RSNA 2026 | CT lowers mortality")
+    assert gone("AuntMinnie Europe", "https://www.auntminnieeurope.com/y", "Week in Review: Theranostics access")
+    assert not gone("AuntMinnie", "https://www.auntminnie.com/x/ct-lowers-mortality", "CT lowers mortality in long-term cancer survivors")
+    assert gone("Nature", "https://www.nature.com/articles/d1", "Daily briefing: A guide to the Riemann hypothesis")
+    assert gone("Nature", "https://www.nature.com/articles/d2", "Briefing Chat: Voyager 1 is now one light day from Earth")
+    assert gone("MedPage Today", "https://www.medpagetoday.com/opinion/what-we-heard/123982", "What We Heard This Week")
+    assert gone("MarketWatch", "https://www.marketwatch.com/story/x", "The warnings behind this week’s rally", "Also in Weekend Reads: Medicare tips")
+    assert not gone("MarketWatch", "https://www.marketwatch.com/story/y", "Will stocks go up in December?", "What history shows.")
+    assert gone("KFF Health News", "https://kffhealthnews.org/news/listen-kff-health-news-minute-2026/", "Listen to the Latest ‘KFF Health News Minute’")
