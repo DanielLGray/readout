@@ -8012,8 +8012,8 @@
   "3cc5071ce08d": [
     "2026-11-25T18:30:06Z",
     "PET/CT imaging provides new insights into type 1 diabetes progression",
-    "Medical Xpress Radiology",
-    "industry"
+    "SNMMI (via Medical Xpress)",
+    "societies"
   ],
   "45859157a2d2": [
     "2026-11-25T18:30:00Z",
@@ -15460,5 +15460,11 @@
     "Critique challenges major ‘dark proteome’ survey for new proteins",
     "Science",
     "science"
+  ],
+  "f6fa0fd789e5": [
+    "2026-12-01T19:47:12Z",
+    "How export controls on Nvidia chips are supposed to work to protect US national security",
+    "The Conversation Politics",
+    "general"
   ]
 }
