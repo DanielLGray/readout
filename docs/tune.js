@@ -448,7 +448,15 @@ async function restoreFrom(file) {
   const ok = (v) => v && typeof v === "object" && typeof v.title === "string"
     && ((v.pmid && /^\d{1,9}$/.test(String(v.pmid))) || (typeof v.link === "string" && /^https?:\/\//i.test(v.link)));
   let added = 0;
-  for (const [k, v] of Object.entries(d.saved)) if (ok(v) && !S.saved[k]) { S.saved[k] = v; added++; }
+  for (const [k, v] of Object.entries(d.saved)) {
+    if (!ok(v)) continue;
+    if (!S.saved[k]) { S.saved[k] = v; if (v.tags) { const t = cleanTags(v.tags); if (t.length) v.tags = t; else delete v.tags; } added++; }
+    else if (Array.isArray(v.tags) && v.tags.length) {      // already here: your tags from both copies
+      const t = cleanTags([...(S.saved[k].tags || []), ...v.tags]);
+      if (t.length) S.saved[k].tags = t;
+    }
+  }
+  S.notesV = (S.notesV || 0) + 1;
   if (d.tune && typeof d.tune === "object") { store.set("tune", d.tune); T = loadTune(); applyTextSize(); }
   if (d.stats?.days && typeof d.stats.days === "object") {
     for (const [day, v] of Object.entries(d.stats.days)) if (!stats.days[day] && v && typeof v === "object") stats.days[day] = v;

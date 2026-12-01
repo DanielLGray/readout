@@ -184,27 +184,29 @@ async function shareFile(name, text, type, title) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   toast(`${title} saved to Downloads`);
 }
-// RIS: what Zotero, EndNote, Mendeley and Papers import. One record per saved item, with your teaching point.
+// RIS: what Zotero, EndNote, Mendeley and Papers import. One record per saved item, with your teaching point;
+// your tags go in as keywords, which Zotero makes its tags.
+const risTags = (it) => (Array.isArray(it.tags) ? it.tags.map((t) => risLine("KW", t)).join("") : "");
 const risLine = (tag, v) => (v ? `${tag}  - ${String(v).replace(/[\r\n]+/g, " ").trim()}\r\n` : "");
 function risOf(it) {
   if (!it.pmid) {
     const d = String(it.date || "").slice(0, 10);
     return "TY  - NEWS\r\n" + risLine("TI", it.title) + risLine("T2", it.source) + risLine("PY", d.slice(0, 4)) + risLine("DA", d.replace(/-/g, "/"))
-      + risLine("UR", safeUrl(it.link)) + risLine("N1", it.note) + "ER  - \r\n";
+      + risLine("UR", safeUrl(it.link)) + risTags(it) + risLine("N1", it.note) + "ER  - \r\n";
   }
   const c = it.cite || {};
   const au = c.au?.length ? c.au : String(it.authors || "").replace(/,?\s*et al\.?$/, "").split(/,\s*/).filter(Boolean);
   const [sp, ep] = String(c.pg ? (typeof fullPages === "function" ? fullPages(c.pg) : c.pg) : "").split("-");
   const date = String(it.ppub || it.epub || it.added || "").slice(0, 10);
-  return "TY  - JOUR\r\n" + risLine("TI", String(it.title || "").replace(/\.$/, "")) + au.map((a) => risLine("AU", a)).join("") + risLine("KW", it.practice ? "Changed my practice" : "")
+  return "TY  - JOUR\r\n" + risLine("TI", String(it.title || "").replace(/\.$/, "")) + au.map((a) => risLine("AU", a)).join("") + risLine("KW", it.practice ? "Changed my practice" : "") + risTags(it)
     + risLine("JO", it.journal_full || it.journal) + risLine("J2", it.journal) + risLine("PY", date.slice(0, 4)) + risLine("DA", date.replace(/-/g, "/"))
     + risLine("VL", c.vol) + risLine("IS", c.iss) + risLine("SP", sp) + risLine("EP", ep)
     + risLine("DO", it.doi) + risLine("AN", `PMID: ${it.pmid}`) + risLine("UR", pubmedUrl(it.pmid))
     + risLine("AB", it.conclusion?.text ? `Authors' conclusion: ${it.conclusion.text}` : "") + risLine("N1", it.note) + "ER  - \r\n";
 }
-function exportRis() {
-  const items = Object.values(S.saved).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
-  if (!items.length) { toast("Nothing saved yet"); return; }
+function exportRis(list = null) {              // what Saved shows (its search and filters), or everything
+  const items = Array.isArray(list) ? list : Object.values(S.saved).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  if (!items.length) { toast(list ? "Nothing to export" : "Nothing saved yet"); return; }
   shareFile(`readout-saved-${localDay()}.ris`, items.map(risOf).join("\r\n"), "text/plain", "Saved papers (RIS)");     // text/plain: the share sheet takes it everywhere; Zotero goes by the .ris name and contents
 }
 // the reading log for one month, as a spreadsheet (CSV)
@@ -333,5 +335,5 @@ function practiceSection() {
     all.length ? el("ul", { class: "rows" }, all.slice(0, 6).map((p) => el("li", { class: "news-item" }, el("button", { class: "w-row", onclick: () => openAbstract(p) },
       el("span", { class: "news-src" }, el("b", {}, p.journal), el("span", {}, fmtDate(p.practice))), el("span", { class: "news-title" }, p.title),
       p.note ? el("span", { class: "fine" }, p.note) : null)))) : null,
-    all.length > 6 ? el("div", { class: "link-row" }, el("button", { class: "act", onclick: () => { S.savedFilter = "practice"; switchTab("saved"); } }, `All ${all.length} in Saved`)) : null);
+    all.length > 6 ? el("div", { class: "link-row" }, el("button", { class: "act", onclick: () => showSaved("practice") }, `All ${all.length} in Saved`)) : null);
 }

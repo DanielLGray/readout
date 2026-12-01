@@ -1316,7 +1316,51 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .practice-chip svg { width: 16px; height: 16px; }
 .practice-chip[aria-pressed="true"] { color: var(--focus); border-color: var(--focus); }
 .lang.practice { border-color: var(--focus); color: var(--focus); }
-.saved-filter { padding: 10px 16px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+/* Saved (saved.js): search, filters, the date saved, topics and your tags */
+.sv-search { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 10px 16px 6px; }
+.sv-q { width: 100%; display: block; }
+.sv-row { display: flex; gap: 7px; overflow-x: auto; padding: 6px 16px 4px; scrollbar-width: none; }
+.sv-row::-webkit-scrollbar { display: none; }
+.sv-f { display: inline-flex; align-items: center; gap: 3px; padding-right: 8px; }
+.sv-f .sv-v { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.sv-f svg { width: 15px; height: 15px; flex: none; opacity: .75; }
+.sv-count { display: flex; align-items: baseline; gap: 14px; padding: 6px 16px 0; font-size: 13.5px; color: var(--muted); }
+.sv-clear { font: 600 13.5px/1.3 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; position: relative; padding: 4px 0; }
+.sv-clear::after { content: ""; position: absolute; inset: -8px -6px; }
+.sv-none { padding: 18px 16px 0; color: var(--muted); }
+.sv-none p { margin: 0 0 12px; }
+.sv-month { grid-column: 1 / -1; margin: 20px 0 0; font: 700 14px/1.3 var(--sans); color: var(--ink); }
+.sv-month span { color: var(--muted); font-weight: 500; }
+.sv-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin-top: 6px; }
+.sv-meta { padding: 5px 0; background: none; border: 0; font: 500 13.5px/1.3 var(--sans); color: var(--muted); text-align: left; position: relative; }
+.sv-meta::after { content: ""; position: absolute; inset: -5px -8px; }       /* a taller target */
+.sv-meta[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+.sv-date { color: var(--ink); }
+.sv-chip { min-height: 32px; padding: 6px 12px; border-radius: 16px; border: 1px solid var(--line); background: none; position: relative;
+  font: 600 13px/1.2 var(--sans); color: var(--muted); text-align: left; max-width: 100%; }
+.sv-chip::after { content: ""; position: absolute; inset: -6px -2px; }      /* a taller target */
+.sv-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.sv-tag { color: var(--focus); border-color: color-mix(in srgb, var(--focus) 50%, var(--line)); }
+.sv-tag[aria-pressed="true"] { background: var(--focus); border-color: var(--focus); color: var(--bg); }
+.sv-tag-add { border-style: dashed; }
+.sv-x { margin-left: 6px; font-weight: 400; }
+.sv-opt { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 12px 0; text-align: left;
+  font: 400 15.5px/1.35 var(--sans); color: var(--ink); background: none; border: 0; }
+.sv-opt[aria-pressed="true"] { font-weight: 700; }
+.sv-opt[aria-pressed="true"] > span:first-child::before { content: "✓ "; color: var(--focus); }
+.sv-opts .rows li { border-bottom: 1px solid var(--line); }
+.sv-n { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.sv-find { width: 100%; margin: 4px 0 8px; }
+.sv-manage { margin-top: 18px; }
+.sv-tagsheet { margin-top: 6px; }
+.sv-tagsheet .sv-chip { min-height: 36px; font-size: 14px; padding: 7px 12px; border-radius: 18px; }
+.sv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.sv-add { display: flex; gap: 8px; margin: 14px 0 4px; }
+.sv-add .text-in { flex: 1; min-width: 0; }
+.sv-edit { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.sv-edit .text-in { flex: 1; min-width: 0; }
+@media (min-width: 700px) { .sv-search, .sv-row, .sv-count, .sv-none { max-width: 720px; margin-inline: auto; width: 100%; } }
+@media (min-width: 1000px) { .sv-search, .sv-row, .sv-count, .sv-none { max-width: 1240px; } }
 .sheet-acts.tiles .act { white-space: normal; line-height: 1.1; text-align: center; }
 
 /* sliders (sliders.js): the value, the track, and what the change would do */

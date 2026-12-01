@@ -1722,7 +1722,9 @@ function toggleSave(it, btn) {
     }
     bump("save", it);
     if (it.pmid && typeof reviewEnroll === "function") reviewEnroll(it.pmid, "save");     // study.js: it comes back in 3, 10 and 30 days
-    toast("Saved");
+    // a tag now, while you know why you saved it (not over a sheet: the tag sheet would replace it)
+    if (typeof openTagSheet === "function" && !$("#sheet").classList.contains("open")) toastAction("Saved", "Add a tag", () => openTagSheet(it));
+    else toast("Saved");
   }
   if (!store.set("saved", S.saved)) {
     if (S.saved[key] && S.saved[key].savedAt) {      // didn't fit: undo, and say so rather than lose it later
@@ -1806,8 +1808,8 @@ function searchIndex() {
   const row = (it, ...parts) => ({ it, t: fold(it.title), hay: fold([it.title, ...parts].join(" ")), when: it.epub || it.added || it.date || "" });
   S.searchIdx = {
     key,
-    papers: [...papers.values()].map((p) => row(p, p.conclusion?.text, p.authors, (p.cite?.au || []).join(" "), p.journal, p.journal_full, `pmid ${p.pmid}`, S.saved[p.pmid]?.note)),
-    news: [...news.values()].map((n) => row(n, n.summary, n.source, S.saved[saveKey(n)]?.note)),
+    papers: [...papers.values()].map((p) => row(p, p.conclusion?.text, p.authors, (p.cite?.au || []).join(" "), p.journal, p.journal_full, `pmid ${p.pmid}`, S.saved[p.pmid]?.note, (S.saved[p.pmid]?.tags || []).join(" "))),
+    news: [...news.values()].map((n) => row(n, n.summary, n.source, S.saved[saveKey(n)]?.note, (S.saved[saveKey(n)]?.tags || []).join(" "))),
   };
   return S.searchIdx;
 }
@@ -1834,7 +1836,7 @@ function openSearch() {
     S.searchQ = input.value;
     const r = searchFind(input.value);
     if (!r) {
-      out.replaceChildren(el("p", { class: "fine" }, "Searches titles, conclusions, authors and journals of every paper here (feed, Most important, Explore, Foundations, classics, Saved) and every news story."));
+      out.replaceChildren(el("p", { class: "fine" }, "Searches titles, conclusions, authors and journals of every paper here (feed, Most important, Explore, Foundations, classics, Saved) and every news story, with your teaching points and tags. Saved has its own search, with filters by topic, source, tag and date saved."));
       return;
     }
     const group = (label, list, kind, rowEl) => list.length ? el("section", { class: "search-group" },
@@ -2450,44 +2452,7 @@ function savedNewsEl(it) {
       icBtn(ICONS.share, "Share", { onclick: () => share(it) })));
 }
 
-// ── saved ──────────────────────────────────────────────────────────────────
-function renderSaved() {
-  const view = $("#view-saved");
-  const every = Object.values(S.saved).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
-  const nPractice = every.filter((i) => i.practice).length, nFull = every.filter((i) => i.toread).length;
-  if ((S.savedFilter === "practice" && !nPractice) || (S.savedFilter === "ft" && !nFull)) S.savedFilter = "";
-  const items = S.savedFilter === "practice" ? every.filter((i) => i.practice) : S.savedFilter === "ft" ? every.filter((i) => i.toread).sort((a, b) => (a.toread < b.toread ? 1 : -1)) : every;
-  const keep = view.scrollTop;
-  view.replaceChildren();
-  if (!items.length) {
-    view.append(el("section", { class: "empty", style: "height:100%" },
-      el("h2", { text: "Nothing saved yet" }),
-      el("p", { text: "Tap Save on any card to keep it here. Saved papers stay on this phone even after they leave the feed." })));
-    return;
-  }
-  const copy = () => copyText(items.map((i, n) => `${n + 1}. ${amaCitation(i)}`).join("\n"),
-    `Copied ${plural(items.length, "reference")} (AMA style)`);
-  view.append(...[
-    el("div", { class: "saved-tools" }, el("button", { class: "act", style: "padding:0 14px", onclick: copy }, "Copy list"),
-      el("button", { class: "act", style: "padding:0 14px", onclick: exportRis, "aria-label": "Export for Zotero or EndNote (RIS file)" }, "Export (RIS)"),
-      el("button", { class: "act", style: "padding:0 14px", onclick: openReadingLog }, "Reading log")),
-    nPractice || nFull ? el("div", { class: "chips saved-filter", role: "group", "aria-label": "Show" },
-      el("button", { class: "chip", "aria-pressed": String(!S.savedFilter), onclick: () => { S.savedFilter = ""; renderSaved(); } }, `All ${every.length}`),
-      nFull ? el("button", { class: "chip", "aria-pressed": String(S.savedFilter === "ft"), onclick: () => { S.savedFilter = "ft"; renderSaved(); } }, `To read in full ${nFull}`) : null,
-      nPractice ? el("button", { class: "chip", "aria-pressed": String(S.savedFilter === "practice"), onclick: () => { S.savedFilter = "practice"; renderSaved(); } }, `Changed my practice ${nPractice}`) : null) : null,
-    typeof citeSavedEl === "function" ? citeSavedEl() : null,
-    el("div", { class: "saved-list" }, items.map((i) => {
-      const e = paperEl(i);
-      const line = typeof citeLineEl === "function" ? citeLineEl(i) : null;
-      if (line) e.append(line);
-      const note = noteEl(i);
-      if (i.pmid) e.append(el("div", { class: "saved-marks" }, practiceBtnEl(i, true, () => note._edit()),
-        i.toread ? el("button", { class: "practice-chip", "aria-pressed": "true", "aria-label": "Flagged to read in full (tap to unflag)", onclick: () => { setFlag(i, false); renderSaved(); } }, icon(ICONS.save), "To read in full") : null));
-      e.append(note);
-      return e;
-    }))].filter(Boolean));
-  view.scrollTop = keep;
-}
+// ── saved: saved.js (search, filters, your tags) ────────────────────────────
 
 // ── tabs, header, boot ─────────────────────────────────────────────────────
 function updateHeadNote() {
