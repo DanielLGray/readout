@@ -1054,3 +1054,13 @@ def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
     asked.clear()
     build_news.run(http, now + timedelta(minutes=30))
     assert sorted(asked) == ["https://busy.test/feed", "https://quiet.test/feed", "https://slow.test/feed"]
+
+
+def test_how_often_an_outlet_is_asked():
+    ce = build_news.check_every
+    assert [ce({}, r) for r in (20, 8, 3.5, 1.2, 0.4, 0.1, None)] == [1, 1, 2, 3, 6, 12, 12]
+    assert ce({}, 12, 60) == 1 and ce({}, 12, 180) == 3            # the feed says it changes every 3 hours: no sooner
+    assert ce({}, 1.8, 525600) == 3                                 # "yearly" from a feed posting twice a day: a default, ignored
+    assert ce({}, 0.1, 2880) == 12 and ce({"every_hours": 4}, 20, 600) == 4
+    assert build_news.feed_hint_minutes('<rss><channel><ttl>90</ttl><sy:updatePeriod>hourly</sy:updatePeriod>'
+                                        '<sy:updateFrequency>2</sy:updateFrequency>', {"cache-control": "public, max-age=300"}) == 90

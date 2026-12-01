@@ -369,13 +369,15 @@ FAILING_HOURS = 3                  # an outlet that isn't answering is tried aga
 def check_every(src: dict, per_day: Optional[float], hint_min: float = 0.0) -> float:
     """Hours between checks of an outlet: from how many stories a day its feeds carry (8+ hourly,
     3+ every 2 hours, 1+ every 3, one every few days every 6, fewer twice a day), never more often
-    than its feed says it changes. every_hours in the config sets it outright."""
+    than its feed says it changes, unless its own stories show the feed is far off (one that says
+    "yearly" while posting twice a day has kept its software's default). every_hours in the config
+    sets it outright."""
     if isinstance(src.get("every_hours"), (int, float)) and src["every_hours"] > 0:
-        base = float(src["every_hours"])
-    else:
-        rate = per_day if isinstance(per_day, (int, float)) else 0.0
-        base = 1.0 if rate >= 8 else 2.0 if rate >= 3 else 3.0 if rate >= 1 else 6.0 if rate >= 0.3 else float(CHECK_HOURS[1])
-    if hint_min:
+        return float(src["every_hours"])
+    rate = float(per_day) if isinstance(per_day, (int, float)) else 0.0
+    base = 1.0 if rate >= 8 else 2.0 if rate >= 3 else 3.0 if rate >= 1 else 6.0 if rate >= 0.3 else float(CHECK_HOURS[1])
+    gap = 1440 / max(rate, 0.1)                    # minutes between its stories, on average
+    if hint_min and hint_min <= max(60.0, 4 * gap):   # wrong only when it's far off
         base = max(base, min(float(CHECK_HOURS[1]), hint_min / 60))
     return base
 
