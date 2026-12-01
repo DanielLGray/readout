@@ -6,7 +6,7 @@ import re
 import pytest
 
 from pipeline import build_news, news
-from pipeline.http import Http
+from pipeline.http import Http, HttpError
 
 FIX = Path(__file__).parent / "fixtures"
 NOW = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
@@ -983,3 +983,74 @@ def test_a_newsletter_shows_only_when_its_news_is_its_own():
                "summary": f"Officials said {topics[(n + 3) % 10]} would follow."} for n in range(80)]      # a week of other news
     gone = news.newsletter_repeats(items, {"STAT": "STAT"})
     assert gone == {"kn", "an", "mn"}           # its own story, its own story, another outlet's: the particle accelerators stay
+
+
+def test_feeds_are_asked_conditionally_and_retry_after_is_respected():
+    sent = []
+    def feed(method, url, extra, meta):
+        sent.append(dict(extra))
+        if extra.get("If-None-Match") == '"v1"':
+            return 304, ""
+        if url.endswith("/busy"):
+            meta["retry-after"] = "7200"
+            return 429, "slow down"
+        meta.update({"etag": '"v1"', "last-modified": "Mon, 30 Nov 2026 10:00:00 GMT"})
+        return 200, "<rss/>"
+    http = Http(transport=lambda m, u, p: (500, ""), feed_transport=feed, sleep=lambda s: None, retries=3)
+    code, text, meta = http.fetch_feed("https://a.test/feed")
+    assert code == 200 and meta["etag"] == '"v1"' and sent[-1] == {}
+    code, text, _ = http.fetch_feed("https://a.test/feed", {"etag": '"v1"', "modified": "Mon, 30 Nov 2026 10:00:00 GMT"})
+    assert code == 304 and text == "" and sent[-1] == {"If-None-Match": '"v1"', "If-Modified-Since": "Mon, 30 Nov 2026 10:00:00 GMT"}
+    n = len(sent)
+    try:
+        http.fetch_feed("https://a.test/busy")
+        assert False
+    except HttpError as e:
+        assert e.retry_after == 7200 and len(sent) == n + 1        # asked to wait: not retried
+
+
+def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
+    import json
+    now = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
+    iso = lambda h: (now - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rss = lambda name, ttl="": (f'<rss version="2.0"><channel>{ttl}<item><title>{name} news today</title><link>https://{name}.test/a</link>'
+                                f'<pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate><description>x</description></item></channel></rss>')
+    srcs = [{"name": n, "kind": "general", "home": f"https://{n}.test", "urls": [f"https://{n}.test/feed"]} for n in ("busy", "quiet", "slow", "waiting")]
+    cfg = {"settings": {}, "kinds": {"general": "News"}, "sources": srcs}
+    monkeypatch.setattr(build_news, "load_yaml", lambda n: cfg if n == "news.yaml" else {})
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
+    busy_items = [{"id": f"b{k}", "title": f"Busy story {k}", "link": f"https://busy.test/{k}", "source": "busy", "kind": "general",
+                   "date": iso(k * 3 + 2), "summary": "s"} for k in range(50)]          # about 8 a day
+    def st(name, checked, **kw):
+        return {"name": name, "ok": True, "count": 1, "newest": iso(30), "checked": iso(checked), "kind": "general",
+                "sig": build_news.source_sig(next(s for s in srcs if s["name"] == name)), "url": f"https://{name}.test/feed", **kw}
+    old = {"items": busy_items, "sources": [st("busy", 1.5, per_day=12, seen={"https://busy.test/feed": {"etag": '"b1"'}}), st("quiet", 1.5),
+                                            st("slow", 13, hint=180), st("waiting", 20, retry_until=iso(-2))]}
+    (tmp_path / "data" / "news.json").write_text(json.dumps(old))
+    asked = []
+    def feed(method, url, extra, meta):
+        asked.append(url)
+        if extra.get("If-None-Match") == '"b1"':
+            return 304, ""
+        return 200, rss(url.split("//")[1].split(".")[0], "<ttl>720</ttl>" if "slow" in url else "")
+    http = Http(transport=lambda m, u, p: (500, ""), feed_transport=feed, sleep=lambda s: None, retries=0)
+    out = build_news.run(http, now)
+    st_ = {s["name"]: s for s in out["sources"]}
+    assert sorted(asked) == ["https://busy.test/feed", "https://slow.test/feed"]     # quiet: 12 h; waiting: asked to wait
+    assert st_["busy"]["unchanged"] and st_["busy"]["every"] == 1 and st_["busy"]["per_day"] == 12 and st_["busy"]["newest"] == iso(30)   # 304: nothing new, stories kept
+    assert sum(1 for i in out["items"] if i["source"] == "busy") > 0
+    assert st_["slow"]["hint"] == 720 and st_["slow"]["every"] == 12 and st_["slow"]["per_day"] == 1.0 and st_["slow"]["checked"] == iso(0)
+    assert st_["quiet"]["checked"] == iso(1.5) and st_["waiting"]["retry_until"] == iso(-2)            # left alone
+    # an outlet's settings changed: asked on the next run whatever its schedule
+    srcs[1]["max_per_day"] = 2
+    asked.clear()
+    build_news.run(http, now + timedelta(minutes=5))
+    assert "https://quiet.test/feed" in asked
+    # a run started by hand asks everything not asked in the last 15 minutes (except one that asked us to wait)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    asked.clear()
+    build_news.run(http, now + timedelta(minutes=30))
+    assert sorted(asked) == ["https://busy.test/feed", "https://quiet.test/feed", "https://slow.test/feed"]

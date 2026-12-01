@@ -1293,7 +1293,7 @@ function trendSection() {
 // ── updates: the jobs that build the data ──────────────────────────────────
 const JOBS = {
   feed: { wf: "feed.yml", cfg: "feeds.yaml", every: 30, title: "Papers", sub: "PubMed, every night (with backup times if GitHub skips one)" },
-  news: { wf: "news.yml", cfg: "news.yaml", every: 9, title: "News", sub: "Outlet feeds, about every 6 hours" },
+  news: { wf: "news.yml", cfg: "news.yaml", every: 3, title: "News", sub: "Outlet feeds, hourly for busy outlets, up to twice a day for quiet ones" },
   explore: { wf: "explore.yml", cfg: "topics.yaml", every: 8 * 24, title: "Trends", sub: "PubMed, iCite and ClinicalTrials.gov, every Monday" },
   important: { wf: "important.yml", cfg: "feeds.yaml", every: 8 * 24, title: "Most important papers", sub: "PubMed and NIH iCite, every Tuesday" },
   library: { wf: "library.yml", cfg: "foundations.yaml", every: 32 * 24, title: "Foundations and classics", sub: "PubMed and NIH iCite, on the 3rd of each month" },
@@ -1624,16 +1624,18 @@ function newsJob() {
       sources.some((x) => x.offsite) ? el("div", {}, el("div", { class: "ctl-label warn-text" }, "Links to other sites dropped"),
         el("p", { class: "fine" }, "Stories that pointed away from the outlet’s own site, which can mean a hacked feed. If one keeps showing up for an outlet you trust, add the site to its link_domains in config/news.yaml."),
         el("ul", { class: "settings-list" }, sources.filter((x) => x.offsite).map((x) => el("li", {}, el("b", {}, x.name), `: ${plural(x.offsite, "link")} in the last update`)))) : null,
-      el("details", { class: "outlets" }, el("summary", {}, el("span", {}, "Every outlet"), el("span", { class: "fine", style: "margin:0" }, "stories now, newest")),
+      el("details", { class: "outlets" }, el("summary", {}, el("span", {}, "Every outlet"), el("span", { class: "fine", style: "margin:0" }, "stories now, newest, how often asked")),
         el("dl", { class: "facts small" }, sources.slice().sort((a, b) => (counts[b.name] || 0) - (counts[a.name] || 0)).map((x) => [
           el("dt", {}, swatch(x.kind || "industry"), x.name),
-          el("dd", { class: x.ok && !x.stale ? "" : "warn-text" }, !x.ok ? "not working" : x.stale ? "not updating" : `${counts[x.name] || 0} · ${x.newest ? agoShort(x.newest) : "—"}`)]))),
+          el("dd", { class: x.ok && !x.stale ? "" : "warn-text" }, !x.ok ? "not working" : x.stale ? "not updating" : `${counts[x.name] || 0} · ${x.newest ? agoShort(x.newest) : "—"}${
+            x.every ? ` · ${x.every <= 1 ? "hourly" : `${x.every} h`}` : ""}`)]))),
     ],
     el("div", { class: "ctl-label" }, "Settings in config/news.yaml"),
     settingsList(st.keep_days ? [
       `${st.outlets} outlets. Industry stories stay ${st.keep_days} days; other news ${st.other_keep_days} days.`,
       ts ? `Top stories: at least ${ts.min_outlets} publishers in ${ts.days} days, with headlines sharing ${Math.round(ts.match * 100)}% of their key words.` : null,
       tr ? `Trending: the last ${tr.week[0]} days against the ${tr.week[1]} before, and the last ${tr.month[0]} against the ${tr.month[1]} before; ${tr.phrases} phrases per kind.` : null,
+      st.check_hours ? `Each outlet is asked as often as it posts: every ${st.check_hours[0]} hour for the busiest, up to every ${st.check_hours[1]} hours for the quietest, and never more often than its feed says it changes. Feeds are asked conditionally, so one that hasn’t changed sends nothing back.` : null,
       st.promo_filter ? "Gift guides, deals and sponsored posts are skipped outside industry news." : null,
       `Headlines are kept ${Math.round(st.archive_days / 365 * 10) / 10} years for trend lines.`,
     ] : []),

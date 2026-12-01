@@ -10,7 +10,7 @@ const GU = {
   api: "https://content.guardianapis.com/search",
   name: "The Guardian",
   keepMs: 24 * 36e5,         // the terms' limit for keeping a copy
-  everyMs: 2 * 36e5,         // ask again when the stories are this old (a few calls a day; the key allows 500)
+  everyMs: 36e5,             // ask again when the stories are an hour old, while the app is open (two calls; the key allows 500 a day)
   retryMs: 15 * 6e4,         // after a failure, wait this long
   days: 4,                   // World's other outlets keep their stories this long
   perDay: 4,                 // and add at most this many a day

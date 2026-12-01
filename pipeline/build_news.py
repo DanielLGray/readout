@@ -4,6 +4,8 @@
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import re
 from collections import Counter
@@ -73,12 +75,41 @@ def drop_shared_images(items: list[dict]) -> None:
                 del i["img"]
 
 
-def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = None) -> "tuple[list[dict], dict]":
+def feed_hint_minutes(text: str, meta: dict) -> float:
+    """How often the feed says it changes, in minutes: RSS <ttl>, the syndication module's
+    updatePeriod / updateFrequency, and HTTP Cache-Control max-age. The longest wins (0 when none)."""
+    head = (text or "")[:30000]
+    mins = []
+    m = re.search(r"<ttl>\s*(\d{1,6})\s*</ttl>", head, re.I)
+    if m:
+        mins.append(float(m.group(1)))
+    p = re.search(r"<sy:updatePeriod>\s*(hourly|daily|weekly|monthly|yearly)\s*<", head, re.I)
+    if p:
+        f = re.search(r"<sy:updateFrequency>\s*(\d{1,4})\s*<", head, re.I)
+        per = {"hourly": 60, "daily": 1440, "weekly": 10080, "monthly": 43200, "yearly": 525600}[p.group(1).lower()]
+        mins.append(per / max(1, int(f.group(1)) if f else 1))
+    cc = re.search(r"max-age=(\d+)", str(meta.get("cache-control", "")))
+    if cc:
+        mins.append(int(cc.group(1)) / 60)
+    return max(mins) if mins else 0.0
+
+
+def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = None,
+                 prev: Optional[dict] = None) -> "tuple[list[dict], dict]":
     """Try the outlet's addresses in order; the first that returns stories wins
     (or, with merge: true, every address that works is used).
     dated: link → date for style: listing (a newsroom page without a feed), kept between runs so each
-    story's own page is read once."""
+    story's own page is read once.
+    prev: the outlet's status from the last run. Its feeds are asked conditionally with the ETag and
+    Last-Modified they sent then (status "seen"); one that hasn't changed answers 304, sends nothing,
+    and keeps last run's details (its stories stay in the file)."""
     dated = {} if dated is None else dated
+    prev = prev if isinstance(prev, dict) else {}
+    seen_before = prev.get("seen") if isinstance(prev.get("seen"), dict) else {}
+    seen: dict = {}
+    unchanged: list = []
+    hints: list = []
+    posted: list = []                              # every story's date in the feeds, before any filter: how busy the outlet is
     status = {"name": src["name"], "home": src.get("home", ""), "ok": False, "url": None, "count": 0,
               "newest": None, "tried": []}
     if src.get("credit_writers"):              # its license or terms ask that writers be credited: the app shows bylines
@@ -99,7 +130,19 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
     feed_newest = ""                               # the feed's newest story, matching or not
     for url in src.get("urls", []):
         try:
-            text = http.request("GET", url, {}, expect_json=False)
+            if src.get("style") == "listing" or not hasattr(http, "fetch_feed"):   # a newsroom page, read as it is
+                text = http.request("GET", url, {}, expect_json=False)
+            else:
+                code, text, meta = http.fetch_feed(url, seen_before.get(url))
+                if code == 304:                    # unchanged since last time: nothing sent, nothing new
+                    status["ok"] = True
+                    unchanged.append(url)
+                    seen[url] = seen_before.get(url) or {}
+                    if not src.get("merge"):
+                        break
+                    continue
+                seen[url] = {k: str(meta[h]) for k, h in (("etag", "etag"), ("modified", "last-modified")) if meta.get(h)}
+                hints.append(feed_hint_minutes(text, meta))
             if src.get("style") == "listing":
                 items = news.parse_listing(text, url, src["name"], str(src.get("links") or "."), now, str(src.get("scan") or ""),
                                            int(src.get("recent_days", 45)))
@@ -107,10 +150,14 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
                 items = news.parse_feed(text, src["name"], now, verbatim=bool(src.get("verbatim")), style=str(src.get("style") or ""))
         except (HttpError, Exception) as exc:      # bad address, block, or unreadable feed: try the next
             status["tried"].append(f"{url} → {type(exc).__name__}: {str(exc)[:80]}")
+            wait = getattr(exc, "retry_after", None)
+            if wait:                               # it asked us to come back later: the job leaves it until then
+                status["retry_until"] = news._utc(now + timedelta(seconds=min(float(wait), 7 * 86400)))
             continue
         if items:
             status["ok"] = True                    # the feed works, even if nothing passes the filter today
             feed_newest = max([feed_newest] + [i["date"] for i in items if isinstance(i.get("date"), str)])
+            posted += [i["date"] for i in items if isinstance(i.get("date"), str)]
         host = (urlparse(url).hostname or "").removeprefix("www.")
         safe = []
         sites = news.link_sites(src)
@@ -174,6 +221,19 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
         for i in sorted(found.values(), key=lambda i: i["date"], reverse=True):
             by_day.setdefault(i["date"][:10], []).append(i)
         found = {i["title"].lower(): i for day in by_day.values() for i in day[:int(cap)]}
+    if seen:
+        status["seen"] = seen
+    week = sorted(d for d in set(posted) if news._utc(now - timedelta(days=7)) <= d <= news._utc(now + timedelta(hours=1)))
+    if week:                                       # stories a day: those of the last week over the time they span (a feed
+        span = (now - (news.parse_date(week[0]) or now)).total_seconds() / 3600     # holding only its newest 20 still counts right)
+        status["per_day"] = round(len(week) * 24 / max(span, 24), 1)
+    elif posted:
+        status["per_day"] = 0.0
+    elif unchanged and isinstance(prev.get("per_day"), (int, float)):
+        status["per_day"] = prev["per_day"]
+    hint = max(hints) if hints else (prev.get("hint") if unchanged and isinstance(prev.get("hint"), (int, float)) else 0)
+    if hint:
+        status["hint"] = round(float(hint), 1)
     if found:
         got = list(found.values())
         for i in got:
@@ -181,7 +241,14 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
                 headline_only(i)
             elif src.get("no_pictures"):           # photos it may not let others show (wire photos)
                 i.pop("img", None)
-        status.update(ok=True, url=" + ".join(used), count=len(got), newest=max(i["date"] for i in got))
+        newest = max(i["date"] for i in got)
+        if unchanged and isinstance(prev.get("newest"), str):
+            newest = max(newest, prev["newest"])
+        status.update(ok=True, url=" + ".join(used + unchanged), count=len(got), newest=newest)
+    elif unchanged:                                # every feed unchanged: last run's details still hold
+        status.update(ok=True, url=prev.get("url") or " + ".join(unchanged), count=prev.get("count", 0),
+                      newest=prev.get("newest"), unchanged=True)
+        feed_newest = max(feed_newest, prev.get("newest") or "")
     elif status["ok"]:
         status["url"] = "works; no matching stories right now"
     if status["ok"]:
@@ -292,6 +359,50 @@ class Deals:
         return [i for i in items if i.get("kind") != "deals" or i["id"] in key]
 
 
+# How often each outlet is asked: as often as it posts, from hourly to twice a day, and never more often
+# than its feed says it changes (RSS ttl, updatePeriod, Cache-Control). A feed that hasn't changed
+# answers 304 and sends nothing (fetch_source). The job runs hourly; an outlet that isn't due is left alone.
+CHECK_HOURS = (1, 12)
+FAILING_HOURS = 3                  # an outlet that isn't answering is tried again after this long at most
+
+
+def check_every(src: dict, per_day: Optional[float], hint_min: float = 0.0) -> float:
+    """Hours between checks of an outlet: from how many stories a day its feeds carry (8+ hourly,
+    3+ every 2 hours, 1+ every 3, one every few days every 6, fewer twice a day), never more often
+    than its feed says it changes. every_hours in the config sets it outright."""
+    if isinstance(src.get("every_hours"), (int, float)) and src["every_hours"] > 0:
+        base = float(src["every_hours"])
+    else:
+        rate = per_day if isinstance(per_day, (int, float)) else 0.0
+        base = 1.0 if rate >= 8 else 2.0 if rate >= 3 else 3.0 if rate >= 1 else 6.0 if rate >= 0.3 else float(CHECK_HOURS[1])
+    if hint_min:
+        base = max(base, min(float(CHECK_HOURS[1]), hint_min / 60))
+    return base
+
+
+def source_sig(src: dict) -> str:
+    """A short fingerprint of an outlet's settings: when they change, it's checked on the next run."""
+    return hashlib.sha1(json.dumps(src, sort_keys=True, default=str).encode()).hexdigest()[:10]
+
+
+def check_due(src: dict, prev: Optional[dict], every: float, now: datetime, manual: bool) -> "tuple[bool, str]":
+    """Whether to ask an outlet on this run, and why not. A run started by hand asks every outlet not
+    asked in the last 15 minutes; an outlet that asked us to wait (Retry-After) is left until then."""
+    if not isinstance(prev, dict) or not prev.get("checked"):
+        return True, ""
+    if prev.get("sig") != source_sig(src):
+        return True, ""
+    until = news.parse_date(str(prev.get("retry_until") or ""))
+    if until and until > now:
+        return False, f"asked to wait until {prev['retry_until']}"
+    last = news.parse_date(str(prev["checked"]))
+    if not last:
+        return True, ""
+    age = (now - last).total_seconds() / 3600
+    need = 0.25 if manual else (min(every, FAILING_HOURS) if not prev.get("ok") else every) - 0.25   # cron runs drift a little
+    return (age >= need), f"checked {age:.1f} h ago, every {every:g} h"
+
+
 def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     cfg = load_yaml("news.yaml")
     settings = cfg.get("settings", {})
@@ -310,8 +421,25 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     dpath = CACHE / "page_dates.json"
     dated = read_json(dpath, {}) or {}
     was = {s.get("name"): s for s in old.get("sources", []) if isinstance(s, dict)}
+    manual = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"
+    week = news._utc(now - timedelta(days=7))
+    recent = Counter(i["source"] for i in items.values() if str(i.get("date", "")) >= week)
+    asked = 0
     for src in cfg.get("sources", []):
-        got, status = fetch_source(http, src, now, dated)
+        prev = was.get(src["name"])
+        # how busy it is: from its feeds last time, or (before that was known) the stories kept from it this week
+        rate = lambda st: st.get("per_day") if isinstance((st or {}).get("per_day"), (int, float)) else recent[src["name"]] / 7
+        every = check_every(src, rate(prev or {}), (prev or {}).get("hint") or 0)
+        due, why = check_due(src, prev, every, now, manual)
+        if not due:                            # not due yet: last run's details stand, and its stories stay
+            status = dict(prev)
+            status["kind"] = src.get("kind", "industry")
+            statuses.append(status)
+            log(f"  {src['name']}: not due ({why})")
+            continue
+        asked += 1
+        got, status = fetch_source(http, src, now, dated, prev)
+        status.update(checked=news._utc(now), sig=source_sig(src), every=check_every(src, rate(status), status.get("hint") or 0))
         if not status["ok"]:                   # since when no address has answered (the app flags it after a day)
             since = (was.get(src["name"]) or {}).get("failing_since")
             status["failing_since"] = since if isinstance(since, str) and since[:2] == "20" else news._utc(now)
@@ -322,7 +450,9 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         if isinstance(src.get("everything_per_day"), int):
             status["feed_cap"] = max(0, src["everything_per_day"])     # how many a day Everything shows
         statuses.append(status)
-        log(f"  {src['name']}: {status['count']} stories" + (f" via {status['url']}" if status["ok"] else " — no working feed"))
+        log(f"  {src['name']}: " + ("unchanged since last time (304)" if status.get("unchanged") else f"{status['count']} stories")
+            + (f" via {status['url']}" if status["ok"] and not status.get("unchanged") else "" if status["ok"] else " — no working feed")
+            + f"; next in {status['every']:g} h")
         for it in got:
             prev = items.get(it["id"])
             if prev:                       # keep the first date we saw; refresh text
@@ -330,6 +460,7 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
             it["kind"] = src.get("kind", "industry")
             items[it["id"]] = it
 
+    log(f"Asked {asked} of {len(cfg.get('sources', []))} outlets; the rest weren't due")
     # an outlet's skip/require rules also clear out stories stored before the rule existed
     if dated:                                  # newsroom pages' dates: the newest 600 links
         when = lambda v: v.get("d", "") if isinstance(v, dict) else str(v)
@@ -467,7 +598,7 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         "settings": {
             "keep_days": int(settings.get("keep_days", 120)), "other_keep_days": other_days,
             "max_items": int(settings.get("max_items", 4000)), "archive_days": int(settings.get("archive_days", 730)),
-            "outlets": len(cfg.get("sources", [])), "promo_filter": bool(junk),
+            "outlets": len(cfg.get("sources", [])), "promo_filter": bool(junk), "check_hours": list(CHECK_HOURS),
             "top_stories": {"days": top_cfg["days"], "per_kind": top_cfg["limit"],
                             "min_outlets": top_cfg["min_outlets"], "match": top_cfg["match"]},
             "trending": {"week": spans["week"], "month": spans["month"], "phrases": n_terms},

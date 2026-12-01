@@ -21,7 +21,9 @@ ACCEPT = "application/json, application/rss+xml, application/atom+xml, applicati
 
 
 class HttpError(RuntimeError):
-    pass
+    def __init__(self, msg: str = "", retry_after: Optional[float] = None):
+        super().__init__(msg)
+        self.retry_after = retry_after       # seconds the server asked us to wait (429/503 with Retry-After)
 
 
 # A transport takes (method, url, params) and returns (status_code, text).
@@ -64,12 +66,17 @@ def headers_for(url: str, raw: bool = False) -> dict:
     return {"User-Agent": HOST_AGENTS.get(host, USER_AGENT), "Accept": "image/*, */*;q=0.5" if raw else ACCEPT, **own}
 
 
-def _send(method: str, url: str, params: dict, raw: bool):
+KEEP_HEADERS = ("etag", "last-modified", "cache-control", "expires", "retry-after")
+
+
+def _send(method: str, url: str, params: dict, raw: bool, extra: Optional[dict] = None, meta: Optional[dict] = None):
+    """extra: request headers to add (a feed's If-None-Match / If-Modified-Since); meta, when given, gets
+    the response headers that say how to ask next time (ETag, Last-Modified, Cache-Control, Retry-After)."""
     fail = (lambda msg: (400, msg.encode())) if raw else (lambda msg: (400, msg))
     with requests.Session() as s:
         for _ in range(MAX_REDIRECTS + 1):
-            r = s.request(method, url, headers=headers_for(url, raw), timeout=60, allow_redirects=False, stream=True,
-                          data=params if method == "POST" else None, params=params if method == "GET" else None)
+            r = s.request(method, url, headers={**headers_for(url, raw), **(extra or {})}, timeout=60, allow_redirects=False,
+                          stream=True, data=params if method == "POST" else None, params=params if method == "GET" else None)
             if r.is_redirect:
                 nxt = urljoin(url, r.headers.get("location", ""))
                 r.close()
@@ -80,6 +87,8 @@ def _send(method: str, url: str, params: dict, raw: bool):
                     method = "GET"
                 url, params = nxt, {}
                 continue
+            if meta is not None:
+                meta.update({k.lower(): v for k, v in r.headers.items() if k.lower() in KEEP_HEADERS})
             body = bytearray()
             for chunk in r.iter_content(64 * 1024):
                 body += chunk
@@ -99,8 +108,12 @@ class Http:
 
     def __init__(self, transport: Optional[Transport] = None, intervals: Optional[dict] = None,
                  retries: int = 5, sleep: Callable[[float], None] = time.sleep,
-                 bytes_transport: Optional[Callable] = None):
+                 bytes_transport: Optional[Callable] = None, feed_transport: Optional[Callable] = None):
         self.transport = transport or _requests_transport
+        # feeds asked conditionally: (method, url, extra headers, meta to fill) → (status, text). A test
+        # transport without one answers feeds through the plain transport (always 200, no headers).
+        self.feed_transport = feed_transport or (
+            (lambda m, u, h, meta: _send(m, u, {}, False, extra=h, meta=meta)) if transport is None else None)
         # images; a test transport without one gets no images (as if every download failed)
         self.bytes_transport = bytes_transport or (_requests_bytes if transport is None else
                                                    (lambda m, u, p: (404, b"no image transport")))
@@ -154,6 +167,39 @@ class Http:
                 delay *= 2
         raise HttpError(f"giving up on {host}: {last_err}")
 
+    def fetch_feed(self, url: str, validators: Optional[dict] = None) -> "tuple[int, str, dict]":
+        """A feed, asked conditionally: with the ETag and Last-Modified it sent last time, an unchanged
+        feed answers 304 and sends nothing. Returns (200 or 304, text, the response headers that say how
+        to ask next time). A 429 or 503 that says when to come back (Retry-After) isn't retried: the
+        HttpError carries the wait, and the job leaves the outlet alone until then."""
+        v = validators or {}
+        extra = {k: v[f] for k, f in (("If-None-Match", "etag"), ("If-Modified-Since", "modified")) if isinstance(v.get(f), str) and v[f]}
+        host = urlparse(url).netloc
+        delay, last_err = 2.0, ""
+        tries = max(1, self.retries)
+        for attempt in range(1, tries + 1):
+            self._wait(host)
+            self.calls += 1
+            meta: dict = {}
+            try:
+                status, text = (self.feed_transport("GET", url, extra, meta) if self.feed_transport
+                                else self.transport("GET", url, {}))
+            except Exception as exc:  # network hiccup
+                status, text, last_err = 0, "", f"{type(exc).__name__}: {exc}"
+            if status in (200, 304):
+                return status, text if status == 200 else "", meta
+            if status in (400, 404, 410):
+                raise HttpError(f"{status} from {host}: {str(text)[:300]}")
+            last_err = last_err or f"HTTP {status}"
+            wait = retry_seconds(meta.get("retry-after", "")) if status in (429, 503) else None
+            if wait is not None:
+                raise HttpError(f"giving up on {host}: HTTP {status}, asked to wait {wait / 3600:.1f} h", retry_after=wait)
+            if attempt < tries:
+                log(f"  retry {attempt}/{tries - 1} for {host} ({last_err}); waiting {delay:.0f}s")
+                self.sleep(delay + random.random())
+                delay *= 2
+        raise HttpError(f"giving up on {host}: {last_err}")
+
     def get_json(self, url: str, params: dict):
         return self.request("GET", url, params, expect_json=True)
 
@@ -168,6 +214,21 @@ class Http:
 
     def get_bytes(self, url: str, params: Optional[dict] = None) -> bytes:
         return self.request("GET", url, params or {}, raw=True)
+
+
+def retry_seconds(value: str) -> Optional[float]:
+    """A Retry-After header in seconds (it's either a number of seconds or an HTTP date)."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    if value.isdigit():
+        return float(value)
+    try:
+        from email.utils import parsedate_to_datetime
+        from datetime import datetime, timezone
+        return max(0.0, (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, IndexError, OverflowError):
+        return None
 
 
 def log(msg: str) -> None:

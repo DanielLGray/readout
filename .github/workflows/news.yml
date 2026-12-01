@@ -2,8 +2,9 @@ name: Update news
 
 on:
   schedule:
-    - cron: "23 */2 * * *"     # every 2 hours GitHub checks; the update runs when the news is 5+ hours old
-                               # (about every 6 hours, and soon after a dropped run)
+    - cron: "23 * * * *"       # hourly (off the top of the hour, when GitHub is busiest). Each run asks only the
+                               # outlets that are due: busy ones hourly, quiet ones every 2 to 12 hours, each feed
+                               # asked conditionally so an unchanged one answers 304 with nothing (pipeline/build_news.py)
   workflow_dispatch: {}
 
 permissions: {}                 # each job below asks for only what it needs
@@ -25,9 +26,9 @@ jobs:
         with:
           ref: main                  # the newest data, not the commit the run was queued at (a run waiting behind another of the same job would start from stale files)
           persist-credentials: false # this job can't push at all; the save job below does
-      - name: Already up to date?          # a backup run skips when the data is fresh
+      - name: Already up to date?          # a run that GitHub started late, right after another, skips
         id: due
-        run: python3 -m pipeline.due docs/data/news.json 5
+        run: python3 -m pipeline.due docs/data/news.json 0.75
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.due.outputs.run == 'true'
         with:
