@@ -12,6 +12,10 @@ does it.
 GitHub has been starting scheduled runs 3 to 14 hours late, or not at all (since late August 2026), so
 "daily" counts from the time the job is meant for, not from UTC midnight: a late run that lands just
 after midnight no longer counts as the next day's, which then skipped (the papers once went 37 hours).
+It also needs the data to be 12 hours old: a late run that lands just before that time still counts
+for the day, so the day's own run doesn't redo the work an hour later (a simulation of months of
+late and dropped runs, against these crons, found four to six such repeats per job in six months,
+and none with this rule, with no data any older at worst).
 
 GitHub can start a scheduled run hours late. The heavy PubMed jobs (trends, most important papers,
 foundations) pass `offpeak`: a scheduled run that starts on a weekday between 5 AM and 9 PM Eastern
@@ -26,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
+DAILY_MIN_HOURS = 12
 
 
 def off_peak(now: datetime | None = None) -> bool:
@@ -62,11 +67,12 @@ def is_due(path: str, max_hours, event: str, now: datetime | None = None) -> boo
     rule = str(max_hours)
     if rule == "daily":                          # not yet today (UTC): a run late last night doesn't skip today's
         return generated_day(path) != now.date().isoformat()
-    if rule.startswith("daily@"):                # not since the latest HH:00 UTC, the time the job is meant for
-        anchor = now.replace(hour=int(rule[6:]) % 24, minute=0, second=0, microsecond=0)
+    if rule.startswith("daily@"):                # not since the latest HH:00 UTC, the time the job is meant for,
+        anchor = now.replace(hour=int(rule[6:]) % 24, minute=0, second=0, microsecond=0)   # nor in the last 12 hours
         if anchor > now:
             anchor -= timedelta(days=1)
-        return age_hours(path, now) >= (now - anchor).total_seconds() / 3600
+        age = age_hours(path, now)
+        return age >= (now - anchor).total_seconds() / 3600 and age >= DAILY_MIN_HOURS
     if "/" in rule:                              # weekday hours / weekend hours (Eastern, like the off-peak rule)
         weekday, weekend = rule.split("/", 1)
         rule = weekend if now.astimezone(ET).weekday() >= 5 else weekday

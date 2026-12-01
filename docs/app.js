@@ -141,6 +141,58 @@ const S = {
   important: null, impWin: store.get("impWin", "1y"),
   library: null,          // Foundations and the classics (monthly job)
 };
+// Saved lives on this phone for years, through every version of Readout (and comes back from backups): one
+// odd item (null, a number for a PMID, a list where text belongs) mustn't break the app. Each item is made
+// the shape the app reads, once, as it opens; what can't be a paper or a story is dropped.
+(() => {
+  const raw = S.saved;
+  const out = {};
+  const str = (v) => (typeof v === "string" ? v : typeof v === "number" && Number.isFinite(v) ? String(v) : null);
+  const dayOf = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const list = (v) => (Array.isArray(v) ? v : typeof v === "string" && v ? [v] : []).map(str).filter(Boolean);
+  let changed = !raw || typeof raw !== "object" || Array.isArray(raw);
+  for (const [k, v] of Object.entries(changed ? {} : raw)) {
+    if (!v || typeof v !== "object" || Array.isArray(v)) { changed = true; continue; }
+    const it = { ...v };
+    const pmid = str(it.pmid);
+    if (pmid && /^\d{1,9}$/.test(pmid)) it.pmid = pmid; else delete it.pmid;
+    if (!it.pmid && !(typeof it.link === "string" && /^https?:\/\//i.test(it.link))) { changed = true; continue; }    // neither a paper nor a story
+    it.title = str(it.title) || "Untitled";
+    const at = typeof it.savedAt === "number" ? it.savedAt : Date.parse(str(it.savedAt) || "");
+    if (Number.isFinite(at) && at > 0) it.savedAt = at; else delete it.savedAt;
+    for (const f of ["toread", "practice"]) if (it[f] === true) it[f] = dayOf(it.savedAt || Date.now());     // a flag kept as yes/no: the day saved
+    for (const f of ["journal", "journal_full", "source", "summary", "note", "doi", "kind", "date", "epub", "ppub", "added", "toread", "practice"]) {
+      if (it[f] == null) continue;
+      const s = str(it[f]);
+      if (s == null || ((f === "toread" || f === "practice") && !/^\d{4}-\d{2}-\d{2}/.test(s))) delete it[f]; else it[f] = s;
+    }
+    if (Array.isArray(it.authors)) it.authors = list(it.authors).join(", ");
+    else if (it.authors != null && str(it.authors) == null) delete it.authors;
+    for (const f of ["tags", "systems", "topics", "categories", "by"]) {
+      if (it[f] == null || (Array.isArray(it[f]) && it[f].every((x) => typeof x === "string"))) continue;     // as they should be
+      const l = list(it[f]);
+      if (l.length) it[f] = l; else delete it[f];
+    }
+    if (typeof it.conclusion === "string") it.conclusion = { kind: "closing", text: it.conclusion };
+    else if (it.conclusion != null && (typeof it.conclusion !== "object" || typeof it.conclusion.text !== "string")) delete it.conclusion;
+    if (it.cite != null) {
+      if (typeof it.cite !== "object" || Array.isArray(it.cite)) delete it.cite;
+      else {
+        it.cite = { ...it.cite };
+        if (it.cite.au != null && !(Array.isArray(it.cite.au) && it.cite.au.every((x) => typeof x === "string"))) it.cite.au = list(it.cite.au);
+        for (const f of ["vol", "iss", "pg"]) { if (it.cite[f] != null) { const s = str(it.cite[f]); if (s) it.cite[f] = s; else delete it.cite[f]; } }
+      }
+    }
+    if (it.sections != null && !(Array.isArray(it.sections) && it.sections.every((x) => x && typeof x.text === "string"))) delete it.sections;
+    if (it.design != null && (typeof it.design !== "object" || Array.isArray(it.design))) delete it.design;
+    if (it.fig != null && (typeof it.fig !== "object" || Array.isArray(it.fig))) delete it.fig;
+    for (const f of ["retracted", "partial", "concern"]) if (it[f] != null && typeof it[f] !== "boolean") it[f] = !!it[f] && it[f] !== "false";
+    const key = it.pmid || (typeof it.id === "string" || typeof it.id === "number" ? `n:${it.id}` : k);
+    if (JSON.stringify(it) !== JSON.stringify(v) || key !== k) changed = true;
+    out[key] = it;
+  }
+  if (changed) { S.saved = out; store.set("saved", out); }
+})();
 // saved copies keep the summary they had: tidy what older news jobs let through — a feed's "null", a Drupal byline
 // ("tim.hodson Wed, 11/04/2026 - 16:18 "), a release's dateline, and the space a removed link left before its punctuation
 (() => {
@@ -413,6 +465,56 @@ function statsFor(days) {
   return out;
 }
 
+// What the jobs write, as the app reads it. An item that can't be one (no title, a title that isn't text, an
+// event with no date) is dropped and a field of the wrong kind removed, so one odd item can't blank a whole
+// screen: a copy kept on this phone from an older version, or a slip in a job. Real data passes unchanged.
+const TIDY_TEXT = ["title", "summary", "journal", "journal_full", "authors", "source", "link", "date", "start", "end", "epub", "ppub", "added", "kind", "sub", "what", "topic", "doi", "url", "acr"];
+const TIDY_LIST = ["systems", "topics", "areas", "streams", "categories", "by", "extras", "pub_types"];
+const TIDY_OBJ = ["conclusion", "design", "cite", "fig", "impact", "metrics"];
+function tidyItem(x, need) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return null;
+  for (const f of need) {
+    if (typeof x[f] === "number" && Number.isFinite(x[f])) x[f] = String(x[f]);
+    if (typeof x[f] !== "string" || !x[f]) return null;
+  }
+  for (const f of TIDY_TEXT) if (x[f] != null && typeof x[f] !== "string") { if (typeof x[f] === "number" && Number.isFinite(x[f])) x[f] = String(x[f]); else delete x[f]; }
+  for (const f of TIDY_LIST) if (x[f] != null && !(Array.isArray(x[f]) && (f === "extras" || x[f].every((v) => typeof v === "string")))) delete x[f];
+  for (const f of TIDY_OBJ) if (x[f] != null && (typeof x[f] !== "object" || Array.isArray(x[f]))) delete x[f];
+  if (x.conclusion && typeof x.conclusion.text !== "string") delete x.conclusion;
+  return x;
+}
+const tidyList = (l, need) => (Array.isArray(l) ? l.map((x) => tidyItem(x, need)).filter(Boolean) : []);
+const tidyDict = (o, need) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).map(([k, x]) => [k, tidyItem(x, need)]).filter(([, x]) => x));
+function tidyData(path, d) {
+  const name = (String(path).match(/(?:^|\/)data\/(\w+)\.json/) || [])[1];
+  if (!d || typeof d !== "object" || !name) return d;
+  if (name === "feed") d.items = tidyList(d.items, ["pmid", "title"]);
+  else if (name === "news") {
+    d.items = tidyList(d.items, ["id", "title", "link", "date"]);
+    for (const spans of Object.values(d.trending && typeof d.trending === "object" ? d.trending : {})) {     // each outlet kind's week and month
+      for (const tr of Object.values(spans && typeof spans === "object" ? spans : {})) {
+        if (tr && typeof tr === "object" && tr.terms != null) tr.terms = Array.isArray(tr.terms) ? tr.terms.filter((t) => t && Array.isArray(t.ids)) : [];
+      }
+    }
+  }
+  else if (name === "horizon") d.events = tidyList(d.events, ["id", "start", "title"]);
+  else if (name === "watch") { d.events = tidyList(d.events, ["id", "title"]); if (d.dates != null) d.dates = tidyList(d.dates, ["id", "start", "title"]); }
+  else if (name === "important" || name === "library" || name === "explore") {
+    if (d.papers != null) d.papers = tidyDict(d.papers, ["pmid", "title"]);
+    if (name === "explore") {
+      d.topics = (Array.isArray(d.topics) ? d.topics : []).filter((t) => t && typeof t === "object" && typeof t.id === "string" && typeof t.name === "string");
+      for (const t of d.topics) {
+        if (!t.windows || typeof t.windows !== "object" || Array.isArray(t.windows)) t.windows = {};
+        for (const w of Object.values(t.windows)) if (w && typeof w === "object") for (const f of ["top", "guidelines"]) if (w[f] != null && !Array.isArray(w[f])) delete w[f];
+      }
+      for (const lists of Object.values(d.lists && typeof d.lists === "object" ? d.lists : {})) {      // each window's trend lists: topic ids
+        if (lists && typeof lists === "object") for (const [k, v] of Object.entries(lists)) if (!Array.isArray(v)) delete lists[k];
+      }
+    }
+  }
+  return d;
+}
+
 // the last copy of each data file stays on the phone (same cache as the service worker's), so the
 // app opens at once from it and updates when the network answers
 const DATA_CACHE = "readout-data";
@@ -420,7 +522,7 @@ async function keptJSON(path) {
   try {
     if (!("caches" in window)) return null;
     const r = await (await caches.open(DATA_CACHE)).match(path, { ignoreSearch: true });
-    return r ? await r.json() : null;
+    return r ? tidyData(path, await r.json()) : null;
   } catch { return null; }
 }
 async function loadJSON(path) {
@@ -431,7 +533,7 @@ async function loadJSON(path) {
     const copy = r.clone();
     caches.open(DATA_CACHE).then((c) => c.put(path, copy)).catch(() => {});
   }
-  return r.json();
+  return tidyData(path, await r.json());
 }
 
 // ── feed ───────────────────────────────────────────────────────────────────
@@ -2191,7 +2293,7 @@ function topicRow(tp, mode) {
 function termRow(t, years) {
   const ex = el("div", { class: "term-ex", hidden: true },
     (t.examples || []).map((e) => el("a", { href: pubmedUrl(e.pmid), target: "_blank", rel: "noopener" },
-      `${e.title} (${e.journal}, ${(e.date || "").slice(0, 4)})`)),
+      `${e.title} (${e.journal}, ${String(e.date || "").slice(0, 4)})`)),
     el("a", { class: "more", target: "_blank", rel: "noopener",
       href: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(`"${t.term}"[ti]`)}&sort=date` },
     "Search PubMed for this phrase"));

@@ -52,11 +52,23 @@ def test_daily_from_the_time_the_job_is_meant_for(tmp_path):
     feed = lambda g: _data(tmp_path, g)
     at = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
     # the papers (04:00 UTC): yesterday's run, started 22 hours late, landed at 02:34 UTC; today's must still run
-    assert is_due(feed("2026-11-29T02:34:00Z"), "daily@4", "schedule", at("2026-11-29T13:29:00Z"))
+    # (once that copy is 12 hours old: not at 13:29, at the 19:47 backup)
+    assert not is_due(feed("2026-11-29T02:34:00Z"), "daily@4", "schedule", at("2026-11-29T13:29:00Z"))
+    assert is_due(feed("2026-11-29T02:34:00Z"), "daily@4", "schedule", at("2026-11-29T19:47:00Z"))
     assert not is_due(feed("2026-11-29T13:29:00Z"), "daily@4", "schedule", at("2026-11-29T18:16:00Z"))    # done for this day
     assert not is_due(feed("2026-11-29T13:29:00Z"), "daily@4", "schedule", at("2026-11-30T03:59:00Z"))    # not yet tomorrow's time
     assert is_due(feed("2026-11-29T13:29:00Z"), "daily@4", "schedule", at("2026-11-30T04:01:00Z"))
     assert is_due(str(tmp_path / "missing.json"), "daily@4", "schedule", at("2026-11-30T04:01:00Z"))
+
+
+def test_daily_doesnt_redo_a_late_run_an_hour_later(tmp_path):
+    at = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+    # Watch (13:00 UTC): yesterday's backup landed at 12:30 today; today's 13:41 run would redo it an hour later
+    d = _data(tmp_path, "2026-12-01T12:30:00Z")
+    assert not is_due(d, "daily@13", "schedule", at("2026-12-01T13:41:00Z"))
+    assert not is_due(d, "daily@13", "schedule", at("2026-12-01T23:41:00Z"))       # 11 hours: still counts
+    assert is_due(d, "daily@13", "schedule", at("2026-12-02T05:11:00Z"))           # the next backup does the day's
+    assert is_due(d, "daily@13", "workflow_dispatch", at("2026-12-01T13:41:00Z"))  # by hand: always
 
 
 def test_weekday_and_weekend_hours(tmp_path):

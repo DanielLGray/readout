@@ -1466,7 +1466,7 @@ function updateNewsNow() {
     const r = await ghFetch("/contents/docs/data/news.json?ref=main", { headers: { Accept: "application/vnd.github.raw+json" } });
     if (!r.ok) throw new Error(ghProblem(r.status));
     const text = await r.text();
-    const data = JSON.parse(text);
+    const data = tidyData("data/news.json", JSON.parse(text));
     if (!data?.generated || !Array.isArray(data.items)) throw new Error("The new news file didn’t look right; the next update will bring it.");
     try {                                                    // where the app looks first, so a restart sees it too
       await (await caches.open(DATA_CACHE)).put("data/news.json", new Response(text, { headers: { "Content-Type": "application/json" } }));
@@ -1505,17 +1505,27 @@ function newsAuto() {
   store.set("newsAutoAt", Date.now());
   return startNewsUpdate(false);
 }
-// The daily jobs have several backup times, but GitHub sometimes drops a whole day of them: with a token,
-// opening Readout starts one whose data is more than a day and a half old, each at most every 6 hours,
-// quietly; not when GitHub's own run is queued or running (it would only queue a second, full run behind
-// it), nor when one finished in the last half hour (the site is rebuilding). The site shows the result
-// after its next rebuild.
-const LATE_JOBS = { watch: 36, radar: 36, horizon: 36, feed: 36 };
+// The jobs have several backup times, but GitHub sometimes drops a whole day of them: with a token,
+// opening Readout starts a daily job whose data is more than a day and a half old, and the weekly and
+// monthly PubMed jobs (trends, most important papers, foundations) when they're days late, those only in
+// NCBI's off-peak hours, with time to finish in them (a weeknight from 9 PM to 3 AM Eastern, 6 PM to
+// midnight Pacific, or a weekend). Each at most every 6 hours, quietly; not when GitHub's own run is
+// queued or running (it would only queue a second, full run behind it), nor when one finished in the
+// last half hour (the site is rebuilding). The site shows the result after its next rebuild.
+const LATE_JOBS = { watch: 36, radar: 36, horizon: 36, feed: 36, explore: [216, "offpeak"], important: [216, "offpeak"], library: [960, "offpeak"] };
+function ncbiQuiet(now = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", hourCycle: "h23" })
+    .formatToParts(now).map((x) => [x.type, x.value]));
+  const h = Number(p.hour) % 24;
+  return p.weekday === "Sat" || p.weekday === "Sun" || h >= 21 || h < 3;
+}
 function lateAuto() {
   if (!ghToken() || T.newsAuto === false || !navigator.onLine) return;
-  for (const [key, hours] of Object.entries(LATE_JOBS)) {
+  for (const [key, rule] of Object.entries(LATE_JOBS)) {
+    const [hours, offpeak] = Array.isArray(rule) ? rule : [rule, ""];
     const g = S[key]?.generated;
     if (!g || Date.now() - Date.parse(g) < hours * 36e5) continue;
+    if (offpeak && !ncbiQuiet()) continue;
     const last = Number(store.get(`kick:${key}`, 0)) || 0;
     if (Date.now() - last < 6 * 36e5) continue;
     store.set(`kick:${key}`, Date.now());
@@ -1575,7 +1585,7 @@ function tokenSection() {
     el("p", { class: "sub" }, has
       ? "On. When the news is due (2 hours old from 5 AM to 9 PM Pacific, 6 overnight), opening Readout or pulling the feed down asks GitHub to update it (about 2 minutes), since GitHub’s own schedule often runs hours late. Run now starts a job directly."
       : "Optional. With a GitHub token, opening Readout or pulling the feed down asks GitHub to update the news when it’s due (GitHub’s own schedule often runs hours late), and Run now starts a job directly. Without one, you see what the last scheduled update brought."),
-    has ? switchRow("Update the news when I open Readout", "Quietly, when it’s due, at most every 30 minutes; a note shows only when it brings new stories. Also starts Watch, Radar, Coming up or the papers when GitHub has skipped a whole day of them.",
+    has ? switchRow("Update the news when I open Readout", "Quietly, when it’s due, at most every 30 minutes; a note shows only when it brings new stories. Also starts Watch, Radar, Coming up or the papers when GitHub has skipped a whole day of them, and Trends, Most important or Foundations when they’re days late (only in PubMed’s quiet hours).",
       T.newsAuto !== false, (on) => { setTune({ newsAuto: on }); if (on) newsAuto(); rerender(); }) : null,
     has && ghToken().startsWith("ghp_") ? el("p", { class: "warn" }, "This is a classic token, which can reach every repository you have, not just this one’s jobs. Make a fine-grained token with the steps below, then remove this one here and on GitHub.") : null,
     has && !ghToken().startsWith("ghp_") ? null : [

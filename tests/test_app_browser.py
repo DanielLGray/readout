@@ -174,3 +174,102 @@ def test_controls_have_names_and_inputs_dont_zoom(app):
           .filter((x) => x.offsetParent && parseFloat(getComputedStyle(x).fontSize) < 16).map((x) => x.className + ' ' + getComputedStyle(x).fontSize)""")
     assert not {k: v for k, v in unnamed.items() if v}, "controls without a name"
     assert not {k: v for k, v in small.items() if v}, "text boxes under 16px"
+
+
+# ── robustness: odd data mustn't blank the app ─────────────────────────────
+
+ODD_SAVED = {      # saved items as older versions, a hand-edited backup or a storage slip might leave them
+    "1001": {"pmid": "1001", "title": "Authors as a list", "journal": "Radiology", "authors": ["Smith J", "Doe A"]},
+    "1002": {"pmid": 1002, "title": "PMID as a number, conclusion as text", "conclusion": "Plain text", "savedAt": 1764000000000},
+    "1003": {"pmid": "1003", "title": None, "journal": None, "savedAt": "2026-11-01"},
+    "1004": {"pmid": "1004", "title": "Tags and systems as text", "tags": "teaching", "systems": "liver", "topics": None},
+    "1005": {"pmid": "1005", "title": "Odd citation", "cite": {"au": "Lee K", "vol": 5}, "epub": 20261101, "toread": True},
+    "n:x": {"id": "x", "title": "A story with odd fields", "link": "https://example.org/a", "summary": 42, "by": "One Writer", "categories": "policy"},
+    "n:y": {"id": "y", "title": "A story with no link"},
+    "bad": None,
+    "worse": "a string",
+}
+
+
+def test_odd_saved_items_dont_break_the_app(browser, site):
+    """One odd saved item used to stop study.js from loading, and with it Today, the feed, Explore and backups."""
+    import json
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    ctx.add_init_script(f"if (!sessionStorage.getItem('t')) {{ sessionStorage.setItem('t', 1); localStorage.setItem('readout.saved', {json.dumps(json.dumps(ODD_SAVED))}); }}")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(site) else r.abort())
+    page.goto(site, wait_until="networkidle")
+    page.wait_for_function("typeof S === 'object' && !!S.feed", timeout=20000)
+    saved = page.evaluate("S.saved")
+    assert sorted(saved) == ["1001", "1002", "1003", "1004", "1005", "n:x"]      # what can't be a paper or a story is dropped
+    assert saved["1001"]["authors"] == "Smith J, Doe A" and saved["1004"]["tags"] == ["teaching"] and saved["1003"]["title"] == "Untitled"
+    assert saved["1005"]["cite"]["au"] == ["Lee K"] and saved["1005"]["toread"]
+    for js in ["switchTab('saved')", "SV.q = 'teaching'; drawSaved()", "showSaved(''); svPick('topic'); closeSheet()",
+               "Object.values(S.saved).map(amaCitation).join(''); Object.values(S.saved).map(risOf).join('')",
+               "switchTab('feed'); S.kind = 'today'; refreshFeed()", "S.kind = 'all'; refreshFeed()", "switchTab('explore')",
+               "openReadingLog(); closeSheet()", "pendingDecisions()"]:
+        run(page, f"(() => {{ {js}; }})()", 250)
+    ctx.close()
+    assert not errors, f"page errors: {errors[:3]}"
+
+
+def test_good_saved_items_pass_unchanged(app):
+    before = run(app, """(() => { const p = S.feed.items.find((i) => i.pmid), n = S.news.items[0];
+      const g = { [p.pmid]: Object.assign({}, p, { savedAt: 1764000000000, tags: ['a'], note: 'n', toread: '2026-11-30' }), ['n:' + n.id]: Object.assign({}, n, { savedAt: 1 }) };
+      localStorage.setItem('readout.saved', JSON.stringify(g)); return localStorage.getItem('readout.saved'); })()""")
+    app.reload(wait_until="networkidle")
+    app.wait_for_function("typeof S === 'object' && !!S.feed", timeout=20000)
+    assert app.evaluate("localStorage.getItem('readout.saved')") == before
+
+
+def test_data_files_pass_the_tidier_unchanged(app):
+    """The app drops odd items from the data files (tidyData); today's real files must come through exactly as written."""
+    changed = run(app, """Promise.all(['feed', 'news', 'important', 'library', 'horizon', 'radar', 'watch', 'explore'].map(async (f) => {
+      const text = await (await fetch(`data/${f}.json`, { cache: 'no-store' })).text();
+      return JSON.stringify(tidyData(`data/${f}.json`, JSON.parse(text))) === JSON.stringify(JSON.parse(text)) ? null : f; })).then((l) => l.filter(Boolean))""")
+    assert changed == []
+
+
+def test_damaged_data_doesnt_blank_the_app(browser, site):
+    """A few odd items in the news, papers and Coming up files (a title that isn't text, an event with no date)."""
+    import json
+    import random
+    rng = random.Random(7)
+
+    def damage(obj):
+        def walk(x, depth):
+            if isinstance(x, dict):
+                if depth > 0 and x and rng.random() < 0.03:
+                    x[rng.choice(list(x))] = rng.choice([None, "", [], 0, {}])
+                for v in list(x.values()):
+                    walk(v, depth + 1)
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v, depth + 1)
+        walk(obj, 0)
+        return obj
+    files = {f: json.dumps(damage(json.loads((DOCS / "data" / f"{f}.json").read_text()))) for f in ("feed", "news", "horizon")}
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def route(r):
+        u = r.request.url
+        if not u.startswith(site):
+            return r.abort()
+        for f, body in files.items():
+            if f"/data/{f}.json" in u:
+                return r.fulfill(status=200, content_type="application/json", body=body)
+        return r.continue_()
+    page.route("**/*", route)
+    page.goto(site, wait_until="networkidle")
+    page.wait_for_function("typeof S === 'object' && !!S.feed && !!S.news", timeout=20000)
+    for js in ["S.kind = 'today'; refreshFeed()", "S.kind = 'all'; refreshFeed()", "S.kind = 'world'; refreshFeed()",
+               "typeof openHorizon === 'function' && openHorizon(); closeTopic()", "switchTab('explore')"]:
+        r = run(page, f"(() => {{ try {{ {js}; }} catch (e) {{ return String(e); }} }})()", 250)
+        assert not r, f"{js}: {r}"
+    ctx.close()
+    assert not errors, f"page errors: {errors[:3]}"
