@@ -539,7 +539,8 @@ sources:
     kind: general
     group: wsj
     max_per_day: 4
-    skip: "/opinion/"
+    skip: "/opinion/|Roundup: Market Talk"     # Market Talk roundups: a sector's short items bundled together
+    skip_summary: "^Plus, "    # newsletter digests: one story's headline, then "Plus, …" the day's others
     home: https://www.wsj.com
     urls:
       - https://feeds.content.dowjones.io/public/rss/RSSUSnews
@@ -549,7 +550,8 @@ sources:
     kind: business
     group: wsj
     max_per_day: 4
-    skip: "/opinion/"
+    skip: "/opinion/|Roundup: Market Talk"     # Market Talk roundups: a sector's short items bundled together
+    skip_summary: "^Plus, "    # newsletter digests: one story's headline, then "Plus, …" the day's others
     home: https://www.wsj.com
     urls:
       - https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
@@ -559,7 +561,8 @@ sources:
     group: wsj
     merge: true
     max_per_day: 4
-    skip: "/opinion/"
+    skip: "/opinion/|Roundup: Market Talk"     # Market Talk roundups: a sector's short items bundled together
+    skip_summary: "^Plus, "    # newsletter digests: one story's headline, then "Plus, …" the day's others
     home: https://www.wsj.com
     urls:
       - https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness

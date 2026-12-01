@@ -885,3 +885,35 @@ def test_an_outlet_that_cant_be_read_carries_when_it_started(tmp_path, monkeypat
                                                  '<pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>'), sleep=lambda s: None, retries=1)
     back = build_news.run(ok, now=datetime(2026, 11, 30, 12, tzinfo=timezone.utc))
     assert back["sources"][0]["ok"] and "failing_since" not in back["sources"][0]
+
+
+def test_wsj_newsletter_digests_and_market_talk_roundups_are_dropped(tmp_path, monkeypatch):
+    feed = """<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+      <item><title>Americans Are More Exposed to the Stock Market Than Ever Before</title><link>https://www.wsj.com/finance/stocks/a-1</link>
+        <pubDate>Sat, 28 Nov 2026 02:00:00 GMT</pubDate><description>A wave of investment in U.S. stock funds has continued.</description></item>
+      <item><title>Americans Have More Riding on the Stock Market Than Ever</title><link>https://www.wsj.com/world/a-2</link>
+        <pubDate>Sat, 28 Nov 2026 12:02:00 GMT</pubDate><description>Plus, a family feud as big as Texas hangs over Houston's NFL team.</description></item>
+      <item><title>Energy &amp; Utilities Roundup: Market Talk</title><link>https://www.wsj.com/articles/energy-utilities-roundup-market-talk-3</link>
+        <pubDate>Sat, 28 Nov 2026 13:00:00 GMT</pubDate><description>Find insight on oil futures and more.</description></item>
+    </channel></rss>"""
+    from pipeline.common import load_base
+    srcs = {s["name"]: s for s in load_base("news.yaml")["sources"]}
+    http = Http(transport=lambda m, u, p: (200, feed), sleep=lambda s: None, retries=1)
+    for name in ("WSJ Markets", "WSJ Business", "Wall Street Journal"):
+        got, _ = build_news.fetch_source(http, dict(srcs[name], urls=["https://feeds.test/wsj"], merge=False), NOW)
+        assert [i["title"] for i in got] == ["Americans Are More Exposed to the Stock Market Than Ever Before"], name
+    # and the ones stored before the rule are cleared on the next run
+    cfg = {"settings": {}, "kinds": {"business": "Business"},
+           "sources": [{"name": "WSJ Markets", "kind": "business", "home": "https://www.wsj.com", "skip_summary": "^Plus, ",
+                        "urls": ["https://feeds.test/none"]}]}
+    monkeypatch.setattr(build_news, "load_yaml", lambda n: cfg if n == "news.yaml" else {})
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
+    old = {"items": [{"id": "d1", "title": "Digest", "link": "https://www.wsj.com/world/x", "source": "WSJ Markets", "kind": "business",
+                      "date": "2026-11-22T12:00:00Z", "summary": "Plus, other news."},
+                     {"id": "s1", "title": "Story", "link": "https://www.wsj.com/finance/y", "source": "WSJ Markets", "kind": "business",
+                      "date": "2026-11-22T12:00:00Z", "summary": "What happened."}]}
+    (tmp_path / "data" / "news.json").write_text(__import__("json").dumps(old))
+    out = build_news.run(Http(transport=lambda m, u, p: (404, ""), sleep=lambda s: None, retries=0), NOW)
+    assert [i["id"] for i in out["items"]] == ["s1"]

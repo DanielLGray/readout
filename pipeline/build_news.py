@@ -89,6 +89,8 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
         status["prefer"] = src["prefer"]       # the app leans toward it (The New York Times), as if you'd picked More in Rate
     need = re.compile(src["require"], re.I) if src.get("require") else None
     skip = re.compile(src["skip"], re.I) if src.get("skip") else None     # e.g. a magazine's poetry section
+    # skip_summary: by what the summary says (a newsletter's digest: one story's headline, "Plus, …" the rest)
+    skip_sum = re.compile(src["skip_summary"], re.I) if src.get("skip_summary") else None
     found: dict[str, dict] = {}
     used = []
     feed_newest = ""                               # the feed's newest story, matching or not
@@ -135,6 +137,8 @@ def fetch_source(http: Http, src: dict, now: datetime, dated: Optional[dict] = N
                 i["link"] = "https:" + i["link"][5:]
         if skip:
             items = [i for i in items if not skip.search(i["link"] + " " + i["title"])]
+        if skip_sum:
+            items = [i for i in items if not skip_sum.search(i.get("summary", ""))]
         if src.get("google_news") or "news.google.com" in url:   # "Headline - Publisher": keep the headline, credit the publisher
             for i in items:
                 m = re.match(r"^(.*\S)\s+[-–]\s+([^-–]{2,60})$", i["title"])
@@ -324,7 +328,8 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         write_json(dpath, dict(sorted(dated.items(), key=lambda kv: when(kv[1]), reverse=True)[:600]), compact=False)
     rules = {src["name"]: (re.compile(src["skip"], re.I) if src.get("skip") else None,
                            # headline-only outlets keep no summary, so their require was checked on arrival
-                           re.compile(src["require"], re.I) if src.get("require") and not src.get("link_only") else None)
+                           re.compile(src["require"], re.I) if src.get("require") and not src.get("link_only") else None,
+                           re.compile(src["skip_summary"], re.I) if src.get("skip_summary") else None)
              for src in cfg.get("sources", [])}
     sites = {src["name"]: news.link_sites(src) for src in cfg.get("sources", [])}
     def allowed(it):
@@ -332,9 +337,10 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
             return False                       # outlet taken off the list: its stories go with it
         if news.site_of(it["link"]) not in sites[it["source"]]:
             return False                       # stored before the outlet's links were checked
-        skip, need = rules.get(it["source"], (None, None))
+        skip, need, skip_sum = rules.get(it["source"], (None, None, None))
         return not (skip and skip.search(it["link"] + " " + it["title"])) and \
-            not (need and not need.search(it["title"] + " " + it.get("summary", "")))
+            not (need and not need.search(it["title"] + " " + it.get("summary", ""))) and \
+            not (skip_sum and skip_sum.search(it.get("summary", "")))
     items = {k: v for k, v in items.items() if allowed(v)}
     # an outlet's daily limit applies to stories stored before it was lowered, too
     caps = {src["name"]: int(src["max_per_day"]) for src in cfg.get("sources", []) if src.get("max_per_day")}
