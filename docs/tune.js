@@ -1405,7 +1405,7 @@ function setupSection() {
     row("Earnings dates (Alpha Vantage key)",
       store.get("avKey", "") ? (earn?.err && (!earn.at || earn.errAt > earn.at) ? state(false, "Not working") : state(true, "On this phone")) : state(false, "Not set"),
       "Exact earnings dates for the companies you watch, fetched by this phone once a day.",
-      null, el("button", { class: "act", onclick: () => setPane("interests", "tune-horizon") }, "Add it in Interests")),
+      null, el("button", { class: "act", onclick: () => setPane("today", "tune-horizon") }, "Add it in Coming up")),
     typeof guKeySection === "function" ? row("The Guardian (Open Platform key)", state(...guStateText()),
       "The Guardian’s world and US news in U.S. & World, fetched by this phone every couple of hours. Free for personal, non-commercial use.",
       null, el("button", { class: "act", onclick: () => document.getElementById("tune-guardian")?.scrollIntoView({ block: "start" }) }, "Set it up below")) : null,
@@ -1506,9 +1506,11 @@ function newsAuto() {
   return startNewsUpdate(false);
 }
 // The daily jobs have several backup times, but GitHub sometimes drops a whole day of them: with a token,
-// opening Readout starts one whose data is more than a day and a half old (the papers: two days, as they
-// ask PubMed), each at most every 6 hours, quietly. The site shows the result after its next rebuild.
-const LATE_JOBS = { watch: 36, radar: 36, horizon: 36, feed: 48 };
+// opening Readout starts one whose data is more than a day and a half old, each at most every 6 hours,
+// quietly; not when GitHub's own run is queued or running (it would only queue a second, full run behind
+// it), nor when one finished in the last half hour (the site is rebuilding). The site shows the result
+// after its next rebuild.
+const LATE_JOBS = { watch: 36, radar: 36, horizon: 36, feed: 36 };
 function lateAuto() {
   if (!ghToken() || T.newsAuto === false || !navigator.onLine) return;
   for (const [key, hours] of Object.entries(LATE_JOBS)) {
@@ -1517,7 +1519,10 @@ function lateAuto() {
     const last = Number(store.get(`kick:${key}`, 0)) || 0;
     if (Date.now() - last < 6 * 36e5) continue;
     store.set(`kick:${key}`, Date.now());
-    runJob(key).then(ghOk, ghFailed);
+    latestRun(JOBS[key].wf).then((last) => {
+      if (last && (last.status !== "completed" || Date.now() - Date.parse(last.updated_at || last.created_at) < 30 * 60e3)) return;
+      return runJob(key);
+    }).then(ghOk, ghFailed);
   }
 }
 // a token GitHub refuses: shown in Decide (Needs attention), since these updates are quiet
@@ -1603,7 +1608,7 @@ function papersJob() {
   const st = f?.settings || {};
   const daysBack = 14;
   const perDay = Array.from({ length: daysBack }, (_, i) => {
-    const d = new Date(Date.now() - (daysBack - 1 - i) * 864e5).toISOString().slice(0, 10);
+    const d = localDay(daysAgo(daysBack - 1 - i));
     return [items.filter((p) => p.added === d).length, 0];
   });
   const week = perDay.slice(-7).reduce((a, v) => a + v[0], 0);
@@ -1628,7 +1633,7 @@ function papersJob() {
         "PubMed requests go out without a contact email. Add your email as the NCBI_EMAIL secret on GitHub (Settings → Secrets and variables → Actions), so NCBI can reach you instead of blocking the job if something goes wrong.") : null,
       f?.failed_streams?.length ? el("p", { class: "fine warn-text" },
         `Last run couldn’t search ${f.failed_streams.map((s) => f.streams?.[s] || s).join(", ")}; those papers will catch up on the next run. If this repeats, the search wording in config/feeds.yaml needs a look.`) : null,
-      dayBars(perDay, [fmtDate(new Date(Date.now() - (daysBack - 1) * 864e5).toISOString().slice(0, 10)), "today"], { h: 48 }),
+      dayBars(perDay, [fmtDate(localDay(daysAgo(daysBack - 1))), "today"], { h: 48 }),
       el("div", { class: "ctl-label" }, "What the big text on each card is"),
       stack(concl), legend(concl),
       el("div", { class: "ctl-label" }, "Evidence strength"),

@@ -62,7 +62,7 @@ function attentionDecisions() {
   const gh = typeof ghToken === "function" && ghToken() ? store.get("ghErr", null) : null;
   if (gh?.msg) {
     out.push({ id: "fix:github", group: "attention", stay: true,
-      text: `Readout couldn’t start updates on GitHub (${fmtDate(new Date(gh.at).toISOString().slice(0, 10))}): ${gh.msg} Until then the news waits for GitHub’s own schedule, which runs hours late.`,
+      text: `Readout couldn’t start updates on GitHub (${fmtDate(localDay(new Date(gh.at)))}): ${gh.msg} Until then the news waits for GitHub’s own schedule, which runs hours late.`,
       label: "Open its settings", apply: () => { switchTab("tune"); setPane("you", "tune-token"); } });
   }
   const g = typeof guCache === "function" && store.get("guKey", "") ? guCache() : null;

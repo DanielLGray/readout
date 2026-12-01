@@ -2,7 +2,7 @@
 
     python -m pipeline.notify [--test]
 
-The PUSH_SETUP secret holds what the phone made in Tune → Rules → Alerts: its push subscription
+The PUSH_SETUP secret holds what the phone made in Tune → Today → Alerts: its push subscription
 (an address at Apple's push service, and the keys that encrypt messages to it) and the private key
 the phone made to sign them. After each news, papers or watch update this sends every alert it
 hasn't sent before, once, unless your choices in the app leave it out (an alert kind turned off,
@@ -256,7 +256,7 @@ def pick_choices(setup: dict, sent_now: str, cache_dir) -> "tuple[Optional[dict]
             found.append((open_choices(setup["key"], sealed), where, sealed))
         except ChoicesError as exc:
             if where == "sent":
-                error = f"The choices the app sent couldn't be used: {exc}. Copy the setup again from Tune → Rules → Alerts."
+                error = f"The choices the app sent couldn't be used: {exc}. Copy the setup again from Tune → Today → Alerts."
     if not found:
         return None, error
     best = max(found, key=lambda x: (x[0]["at"], x[1] == "sent"))
@@ -275,7 +275,7 @@ def run(raw: str, test: bool, now: Optional[datetime] = None, data_dir=DATA, cac
     try:
         setup = parse_setup(raw)
     except SetupError as exc:
-        status.update({"generated": now_iso(), "ok": False, "error": f"PUSH_SETUP couldn't be used: {exc}. Copy it again from Tune → Rules → Alerts."})
+        status.update({"generated": now_iso(), "ok": False, "error": f"PUSH_SETUP couldn't be used: {exc}. Copy it again from Tune → Today → Alerts."})
         write_json(data_dir / "notify.json", status)
         return status
     choices, choices_error = pick_choices(setup, sent_choices, cache_dir)
@@ -289,7 +289,7 @@ def run(raw: str, test: bool, now: Optional[datetime] = None, data_dir=DATA, cac
         if 200 <= code < 300:
             sent += 1
         elif code in (404, 410):
-            expired, error = True, "The phone's subscription has ended (the app was removed or notifications turned off). Turn notifications on again in Tune → Rules → Alerts and copy the new setup."
+            expired, error = True, "The phone's subscription has ended (the app was removed or notifications turned off). Turn notifications on again in Tune → Today → Alerts and copy the new setup."
             break
         else:
             error = f"The push service answered {code or 'nothing'}; will try again with the next alert."

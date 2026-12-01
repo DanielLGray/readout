@@ -1,6 +1,6 @@
 name: Apply settings
 
-# Job settings changed in the app (Tune → Updates → a job → Settings): checked against
+# Job settings changed in the app (Tune → You → a job → Change settings): checked against
 # pipeline/overrides.py, saved to config/overrides.json (laid over the settings files when each job
 # loads them), then the jobs whose settings changed run. Also runs when a settings file changes on
 # GitHub, so the app's list of settings (docs/data/config.json) matches the files.
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       changes:
-        description: "Settings from the app (optional: copied in Tune → Updates)"
+        description: "Settings from the app (optional: copied in Tune → You)"
         type: string
         required: false
         default: ""

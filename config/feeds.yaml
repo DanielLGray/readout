@@ -17,7 +17,7 @@ settings:
   keep_days: 180            # default for areas that don't set their own
   max_items: 2500           # hard cap on cards kept in the feed
 
-# Interest areas. Every stream below belongs to one. In the app (Tune → Interests) you turn
+# Interest areas. Every stream below belongs to one. In the app (Tune → Feed → Areas) you turn
 # areas on or off and choose how much of the feed each gets. keep_days: how long its papers stay.
 areas:
   nm:
@@ -117,7 +117,7 @@ general_journals:
 
 # Alerts: new guidelines and recommendation statements, pinned at the top of Everything and Today
 # for a week from the day PubMed lists them (news-based alerts: config/news.yaml → alerts).
-# group: which switch in Tune → Rules → Alerts turns it off (uspstf, acs or societies).
+# group: which switch in Tune → Today → Alerts turns it off (uspstf, acs or societies).
 alerts:
   days: 7
   lookback: 14

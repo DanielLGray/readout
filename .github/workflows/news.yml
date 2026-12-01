@@ -142,7 +142,7 @@ jobs:
           done
           exit 1
 
-  # new alerts to your phone, if notifications are set up (Tune → Rules → Alerts)
+  # new alerts to your phone, if notifications are set up (Tune → Today → Alerts)
   notify:
     needs: save
     if: needs.save.result == 'success'

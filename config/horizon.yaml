@@ -6,7 +6,7 @@
 #   calendar (GDP, PCE), FDA advisory committee calendar, Launch Library 2 (The
 #   Space Devs) for launches, and config/meetings.yaml for your meetings. Stock
 #   market holidays are worked out from NYSE's rules. Earnings dates come to your
-#   phone from Alpha Vantage with your own key (Tune → Interests → Coming up).
+#   phone from Alpha Vantage with your own key (Tune → Today → Coming up).
 #
 # This file holds what no calendar publishes in a form the job can read: dates
 # checked by hand, each with where it came from. Add next year's as they're

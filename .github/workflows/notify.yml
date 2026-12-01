@@ -1,6 +1,6 @@
 name: Send notifications
 
-# Sends new alerts to your phone (Tune → Rules → Alerts → Notifications). The news, papers and
+# Sends new alerts to your phone (Tune → Today → Alerts → Notifications). The news, papers and
 # watch jobs call this after they save new data; run it by hand to send a test. The app runs it
 # with your latest choices (sealed: only this job, with PUSH_SETUP, can open them) so notifications
 # leave out what the app does. Without the PUSH_SETUP secret it does nothing.
@@ -23,7 +23,7 @@ on:
         type: boolean
         default: true
       choices:
-        description: "Your choices (optional: copied in the app, Tune → Rules → Alerts → Notifications)"
+        description: "Your choices (optional: copied in the app, Tune → Today → Alerts → Notifications)"
         type: string
         required: false
         default: ""

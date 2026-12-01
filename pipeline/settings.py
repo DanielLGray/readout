@@ -2,7 +2,7 @@
 
     python -m pipeline.settings          (CHANGES: the settings the app sent, as JSON; optional)
 
-Run by .github/workflows/settings.yml when the app sends changes (Tune → Updates), and whenever a
+Run by .github/workflows/settings.yml when the app sends changes (Tune → You → a job → Change settings), and whenever a
 settings file changes on GitHub, so the app always shows what the files say. Changes are checked
 against pipeline/overrides.py's SCHEMA before anything is saved; a problem is reported to the app
 (docs/data/config.json, "last") and nothing changes.

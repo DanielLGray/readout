@@ -2498,7 +2498,7 @@ async function reload(announce) {
   S.offline = false;
   const wasImp = S.important?.generated, wasLib = S.library?.generated;
   const wasHz = S.horizon?.generated;
-  const [feed, newsData, important, library, hz, rd, wt] = await Promise.all([
+  let [feed, newsData, important, library, hz, rd, wt] = await Promise.all([
     loadJSON("data/feed.json").catch(() => null),
     loadJSON("data/news.json").catch(() => null),
     loadJSON("data/important.json").catch(() => null),
@@ -2507,6 +2507,17 @@ async function reload(announce) {
     loadJSON("data/radar.json").catch(() => null),
     loadJSON("data/watch.json").catch(() => null),
   ]);
+  // a copy older than the one already here (the site's cache catching up, or news this phone fetched
+  // from GitHub before the site rebuilt): keep the newer one
+  const reached = !!(feed || newsData);
+  const older = (d, cur) => !!(d && cur?.generated && d.generated && d.generated < cur.generated);
+  if (older(feed, S.feed)) feed = null;
+  if (older(newsData, S.news)) newsData = null;
+  if (older(important, S.important)) important = null;
+  if (older(library, S.library)) library = null;
+  if (older(hz, S.horizon)) hz = null;
+  if (older(rd, S.radar)) rd = null;
+  if (older(wt, S.watch)) wt = null;
   if (hz) S.horizon = hz;
   if (rd) S.radar = rd;
   if (wt) S.watch = wt;
@@ -2520,7 +2531,7 @@ async function reload(announce) {
   // Explore isn't needed for the feed: fetch it after, so the feed gets the bandwidth
   const exploreDone = loadJSON("data/explore.json").catch(() => null).then((explore) => {
     S.exploreLoading = false;
-    if (explore) S.explore = explore;
+    if (explore && !older(explore, S.explore)) S.explore = explore;
     const changed = !S.explore || S.explore.generated !== was.explore;
     if (changed) S.exploreKey = null;
     if (S.tab === "explore" && (announce || changed)) renderExplore();
@@ -2528,7 +2539,7 @@ async function reload(announce) {
   });
   if (important) S.important = important;
   const impChanged = !!S.important && S.important.generated !== wasImp;
-  if (newsData && !(S.news?.generated && newsData.generated < S.news.generated)) S.news = newsData;   // never an older copy
+  if (newsData) S.news = newsData;
   const newsChanged = !!S.news && S.news.generated !== was.news;
   markNewsNew();
   if (feed) S.feed = feed;
@@ -2546,7 +2557,7 @@ async function reload(announce) {
   if (S.tab === "tune" && typeof renderTune === "function" && (announce || feedChanged || newsChanged)) renderTune(true);
   if ((libChanged || hzChanged) && S.tab === "explore") renderExplore(true);
   if (hzChanged && S.overlay === "hz" && typeof drawHorizon === "function") drawHorizon();
-  if (!feed && !newsData && navigator.onLine === false) S.offline = true;
+  if (!reached && navigator.onLine === false) S.offline = true;
   updateHeadNote();
   renderBanner();
   if (typeof updateDecideDot === "function") updateDecideDot();          // something new to decide: a dot on Tune (decide.js)
@@ -2554,12 +2565,12 @@ async function reload(announce) {
   if (typeof nearRefresh === "function") nearRefresh(announce ? 2 : 15);   // Near Reno: alerts, roads, air, quakes and fires (near.js)
   if (announce) {
     if (S.offline) toast(`You’re offline. Showing what’s on this phone${S.feed ? ` (papers from ${ago(S.feed.generated)})` : ""}.`);
-    else if (!feed && !newsData) toast("Couldn’t reach Readout. Showing what’s on this phone.");
+    else if (!reached) toast("Couldn’t reach Readout. Showing what’s on this phone.");
     else {
       const added = (feed?.items || []).filter((i) => !before.has(i.pmid)).length;
       const fresh = S.newsNew.size;
       toast(added && before.size ? `${plural(added, "new paper")}` + (fresh ? ` and ${plural(fresh, "new story", "new stories")}` : "")
-        : `Up to date. Papers updated ${ago(feed?.generated)}${S.news ? `, news ${ago(S.news.generated)}` : ""}.`);
+        : `Up to date. Papers updated ${ago(S.feed?.generated)}${S.news ? `, news ${ago(S.news.generated)}` : ""}.`);
     }
   }
   return exploreDone;

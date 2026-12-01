@@ -1,4 +1,4 @@
-"""Job settings changed from the phone (Tune → Updates → a job → Settings).
+"""Job settings changed from the phone (Tune → You → a job → Change settings).
 
 The commented settings files (config/*.yaml) stay as they are; what you change in the app is kept
 in config/overrides.json and laid over them when a job loads its settings (common.load_yaml). Only
@@ -65,7 +65,7 @@ SCHEMA: dict[str, dict] = {
             F("alerts.societies_more", "Guideline alerts: more societies", "words", into="alerts.societies",
               help="Groups whose new guidelines count, besides ACR, SNMMI, SCCT, Fleischner and the rest."),
             F("exclude_more", "Never keep stories with these words", "words", into="exclude",
-              help="On the job, for every outlet but industry and business news. Mute in Tune → Rules does this on the phone."),
+              help="On the job, for every outlet but industry and business news. Mute in Tune → Feed does this on the phone."),
         ],
         "lists": [
             {"key": "sources", "id": "name", "label": "Outlets", "group": "kind", "off": True,
