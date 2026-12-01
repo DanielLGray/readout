@@ -4,8 +4,9 @@
    learned: strong leanings it picked up from what you opened, saved and rated, to keep as your
    own choice (it then never fades) or to forget. Needs attention: a news outlet the job hasn't
    been able to read for a day or more, or whose feed stopped bringing stories (30 days), a key
-   that stopped working, and a saved paper retracted or flagged since (cites.js), which Today
-   brings up right away.
+   that stopped working (the Guardian's, Alpha Vantage's, or the GitHub token that starts updates
+   from this phone), and a saved paper retracted or flagged since (cites.js), which Today brings
+   up right away.
    Nothing changes until you tap; Not now puts one off for a month. When something has waited a
    while and you haven't looked (a week, or what you choose), Today brings it up, and a dot on
    the Tune tab says something new is waiting. Loaded last. */
@@ -57,6 +58,12 @@ function attentionDecisions() {
         text: `${srcName(s.name)}’s newest story is from ${fmtDate(s.newest.slice(0, 10))}. Its feed still answers but brings nothing new, so it may have moved.`,
         label: "See the outlets", apply: openNewsJob });
     }
+  }
+  const gh = typeof ghToken === "function" && ghToken() ? store.get("ghErr", null) : null;
+  if (gh?.msg) {
+    out.push({ id: "fix:github", group: "attention", stay: true,
+      text: `Readout couldn’t start updates on GitHub (${fmtDate(new Date(gh.at).toISOString().slice(0, 10))}): ${gh.msg} Until then the news waits for GitHub’s own schedule, which runs hours late.`,
+      label: "Open its settings", apply: () => { switchTab("tune"); setPane("you", "tune-token"); } });
   }
   const g = typeof guCache === "function" && store.get("guKey", "") ? guCache() : null;
   if (g?.err && (!g.at || g.errAt > g.at)) {

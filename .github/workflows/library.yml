@@ -5,6 +5,8 @@ on:
     - cron: "13 6 3 * *"        # the 3rd of each month, 06:13 UTC
     - cron: "43 8 3 * *"        # backups if GitHub drops the run; they skip when it's under 20 days old
     - cron: "13 6 4 * *"
+    - cron: "13 4,16 5-10 * *"  # twice a day through the 10th (six days always hold a weekend, all off-peak), since
+                                # GitHub has been starting runs hours late, often in NCBI's peak hours
   workflow_dispatch: {}
 
 permissions: {}                 # each job below asks for only what it needs

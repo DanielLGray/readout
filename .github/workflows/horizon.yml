@@ -3,7 +3,8 @@ name: Update coming up
 on:
   schedule:
     - cron: "47 11 * * *"      # daily, early morning in the US (the release calendars change little)
-    - cron: "17 15 * * *"      # backup, in case GitHub drops the first; it skips when the first ran
+    - cron: "17 15 * * *"      # backups, in case GitHub drops the first or starts it hours late; they skip once
+    - cron: "47 21 * * *"      #   it has run since 11:00 UTC
   workflow_dispatch: {}
 
 permissions: {}                 # each job below asks for only what it needs
@@ -27,7 +28,7 @@ jobs:
           persist-credentials: false # this job can't push at all; the save job below does
       - name: Already up to date?          # a backup run skips when today's update is done
         id: due
-        run: python3 -m pipeline.due docs/data/horizon.json daily
+        run: python3 -m pipeline.due docs/data/horizon.json daily@11
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.due.outputs.run == 'true'
         with:

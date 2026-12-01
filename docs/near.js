@@ -212,7 +212,7 @@ function kickRoads(now) {
   const age = now - (near.ccAsOf || 0), last = Number(store.get("roadsKick", 0)) || 0;
   if (now - last < 30 * 60e3 || age < (near.cc.length ? 45 * 60e3 : 6.5 * 36e5)) return;
   store.set("roadsKick", now);
-  runJob("roads").catch(() => {});
+  runJob("roads").then(() => { if (typeof ghOk === "function") ghOk(); }, (e) => { if (typeof ghFailed === "function") ghFailed(e); });
 }
 async function nearRefresh(maxAgeMin = 15) {
   const N = T.near;

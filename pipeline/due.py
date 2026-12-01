@@ -5,8 +5,13 @@ times. A scheduled run whose data is already fresh skips the work; a run started
 does it.
 
     python3 -m pipeline.due docs/data/news.json 5       # due when 5+ hours old; writes run=true|false to $GITHUB_OUTPUT
-    python3 -m pipeline.due docs/data/feed.json daily   # due once per UTC day, whenever the last run was
-    python3 -m pipeline.due docs/data/explore.json 120 offpeak   # ...and a scheduled run only in NCBI's off-peak hours
+    python3 -m pipeline.due docs/data/feed.json daily@4 # due once a day: when the last run was before the latest 04:00 UTC
+    python3 -m pipeline.due docs/data/explore.json 120/160 offpeak   # 120 hours on weekdays, 160 at weekends (Eastern),
+                                                        # and a scheduled run only in NCBI's off-peak hours
+
+GitHub has been starting scheduled runs 3 to 14 hours late, or not at all (since late August 2026), so
+"daily" counts from the time the job is meant for, not from UTC midnight: a late run that lands just
+after midnight no longer counts as the next day's, which then skipped (the papers once went 37 hours).
 
 GitHub can start a scheduled run hours late. The heavy PubMed jobs (trends, most important papers,
 foundations) pass `offpeak`: a scheduled run that starts on a weekday between 5 AM and 9 PM Eastern
@@ -17,7 +22,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
@@ -53,9 +58,19 @@ def generated_day(path: str) -> str:
 def is_due(path: str, max_hours, event: str, now: datetime | None = None) -> bool:
     if event != "schedule":
         return True
-    if max_hours == "daily":                     # not yet today (UTC): a run late last night doesn't skip today's
-        return generated_day(path) != (now or datetime.now(timezone.utc)).date().isoformat()
-    return age_hours(path, now) >= float(max_hours)
+    now = now or datetime.now(timezone.utc)
+    rule = str(max_hours)
+    if rule == "daily":                          # not yet today (UTC): a run late last night doesn't skip today's
+        return generated_day(path) != now.date().isoformat()
+    if rule.startswith("daily@"):                # not since the latest HH:00 UTC, the time the job is meant for
+        anchor = now.replace(hour=int(rule[6:]) % 24, minute=0, second=0, microsecond=0)
+        if anchor > now:
+            anchor -= timedelta(days=1)
+        return age_hours(path, now) >= (now - anchor).total_seconds() / 3600
+    if "/" in rule:                              # weekday hours / weekend hours (Eastern, like the off-peak rule)
+        weekday, weekend = rule.split("/", 1)
+        rule = weekend if now.astimezone(ET).weekday() >= 5 else weekday
+    return age_hours(path, now) >= float(rule)
 
 
 def main(argv: list[str]) -> int:

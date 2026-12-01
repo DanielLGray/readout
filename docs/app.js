@@ -2549,7 +2549,7 @@ async function reload(announce) {
   if (typeof citeCheck === "function") setTimeout(() => { citeCheck(); retractCheck(); }, 2500);
   if (typeof earnRefresh === "function") earnRefresh(false);      // earnings dates, with your key, at most once a day
   if (typeof guRefresh === "function") guRefresh(announce ? "pull" : false);   // the Guardian, with your key (guardian.js)
-  if (typeof newsAuto === "function" && !announce) setTimeout(() => newsAuto(), 3000);   // the news, when GitHub's schedule is late
+  if (typeof newsAuto === "function" && !announce) setTimeout(() => { newsAuto(); lateAuto(); }, 3000);   // when GitHub's schedule is late
   if (library) S.library = library;
   const libChanged = !!S.library && S.library.generated !== wasLib;
   // Explore isn't needed for the feed: fetch it after, so the feed gets the bandwidth

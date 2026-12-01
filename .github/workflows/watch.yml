@@ -3,7 +3,9 @@ name: Update watch
 on:
   schedule:
     - cron: "41 13 * * *"      # daily, mid-morning Eastern: ClinicalTrials.gov and the Federal Register post overnight
-    - cron: "11 18 * * *"      # backup, in case GitHub drops the first; it skips when the first ran
+    - cron: "11 18 * * *"      # backups, in case GitHub drops the first or starts it hours late; they skip once
+    - cron: "41 23 * * *"      #   it has run since 13:00 UTC
+    - cron: "11 5 * * *"
   workflow_dispatch: {}
 
 permissions: {}                 # each job below asks for only what it needs
@@ -27,7 +29,7 @@ jobs:
           persist-credentials: false # this job can't push at all; the save job below does
       - name: Already up to date?          # a backup run skips when today's update is done
         id: due
-        run: python3 -m pipeline.due docs/data/watch.json daily
+        run: python3 -m pipeline.due docs/data/watch.json daily@13
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.due.outputs.run == 'true'
         with:

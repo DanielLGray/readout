@@ -46,3 +46,23 @@ def test_heavy_jobs_wait_for_off_peak(tmp_path, monkeypatch, capsys):
     out.write_text("")
     due.main(["due", str(tmp_path / "missing.json"), "120"])                          # jobs without offpeak run any time
     assert out.read_text().strip() == "run=true"
+
+
+def test_daily_from_the_time_the_job_is_meant_for(tmp_path):
+    feed = lambda g: _data(tmp_path, g)
+    at = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+    # the papers (04:00 UTC): yesterday's run, started 22 hours late, landed at 02:34 UTC; today's must still run
+    assert is_due(feed("2026-11-29T02:34:00Z"), "daily@4", "schedule", at("2026-11-29T13:29:00Z"))
+    assert not is_due(feed("2026-11-29T13:29:00Z"), "daily@4", "schedule", at("2026-11-29T18:16:00Z"))    # done for this day
+    assert not is_due(feed("2026-11-29T13:29:00Z"), "daily@4", "schedule", at("2026-11-30T03:59:00Z"))    # not yet tomorrow's time
+    assert is_due(feed("2026-11-29T13:29:00Z"), "daily@4", "schedule", at("2026-11-30T04:01:00Z"))
+    assert is_due(str(tmp_path / "missing.json"), "daily@4", "schedule", at("2026-11-30T04:01:00Z"))
+
+
+def test_weekday_and_weekend_hours(tmp_path):
+    d = _data(tmp_path, "2026-11-24T04:00:00Z")                                     # a Tuesday
+    sat = datetime(2026, 11, 28, 20, 0, tzinfo=timezone.utc)                       # 112 hours later, a Saturday
+    mon = datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)                        # 140 hours later: Sunday evening Eastern
+    tue = datetime(2026, 12, 1, 0, 0, tzinfo=timezone.utc)                         # 164 hours later: Monday evening Eastern
+    assert not is_due(d, "120/160", "schedule", sat) and not is_due(d, "120/160", "schedule", mon)
+    assert is_due(d, "120/160", "schedule", tue)

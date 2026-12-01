@@ -1497,11 +1497,33 @@ function newsAuto() {
   store.set("newsAutoAt", Date.now());
   return startNewsUpdate(false);
 }
+// The daily jobs have several backup times, but GitHub sometimes drops a whole day of them: with a token,
+// opening Readout starts one whose data is more than a day and a half old (the papers: two days, as they
+// ask PubMed), each at most every 6 hours, quietly. The site shows the result after its next rebuild.
+const LATE_JOBS = { watch: 36, radar: 36, horizon: 36, feed: 48 };
+function lateAuto() {
+  if (!ghToken() || T.newsAuto === false || !navigator.onLine) return;
+  for (const [key, hours] of Object.entries(LATE_JOBS)) {
+    const g = S[key]?.generated;
+    if (!g || Date.now() - Date.parse(g) < hours * 36e5) continue;
+    const last = Number(store.get(`kick:${key}`, 0)) || 0;
+    if (Date.now() - last < 6 * 36e5) continue;
+    store.set(`kick:${key}`, Date.now());
+    runJob(key).then(ghOk, ghFailed);
+  }
+}
+// a token GitHub refuses: shown in Decide (Needs attention), since these updates are quiet
+function ghFailed(err) {
+  const msg = String(err?.message || err || "");
+  if (/token/i.test(msg)) store.set("ghErr", { msg, at: Date.now() });
+}
+function ghOk() { if (store.get("ghErr", null)) store.set("ghErr", null); }
 function startNewsUpdate(loud) {
   S.newsUpdating = true;
   updateHeadNote();
   if (loud) toast("Updating the news on GitHub. About 2 minutes; keep reading.");
   updateNewsNow().then((data) => {
+    ghOk();
     if (!data) { if (loud) toast("The news update is taking longer than usual. It will appear on its own."); return; }
     const wasIds = new Set((S.news?.items || []).map((i) => i.id));
     if (S.news?.generated && data.generated <= S.news.generated) { if (loud) toast("News is up to date."); return; }
@@ -1512,7 +1534,7 @@ function startNewsUpdate(loud) {
     if (S.tab === "feed") updateFeedQuietly(Date.now() - (S.shownAt || 0)); else S.feedDirty = true;
     renderBanner();
     if (fresh || loud) toast(fresh ? `News updated: ${plural(fresh, "new story", "new stories")}` : "News updated. Nothing new since the last update.");
-  }).catch((err) => { if (loud) toast(err.message || "The news update didn’t finish."); })
+  }).catch((err) => { ghFailed(err); if (loud) toast(err.message || "The news update didn’t finish."); })
     .finally(() => { S.newsUpdating = false; updateHeadNote(); });
   return true;
 }
@@ -1524,6 +1546,7 @@ function tokenSection() {
   const save = async () => {
     const t = input.value.trim();
     if (!TOKEN_RE.test(t)) { toast("That doesn’t look like a GitHub token. Fine-grained tokens start with github_pat_."); return; }
+    store.set("ghErr", null);
     // a classic token (ghp_) reaches every repository you have: only a fine-grained one can be limited to this one's jobs
     if (!t.startsWith("github_pat_")) { toast("That’s a classic token, which can reach all your repositories. Make a fine-grained one (github_pat_…) with the steps above."); return; }
     const r = await ghFetch(`/actions/workflows/${JOBS.news.wf}`, {}, t).catch(() => null);
@@ -1539,7 +1562,7 @@ function tokenSection() {
     el("p", { class: "sub" }, has
       ? "On. When the news is due (2 hours old from 5 AM to 9 PM Pacific, 6 overnight), opening Readout or pulling the feed down asks GitHub to update it (about 2 minutes), since GitHub’s own schedule often runs hours late. Run now starts a job directly."
       : "Optional. With a GitHub token, opening Readout or pulling the feed down asks GitHub to update the news when it’s due (GitHub’s own schedule often runs hours late), and Run now starts a job directly. Without one, you see what the last scheduled update brought."),
-    has ? switchRow("Update the news when I open Readout", "Quietly, when it’s due, at most every 30 minutes; a note shows only when it brings new stories.",
+    has ? switchRow("Update the news when I open Readout", "Quietly, when it’s due, at most every 30 minutes; a note shows only when it brings new stories. Also starts Watch, Radar, Coming up or the papers when GitHub has skipped a whole day of them.",
       T.newsAuto !== false, (on) => { setTune({ newsAuto: on }); if (on) newsAuto(); rerender(); }) : null,
     has && ghToken().startsWith("ghp_") ? el("p", { class: "warn" }, "This is a classic token, which can reach every repository you have, not just this one’s jobs. Make a fine-grained token with the steps below, then remove this one here and on GitHub.") : null,
     has && !ghToken().startsWith("ghp_") ? null : [
