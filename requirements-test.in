@@ -2,3 +2,4 @@
 # Lock with: pip-compile --allow-unsafe --generate-hashes --output-file=requirements-test.txt --strip-extras requirements-test.in
 pytest>=8,<10
 zizmor>=1.33,<2          # checks the workflow files for security mistakes
+playwright>=1.55,<2       # drives the runner's own Chrome for the app's browser tests (no browser download)

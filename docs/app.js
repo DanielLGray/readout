@@ -1991,7 +1991,7 @@ async function openAbstract(it) {
     el("a", { class: "act", href: pubmedUrl(it.pmid), target: "_blank", rel: "noopener" }, icon(ICONS.pubmed), "PubMed"),
     doiUrl(it.doi) ? el("a", { class: "act", href: libraryUrl(doiUrl(it.doi)), target: "_blank", rel: "noopener", "aria-label": T.library ? "Journal, through your library" : "Journal" },
       icon(ICONS.journal), T.library ? "Library" : "Journal") : null,
-    el("button", { class: "act", "aria-label": "Copy the citation (AMA style)", onclick: () => copyText(amaCitation(it), "Citation copied (AMA style)") }, icon(ICONS.copy), "Cite"),
+    el("button", { class: "act", "aria-label": "Cite: copy the citation (AMA style)", onclick: () => copyText(amaCitation(it), "Citation copied (AMA style)") }, icon(ICONS.copy), "Cite"),
     fdMeta(it.pmid) ? fdReadBtn(it.pmid) : null,
   ];
   const fd = fdMeta(it.pmid);

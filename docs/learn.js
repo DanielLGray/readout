@@ -770,15 +770,19 @@ function renderWx() {
     const air = typeof airNow === "function" ? airNow() : null;
     box.hidden = false;
     // the forecast (and the air) opens the forecast; the arrow picks the place, and names it when it isn't home
+    // what VoiceOver says starts with what's on screen (Voice Control finds it by those words): "Tonight" for a
+    // day with only its night left, and the words shown while there's no forecast
+    const dayName = (x) => (x.hi ? x.label : x.label === "Today" ? "Tonight" : x.label);
+    const wait = wxBusy ? "Getting the forecast…" : "No forecast yet";
     box.replaceChildren(el("button", { class: "wx-main", onclick: openWx,
-      "aria-label": (days?.length ? days.map((x) => `${x.label}: ${x.hi ? `high ${x.hi.t}°, ${x.hi.sf}` : ""}${x.lo ? `, low ${x.lo.t}°` : ""}`).join("; ") : "Forecast loading")
+      "aria-label": (days?.length ? days.map((x) => `${dayName(x)}: ${[x.hi ? `high ${x.hi.t}°, ${x.hi.sf}` : "", x.lo ? `low ${x.lo.t}°` : ""].filter(Boolean).join(", ")}`).join("; ") : wait)
         + `${air ? `; air quality index ${air.aqi}, ${aqiCat(air.aqi)[1]}` : ""}. ${here.name}. Opens the forecast.` },
       days?.length ? days.map((x) => el("span", { class: "wx-day" }, wxIcon(x.hi || x.lo),
-        el("b", {}, x.hi ? x.label : x.label === "Today" ? "Tonight" : x.label),
+        el("b", {}, dayName(x)),
         x.hi ? el("span", { class: "wx-hi" }, `${x.hi.t}°`) : null,
         x.lo ? el("span", { class: "wx-lo" }, `${x.hi ? "/ " : ""}${x.lo.t}°`) : null,
         rain(x) >= 30 ? el("span", { class: "wx-pop" }, `${rain(x)}%`) : null))
-        : el("span", { class: "wx-wait" }, wxBusy ? "Getting the forecast…" : "No forecast yet"),
+        : el("span", { class: "wx-wait" }, wait),
       air ? aqiChip(air.aqi, true) : null),
     el("button", { class: "wx-loc" + (wxAway ? " away" : ""), onclick: openWxPlace, "aria-label": `Weather for ${here.name}. Change the place.`, title: here.name },
       icon(ICONS.locate), wxAway ? el("span", {}, here.short) : null));

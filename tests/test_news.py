@@ -869,7 +869,6 @@ def test_the_times_is_preferred_and_leads_top_stories():
 
 
 def test_an_outlet_that_cant_be_read_carries_when_it_started(tmp_path, monkeypatch):
-    import json
     cfg = {"settings": {}, "kinds": {"general": "U.S. & world news"},
            "sources": [{"name": "Gone", "kind": "general", "home": "https://gone.test", "urls": ["https://gone.test/feed"]}]}
     monkeypatch.setattr(build_news, "load_yaml", lambda name: cfg if name == "news.yaml" else {})

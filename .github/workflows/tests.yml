@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    paths: ["pipeline/**", "config/**", "tests/**", "docs/*.js", "docs/*.html", "requirements*.txt", "requirements*.in", ".github/workflows/**"]
+    paths: ["pipeline/**", "config/**", "tests/**", "docs/*.js", "docs/*.html", "docs/*.css", "tools/lint/**", "requirements*.txt", "requirements*.in", ".github/workflows/**"]
   pull_request: {}                # Dependabot's update proposals get tested before you merge them
   workflow_dispatch: {}
 
@@ -28,8 +28,15 @@ jobs:
       - run: pip install --require-hashes -r requirements.txt        # exact versions, checked against their published hashes
       - run: pip install --require-hashes -r requirements-test.txt   # pytest and zizmor, the same way
       - run: pip install --require-hashes -r requirements-notify.txt # the notify job's push and sealing library, for its tests
-      - run: python -m pytest -q
       - name: App scripts parse
         run: for f in docs/*.js; do node --check "$f"; done
+      - name: App scripts have no undefined names or other slips   # ESLint, on the scripts joined as the page loads them
+        run: |
+          npm ci --prefix tools/lint --ignore-scripts --no-audit --no-fund
+          node tools/lint/run.mjs
+      - name: Pipeline tests, and the app in the runner's Chrome
+        env:
+          READOUT_NEED_BROWSER: "1"   # here, no Chrome is a failure, not a skip
+        run: python -m pytest -q
       - name: Workflow files have no security mistakes   # zizmor: token handling, injection, unpinned actions
         run: zizmor --offline .github/workflows

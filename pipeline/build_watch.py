@@ -9,7 +9,7 @@ all public U.S. government data with no key. Topics and rules are in config/watc
 from __future__ import annotations
 
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 from . import watch as W
 from .common import CACHE, DATA, load_yaml, now_iso, read_json, write_json

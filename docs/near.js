@@ -391,7 +391,7 @@ function fireRow(f) {
   const bits = [f.ac != null ? acres(f.ac) : "", f.pc != null ? `${f.pc}% contained` : "", f.crew ? `${f.crew.toLocaleString("en-US")} people assigned` : ""].filter(Boolean);
   const when = f.mod || f.disc;
   return el("li", { class: "news-item near-f" },
-    el("a", { class: "w-row", href: fireMap(f), target: "_blank", rel: "noopener", "aria-label": `${f.n}, ${fireKind(f)}. Opens a map.` },
+    el("a", { class: "w-row", href: fireMap(f), target: "_blank", rel: "noopener" },     // named by what it shows, acres and containment too
       el("span", { class: "news-src" }, el("b", { class: "near-fire" }, fireKind(f)),
         when ? el("span", {}, `${f.mod ? "updated " : "found "}${agoShort(new Date(when).toISOString())}`) : null,
         el("span", {}, fromHome(f.lat, f.lon))),
@@ -425,7 +425,7 @@ function openNearAlert(a) {
 const ccLabel = (s) => (CC_RANK(s) <= 3 ? `Chains ${s.replace("-", "")}` : s);
 function roadRow(g) {
   return el("li", { class: "news-item near-r" },
-    el("a", { class: "w-row", href: QUICKMAP, target: "_blank", rel: "noopener", "aria-label": `${g.r} ${g.dir}: ${g.d}. Opens Caltrans QuickMap.` },
+    el("a", { class: "w-row", href: QUICKMAP, target: "_blank", rel: "noopener" },     // named by what it shows: the chain level first
       el("span", { class: "news-src" }, el("b", { class: `near-cc cc-${CC_RANK(g.s)}` }, ccLabel(g.s)), el("span", {}, `${g.r} ${g.dir.toLowerCase()}bound`),
         g.near.length ? el("span", {}, `near ${g.near.slice(0, 3).join(", ")}`) : null),
       el("span", { class: "news-title" }, g.d)));
@@ -440,7 +440,7 @@ const aqiChip = (v, small = false) => { const [, , color] = aqiCat(v); return el
 function airRow(a) {
   const peak = a.max != null && a.max > a.aqi ? `up to ${a.max} (${aqiCat(a.max)[1].toLowerCase()}) in the next day` : "";
   return el("li", { class: "news-item near-air" },
-    el("a", { class: "w-row", href: AIRNOW, target: "_blank", rel: "noopener", "aria-label": `Air quality index ${a.aqi}, ${aqiCat(a.aqi)[1]}. Opens AirNow.` },
+    el("a", { class: "w-row", href: AIRNOW, target: "_blank", rel: "noopener" },        // named by what it shows, the pollutant and peak too
       el("span", { class: "news-src" }, aqiChip(a.aqi), el("span", {}, aqiCat(a.aqi)[1]), el("span", {}, "model estimate")),
       el("span", { class: "news-title" }, [a.main === "pm" ? `Mostly fine particles${a.pm != null ? ` (PM2.5 ${a.pm} µg/m³)` : ""}, the kind smoke brings` : a.main === "ozone" ? "Mostly ozone" : "", peak]
         .filter(Boolean).join(" · ") || "Air quality in Reno")));

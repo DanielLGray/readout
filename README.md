@@ -173,8 +173,9 @@ GitHub Pages
 ### Run it on a computer (optional)
 
 ```bash
-pip install --require-hashes -r requirements.txt && pip install pytest
-python -m pytest -q                 # offline tests with synthetic data
+pip install --require-hashes -r requirements.txt -r requirements-test.txt
+python -m pytest -q                 # offline tests with synthetic data, and the app in your Chrome (skipped without one)
+npm ci --prefix tools/lint --ignore-scripts && node tools/lint/run.mjs   # the app's scripts: undefined names and other slips
 python -m pipeline.check_queries    # live: query counts and warnings
 python -m pipeline.build_feed       # live: writes docs/data/feed.json
 python -m pipeline.build_explore    # live: writes docs/data/explore.json
@@ -189,7 +190,7 @@ cd docs && python -m http.server    # open http://localhost:8000
 - **Job settings from the phone** reach the jobs only through *Apply settings*, which treats what the app sends as data: it's read from the workflow input as an environment variable, checked against a fixed list of what may change and within what limits, and saved as `config/overrides.json` by a save job that takes only that file and `docs/data/config.json`. Words become patterns there (escaped), so nothing sent can add a pattern, a feed address or a query of its own; outlets, topics and rules must already exist (topics of your own are built from words). It then starts only the News, Watch, Radar or Coming up jobs.
 - **Optional phone token:** to let pull-to-refresh run the news job (and Run now start any job), add a fine-grained GitHub token in **Tune → You**, limited to this repository with only *Actions: Read and write* (the app won't take a classic `ghp_` token, which reaches every repository you have). It's kept only on your phone (not in settings or backups) and sent only to api.github.com. Delete it on GitHub any time.
 - **Secrets:** `NCBI_API_KEY` and `NCBI_EMAIL`, given to the PubMed jobs (and the email, as a contact, to the Coming up job for BLS), sent in request bodies or headers, never in web addresses; `TMDB_TOKEN`, given only to the Coming up job and sent only to api.themoviedb.org; and `OPENALEX_API_KEY`, given only to the Radar job and sent only to api.openalex.org in a header. The news job, which reads the most outside data, gets no secrets. Nothing secret is in the app's code; the optional phone token above lives only on your phone.
-- **Checks that keep running:** the Tests workflow also runs zizmor, which looks for security mistakes in the workflow files; CodeQL, GitHub's code scanner, reads the app, the pipeline and the workflows every week and on each change, with anything it finds under Security → Code scanning. Dependabot alerts, Dependabot security updates, secret scanning with push protection, and a ruleset that blocks force pushes and deleting `main` are on in the repository's settings.
+- **Checks that keep running:** on each change to the app, the Tests workflow lints its scripts as the page loads them (a name used but defined nowhere fails), then opens the app in the runner's Chrome as an iPhone-sized window, with nothing outside reachable: every tab and Tune section, the main sheets, Saved's search, filters and tags, every control named for VoiceOver, and no text box small enough to make iOS zoom; any script error fails it. The Tests workflow also runs zizmor, which looks for security mistakes in the workflow files; CodeQL, GitHub's code scanner, reads the app, the pipeline and the workflows every week and on each change, with anything it finds under Security → Code scanning. Dependabot alerts, Dependabot security updates, secret scanning with push protection, and a ruleset that blocks force pushes and deleting `main` are on in the repository's settings.
 - **Your GitHub account is the key to all of it.** Turn on two-factor authentication (github.com → Settings → Password and authentication) if it isn't already.
 
 ### Terms of use

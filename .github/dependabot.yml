@@ -13,3 +13,8 @@ updates:
     schedule: { interval: monthly }
     groups:
       actions: { patterns: ["*"] }
+  - package-ecosystem: npm               # the lint tools for the Tests workflow (tools/lint; never part of the app)
+    directory: "/tools/lint"
+    schedule: { interval: monthly }
+    groups:
+      lint-tools: { patterns: ["*"] }

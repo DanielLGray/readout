@@ -207,7 +207,7 @@ function svSet(kind, v) {
   drawSaved(true);
 }
 function svSearchEl() {
-  const input = el("input", { type: "search", class: "text-in sv-q", placeholder: "Search saved: words, author, journal, #tag", "aria-label": "Search saved",
+  const input = el("input", { type: "search", class: "text-in sv-q", placeholder: "Search saved, or #tag", "aria-label": "Search saved",
     autocapitalize: "off", autocomplete: "off", spellcheck: "false", enterkeyhint: "search", value: SV.q });
   let t;
   input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { SV.q = input.value; SV.shown = SV_PAGE; drawSaved(true); }, 150); });
@@ -307,7 +307,7 @@ function svCardEl(r, words) {
       i.toread ? el("button", { class: "practice-chip", "aria-pressed": "true", "aria-label": "Flagged to read in full (tap to unflag)", onclick: () => { setFlag(i, false); renderSaved(); } }, icon(ICONS.save), "To read in full") : null,
       r.tags.map((t) => el("button", { class: "sv-chip sv-tag", "aria-pressed": on("tag", t), "aria-label": `Your tag ${t}. Show only this tag`,
         onclick: () => svSet("tag", t) }, `#${t}`)),
-      el("button", { class: "sv-chip sv-tag-add", "aria-label": r.tags.length ? "Edit its tags" : "Add a tag", onclick: () => openTagSheet(r.it) }, r.tags.length ? "Edit tags" : "+ Tag")),
+      el("button", { class: "sv-chip sv-tag-add", onclick: () => openTagSheet(r.it) }, r.tags.length ? "Edit tags" : "+ Tag")),
     note);
   return e;
 }

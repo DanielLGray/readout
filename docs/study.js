@@ -315,7 +315,7 @@ function setPracticeBtn(b, on) {
 }
 // the button: a tile in the abstract's bar, or a chip under a saved paper; marking opens its teaching point
 function practiceBtnEl(it, chip = false, onNote = null) {
-  const b = el("button", { class: (chip ? "practice-chip" : "act") + " practice-btn", "data-pmid": String(it.pmid), "aria-label": "Changed my practice",
+  const b = el("button", { class: (chip ? "practice-chip" : "act") + " practice-btn", "data-pmid": String(it.pmid),       // named by its words
     onclick: () => {
       const on = !practiceOf(it);
       if (!setPractice(it, on)) return;

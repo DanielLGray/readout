@@ -312,7 +312,7 @@ function renderTune(keepScroll) {
     el("div", { class: "seg pane-seg", role: "tablist", "aria-label": "Tune sections" },
       TUNE_TABS.map(([k, l]) => {
         const n = k === "decide" && typeof pendingDecisions === "function" ? pendingDecisions().length : 0;      // how many are waiting
-        return el("button", { role: "tab", "aria-selected": String(TU.pane === k), "aria-pressed": String(TU.pane === k), onclick: () => setPane(k),
+        return el("button", { role: "tab", "aria-selected": String(TU.pane === k), onclick: () => setPane(k),
           "aria-label": n ? `${l}, ${n} waiting` : l }, l, n ? el("span", { class: "pane-n" }, String(n)) : null);
       })),
     tuneSearchEl(),

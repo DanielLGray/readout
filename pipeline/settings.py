@@ -14,7 +14,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
 
 from . import overrides as O
 from .common import CONFIG, DATA, load_base, now_iso, read_json, write_json
