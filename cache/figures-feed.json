@@ -799,6 +799,29 @@
       "t": "2026-11-30",
       "why": "not in the open-access dataset",
       "v": 3
+    },
+    "PMC13816883": {
+      "t": "2026-12-01",
+      "fig": {
+        "src": "figs/PMC13816883.webp",
+        "w": 753,
+        "h": 960,
+        "n": "Fig. 5",
+        "cap": "Single-cell and bulk-RNA mapping of a transferred high-PMD-associated gene programme. a–d Atlas of 92,003 GSE207422 cells. e–g Gene-programme scores across five methods, cell types and treatment groups. h, i Pretreatment bulk-RNA ssGSEA scores for programme-high and programme-low plasma-cell signatures (n = 21 patients; two-sided Wilcoxon rank-sum tests). j Pooled plasma-cell proportions across TN, post-treatment MPR and NMPR groups, using a fixed cutoff defined by the pretreatment median programme score. k Pretreatment plasma-cell pathway scores by programme state. GSE207422 lacks paired PET/CT; programme scores represent transferred-signature enrichment, not measured PMD. TN, treatment-naïve; MPR, major pathological response; NMPR, non-major pathological response; ssGSEA, single-sample gene set enrichment analysis",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13816892": {
+      "t": "2026-12-01",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC13816655": {
+      "t": "2026-12-01",
+      "why": "not in the open-access dataset",
+      "v": 3
     }
   },
   "idconv": {
@@ -1255,17 +1278,17 @@
     "43099238": "2026-11-27",
     "43099226": "2026-11-27",
     "43102377": "2026-11-27",
-    "43102613": "2026-11-27",
+    "43102613": "2026-12-01",
     "43102606": "2026-11-27",
     "43102602": "2026-11-27",
     "43102593": "2026-11-27",
     "43102569": "2026-11-27",
-    "43102568": "2026-11-27",
-    "43096670": "2026-11-27",
-    "42972169": "2026-11-27",
-    "42969901": "2026-11-27",
-    "42963514": "2026-11-27",
-    "42955613": "2026-11-27",
+    "43102568": "2026-12-01",
+    "43096670": "2026-12-01",
+    "42972169": "2026-12-01",
+    "42969901": "2026-12-01",
+    "42963514": "2026-12-01",
+    "42955613": "2026-12-01",
     "43104171": "2026-11-28",
     "43104163": "2026-11-28",
     "43104130": "2026-11-28",
@@ -1277,6 +1300,28 @@
     "43108181": "2026-11-30",
     "43106328": "2026-11-30",
     "43106304": "2026-11-30",
-    "43106299": "2026-11-30"
+    "43106299": "2026-11-30",
+    "43117535": "2026-12-01",
+    "43117525": "2026-12-01",
+    "43117381": "2026-12-01",
+    "43113928": "2026-12-01",
+    "43113918": "2026-12-01",
+    "43113825": "2026-12-01",
+    "43113805": "2026-12-01",
+    "43112982": "2026-12-01",
+    "43112873": "2026-12-01",
+    "43112606": "2026-12-01",
+    "43111740": "2026-12-01",
+    "43111638": "2026-12-01",
+    "43111614": "2026-12-01",
+    "43111609": "2026-12-01",
+    "43111544": "2026-12-01",
+    "43111543": "2026-12-01",
+    "43111464": "2026-12-01",
+    "43111454": "2026-12-01",
+    "43111080": "2026-12-01",
+    "43111079": "2026-12-01",
+    "43109849": "2026-12-01",
+    "43109841": "2026-12-01"
   }
 }
