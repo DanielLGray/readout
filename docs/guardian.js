@@ -71,12 +71,12 @@ function guParse(results, now = Date.now()) {
   return out;
 }
 
-// force: true (Update now) asks at once; "pull" (pulling the feed down) when they're 10+ minutes old
+// force: true (Update now) asks at once; otherwise (opening Readout, pulling the feed down) when they're 2+ hours old
 async function guRefresh(force) {
   const key = store.get("guKey", "");
   if (!key || !GU_KEY_RE.test(key) || guRefresh.busy) return;
   const c = guCache();
-  const minAge = force === true ? 0 : force === "pull" ? 10 * 6e4 : GU.everyMs;
+  const minAge = force === true ? 0 : GU.everyMs;
   if (c?.at && Date.now() - c.at < minAge) return;
   if (c?.errAt && Date.now() - c.errAt < (force === true ? 3e4 : GU.retryMs)) return;
   guRefresh.busy = true;

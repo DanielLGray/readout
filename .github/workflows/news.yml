@@ -7,7 +7,12 @@ on:
                                # 5 AM to 9 PM Pacific and every 6 overnight, quiet ones every 4 to 12 hours, each feed
                                # asked conditionally so an unchanged one answers 304 with nothing; a run with nothing
                                # due leaves the file alone (pipeline/build_news.py)
-  workflow_dispatch: {}
+  workflow_dispatch:              # from the phone (opening Readout, pulling down, Run now) or Apply settings: asks only
+    inputs:                       # the outlets that are due, like a scheduled run, unless "all" is ticked
+      all:
+        description: "Ask every outlet not asked in the last 15 minutes, whatever its schedule"
+        type: boolean
+        default: false
 
 permissions: {}                 # each job below asks for only what it needs
 
@@ -40,6 +45,8 @@ jobs:
         if: steps.due.outputs.run == 'true'
       - name: Pull headlines
         if: steps.due.outputs.run == 'true'
+        env:
+          READOUT_ASK_ALL: ${{ github.event.inputs.all == 'true' && 'true' || 'false' }}
         run: python -m pipeline.build_news
       - name: Pack what changed           # the files only; the save job checks every one before using it
         id: pack

@@ -399,8 +399,8 @@ def source_sig(src: dict) -> str:
 
 def check_due(src: dict, prev: Optional[dict], every: float, now: datetime, manual: bool) -> "tuple[bool, str]":
     # every: hours for this run (check_every with night=not daytime(now))
-    """Whether to ask an outlet on this run, and why not. A run started by hand asks every outlet not
-    asked in the last 15 minutes; an outlet that asked us to wait (Retry-After) is left until then."""
+    """Whether to ask an outlet on this run, and why not. A run asked to ask everything (manual) asks every
+    outlet not asked in the last 15 minutes; an outlet that asked us to wait (Retry-After) is left until then."""
     if not isinstance(prev, dict) or not prev.get("checked"):
         return True, ""
     if prev.get("sig") != source_sig(src):
@@ -434,7 +434,9 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     dpath = CACHE / "page_dates.json"
     dated = read_json(dpath, {}) or {}
     was = {s.get("name"): s for s in old.get("sources", []) if isinstance(s, dict)}
-    manual = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"
+    # a run started by hand asks only what's due, like a scheduled one (the phone starts most runs, since
+    # GitHub's schedule runs hours late); "all" (READOUT_ASK_ALL) asks everything not asked in 15 minutes
+    manual = os.environ.get("READOUT_ASK_ALL", "") == "true"
     week = news._utc(now - timedelta(days=7))
     recent = Counter(i["source"] for i in items.values() if str(i.get("date", "")) >= week)
     asked = 0

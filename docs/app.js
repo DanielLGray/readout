@@ -195,6 +195,7 @@ const TUNE_DEFAULTS = {
   allBylines: false,    // every story's writers; off: only outlets whose terms ask that writers be credited
   why: true,            // a line on each card saying what put it there
   citeAlerts: true,     // new papers citing ones you saved (this phone asks NIH iCite once a day)
+  newsAuto: true,       // with a GitHub token: ask GitHub for the news update when you open Readout and it's due
   retractAlerts: true,  // saved papers retracted or flagged since (this phone asks PubMed once a day)
   muteIn: "text",       // muted words: "title" (headlines only) or "text" (headlines and the text on the card)
   order: "ranked",      // papers: "ranked" (Best first) or "newest"
@@ -278,6 +279,7 @@ function loadTune() {
     allBylines: t.allBylines === true,
     why: t.why !== false,
     citeAlerts: t.citeAlerts !== false,
+    newsAuto: t.newsAuto !== false,
     retractAlerts: t.retractAlerts !== false,
     muteIn: t.muteIn === "title" ? "title" : "text",
     order: t.order === "newest" && (t.v ?? 1) >= 4 ? "newest" : "ranked",      // v4: Best first became the default
@@ -2547,6 +2549,7 @@ async function reload(announce) {
   if (typeof citeCheck === "function") setTimeout(() => { citeCheck(); retractCheck(); }, 2500);
   if (typeof earnRefresh === "function") earnRefresh(false);      // earnings dates, with your key, at most once a day
   if (typeof guRefresh === "function") guRefresh(announce ? "pull" : false);   // the Guardian, with your key (guardian.js)
+  if (typeof newsAuto === "function" && !announce) setTimeout(() => newsAuto(), 3000);   // the news, when GitHub's schedule is late
   if (library) S.library = library;
   const libChanged = !!S.library && S.library.generated !== wasLib;
   // Explore isn't needed for the feed: fetch it after, so the feed gets the bandwidth
@@ -2877,6 +2880,7 @@ function boot() {
     if (S.swReg && Date.now() - (S.swCheck || 0) > 3 * 36e5) { S.swCheck = Date.now(); S.swReg.update().catch(() => {}); }   // look for a new version
     if (S.kind === "today" && S.tab === "feed" && S.shownDay && S.shownDay !== localDay()) refreshFeed(null);   // a new day: a new brief
     if (Date.now() - S.loadedAt > 60 * 60 * 1000) reload(false);   // home-screen apps stay open for days
+    else if (typeof newsAuto === "function") newsAuto();          // back in the app: the news, if it's due
     renderBanner();
   });
   window.addEventListener("pagehide", () => { rememberSeen(); saveStats(); savePos(); });

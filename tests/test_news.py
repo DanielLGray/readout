@@ -1020,7 +1020,8 @@ def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
     monkeypatch.setattr(build_news, "load_yaml", lambda n: cfg if n == "news.yaml" else {})
     monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
     monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
-    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("READOUT_ASK_ALL", raising=False)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")      # started from the phone: still only what's due
     (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
     busy_items = [{"id": f"b{k}", "title": f"Busy story {k}", "link": f"https://busy.test/{k}", "source": "busy", "kind": "general",
                    "date": iso(k * 3 + 2), "summary": "s"} for k in range(50)]          # about 8 a day
@@ -1050,7 +1051,7 @@ def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
     build_news.run(http, now + timedelta(minutes=5))
     assert "https://quiet.test/feed" in asked
     # a run started by hand asks everything not asked in the last 15 minutes (except one that asked us to wait)
-    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setenv("READOUT_ASK_ALL", "true")
     asked.clear()
     build_news.run(http, now + timedelta(minutes=30))
     assert sorted(asked) == ["https://busy.test/feed", "https://quiet.test/feed", "https://slow.test/feed"]
@@ -1079,7 +1080,7 @@ def test_overnight_the_busiest_wait_and_a_run_with_nothing_due_leaves_the_file(t
     monkeypatch.setattr(build_news, "load_yaml", lambda n: cfg if n == "news.yaml" else {})
     monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
     monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
-    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("READOUT_ASK_ALL", raising=False)
     (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
     old = {"generated": iso(3), "config": build_news.source_sig(cfg),
            "items": [{"id": "a", "title": "A story", "link": "https://busy.test/a", "source": "busy", "kind": "general", "date": iso(5), "summary": "s"}],

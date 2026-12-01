@@ -1468,26 +1468,51 @@ function updateNewsNow() {
   return newsRun;
 }
 
-// pulling the feed down: with a token, also update the news (unless it was updated minutes ago)
+// When the news is due: 2 hours old from 5 AM to 9 PM Pacific, 6 overnight (the news job's own rule for
+// the busiest outlets, so a run started here asks only the outlets that are due)
+function newsDueMs(now = new Date()) {
+  const h = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(now)) % 24;
+  return (h >= 5 && h < 21 ? 2 : 6) * 36e5;
+}
+const newsAge = () => (S.news?.generated ? Date.now() - Date.parse(S.news.generated) : Infinity);
+
+// pulling the feed down: with a token, also update the news, when it's due
 function newsOnPull() {
   if (!ghToken() || S.newsUpdating) return false;
-  const age = S.news?.generated ? Date.now() - Date.parse(S.news.generated) : Infinity;
-  if (age < 15 * 60e3) return false;
+  const age = newsAge();
+  if (age < newsDueMs()) {
+    toast(`The news was updated ${ago(S.news.generated)}; outlets are asked every 2 hours at most.`);
+    return false;
+  }
+  return startNewsUpdate(true);
+}
+// GitHub has been starting scheduled jobs hours late, or not at all (since late August 2026), so with a
+// token this phone asks for the news update itself when you open Readout and the news is due; at most
+// once every 30 minutes, and quietly (a note only when it brings new stories)
+function newsAuto() {
+  if (!ghToken() || S.newsUpdating || !S.news?.generated || T.newsAuto === false || !navigator.onLine) return false;
+  if (newsAge() < newsDueMs()) return false;
+  const last = store.get("newsAutoAt", 0);
+  if (Number.isFinite(last) && Date.now() - last < 30 * 60e3) return false;
+  store.set("newsAutoAt", Date.now());
+  return startNewsUpdate(false);
+}
+function startNewsUpdate(loud) {
   S.newsUpdating = true;
   updateHeadNote();
-  toast("Updating the news on GitHub. About 2 minutes; keep reading.");
+  if (loud) toast("Updating the news on GitHub. About 2 minutes; keep reading.");
   updateNewsNow().then((data) => {
-    if (!data) { toast("The news update is taking longer than usual. It will appear on its own."); return; }
+    if (!data) { if (loud) toast("The news update is taking longer than usual. It will appear on its own."); return; }
     const wasIds = new Set((S.news?.items || []).map((i) => i.id));
-    if (S.news?.generated && data.generated <= S.news.generated) { toast("News is up to date."); return; }
+    if (S.news?.generated && data.generated <= S.news.generated) { if (loud) toast("News is up to date."); return; }
     S.news = data;
     S.exploreKey = null;
     markNewsNew();
     const fresh = data.items.filter((i) => !wasIds.has(i.id)).length;
     if (S.tab === "feed") updateFeedQuietly(Date.now() - (S.shownAt || 0)); else S.feedDirty = true;
     renderBanner();
-    toast(fresh ? `News updated: ${plural(fresh, "new story", "new stories")}` : "News updated. Nothing new since the last update.");
-  }).catch((err) => toast(err.message || "The news update didn’t finish."))
+    if (fresh || loud) toast(fresh ? `News updated: ${plural(fresh, "new story", "new stories")}` : "News updated. Nothing new since the last update.");
+  }).catch((err) => { if (loud) toast(err.message || "The news update didn’t finish."); })
     .finally(() => { S.newsUpdating = false; updateHeadNote(); });
   return true;
 }
@@ -1512,8 +1537,10 @@ function tokenSection() {
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); save(); } });
   return el("section", { class: "sect", id: "tune-token" }, el("h2", {}, "Start updates from this phone"),
     el("p", { class: "sub" }, has
-      ? "On. Pulling the feed down also updates the news on GitHub (about 2 minutes, unless it was updated in the last 15), and Run now starts a job directly."
-      : "Optional. With a GitHub token, pulling the feed down also updates the news on GitHub (about 2 minutes), and Run now starts a job directly. Without one, pulling down shows what the last scheduled update brought."),
+      ? "On. When the news is due (2 hours old from 5 AM to 9 PM Pacific, 6 overnight), opening Readout or pulling the feed down asks GitHub to update it (about 2 minutes), since GitHub’s own schedule often runs hours late. Run now starts a job directly."
+      : "Optional. With a GitHub token, opening Readout or pulling the feed down asks GitHub to update the news when it’s due (GitHub’s own schedule often runs hours late), and Run now starts a job directly. Without one, you see what the last scheduled update brought."),
+    has ? switchRow("Update the news when I open Readout", "Quietly, when it’s due, at most every 30 minutes; a note shows only when it brings new stories.",
+      T.newsAuto !== false, (on) => { setTune({ newsAuto: on }); if (on) newsAuto(); rerender(); }) : null,
     has && ghToken().startsWith("ghp_") ? el("p", { class: "warn" }, "This is a classic token, which can reach every repository you have, not just this one’s jobs. Make a fine-grained token with the steps below, then remove this one here and on GitHub.") : null,
     has && !ghToken().startsWith("ghp_") ? null : [
       el("ol", { class: "settings-list" },
