@@ -1293,7 +1293,7 @@ function trendSection() {
 // ── updates: the jobs that build the data ──────────────────────────────────
 const JOBS = {
   feed: { wf: "feed.yml", cfg: "feeds.yaml", every: 30, title: "Papers", sub: "PubMed, every night (with backup times if GitHub skips one)" },
-  news: { wf: "news.yml", cfg: "news.yaml", every: 3, title: "News", sub: "Outlet feeds, hourly for busy outlets, up to twice a day for quiet ones" },
+  news: { wf: "news.yml", cfg: "news.yaml", every: 7, title: "News", sub: "Outlet feeds, every 2 hours for busy outlets from 5 AM to 9 PM Pacific, up to twice a day for quiet ones" },
   explore: { wf: "explore.yml", cfg: "topics.yaml", every: 8 * 24, title: "Trends", sub: "PubMed, iCite and ClinicalTrials.gov, every Monday" },
   important: { wf: "important.yml", cfg: "feeds.yaml", every: 8 * 24, title: "Most important papers", sub: "PubMed and NIH iCite, every Tuesday" },
   library: { wf: "library.yml", cfg: "foundations.yaml", every: 32 * 24, title: "Foundations and classics", sub: "PubMed and NIH iCite, on the 3rd of each month" },
@@ -1628,14 +1628,14 @@ function newsJob() {
         el("dl", { class: "facts small" }, sources.slice().sort((a, b) => (counts[b.name] || 0) - (counts[a.name] || 0)).map((x) => [
           el("dt", {}, swatch(x.kind || "industry"), x.name),
           el("dd", { class: x.ok && !x.stale ? "" : "warn-text" }, !x.ok ? "not working" : x.stale ? "not updating" : `${counts[x.name] || 0} · ${x.newest ? agoShort(x.newest) : "—"}${
-            x.every ? ` · ${x.every <= 1 ? "hourly" : `${x.every} h`}` : ""}`)]))),
+            x.every ? ` · every ${x.every} h` : ""}`)]))),
     ],
     el("div", { class: "ctl-label" }, "Settings in config/news.yaml"),
     settingsList(st.keep_days ? [
       `${st.outlets} outlets. Industry stories stay ${st.keep_days} days; other news ${st.other_keep_days} days.`,
       ts ? `Top stories: at least ${ts.min_outlets} publishers in ${ts.days} days, with headlines sharing ${Math.round(ts.match * 100)}% of their key words.` : null,
       tr ? `Trending: the last ${tr.week[0]} days against the ${tr.week[1]} before, and the last ${tr.month[0]} against the ${tr.month[1]} before; ${tr.phrases} phrases per kind.` : null,
-      st.check_hours ? `Each outlet is asked as often as it posts: every ${st.check_hours[0]} hour for the busiest, up to every ${st.check_hours[1]} hours for the quietest, and never more often than its feed says it changes. Feeds are asked conditionally, so one that hasn’t changed sends nothing back.` : null,
+      st.check_hours ? `Each outlet is asked as often as it posts: every ${st.check_hours[0]} hours for the busiest${st.check_day ? ` from ${st.check_day[0]} AM to ${st.check_day[1] - 12} PM Pacific (every ${st.check_night} hours overnight)` : ""}, up to every ${st.check_hours[1]} hours for the quietest, and never more often than its feed says it changes. Feeds are asked conditionally, so one that hasn’t changed sends nothing back.` : null,
       st.promo_filter ? "Gift guides, deals and sponsored posts are skipped outside industry news." : null,
       `Headlines are kept ${Math.round(st.archive_days / 365 * 10) / 10} years for trend lines.`,
     ] : []),

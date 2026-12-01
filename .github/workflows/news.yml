@@ -2,9 +2,11 @@ name: Update news
 
 on:
   schedule:
-    - cron: "23 * * * *"       # hourly (off the top of the hour, when GitHub is busiest). Each run asks only the
-                               # outlets that are due: busy ones hourly, quiet ones every 2 to 12 hours, each feed
-                               # asked conditionally so an unchanged one answers 304 with nothing (pipeline/build_news.py)
+    - cron: "23 1-23/2 * * *"  # every 2 hours (off the top of the hour, when GitHub is busiest; 5:23 AM Pacific in
+                               # winter). Each run asks only the outlets that are due: the busiest every 2 hours from
+                               # 5 AM to 9 PM Pacific and every 6 overnight, quiet ones every 4 to 12 hours, each feed
+                               # asked conditionally so an unchanged one answers 304 with nothing; a run with nothing
+                               # due leaves the file alone (pipeline/build_news.py)
   workflow_dispatch: {}
 
 permissions: {}                 # each job below asks for only what it needs

@@ -1011,7 +1011,7 @@ def test_feeds_are_asked_conditionally_and_retry_after_is_respected():
 
 def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
     import json
-    now = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
+    now = datetime(2026, 11, 30, 20, tzinfo=timezone.utc)       # noon in Reno
     iso = lambda h: (now - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rss = lambda name, ttl="": (f'<rss version="2.0"><channel>{ttl}<item><title>{name} news today</title><link>https://{name}.test/a</link>'
                                 f'<pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate><description>x</description></item></channel></rss>')
@@ -1027,7 +1027,7 @@ def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
     def st(name, checked, **kw):
         return {"name": name, "ok": True, "count": 1, "newest": iso(30), "checked": iso(checked), "kind": "general",
                 "sig": build_news.source_sig(next(s for s in srcs if s["name"] == name)), "url": f"https://{name}.test/feed", **kw}
-    old = {"items": busy_items, "sources": [st("busy", 1.5, per_day=12, seen={"https://busy.test/feed": {"etag": '"b1"'}}), st("quiet", 1.5),
+    old = {"items": busy_items, "sources": [st("busy", 2, per_day=12, seen={"https://busy.test/feed": {"etag": '"b1"'}}), st("quiet", 1.5),
                                             st("slow", 13, hint=180), st("waiting", 20, retry_until=iso(-2))]}
     (tmp_path / "data" / "news.json").write_text(json.dumps(old))
     asked = []
@@ -1040,7 +1040,7 @@ def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
     out = build_news.run(http, now)
     st_ = {s["name"]: s for s in out["sources"]}
     assert sorted(asked) == ["https://busy.test/feed", "https://slow.test/feed"]     # quiet: 12 h; waiting: asked to wait
-    assert st_["busy"]["unchanged"] and st_["busy"]["every"] == 1 and st_["busy"]["per_day"] == 12 and st_["busy"]["newest"] == iso(30)   # 304: nothing new, stories kept
+    assert st_["busy"]["unchanged"] and st_["busy"]["every"] == 2 and st_["busy"]["per_day"] == 12 and st_["busy"]["newest"] == iso(30)   # 304: nothing new, stories kept
     assert sum(1 for i in out["items"] if i["source"] == "busy") > 0
     assert st_["slow"]["hint"] == 720 and st_["slow"]["every"] == 12 and st_["slow"]["per_day"] == 1.0 and st_["slow"]["checked"] == iso(0)
     assert st_["quiet"]["checked"] == iso(1.5) and st_["waiting"]["retry_until"] == iso(-2)            # left alone
@@ -1058,9 +1058,38 @@ def test_each_outlet_is_asked_as_often_as_it_posts(tmp_path, monkeypatch):
 
 def test_how_often_an_outlet_is_asked():
     ce = build_news.check_every
-    assert [ce({}, r) for r in (20, 8, 3.5, 1.2, 0.4, 0.1, None)] == [1, 1, 2, 3, 6, 12, 12]
-    assert ce({}, 12, 60) == 1 and ce({}, 12, 180) == 3            # the feed says it changes every 3 hours: no sooner
-    assert ce({}, 1.8, 525600) == 3                                 # "yearly" from a feed posting twice a day: a default, ignored
+    assert [ce({}, r) for r in (20, 8, 3.5, 1.2, 0.4, 0.1, None)] == [2, 2, 2, 4, 6, 12, 12]   # every 2 hours at most
+    assert ce({}, 12, 60) == 2 and ce({}, 12, 180) == 3            # the feed says it changes every 3 hours: no sooner
+    assert ce({}, 1.8, 525600) == 4                                 # "yearly" from a feed posting twice a day: a default, ignored
+    assert ce({}, 20, night=True) == 6 and ce({}, 0.1, night=True) == 12      # overnight, every 6 hours at most
+    day = lambda h: datetime(2026, 12, 1, h, tzinfo=timezone.utc)
+    assert not build_news.daytime(day(12)) and build_news.daytime(day(13)) and build_news.daytime(day(4)) and not build_news.daytime(day(5))   # 5 AM to 9 PM PST
     assert ce({}, 0.1, 2880) == 12 and ce({"every_hours": 4}, 20, 600) == 4
     assert build_news.feed_hint_minutes('<rss><channel><ttl>90</ttl><sy:updatePeriod>hourly</sy:updatePeriod>'
                                         '<sy:updateFrequency>2</sy:updateFrequency>', {"cache-control": "public, max-age=300"}) == 90
+
+
+
+def test_overnight_the_busiest_wait_and_a_run_with_nothing_due_leaves_the_file(tmp_path, monkeypatch):
+    import json
+    night = datetime(2026, 12, 1, 10, tzinfo=timezone.utc)          # 2 AM in Reno
+    iso = lambda h: (night - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    src = {"name": "busy", "kind": "general", "home": "https://busy.test", "urls": ["https://busy.test/feed"]}
+    cfg = {"settings": {}, "kinds": {"general": "News"}, "sources": [src]}
+    monkeypatch.setattr(build_news, "load_yaml", lambda n: cfg if n == "news.yaml" else {})
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    (tmp_path / "data").mkdir(); (tmp_path / "cache").mkdir()
+    old = {"generated": iso(3), "config": build_news.source_sig(cfg),
+           "items": [{"id": "a", "title": "A story", "link": "https://busy.test/a", "source": "busy", "kind": "general", "date": iso(5), "summary": "s"}],
+           "sources": [{"name": "busy", "ok": True, "count": 1, "newest": iso(5), "checked": iso(3), "per_day": 20, "kind": "general",
+                        "sig": build_news.source_sig(src), "url": "https://busy.test/feed"}]}
+    (tmp_path / "data" / "news.json").write_text(json.dumps(old))
+    asked = []
+    http = Http(transport=lambda m, u, p: (500, ""), feed_transport=lambda m, u, h, meta: (asked.append(u), (304, ""))[1],
+                sleep=lambda s: None, retries=1)
+    out = build_news.run(http, night)
+    assert asked == [] and out["generated"] == iso(3)              # 3 hours since its last check: overnight it waits for 6
+    out = build_news.run(http, night + timedelta(hours=3))         # 5 AM: day again, and 6 hours since
+    assert asked == ["https://busy.test/feed"] and out["generated"] != iso(3)

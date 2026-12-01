@@ -10,6 +10,7 @@ import os
 import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from typing import Optional
 from urllib.parse import urljoin, urlparse
 
@@ -359,27 +360,36 @@ class Deals:
         return [i for i in items if i.get("kind") != "deals" or i["id"] in key]
 
 
-# How often each outlet is asked: as often as it posts, from hourly to twice a day, and never more often
-# than its feed says it changes (RSS ttl, updatePeriod, Cache-Control). A feed that hasn't changed
-# answers 304 and sends nothing (fetch_source). The job runs hourly; an outlet that isn't due is left alone.
-CHECK_HOURS = (1, 12)
-FAILING_HOURS = 3                  # an outlet that isn't answering is tried again after this long at most
+# How often each outlet is asked: as often as it posts, from every 2 hours to twice a day, and never more
+# often than its feed says it changes (RSS ttl, updatePeriod, Cache-Control). The busiest are asked every
+# 2 hours only from 5 AM to 9 PM Pacific; overnight nothing is asked more often than every 6 hours. A feed
+# that hasn't changed answers 304 and sends nothing (fetch_source). The job runs every 2 hours; an outlet
+# that isn't due is left alone, and a run with nothing due leaves the file as it is.
+CHECK_HOURS = (2, 12)
+DAY_HOURS = (5, 21)                # Pacific: when the busiest outlets are asked every 2 hours
+NIGHT_HOURS = 6                    # overnight, nothing more often than this
+FAILING_HOURS = 4                  # an outlet that isn't answering is tried again after this long at most
+PACIFIC = ZoneInfo("America/Los_Angeles")
 
 
-def check_every(src: dict, per_day: Optional[float], hint_min: float = 0.0) -> float:
-    """Hours between checks of an outlet: from how many stories a day its feeds carry (8+ hourly,
-    3+ every 2 hours, 1+ every 3, one every few days every 6, fewer twice a day), never more often
-    than its feed says it changes, unless its own stories show the feed is far off (one that says
-    "yearly" while posting twice a day has kept its software's default). every_hours in the config
-    sets it outright."""
+def daytime(now: datetime) -> bool:
+    return DAY_HOURS[0] <= now.astimezone(PACIFIC).hour < DAY_HOURS[1]
+
+
+def check_every(src: dict, per_day: Optional[float], hint_min: float = 0.0, night: bool = False) -> float:
+    """Hours between checks of an outlet: from how many stories a day its feeds carry (3+ every 2 hours,
+    1+ every 4, one every few days every 6, fewer twice a day), never more often than its feed says it
+    changes, unless its own stories show the feed is far off (one that says "yearly" while posting
+    twice a day has kept its software's default). Overnight (Pacific), at least every 6 hours.
+    every_hours in the config sets it outright (overnight too)."""
     if isinstance(src.get("every_hours"), (int, float)) and src["every_hours"] > 0:
         return float(src["every_hours"])
     rate = float(per_day) if isinstance(per_day, (int, float)) else 0.0
-    base = 1.0 if rate >= 8 else 2.0 if rate >= 3 else 3.0 if rate >= 1 else 6.0 if rate >= 0.3 else float(CHECK_HOURS[1])
+    base = 2.0 if rate >= 3 else 4.0 if rate >= 1 else 6.0 if rate >= 0.3 else float(CHECK_HOURS[1])
     gap = 1440 / max(rate, 0.1)                    # minutes between its stories, on average
     if hint_min and hint_min <= max(60.0, 4 * gap):   # wrong only when it's far off
         base = max(base, min(float(CHECK_HOURS[1]), hint_min / 60))
-    return base
+    return max(base, float(NIGHT_HOURS)) if night else base
 
 
 def source_sig(src: dict) -> str:
@@ -388,6 +398,7 @@ def source_sig(src: dict) -> str:
 
 
 def check_due(src: dict, prev: Optional[dict], every: float, now: datetime, manual: bool) -> "tuple[bool, str]":
+    # every: hours for this run (check_every with night=not daytime(now))
     """Whether to ask an outlet on this run, and why not. A run started by hand asks every outlet not
     asked in the last 15 minutes; an outlet that asked us to wait (Retry-After) is left until then."""
     if not isinstance(prev, dict) or not prev.get("checked"):
@@ -431,7 +442,7 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         prev = was.get(src["name"])
         # how busy it is: from its feeds last time, or (before that was known) the stories kept from it this week
         rate = lambda st: st.get("per_day") if isinstance((st or {}).get("per_day"), (int, float)) else recent[src["name"]] / 7
-        every = check_every(src, rate(prev or {}), (prev or {}).get("hint") or 0)
+        every = check_every(src, rate(prev or {}), (prev or {}).get("hint") or 0, night=not daytime(now))
         due, why = check_due(src, prev, every, now, manual)
         if not due:                            # not due yet: last run's details stand, and its stories stay
             status = dict(prev)
@@ -463,6 +474,9 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
             items[it["id"]] = it
 
     log(f"Asked {asked} of {len(cfg.get('sources', []))} outlets; the rest weren't due")
+    if not asked and not manual and old.get("items") and old.get("config") == source_sig(cfg):
+        log("Nothing was due this run: the news file stays as it is")
+        return old
     # an outlet's skip/require rules also clear out stories stored before the rule existed
     if dated:                                  # newsroom pages' dates: the newest 600 links
         when = lambda v: v.get("d", "") if isinstance(v, dict) else str(v)
@@ -597,10 +611,11 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     n_terms = int(tr.get("phrases", 12))
     out = {
         "generated": now_iso(),
+        "config": source_sig(cfg),             # the settings this was built with: a run with nothing due rebuilds when they change
         "settings": {
             "keep_days": int(settings.get("keep_days", 120)), "other_keep_days": other_days,
             "max_items": int(settings.get("max_items", 4000)), "archive_days": int(settings.get("archive_days", 730)),
-            "outlets": len(cfg.get("sources", [])), "promo_filter": bool(junk), "check_hours": list(CHECK_HOURS),
+            "outlets": len(cfg.get("sources", [])), "promo_filter": bool(junk), "check_hours": list(CHECK_HOURS), "check_day": list(DAY_HOURS), "check_night": NIGHT_HOURS,
             "top_stories": {"days": top_cfg["days"], "per_kind": top_cfg["limit"],
                             "min_outlets": top_cfg["min_outlets"], "match": top_cfg["match"]},
             "trending": {"week": spans["week"], "month": spans["month"], "phrases": n_terms},
