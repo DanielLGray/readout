@@ -18,16 +18,6 @@ URL:https://www.rsna.org/annual-meeting
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:sale-cybermonday-2026@readout
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:Cyber Monday
-DESCRIPTION:Online deals on laptops\, phones\, smart-home gear and more So
- urce: Retail calendar.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:buys-2026-12@readout
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261201
@@ -272,7 +262,7 @@ DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Jumanji: Open World
 DESCRIPTION:Adventure\, Comedy\, Fantasy Our heroes have escaped the ever-
- changing jungles of Jumanji before\, but this time the game comes to us
+ changing jungles of Jumanji before\, but this time\, the game comes home
  —as Jumanji breaks free of its console\, unleashing its chaos into our 
  world. Source: TMDB.
 URL:https://www.imdb.com/title/tt26735127/
@@ -294,8 +284,8 @@ DTSTAMP:20261225T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Werwulf
-DESCRIPTION:Horror A harrowing tale of devotion\, damnation and the devil 
- within. Source: TMDB.
+DESCRIPTION:Horror\, Fantasy A harrowing tale of devotion\, damnation and 
+ the devil within. Source: TMDB.
 URL:https://www.imdb.com/title/tt35514120/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -805,21 +795,6 @@ DTEND;VALUE=DATE:20270216
 SUMMARY:Stock market closed
 DESCRIPTION:Washington's Birthday Source: NYSE holiday rules.
 URL:https://www.nyse.com/markets/hours-calendars
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1480503@readout
-DTSTAMP:20270219T000000Z
-DTSTART;VALUE=DATE:20270219
-DTEND;VALUE=DATE:20270220
-SUMMARY:CoComelon: The Movie
-DESCRIPTION:Animation\, Family\, Adventure JJ embarks on the biggest adven
- ture of his life: Kindergarten. But when\, on his first day at school\, J
- J discovers that his beloved stuffed bear Boba has gone missing\, JJ and 
- his friends Cody\, CeCe and Nina will begin a quest that will transport t
- hem into a magical land ruled by Princess Harmony\, who has created a wor
- ld with one rule: No singing. Source: TMDB.
-URL:https://www.imdb.com/title/tt31339071/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1469,10 +1444,10 @@ DTSTAMP:20270528T000000Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
 SUMMARY:Star Wars: Starfighter
-DESCRIPTION:Science Fiction\, Adventure\, Action When a cynical rogue is c
- onfronted by his mysterious past\, he is hurled into a dangerous adventur
- e across the galaxy that puts him on a crash course with destiny. Source:
-  TMDB.
+DESCRIPTION:Science Fiction\, Adventure\, Action When cynical rogue Kade A
+ uberon is confronted by his mysterious past\, he is hurled into a dangero
+ us adventure across the galaxy that puts him on a crash course with desti
+ ny. Source: TMDB.
 URL:https://www.imdb.com/title/tt28069611/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1851,17 +1826,6 @@ SUMMARY:PCE inflation report
 DESCRIPTION:June 2027 numbers Personal income and spending\, with the PCE 
  price index the Fed watches most closely. Source: BEA.
 URL:https://www.bea.gov/news/schedule
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1324923@readout
-DTSTAMP:20270730T000000Z
-DTSTART;VALUE=DATE:20270730
-DTEND;VALUE=DATE:20270731
-SUMMARY:A Quiet Place Part III
-DESCRIPTION:Horror\, Science Fiction\, Thriller The third installment in t
- he franchise. Plot TBA. Source: TMDB.
-URL:https://www.imdb.com/title/tt36495786/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2518,6 +2482,31 @@ SUMMARY:Full moon
 DESCRIPTION:Exactly full at 8:09 AM Reno time Rises around sunset and is u
  p all night. The bright nights around it wash out faint stars and meteors
  . Source: Readout (Meeus's lunar phase method).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1003598@readout
+DTSTAMP:20271217T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:Avengers: Secret Wars
+DESCRIPTION:Science Fiction\, Action\, Adventure An upcoming film in Phase
+  Six of the Marvel Cinematic Universe (MCU) and the finale of The Multive
+ rse Saga. Source: TMDB.
+URL:https://www.imdb.com/title/tt21361444/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1090869@readout
+DTSTAMP:20271217T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:The Lord of the Rings: The Hunt for Gollum
+DESCRIPTION:Fantasy\, Adventure\, Action Set between The Hobbit and The Lo
+ rd of the Rings trilogies\, Strider and Gandalf search for the corrupted 
+ Hobbit Gollum to learn more information about Bilbo Baggins' ring. Source
+ : TMDB.
+URL:https://www.imdb.com/title/tt32328070/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

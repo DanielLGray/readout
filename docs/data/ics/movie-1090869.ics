@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:The Lord of the Rings: The Hunt for Gollum
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1090869@readout
+DTSTAMP:20271217T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:The Lord of the Rings: The Hunt for Gollum
+DESCRIPTION:Fantasy\, Adventure\, Action Set between The Hobbit and The Lo
+ rd of the Rings trilogies\, Strider and Gandalf search for the corrupted 
+ Hobbit Gollum to learn more information about Bilbo Baggins' ring. Source
+ : TMDB.
+URL:https://www.imdb.com/title/tt32328070/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

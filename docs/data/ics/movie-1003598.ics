@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Avengers: Secret Wars
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1003598@readout
+DTSTAMP:20271217T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:Avengers: Secret Wars
+DESCRIPTION:Science Fiction\, Action\, Adventure An upcoming film in Phase
+  Six of the Marvel Cinematic Universe (MCU) and the finale of The Multive
+ rse Saga. Source: TMDB.
+URL:https://www.imdb.com/title/tt21361444/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
