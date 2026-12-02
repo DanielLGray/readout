@@ -6956,8 +6956,8 @@
   "c8834a3fb2a3": [
     "2026-11-24T08:00:12Z",
     "What Personality Can Tell Us About Mental Health",
-    "New York Times Science",
-    "science"
+    "New York Times Health",
+    "health"
   ],
   "95b7196225ff": [
     "2026-11-24T08:00:07Z",
@@ -8012,8 +8012,8 @@
   "3cc5071ce08d": [
     "2026-11-25T18:30:06Z",
     "PET/CT imaging provides new insights into type 1 diabetes progression",
-    "SNMMI (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "45859157a2d2": [
     "2026-11-25T18:30:00Z",
@@ -15253,7 +15253,7 @@
   ],
   "2cf753219b63": [
     "2026-12-01T22:08:25Z",
-    "Senator Says Lutnick Refusing to Testify",
+    "Lutnick Plans to Testify on Nvidia as Trump Expresses His Support",
     "New York Times Business",
     "business"
   ],
@@ -15492,7 +15492,7 @@
     "general"
   ],
   "ef8bd7cba518": [
-    "2026-12-02T13:50:13Z",
+    "2026-12-02T18:29:22Z",
     "Avoidable deaths still happening in 'overwhelmed' NHS Grampian hospitals, MSPs told",
     "BBC Health",
     "health"
@@ -15624,7 +15624,7 @@
     "general"
   ],
   "3675996485f2": [
-    "2026-12-02T12:58:00Z",
+    "2026-12-02T20:16:00Z",
     "Oil Rises Despite Growing Supply Buffer Against Middle East Disruptions",
     "WSJ Business",
     "business"
@@ -16040,8 +16040,8 @@
   "e6d69a6c6a47": [
     "2026-12-01T23:51:35Z",
     "House Passes BAAJA Permitting Bill, Sending to Trump to Sign",
-    "New York Times",
-    "general"
+    "New York Times Science",
+    "science"
   ],
   "1036be296e08": [
     "2026-12-01T23:40:03Z",
@@ -16176,13 +16176,13 @@
     "general"
   ],
   "663c18882e7f": [
-    "2026-12-01T07:07:39Z",
+    "2026-12-01T07:05:00Z",
     "Congress passes pro-development bill that guts cultural heritage protections",
     "Science",
     "science"
   ],
   "e7d08d98826f": [
-    "2026-12-01T06:50:40Z",
+    "2026-12-01T06:50:00Z",
     "Does AI threaten cryptography? Here’s what you need to know",
     "Science",
     "science"
@@ -16516,5 +16516,431 @@
     "How Common Is Adult ADHD? What the 2025 CDC Survey Reveals",
     "MedPage Today",
     "health"
+  ],
+  "48f798af13d1": [
+    "2026-12-02T20:20:04Z",
+    "Losing atoms could help catalysts last longer, scientists find",
+    "Phys.org",
+    "science"
+  ],
+  "b77f7d68369a": [
+    "2026-12-02T20:20:01Z",
+    "History of sustainability research analyzed and defined in new study",
+    "Phys.org",
+    "science"
+  ],
+  "dab7a455ccb8": [
+    "2026-12-02T20:18:17Z",
+    "Omaha Remembers Warren Buffett’s Humble Life and Legacy",
+    "New York Times",
+    "general"
+  ],
+  "ae5f5e5b3a28": [
+    "2026-12-02T20:17:31Z",
+    "Richard Weize Has Died. He Made Music History, One Boxed Set at a Time.",
+    "New York Times Business",
+    "business"
+  ],
+  "363f8946630d": [
+    "2026-12-02T20:13:44Z",
+    "‘Dune 3’ Just Confirmed An Alternate Canon With A Big Timeline Twist",
+    "Inverse",
+    "sff"
+  ],
+  "ec97cd4c95cd": [
+    "2026-12-02T20:10:01Z",
+    "41 elephants die in Botswana, apparently of thirst",
+    "Phys.org",
+    "science"
+  ],
+  "ad8762127a0c": [
+    "2026-12-02T20:09:00Z",
+    "What happens to Berkshire’s ‘enormous’ cash pile after Warren Buffett’s death? Perhaps something he long avoided.",
+    "MarketWatch",
+    "business"
+  ],
+  "c6f80946beac": [
+    "2026-12-02T20:01:00Z",
+    "Mass Shootings Hang Over Supreme Court Case About Right to Own AR-15s",
+    "Wall Street Journal",
+    "general"
+  ],
+  "d52f6fcafbe3": [
+    "2026-12-02T20:00:08Z",
+    "Shifting ocean fronts shape where squid gather along the Mid-Atlantic shelfbreak",
+    "Phys.org",
+    "science"
+  ],
+  "a9ad5f942aaa": [
+    "2026-12-02T20:00:03Z",
+    "F.A.A. Oversight Failure Contributed to Ground Stop, Duffy Says",
+    "New York Times",
+    "general"
+  ],
+  "21adf7be03f0": [
+    "2026-12-02T20:00:00Z",
+    "Dark energy may emerge from the same force that holds the universe together",
+    "Space.com",
+    "science"
+  ],
+  "d2c1a73c21e5": [
+    "2026-12-02T20:00:00Z",
+    "Read an Excerpt From The Flower Court by Kate Elliott",
+    "Reactor",
+    "sff"
+  ],
+  "e90f83b86060": [
+    "2026-12-02T19:55:39Z",
+    "The Most Glaring Contradiction in Jensen Huang’s Interview With Congress",
+    "New York Times Business",
+    "business"
+  ],
+  "058b991f522b": [
+    "2026-12-02T19:55:32Z",
+    "US Supreme Court appears split over bans on AR-15s in major gun rights case",
+    "Stateline",
+    "general"
+  ],
+  "89405fa4a18c": [
+    "2026-12-02T19:52:00Z",
+    "How Warren Buffett and Charlie Munger Built the Greatest Business Partnership Ever",
+    "WSJ Markets",
+    "business"
+  ],
+  "cdb1288aa8bb": [
+    "2026-12-02T19:51:15Z",
+    "Spider-Man: Brand New Day New Post-Credits Scene Reveals What Happened to Doctor Strange and Captain Marvel",
+    "Reactor",
+    "sff"
+  ],
+  "8a93019e3668": [
+    "2026-12-02T19:36:56Z",
+    "Independent Scientists Find No Lead Contamination After Iowa Army Blast",
+    "New York Times",
+    "general"
+  ],
+  "cd7a573168b2": [
+    "2026-12-02T19:34:00Z",
+    "Regal Entertainment Inks New Supply Pact With Coke in Another Blow to Pepsi",
+    "WSJ Business",
+    "business"
+  ],
+  "8a7e9ccbbf3a": [
+    "2026-12-02T19:30:00Z",
+    "I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?",
+    "MarketWatch",
+    "business"
+  ],
+  "1308cecb46d2": [
+    "2026-12-02T19:30:00Z",
+    "Punk Rock Ghost Stories: Ann Dávila Cardinal’s Hear the Dead",
+    "Reactor",
+    "sff"
+  ],
+  "10f9d00eb92f": [
+    "2026-12-02T19:24:12Z",
+    "Best Movies of 2026",
+    "New York Times",
+    "general"
+  ],
+  "923dd86e92c5": [
+    "2026-12-02T19:19:00Z",
+    "Tesla, Google and Amazon are duking it out with robotaxis on the streets of Miami",
+    "MarketWatch",
+    "business"
+  ],
+  "0cdc9642645e": [
+    "2026-12-02T19:18:00Z",
+    "What Warren Buffett can teach families about estate planning",
+    "MarketWatch",
+    "business"
+  ],
+  "43b9614e3f88": [
+    "2026-12-02T19:16:33Z",
+    "Kalshi Blocks Sports Betting by Users Under 21 in New York",
+    "New York Times Business",
+    "business"
+  ],
+  "0a8de1dae14d": [
+    "2026-12-02T19:15:34Z",
+    "Warren Buffett Didn’t Need His Name on a Building",
+    "New York Times Business",
+    "business"
+  ],
+  "00fcc77de5bf": [
+    "2026-12-02T19:14:52Z",
+    "Ford Recalls 700,000 Vehicles Over Carbon Monoxide Safety Defect",
+    "New York Times Business",
+    "business"
+  ],
+  "79d66247ca18": [
+    "2026-12-02T19:11:42Z",
+    "Second Epstein transparency bill heads to Trump after a unanimous Senate vote",
+    "NPR News",
+    "general"
+  ],
+  "aa6feb4d67bb": [
+    "2026-12-02T19:11:12Z",
+    "RSNA: AI should be designed around the radiologist",
+    "AuntMinnie",
+    "industry"
+  ],
+  "e4b2cab440ea": [
+    "2026-12-02T19:10:54Z",
+    "Spanish Police Ask to Investigate Pedro Sánchez",
+    "New York Times",
+    "general"
+  ],
+  "2129daff8070": [
+    "2026-12-02T19:08:00Z",
+    "Gold Futures Settle Higher Looking for a Floor",
+    "WSJ Markets",
+    "business"
+  ],
+  "64634a575d3f": [
+    "2026-12-02T19:01:39Z",
+    "German embassy in Kyiv damaged as eight killed in Russian drone attacks, Ukraine says",
+    "BBC News",
+    "general"
+  ],
+  "3f298891069e": [
+    "2026-12-02T18:59:43Z",
+    "Gaia spacecraft reveals largest-ever map of the Milky Way, charting billions of stars, planets and black holes",
+    "Live Science",
+    "science"
+  ],
+  "b5a86ba9c6a7": [
+    "2026-12-02T18:56:34Z",
+    "How Iceland Raced to Save Sailors From a Disaster in Icy Waters",
+    "New York Times",
+    "general"
+  ],
+  "28785e786399": [
+    "2026-12-02T18:55:01Z",
+    "Jensen Huang Surprises Audience With Appearance at Nvidia’s GTC Conference",
+    "New York Times",
+    "general"
+  ],
+  "3feb601ae943": [
+    "2026-12-02T18:53:17Z",
+    "More Jobs and Fewer Immigrants Are Reshaping the Labor Market",
+    "New York Times",
+    "general"
+  ],
+  "520dfd97fdcd": [
+    "2026-12-02T18:52:40Z",
+    "RSNA: Is it time for imaging reports to move from plain text?",
+    "AuntMinnie",
+    "industry"
+  ],
+  "1f8a88576161": [
+    "2026-12-02T18:38:03Z",
+    "Every Star Wars Game Currently in Development, and When They Will Be Released",
+    "Polygon",
+    "sff"
+  ],
+  "be6ed318b78c": [
+    "2026-12-02T18:35:01Z",
+    "Star Wars Starfighter Officially Sets a New Record for Lucasfilm",
+    "Polygon",
+    "sff"
+  ],
+  "8b4bde302045": [
+    "2026-12-02T18:33:00Z",
+    "U.K.-Based Crypto Market Maker Wins New York License in 24/7 Trading Push",
+    "WSJ Markets",
+    "business"
+  ],
+  "25549f52ad81": [
+    "2026-12-02T18:33:00Z",
+    "Starbucks Is Open to M&A to Expand Its Reach",
+    "WSJ Business",
+    "business"
+  ],
+  "71c91db416c1": [
+    "2026-12-02T18:30:25Z",
+    "40 Years Later, A Massively Influential Action Masterpiece Just Got A Huge Upgrade",
+    "Inverse",
+    "sff"
+  ],
+  "559df74fdcbc": [
+    "2026-12-02T18:18:09Z",
+    "Approach Above Africa",
+    "NASA",
+    "science"
+  ],
+  "47d128e6169a": [
+    "2026-12-02T18:06:12Z",
+    "Remembering Sir Michael Caine’s Fondness for Bean Bunny In The Muppet Christmas Carol",
+    "Reactor",
+    "sff"
+  ],
+  "b481febaf3c7": [
+    "2026-12-02T18:00:34Z",
+    "How STAT got inside Epic Systems",
+    "STAT",
+    "health"
+  ],
+  "500cfaea1123": [
+    "2026-12-02T18:00:00Z",
+    "Starting HPV shots earlier could protect more kids from cancer",
+    "Science News",
+    "science"
+  ],
+  "1904a449c33d": [
+    "2026-12-02T18:00:00Z",
+    "Could satellites be made of wood? 'ArboSat' experiment arrives at ISS for an in-space test",
+    "Space.com",
+    "science"
+  ],
+  "b7520ec9a217": [
+    "2026-12-02T18:00:00Z",
+    "Libronomicon Fest Redux: Caitlin Kiernan’s “The Beholder’s Share”",
+    "Reactor",
+    "sff"
+  ],
+  "3290a6c3b12f": [
+    "2026-12-02T17:59:24Z",
+    "Trump condemns decision to strip John Wayne's name from California airport",
+    "BBC News",
+    "general"
+  ],
+  "bc81036029cf": [
+    "2026-12-02T17:55:37Z",
+    "NASA Data Captures El Niño’s Kelvin Waves Off California Coastline",
+    "NASA",
+    "science"
+  ],
+  "4bd6a68f14f3": [
+    "2026-12-02T17:31:38Z",
+    "The effects of Operation Metro Surge linger one year later",
+    "Stateline",
+    "general"
+  ],
+  "776ae4c96899": [
+    "2026-12-02T17:16:12Z",
+    "'The Havana Syndrome' authors detail mysterious attacks on U.S. diplomats and spies",
+    "NPR News",
+    "general"
+  ],
+  "664bf06da11f": [
+    "2026-12-02T17:14:20Z",
+    "Can Ultrasound Improve Sjogren's Diagnosis and Disease Monitoring?",
+    "MedPage Today",
+    "health"
+  ],
+  "3aa799c8f886": [
+    "2026-12-02T17:05:18Z",
+    "How new materials can beat copper for internal chip wiring",
+    "Ars Technica",
+    "science"
+  ],
+  "358f590de1b9": [
+    "2026-12-02T17:04:56Z",
+    "NASA Town Hall Schedule at AGU Fall Meeting",
+    "NASA",
+    "science"
+  ],
+  "5211ba8b76fb": [
+    "2026-12-02T16:54:39Z",
+    "Vance's Midterm Regret; 300K Immigrants to Lose Medicare; MAHA Group's Spending",
+    "MedPage Today",
+    "health"
+  ],
+  "6d8398c8b29c": [
+    "2026-12-02T16:44:11Z",
+    "'Star Wars: Starfighter' Will Introduce A New Kind Of Renegade",
+    "Inverse",
+    "sff"
+  ],
+  "acbcab85f4ce": [
+    "2026-12-02T16:32:30Z",
+    "Lipoprotein(a) Drugs and Universal Screening: Here's What to Know",
+    "MedPage Today",
+    "health"
+  ],
+  "06c889fb4b57": [
+    "2026-12-02T16:31:14Z",
+    "Clarion West 2027 Virtual Workshop",
+    "Locus",
+    "sff"
+  ],
+  "f91d2c9d4401": [
+    "2026-12-02T16:23:56Z",
+    "Blaming HHS for Measles' Return Misses the Real Issue",
+    "MedPage Today",
+    "health"
+  ],
+  "45b06db927b4": [
+    "2026-12-02T16:17:15Z",
+    "Flu Study Carries Warning for Smokers",
+    "MedPage Today",
+    "health"
+  ],
+  "ff2636ef4a45": [
+    "2026-12-02T16:00:41Z",
+    "Researchers uncover risk factors for brain bleeding, swelling after lecanemab",
+    "Medical Xpress Radiology",
+    "industry"
+  ],
+  "02f8ccfa786e": [
+    "2026-12-02T16:00:39Z",
+    "GOP AGs, 52 members of Congress urge justices to take up challenge to abortion shield laws",
+    "Stateline",
+    "general"
+  ],
+  "1f9d98a39a04": [
+    "2026-12-02T14:55:39Z",
+    "With a Counterexample, Mathematicians Show That It’s an Unfair World",
+    "Quanta Magazine",
+    "science"
+  ],
+  "e614e38c69d9": [
+    "2026-12-02T12:30:04Z",
+    "In refugee camps in Bangladesh, one in five adults has hepatitis C",
+    "Science",
+    "science"
+  ],
+  "900691a1c8a3": [
+    "2026-12-02T11:00:00Z",
+    "People from the Global South are severely underrepresented in clinical trials",
+    "Science",
+    "science"
+  ],
+  "9c8656ea8626": [
+    "2026-12-02T10:00:23Z",
+    "She Was Expected to Die as a Toddler. She’s 13 Now.",
+    "New York Times Health",
+    "health"
+  ],
+  "c0e726e7c2b6": [
+    "2026-12-02T09:00:00Z",
+    "European satellite reveals a trove of giant planets",
+    "Science",
+    "science"
+  ],
+  "81c0e888eaee": [
+    "2026-12-02T02:10:00Z",
+    "HHS proposal would shift ethical oversight of some human studies to investigators",
+    "Science",
+    "science"
+  ],
+  "fb7fe352531b": [
+    "2026-12-02T00:00:00Z",
+    "Cracked: researchers solve the paradox of eggshells’ strength",
+    "Nature",
+    "science"
+  ],
+  "0b6d12d88ba4": [
+    "2026-12-02T00:00:00Z",
+    "‘Ghost’ ships revealed by microphone-toting seabirds",
+    "Nature",
+    "science"
+  ],
+  "3ce6036da756": [
+    "2026-12-01T20:21:16Z",
+    "Playing the Inside Game, Schumer Returns as Majority Leader",
+    "New York Times",
+    "general"
   ]
 }
