@@ -1,5 +1,6 @@
 #!/bin/bash
-# Readout at home, on Linux Mint (or Ubuntu or Debian): one command sets it all up.
+# Readout at home, on Linux Mint, Ubuntu, Debian or a Raspberry Pi (64-bit Raspberry Pi OS Lite, Trixie):
+# one command sets it all up.
 #
 #   wget -qO- https://raw.githubusercontent.com/DanielLGray/readout/main/home/install.sh | sudo bash
 #
@@ -30,9 +31,24 @@ ask() {                                            # ask "question" y|n (the def
 as() { runuser -u "$RUSER" -- "$@"; }
 sysd() { if [ -n "${READOUT_SKIP_SYSTEMD:-}" ]; then echo "  (skipped: systemctl $*)"; else systemctl "$@"; fi; }
 
+# a Raspberry Pi needs the 64-bit system: on 32-bit, Pillow, PyYAML and cffi don't come ready-built and
+# would have to be compiled on the Pi (slow, and Pillow without WebP pictures)
+arch=$(dpkg --print-architecture 2>/dev/null || uname -m)
+case "$arch" in
+  armhf|armel|armv6l|armv7l|i386)
+    die "this computer runs a 32-bit system ($arch). Readout needs a 64-bit one: on a Raspberry Pi, write
+  Raspberry Pi OS Lite (64-bit) to the card with Raspberry Pi Imager (a Pi 3, 4, 5, 400 or Zero 2 W runs it)." ;;
+esac
+model=""
+[ -r /proc/device-tree/model ] && model=$(tr -d '\0' < /proc/device-tree/model)
+
 [ "$(id -u)" -eq 0 ] || die "run it with sudo"
 [ -n "${READOUT_SKIP_APT:-}" ] || command -v apt-get >/dev/null || die "this is for Linux Mint, Ubuntu or Debian (it uses apt)"
 [ -n "${READOUT_SKIP_SYSTEMD:-}" ] || [ -d /run/systemd/system ] || die "this needs systemd (Linux Mint has it)"
+
+[ -n "$model" ] && echo "This is a $model ($arch)."
+mem=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo 2>/dev/null || echo 0)
+[ "$mem" -gt 0 ] && [ "$mem" -lt 900 ] && echo "Note: it has ${mem} MB of memory. Readout's jobs fit, but 1 GB or more is comfortable."
 
 say "1/7  Packages: git, Python and curl"
 if [ -z "${READOUT_SKIP_APT:-}" ]; then
@@ -87,6 +103,11 @@ fi
 
 say "6/7  The web service and the schedules"
 python3 "$LIB/units.py" "$APP" "$UNITS" --base "$BASE" --etc "$ETC" --lib "$LIB" --user "$RUSER" --port "$PORT" | sed 's/^+/  schedule: /; s/^-/  removed: /'
+# no clock that keeps time while it's off (most Raspberry Pis): the schedules wait until the network has
+# set the time after a boot, so a job doesn't judge what's due by a clock that's hours or days behind
+if [[ "$model" == Raspberry\ Pi* ]] && systemctl is-enabled --quiet systemd-timesyncd.service 2>/dev/null; then
+  sysd enable systemd-time-wait-sync.service >/dev/null 2>&1 || true
+fi
 sysd daemon-reload
 sysd enable --now readout-web.service readout-update.timer
 for t in "$UNITS"/readout-*.timer; do sysd enable --now "$(basename "$t")" >/dev/null; done

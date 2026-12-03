@@ -41,7 +41,7 @@ From then on, the feed updates every night (11:17 PM Eastern, inside NCBI's off-
 
 ### Or run it on your own computer
 
-Readout can run on a Linux computer at home instead of GitHub: every job on time, your phone reaching it privately through Tailscale, nothing about you on the internet. One command sets it up; [home/README.md](home/README.md) has the steps, what it does, and how to move your saved papers over.
+Readout can run on a Raspberry Pi or a Linux computer at home instead of GitHub: every job on time, your phone reaching it privately through Tailscale, nothing about you on the internet. One command sets it up; [home/README.md](home/README.md) has the steps, what it does, and how to move your saved papers over.
 
 ## Using it
 

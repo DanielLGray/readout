@@ -1,15 +1,35 @@
 # Readout at home
 
-Run Readout on your own Linux computer (Linux Mint 22 or newer, Ubuntu 24.04 or Debian 12) instead of on
-GitHub. Every job runs on time there, with no GitHub schedule running hours late or skipping. Your phone
+Run Readout on a Raspberry Pi or your own Linux computer instead of on GitHub. It works on Raspberry Pi OS
+Lite (64-bit, Trixie), Linux Mint 22 or newer, Ubuntu 24.04 or newer, and Debian 12 or newer. Every job runs on time there, with no GitHub schedule running hours late or skipping. Your phone
 reaches the computer privately through Tailscale, and nothing about you is on the internet.
 
-The computer needs to stay on and online. When it's off, Readout shows what's already on your phone, and
-when it's back, the jobs it missed run straight away.
+The Pi or computer needs to stay on and online. When it's off, Readout shows what's already on your phone,
+and when it's back, the jobs it missed run straight away.
+
+## On a Raspberry Pi (the better choice)
+
+A Pi is the better home for Readout. It uses a few watts, makes no noise, stays on, and leaves your own
+computer free to sleep or be switched off. Any Pi that runs the 64-bit system will do: a Pi 3, 4, 5,
+400 or Zero 2 W. 1 GB of memory or more is comfortable.
+
+1. On your Mac, open **Raspberry Pi Imager**. Choose your Pi, then **Raspberry Pi OS Lite (64-bit)**
+   (under Raspberry Pi OS (other)), then the card.
+2. In the customisation step, set the hostname to `readout`, pick a username and password, add your
+   Wi-Fi (or plan to plug in Ethernet, which is steadier), and turn on SSH. Write the card.
+3. Put the card in the Pi and power it up. After a couple of minutes, in Terminal on your Mac:
+   `ssh yourname@readout.local`
+4. Run the command below, then follow the iPhone steps.
+5. In the Tailscale admin console, open **Machines → readout → Disable key expiry**. Otherwise a server
+   has to be signed in again every few months.
+
+A good card (marked A1 or A2) or a USB SSD lasts longest, and the official power supply avoids trouble.
+Most Pis have no clock that keeps time while they're off, so after a restart Readout's schedules wait
+until the network has set the time.
 
 ## Set it up
 
-In a terminal on the computer:
+In a terminal on the Pi or computer (over SSH is fine):
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/DanielLGray/readout/main/home/install.sh | sudo bash

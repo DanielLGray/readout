@@ -103,6 +103,19 @@ def test_units_refuse_odd_paths(tmp_path):
         assert r.returncode != 0
 
 
+def test_installer_needs_a_64_bit_system(tmp_path):
+    """A 32-bit Raspberry Pi OS would have to compile Pillow, PyYAML and cffi: the installer says so first."""
+    stub = tmp_path / "dpkg"
+    stub.write_text("#!/bin/sh\necho armhf\n")
+    stub.chmod(0o755)
+    r = subprocess.run(["bash", str(ROOT / "home" / "install.sh")], env={"PATH": f"{tmp_path}:/usr/bin:/bin"}, capture_output=True, text=True)
+    assert r.returncode == 1 and "64-bit" in r.stderr and "Raspberry Pi OS Lite (64-bit)" in r.stderr
+    if os.geteuid() != 0:                             # past the check, it asks for sudo (as root it would install)
+        stub.write_text("#!/bin/sh\necho arm64\n")
+        r = subprocess.run(["bash", str(ROOT / "home" / "install.sh")], env={"PATH": f"{tmp_path}:/usr/bin:/bin"}, capture_output=True, text=True)
+        assert r.returncode == 1 and "sudo" in r.stderr
+
+
 # ── a throwaway copy of the app ────────────────────────────────────────────
 
 FAKE = '''import json, os, pathlib, sys, time

@@ -94,7 +94,7 @@ def base_units(o) -> dict[str, str]:
     env = ENV.format(base=o.base, etc=o.etc, port=o.port)
     job = lambda event, what: f"""[Unit]
 Description=Readout: {what} %i
-After=network-online.target
+After=network-online.target time-sync.target
 Wants=network-online.target
 
 [Service]
