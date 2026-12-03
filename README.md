@@ -39,6 +39,10 @@ From then on, the feed updates every night (11:17 PM Eastern, inside NCBI's off-
 
 ---
 
+### Or run it on your own computer
+
+Readout can run on a Linux computer at home instead of GitHub: every job on time, your phone reaching it privately through Tailscale, nothing about you on the internet. One command sets it up; [home/README.md](home/README.md) has the steps, what it does, and how to move your saved papers over.
+
 ## Using it
 
 - **Deals** (a chip of its own, and at most one a day in World; Tune → Feed → Feed mix sets how many): shopping posts never make a card in their own kind, but a deal two or more independent outlets reported becomes a Deals card, one per deal however many outlets ran it, so one site's affiliate roundup never shows (`deals` in `config/news.yaml`; industry and business news aren't read for deals, where "deal" means an acquisition). The Deals chip opens with the gear sales and Reno flights from Coming up and one-tap links to the deal pages: REI's deals and Outlet, Backcountry's Semi-Annual and ski sales, Southwest's low-fare calendar, Reno's nonstops, NerdWallet's savings rates and Bankrate's CD rates. Their terms don't allow their content in another app (Southwest has sued fare scrapers), so Readout reads nothing from them; REI and Backcountry allow plain links, and the others are only linked. Deals stay out of Today and of World's Top stories card.

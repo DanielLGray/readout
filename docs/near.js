@@ -208,7 +208,7 @@ const aqiCat = (v) => AQI_CATS.find(([hi]) => v <= hi);
 // 45 minutes old and this phone has the GitHub token (Tune → You), start the job (once in 30 minutes);
 // a quiet copy stays up to 6 hours old by design, so only a copy older than that counts then.
 function kickRoads(now) {
-  if (typeof ghToken !== "function" || !ghToken() || typeof runJob !== "function" || !JOBS.roads) return;
+  if (typeof canRun !== "function" || !canRun() || typeof runJob !== "function" || !JOBS.roads) return;
   const age = now - (near.ccAsOf || 0), last = Number(store.get("roadsKick", 0)) || 0;
   if (now - last < 30 * 60e3 || age < (near.cc.length ? 45 * 60e3 : 6.5 * 36e5)) return;
   store.set("roadsKick", now);

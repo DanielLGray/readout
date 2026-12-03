@@ -1,0 +1,122 @@
+#!/bin/bash
+# readout: Readout at home, from the terminal. Installed by home/install.sh as /usr/local/bin/readout.
+set -euo pipefail
+[ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+. /etc/readout/home.conf                              # BASE, RUSER, LIB, UNITS, PORT, ETC, BIN
+APP="$BASE/app"; STATE="$BASE/state"; VENV="$BASE/venv"
+KEYS=(NCBI_EMAIL NCBI_API_KEY TMDB_TOKEN OPENALEX_API_KEY)
+declare -A WHAT=(
+  [NCBI_EMAIL]="your email address: PubMed asks automated tools to send one, so NCBI can write instead of blocking"
+  [NCBI_API_KEY]="optional: a free PubMed key (NCBI account → API Key Management) makes the papers jobs faster"
+  [TMDB_TOKEN]="optional: TMDB's API Read Access Token, for sci-fi and fantasy release dates in Coming up"
+  [OPENALEX_API_KEY]="optional: a free OpenAlex key (openalex.org/settings/api), for the Radar's research counts"
+)
+as() { runuser -u "$RUSER" -- "$@"; }
+py() { as env HOME="$BASE" READOUT_STATE="$STATE" READOUT_KEYS="$ETC/keys.env" READOUT_PUSH_SETUP="$BASE/push-setup" \
+          bash -c 'cd "$1" && shift && exec "$@"' _ "$APP" "$VENV/bin/python" "$@"; }
+jobs() { py -c 'from home.jobs import JOBS; print(" ".join(JOBS))'; }
+die() { echo "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+readout: Readout at home
+
+  readout status         what ran when, and how old each job's data is
+  readout run <job>      run a job now (jobs: $(jobs))
+  readout log <job>      a job's last log
+  readout keys           set the keys the jobs use (NCBI email and key, TMDB, OpenAlex)
+  readout url            put Readout on your devices with Tailscale, and print its address
+  readout update         bring in Readout's latest code from GitHub now (it also checks hourly)
+  readout reinstall      run the installer again (after Readout's home/ files change)
+  readout uninstall      stop Readout and remove it (keeps its data and keys; --purge removes those too)
+EOF
+}
+
+keys() {
+  local f="$ETC/keys.env" k v tmp
+  declare -A cur=()
+  if [ -f "$f" ]; then
+    while IFS= read -r line; do
+      [[ $line =~ ^([A-Z_]+)=(.*)$ ]] && cur[${BASH_REMATCH[1]}]=${BASH_REMATCH[2]}
+    done < "$f"
+  fi
+  [ -r /dev/tty ] || die "readout keys asks questions: run it in a terminal"
+  echo "The keys Readout's jobs use, kept only on this computer ($f, readable by root and the readout user)."
+  echo "Press Enter to keep what's there; type a single - to clear one."
+  for k in "${KEYS[@]}"; do
+    echo; echo "$k: ${WHAT[$k]}"
+    if [ -n "${cur[$k]:-}" ]; then echo "  (set)"; else echo "  (not set)"; fi
+    if [ "$k" = NCBI_EMAIL ]; then read -r -p "  New value: " v < /dev/tty || v=""
+    else read -r -s -p "  New value (hidden as you type): " v < /dev/tty || v=""; echo; fi
+    v=$(printf '%s' "$v" | tr -d '[:space:]')
+    if [ "$v" = "-" ]; then cur[$k]=""
+    elif [ -n "$v" ]; then
+      [[ $v =~ ^[A-Za-z0-9._@+:/=-]+$ ]] || { echo "  That has characters a key or email doesn't; kept the old one."; continue; }
+      cur[$k]=$v
+    fi
+  done
+  tmp=$(mktemp "$ETC/.keys.XXXXXX")
+  { echo "# Readout's keys (sudo readout keys). Only the jobs that need one get it."
+    for k in "${KEYS[@]}"; do [ -n "${cur[$k]:-}" ] && echo "$k=${cur[$k]}"; done; } > "$tmp"
+  chown root:"$RUSER" "$tmp"; chmod 0640 "$tmp"; mv "$tmp" "$f"
+  echo; echo "Saved. The next run of each job uses them."
+}
+
+url() {
+  command -v tailscale >/dev/null || die "Tailscale isn't installed. Install it with: curl -fsSL https://tailscale.com/install.sh | sh"
+  if ! tailscale status >/dev/null 2>&1; then
+    echo "Sign in to Tailscale: open the link it shows on any device, with the account you'll use on your phone."
+    tailscale up
+  fi
+  # only your own devices (your tailnet) can open it; never Funnel, which would put it on the internet
+  if ! tailscale serve --bg "$PORT"; then
+    echo
+    echo "Tailscale needs HTTPS turned on for your network: open the link above (or the admin console → DNS →"
+    echo "HTTPS Certificates), turn it on, then run: sudo readout url"
+    return 1
+  fi
+  local host
+  host=$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))')
+  echo
+  echo "Readout is at:  https://$host/"
+  echo "Open it in Safari on your iPhone (with Tailscale on), then Share → Add to Home Screen."
+}
+
+cmd=${1:-help}; shift || true
+case "$cmd" in
+  status)
+    py -m home.status
+    echo
+    systemctl is-active --quiet readout-web.service && echo "Web service: running" || echo "Web service: NOT running (systemctl status readout-web)"
+    if command -v tailscale >/dev/null && tailscale status >/dev/null 2>&1; then
+      host=$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))' 2>/dev/null || true)
+      [ -n "$host" ] && echo "Your phone: https://$host/"
+    fi ;;
+  run)
+    job=${1:-}; [[ " $(jobs) " == *" $job "* ]] || die "Which job? $(jobs)"
+    echo "Running $job (it can take a few minutes; the papers and trends jobs longer)..."
+    systemctl start "readout-now@$job.service" || true
+    cat "$STATE/$job.log" 2>/dev/null | tail -n 30 ;;
+  log)
+    job=${1:-}; [[ " $(jobs) " == *" $job "* ]] || die "Which job? $(jobs)"
+    cat "$STATE/$job.log" 2>/dev/null || echo "No log yet: $job hasn't run here." ;;
+  keys) keys ;;
+  url) url ;;
+  update) systemctl start readout-update.service; journalctl -u readout-update.service -n 5 --no-pager -o cat ;;
+  reinstall) exec bash "$APP/home/install.sh" ;;
+  uninstall)
+    systemctl disable --now readout-web.service readout-update.timer 2>/dev/null || true
+    for t in "$UNITS"/readout-*.timer; do [ -e "$t" ] && systemctl disable --now "$(basename "$t")" 2>/dev/null || true; done
+    rm -f "$UNITS"/readout-*.service "$UNITS"/readout-*.timer; systemctl daemon-reload
+    command -v tailscale >/dev/null && tailscale serve --https=443 off 2>/dev/null || true
+    if [ "${1:-}" = "--purge" ]; then
+      read -r -p "Remove Readout's data, history and keys from this computer for good? Type yes: " a < /dev/tty || a=""
+      if [ "$a" = yes ]; then userdel "$RUSER" 2>/dev/null || true; rm -rf "$BASE" "$ETC"; echo "Removed."
+      else echo "Kept $BASE and $ETC."; fi
+    else
+      echo "Stopped and removed. Kept $BASE (data and history) and $ETC (keys): sudo readout uninstall --purge removes them."
+    fi
+    rm -rf "$LIB"; rm -f "$BIN/readout" ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 1 ;;
+esac

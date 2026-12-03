@@ -30,7 +30,10 @@ async function pushOn() {
     const groups = Object.keys(ALERT_GROUPS).filter((k) => T.alerts[k] !== false);
     pushState = { setup: JSON.stringify({ v: 1, sub: { endpoint: s.endpoint, keys: s.keys }, key: jwk.d, groups }), at: localDay(), groups };
     store.set("push", pushState);
-    toast("Notifications on for this phone. Now copy the setup to GitHub.");
+    if (HOME.on) {                                  // at home it goes straight to the computer
+      try { await sendSetupHome(); toast("Notifications on: this phone and your computer have the setup. Send a test below."); }
+      catch (err) { toast(`Notifications on for this phone, but your computer didn’t take the setup: ${String(err.message || err)}`); }
+    } else toast("Notifications on for this phone. Now copy the setup to GitHub.");
   } catch (e) {
     toast(`Couldn’t turn notifications on: ${String(e?.message || e).slice(0, 100)}`);
   }
@@ -96,25 +99,35 @@ function choicesChanged() {
   if (sig === lastSig) return;
   lastSig = sig;
   clearTimeout(choicesTimer);
-  if (ghToken()) choicesTimer = setTimeout(() => sendChoices().catch(() => {}), 5000);
+  if (canRun()) choicesTimer = setTimeout(() => sendChoices().catch(() => {}), 5000);
 }
 async function sendChoices(force = false) {
-  if (!pushState || !ghToken()) return false;
+  if (!pushState || !canRun()) return false;
   const c = alertChoices();
   if (!force && (notifyStatus?.choices_sig === c.sig || (pushState.sentSig === c.sig && Date.now() - (pushState.sentAt || 0) < 15 * 60e3))) return false;
   const text = await sealChoices(c);
-  const r = await ghFetch(`/actions/workflows/${JOBS.notify.wf}/dispatches`, { method: "POST",
-    body: JSON.stringify({ ref: "main", inputs: { test: "false", choices: text } }), headers: { "Content-Type": "application/json" } });
-  if (r.status !== 204 && r.status !== 200) throw new Error(ghProblem(r.status));
+  if (HOME.on) await homeApi("run/notify", { choices: text });
+  else {
+    const r = await ghFetch(`/actions/workflows/${JOBS.notify.wf}/dispatches`, { method: "POST",
+      body: JSON.stringify({ ref: "main", inputs: { test: "false", choices: text } }), headers: { "Content-Type": "application/json" } });
+    if (r.status !== 204 && r.status !== 200) throw new Error(ghProblem(r.status));
+  }
   pushState = { ...pushState, sentSig: c.sig, sentAt: Date.now() };
   store.set("push", pushState);
   if (S.tab === "tune") rerender();
   return true;
 }
+// at home: the setup goes to the computer (kept there, readable only by Readout), instead of a GitHub secret
+async function sendSetupHome() {
+  await homeApi("push-setup", { setup: setupText() });
+  if (HOME.info) HOME.info.push = true;
+  pushState = { ...pushState, homeAt: Date.now() };
+  store.set("push", pushState);
+}
 // one line for the Rate sheets
 function choicesNote() {
   if (!pushState) return "Changes apply at once, on this phone.";
-  return ghToken() ? "Changes apply at once here, and reach notifications a minute or two later."
+  return canRun() ? "Changes apply at once here, and reach notifications a minute or two later."
     : "Changes apply at once here. For notifications, send them from Tune → Today → Alerts.";
 }
 function choicesStatusEl(st) {
@@ -124,9 +137,9 @@ function choicesStatusEl(st) {
   const sent = pushState.sentSig === c.sig && Date.now() - (pushState.sentAt || 0) < 15 * 60e3;
   return el("p", { class: "fine" }, "Your latest choices haven’t reached notifications yet. ",
     sent ? "Sent: they arrive with the job in a minute or two."
-      : ghToken() ? el("button", { class: "inline-link", onclick: async (ev) => {
+      : canRun() ? el("button", { class: "inline-link", onclick: async (ev) => {
         const b = ev.currentTarget; b.disabled = true;
-        try { await sendChoices(true); toast("Choices sent to GitHub"); } catch (err) { toast(String(err.message || err)); }
+        try { await sendChoices(true); toast(`Choices sent to ${runsWhere()}`); } catch (err) { toast(String(err.message || err)); }
         b.disabled = false;
       } }, "Send them now")
         : [el("button", { class: "inline-link", onclick: () => { const t = freshSealed(); if (t) copyText(t, "Choices copied"); else toast("One moment, then tap again"); } }, "Copy choices"),
@@ -142,7 +155,10 @@ async function pushOff() {
   } catch { /* already gone */ }
   pushState = null;
   store.set("push", null);
-  toast("Off on this phone. Delete the PUSH_SETUP secret on GitHub too.");
+  if (HOME.on) {
+    try { await homeApi("push-setup", null, "DELETE"); if (HOME.info) HOME.info.push = false; toast("Off on this phone and your computer."); }
+    catch { toast("Off on this phone. Your computer didn’t answer, so it still has the setup: turn notifications on and off again here when it’s back."); }
+  } else toast("Off on this phone. Delete the PUSH_SETUP secret on GitHub too.");
   rerender();
 }
 async function loadNotifyStatus() {
@@ -165,6 +181,26 @@ function pushSectionEl() {
   const status = !st ? "Waiting for the first run with your setup."
     : st.error ? st.error
       : `Working${st.last_sent ? `: last sent ${ago(st.last_sent)}` : ""}${st.sent_total ? `, ${plural(st.sent_total, "notification")} so far` : ""}.`;
+  const test = el("button", { class: "inline-link", onclick: async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try { await runJob("notify", { test: true }); toast(`Test sent to ${runsWhere()}: the notification arrives in ${HOME.on ? "a few seconds" : "about a minute"}`); }
+    catch (err) { toast(String(err.message || err)); }
+    b.disabled = false;
+  } }, "Send a test");
+  if (HOME.on) {
+    return el("div", {}, head,
+      el("ol", { class: "push-steps" },
+        el("li", {}, HOME.info?.push === false ? "Your computer doesn’t have this phone’s setup yet." : "Your computer has this phone’s setup (its push address and signing key, kept only there).", " ",
+          el("button", { class: "inline-link", onclick: async (e) => {
+            const b = e.currentTarget; b.disabled = true;
+            try { await sendSetupHome(); toast("Setup sent to your computer"); rerender(); } catch (err) { toast(String(err.message || err)); b.disabled = false; }
+          } }, HOME.info?.push === false ? "Send it" : "Send it again")),
+        el("li", {}, "Send a test.", " ", test)),
+      el("p", { class: `fine${st?.error ? " warn-text" : ""}` }, status),
+      choicesStatusEl(st),
+      st?.choices_error ? el("p", { class: "fine warn-text" }, st.choices_error) : null,
+      el("div", { class: "link-row" }, el("button", { class: "act", onclick: pushOff }, "Turn off")));
+  }
   return el("div", {}, head,
     el("ol", { class: "push-steps" },
       el("li", {}, "Copy the setup (it holds this phone’s push address and signing key: keep it private).", " ",
@@ -172,11 +208,7 @@ function pushSectionEl() {
       el("li", {}, "On GitHub, add a repository secret named ", el("b", {}, "PUSH_SETUP"), " and paste it as the value.", " ",
         el("a", { class: "inline-link", href: SECRET_URL, target: "_blank", rel: "noopener" }, "Open GitHub")),
       el("li", {}, "Send a test.", " ", ghToken()
-        ? el("button", { class: "inline-link", onclick: async (e) => {
-          const b = e.currentTarget; b.disabled = true;
-          try { await runJob("notify"); toast("Test sent to GitHub: the notification arrives in about a minute"); } catch (err) { toast(String(err.message || err)); }
-          b.disabled = false;
-        } }, "Send a test")
+        ? test
         : el("a", { class: "inline-link", href: `https://github.com/${REPO}/actions/workflows/notify.yml`, target: "_blank", rel: "noopener" }, "Run “Send notifications”"))),
     el("p", { class: `fine${st?.error ? " warn-text" : ""}` }, status),
     choicesStatusEl(st),

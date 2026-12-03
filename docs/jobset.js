@@ -221,12 +221,15 @@ function jobSettingsEl(name) {
 async function sendJobSettings() {
   const d = jClone(jobDraft || jSaved());
   delete d.at;
-  const r = await ghFetch(`/actions/workflows/${JOBS.settings.wf}/dispatches`, { method: "POST",
-    body: JSON.stringify({ ref: "main", inputs: { changes: JSON.stringify(d), run_jobs: "true" } }), headers: { "Content-Type": "application/json" } });
-  if (r.status !== 204 && r.status !== 200) throw new Error(ghProblem(r.status));
+  if (HOME.on) await homeApi("settings", { changes: JSON.stringify(d), run_jobs: true });   // the computer checks and saves them at once
+  else {
+    const r = await ghFetch(`/actions/workflows/${JOBS.settings.wf}/dispatches`, { method: "POST",
+      body: JSON.stringify({ ref: "main", inputs: { changes: JSON.stringify(d), run_jobs: "true" } }), headers: { "Content-Type": "application/json" } });
+    if (r.status !== 204 && r.status !== 200) throw new Error(ghProblem(r.status));
+  }
   jobSent = { at: Date.now(), canon: jCanon(d) };
   store.set("jobSent", jobSent);
-  [120, 240, 420].forEach((s) => setTimeout(() => loadJobCfg(true), s * 1000));
+  (HOME.on ? [4, 12, 30] : [120, 240, 420]).forEach((s) => setTimeout(() => loadJobCfg(true), s * 1000));
 }
 function jobChangesBar() {
   if (!jobCfg) return null;
@@ -241,15 +244,15 @@ function jobChangesBar() {
       el("button", { class: "inline-link", onclick: () => loadJobCfg(true) }, "Check now")) : null,
     answered && last.ok && !n ? el("p", { class: "fine" }, `Saved ${ago(last.at)}${last.jobs?.length ? `; ${jobsText(last.jobs)} ran with them` : ""}.`) : null,
     answered && !last.ok ? el("p", { class: "fine warn-text" }, `${last.error}. Change it and send again.`) : null,
-    n ? [el("p", { class: "fine" }, el("b", {}, `${plural(n, "change")} not sent yet.`), " The jobs use them once they’re saved on GitHub."),
+    n ? [el("p", { class: "fine" }, el("b", {}, `${plural(n, "change")} not sent yet.`), ` The jobs use them once they’re saved on ${runsWhere()}.`),
       el("div", { class: "link-row" },
-        ghToken() ? el("button", { class: "act", onclick: async (e) => {
+        canRun() ? el("button", { class: "act", onclick: async (e) => {
           const b = e.currentTarget; b.disabled = true;
-          try { await sendJobSettings(); toast("Sent to GitHub"); rerender(); } catch (err) { toast(String(err.message || err)); b.disabled = false; }
-        } }, "Send to GitHub")
+          try { await sendJobSettings(); toast(`Sent to ${runsWhere()}`); rerender(); } catch (err) { toast(String(err.message || err)); b.disabled = false; }
+        } }, `Send to ${runsWhere()}`)
           : el("button", { class: "act", onclick: () => { const d = jClone(jobDraft || jSaved()); delete d.at; copyText(JSON.stringify(d), "Changes copied"); jobSent = { at: Date.now(), canon: jCanon(d) }; store.set("jobSent", jobSent); } }, "Copy changes"),
         twoTap("jobDiscard", "Discard", "Tap again to discard", () => { jobDraft = null; store.set("jobDraft", null); Object.keys(jobForms).forEach((k) => delete jobForms[k]); toast("Changes discarded"); rerender(); })),
-      ghToken() ? null : el("p", { class: "fine" }, "Then on GitHub, ",
+      canRun() ? null : el("p", { class: "fine" }, "Then on GitHub, ",
         el("a", { class: "inline-link", href: `https://github.com/${REPO}/actions/workflows/${JOBS.settings.wf}`, target: "_blank", rel: "noopener" }, "run “Apply settings”"),
         ", paste them under Settings from the app, and run it. With a GitHub token (Tune → You, at the top) Send does this for you.")] : null);
 }

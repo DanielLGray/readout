@@ -1,6 +1,6 @@
 /* Readout service worker: app shell from cache, data from network (cache as fallback).
    On each app change, bump BUILD here and the ?v= numbers in index.html together. */
-const BUILD = "105";
+const BUILD = "106";
 const VERSION = `readout-v${BUILD}`;
 const DATA = "readout-data";        // last copy of each data file; kept across app updates (the app reads it too)
 const FIGS = "readout-figs";        // pictures from papers: kept once fetched, the newest 400 or so
@@ -69,6 +69,7 @@ self.addEventListener("notificationclick", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (url.pathname.includes("/api/")) return;              // Readout at home: the computer's answers, always fresh
   if (url.pathname.includes("/data/figs/")) {
     // a paper's picture never changes: from the phone once fetched; only the newest few hundred are kept
     e.respondWith(caches.open(FIGS).then(async (c) => {

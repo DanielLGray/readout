@@ -6,6 +6,35 @@ const REPO = location.hostname.endsWith("github.io")
   ? `${location.hostname.split(".")[0]}/${location.pathname.split("/")[1] || "readout"}`
   : "DanielLGray/readout";
 const GH = `https://github.com/${REPO}`;
+
+// Readout at home (home/README.md): served by your own computer, which runs the jobs itself. Then Update now,
+// Run now, Apply settings and notifications go to it (its API, at the same address) instead of GitHub, and
+// no token is needed. Remembered, so the app knows where it is when it opens offline.
+const HOME = { on: store.get("homeMode", false) === true, info: null };
+HOME.ready = (async () => {
+  try {
+    const r = await fetch("api/home", { cache: "no-store" });
+    const j = r.ok && (r.headers.get("Content-Type") || "").startsWith("application/json") ? await r.json() : null;
+    HOME.on = j?.home === true;
+    HOME.info = HOME.on ? j : null;
+    store.set("homeMode", HOME.on);
+    if (HOME.on && typeof S === "object" && S.tab === "tune") rerender();
+  } catch { /* offline: where it was last time */ }
+  return HOME.on;
+})();
+const canRun = () => HOME.on || !!ghToken();
+const runsWhere = () => (HOME.on ? "your computer" : "GitHub");
+async function homeApi(path, body = null, method = body ? "POST" : "GET") {
+  const r = await fetch(`api/${path}`, { method, cache: "no-store", referrerPolicy: "no-referrer",
+    headers: method === "GET" ? {} : { "X-Readout": "1", "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => null);
+  if (r.ok || r.status === 409 || r.status === 429) return j;          // already running, or just started: follow it
+  throw new Error(j?.error || `Your computer answered ${r.status}. Try again in a minute.`);
+}
+// a run as the computer tells it, in the shape GitHub's come in
+const homeRun = (st, key) => (st?.id ? { id: st.id, status: st.status === "running" ? "in_progress" : "completed", conclusion: st.conclusion,
+  created_at: st.started, updated_at: st.finished || st.started, html_url: `api/log/${key}`, note: st.note || "" } : null);
 const TU = { pane: store.get("tunePane", "reading"), span: "30", armed: null, wordDraft: "", ruleEdit: null };
 
 const KIND_COLOR = { paper: "var(--ink)", industry: "var(--h3)", societies: "var(--k-soc)", health: "var(--h2)", science: "var(--h4)",
@@ -1313,8 +1342,16 @@ const JOBS = {
   settings: { wf: "settings.yml", cfg: "", every: 24 * 365, title: "Settings", sub: "Job settings sent from this phone, checked and saved" },
 };
 async function loadRuns() {
-  if (S.runs && Date.now() - S.runs.at < 10 * 60 * 1000) return;
+  if (S.runs && Date.now() - S.runs.at < (HOME.on ? 30e3 : 10 * 60 * 1000)) return;
   S.runs = { at: Date.now(), wf: {} };
+  if (HOME.on) {
+    try {
+      const all = await homeApi("runs");
+      for (const [k, j] of Object.entries(JOBS)) S.runs.wf[j.wf] = homeRun(all?.[k], k);
+    } catch { /* the computer isn't answering: show what the data files say */ }
+    if (S.tab === "tune" && TU.pane === "you") rerender();
+    return;
+  }
   await Promise.all(Object.values(JOBS).map(async (j) => {
     try {
       const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${j.wf}/runs?per_page=1`, { headers: { Accept: "application/vnd.github+json" } });
@@ -1334,7 +1371,8 @@ function jobStatus(key, generated) {
     const when = ago(run.updated_at || run.created_at);
     if (run.status !== "completed") bits.push(el("span", {}, `Running now (started ${ago(run.created_at)})`));
     else if (run.conclusion === "success") bits.push(el("span", {}, `Last run worked, ${when}`));
-    else bits.push(el("a", { class: "warn-text", href: /^https:\/\/github\.com\//.test(run.html_url || "") ? run.html_url : GH, target: "_blank", rel: "noopener" }, `Last run ${run.conclusion === "cancelled" ? "was cancelled" : "failed"}, ${when}. See the log`));
+    else if (run.conclusion === "skipped") bits.push(el("span", {}, `Last run skipped, ${when}${run.note ? `: ${run.note.replace(/^Skipped: /, "")}` : ""}`));
+    else bits.push(el("a", { class: "warn-text", href: HOME.on ? run.html_url : /^https:\/\/github\.com\//.test(run.html_url || "") ? run.html_url : GH, target: "_blank", rel: "noopener" }, `Last run ${run.conclusion === "cancelled" ? "was cancelled" : "failed"}, ${when}. See the log`));
   }
   return el("p", { class: "status" }, bits);
 }
@@ -1345,7 +1383,7 @@ function settingsList(rows) {
 }
 function jobLinks(key, editLabel) {
   const j = JOBS[key];
-  const run = ghToken()
+  const run = canRun()
     ? el("button", { class: "act", onclick: async (e) => {
         const b = e.currentTarget;
         b.disabled = true;
@@ -1355,10 +1393,10 @@ function jobLinks(key, editLabel) {
           const started = (jobLinks.started ||= {});
           const last = await latestRun(j.wf).catch(() => null);
           if ((last && last.status !== "completed") || Date.now() - (started[key] || 0) < 60e3) {
-            toast(`${j.title}: already running on GitHub. Results in a few minutes.`); return;
+            toast(`${j.title}: already running on ${runsWhere()}. Results in a few minutes.`); return;
           }
           await runJob(key); started[key] = Date.now();
-          toast(`${j.title}: started on GitHub. Results in a few minutes.`); S.runs = null; setTimeout(loadRuns, 4000);
+          toast(`${j.title}: started on ${runsWhere()}. Results in a few minutes.`); S.runs = null; setTimeout(loadRuns, 4000);
         }
         catch (err) { toast(err.message); }
         finally { b.disabled = false; }
@@ -1379,9 +1417,10 @@ function setupSection() {
     el("p", { class: "fine", style: "margin:2px 0 0" }, what),
     how ? el("p", { class: "fine", style: "margin:4px 0 0" }, how) : null,
     btns.length ? el("div", { class: "link-row", style: "margin-top:8px" }, btns) : null);
-  const ext = (href, label) => el("a", { class: "act", href, target: "_blank", rel: "noopener" }, label);
+  const ext = (href, label) => (HOME.on && href === secret ? null : el("a", { class: "act", href, target: "_blank", rel: "noopener" }, label));
   return el("section", { class: "sect", id: "tune-setup" }, el("h2", {}, "Set up"),
-    el("p", { class: "sub" }, "Everything Readout can use. The first four are secrets on GitHub (Settings → Secrets and variables → Actions → New repository secret: type the name exactly as shown, paste the value). The last three stay on this phone."),
+    el("p", { class: "sub" }, HOME.on ? "Everything Readout can use. The first four are kept on your computer: in a terminal there, run sudo readout keys, which asks for each by the name shown. The last three stay on this phone."
+      : "Everything Readout can use. The first four are secrets on GitHub (Settings → Secrets and variables → Actions → New repository secret: type the name exactly as shown, paste the value). The last three stay on this phone."),
     row("Contact email (NCBI_EMAIL)",
       f.ncbi_contact === true ? state(true, "Set") : f.ncbi_contact === false ? state(false, "Not set") : state(null, "Shows after the next papers update"),
       "Your email address. PubMed asks automated tools to include one so NCBI can contact you instead of blocking the job. The Coming up job sends it to the Bureau of Labor Statistics too.",
@@ -1409,10 +1448,13 @@ function setupSection() {
     typeof guKeySection === "function" ? row("The Guardian (Open Platform key)", state(...guStateText()),
       "The Guardian’s world and US news in U.S. & World, fetched by this phone every couple of hours. Free for personal, non-commercial use.",
       null, el("button", { class: "act", onclick: () => document.getElementById("tune-guardian")?.scrollIntoView({ block: "start" }) }, "Set it up below")) : null,
-    row("GitHub token, optional",
-      ghToken() ? state(true, "On this phone") : state(null, "Not set"),
-      "Lets pull-to-refresh update the news on GitHub, and Run now start any job from here.",
-      null, el("button", { class: "act", onclick: () => document.getElementById("tune-token")?.scrollIntoView({ block: "start" }) }, "Set it up below")));
+    HOME.on ? row("Your computer", state(true, "Runs the jobs"),
+      "Readout comes from your own computer, which runs the jobs; pull-to-refresh and Run now start them there.",
+      null, el("button", { class: "act", onclick: () => document.getElementById("tune-token")?.scrollIntoView({ block: "start" }) }, "See it below"))
+      : row("GitHub token, optional",
+        ghToken() ? state(true, "On this phone") : state(null, "Not set"),
+        "Lets pull-to-refresh update the news on GitHub, and Run now start any job from here.",
+        null, el("button", { class: "act", onclick: () => document.getElementById("tune-token")?.scrollIntoView({ block: "start" }) }, "Set it up below")));
 }
 
 // ── starting the update jobs from this phone (optional) ────────────────────
@@ -1432,12 +1474,17 @@ function ghFetch(path, opts = {}, token = ghToken()) {
 const ghProblem = (status) => (status === 401 ? "GitHub refused the token: it may have expired or been mistyped. Add a new one in Tune → You."
   : status === 403 || status === 404 ? "The token can’t run this repository’s jobs. It needs Actions: Read and write, for the readout repository."
   : `GitHub answered ${status}. Try again in a minute.`);
-async function runJob(key) {
+async function runJob(key, inputs = {}) {
+  if (HOME.on) { await homeApi(`run/${key}`, inputs); return; }
   const r = await ghFetch(`/actions/workflows/${JOBS[key].wf}/dispatches`,
     { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "Content-Type": "application/json" } });
   if (r.status !== 204 && r.status !== 200) throw new Error(ghProblem(r.status));
 }
 async function latestRun(wf) {
+  if (HOME.on) {
+    const key = Object.keys(JOBS).find((k) => JOBS[k].wf === wf);
+    return homeRun(await homeApi(`runs/${key}`), key);
+  }
   const r = await ghFetch(`/actions/workflows/${wf}/runs?per_page=1`);
   if (!r.ok) throw new Error(ghProblem(r.status));
   return (await r.json()).workflow_runs?.[0] || null;
@@ -1462,9 +1509,11 @@ function updateNewsNow() {
       if (run?.status === "completed") break;
     }
     if (run?.status !== "completed") return null;
-    if (run.conclusion !== "success") throw new Error(`The news job ${run.conclusion === "cancelled" ? "was cancelled" : "failed"} on GitHub. Its log is in Tune → You.`);
-    const r = await ghFetch("/contents/docs/data/news.json?ref=main", { headers: { Accept: "application/vnd.github.raw+json" } });
-    if (!r.ok) throw new Error(ghProblem(r.status));
+    if (run.conclusion === "skipped") return null;
+    if (run.conclusion !== "success") throw new Error(`The news job ${run.conclusion === "cancelled" ? "was cancelled" : "failed"} on ${runsWhere()}. Its log is in Tune → You.`);
+    const r = HOME.on ? await fetch("data/news.json", { cache: "no-store" })      // the computer's own copy, just written
+      : await ghFetch("/contents/docs/data/news.json?ref=main", { headers: { Accept: "application/vnd.github.raw+json" } });
+    if (!r.ok) throw new Error(HOME.on ? `Your computer answered ${r.status}.` : ghProblem(r.status));
     const text = await r.text();
     const data = tidyData("data/news.json", JSON.parse(text));
     if (!data?.generated || !Array.isArray(data.items)) throw new Error("The new news file didn’t look right; the next update will bring it.");
@@ -1486,7 +1535,7 @@ const newsAge = () => (S.news?.generated ? Date.now() - Date.parse(S.news.genera
 
 // pulling the feed down: with a token, also update the news, when it's due
 function newsOnPull() {
-  if (!ghToken() || S.newsUpdating) return false;
+  if (!canRun() || S.newsUpdating) return false;
   const age = newsAge();
   if (age < newsDueMs()) {
     toast(`The news was updated ${ago(S.news.generated)}; outlets are asked every 2 hours at most.`);
@@ -1498,7 +1547,7 @@ function newsOnPull() {
 // token this phone asks for the news update itself when you open Readout and the news is due; at most
 // once every 30 minutes, and quietly (a note only when it brings new stories)
 function newsAuto() {
-  if (!ghToken() || S.newsUpdating || !S.news?.generated || T.newsAuto === false || !navigator.onLine) return false;
+  if (!canRun() || S.newsUpdating || !S.news?.generated || T.newsAuto === false || !navigator.onLine) return false;
   if (newsAge() < newsDueMs()) return false;
   const last = store.get("newsAutoAt", 0);
   if (Number.isFinite(last) && Date.now() - last < 30 * 60e3) return false;
@@ -1520,7 +1569,7 @@ function ncbiQuiet(now = new Date()) {
   return p.weekday === "Sat" || p.weekday === "Sun" || h >= 21 || h < 3;
 }
 function lateAuto() {
-  if (!ghToken() || T.newsAuto === false || !navigator.onLine) return;
+  if (!canRun() || T.newsAuto === false || !navigator.onLine) return;
   for (const [key, rule] of Object.entries(LATE_JOBS)) {
     const [hours, offpeak] = Array.isArray(rule) ? rule : [rule, ""];
     const g = S[key]?.generated;
@@ -1560,6 +1609,24 @@ function startNewsUpdate(loud) {
   }).catch((err) => { ghFailed(err); if (loud) toast(err.message || "The news update didn’t finish."); })
     .finally(() => { S.newsUpdating = false; updateHeadNote(); });
   return true;
+}
+
+// at home: what the computer says about itself, instead of the token
+function homeSection() {
+  const i = HOME.info || {};
+  const keys = i.keys ? Object.entries(i.keys).filter(([, on]) => !on).map(([k]) => k) : [];
+  return el("section", { class: "sect", id: "tune-token" }, el("h2", {}, "Runs on your computer"),
+    el("p", { class: "sub" }, `Readout comes from ${i.name ? `“${i.name}”` : "your own computer"}, which runs every job on its schedule, on time. `
+      + "Opening Readout or pulling the feed down also updates the news when it’s due, and Run now starts any job there at once. No GitHub token needed."),
+    switchRow("Update the news when I open Readout", "Quietly, when it’s due, at most every 30 minutes; a note shows only when it brings new stories.",
+      T.newsAuto !== false, (on) => { setTune({ newsAuto: on }); if (on) newsAuto(); rerender(); }),
+    el("ul", { class: "settings-list" },
+      el("li", {}, i.version?.date ? `Readout’s code from ${fmtDate(i.version.date.slice(0, 10))} (${i.version.commit}). The computer brings in updates from GitHub every hour.`
+        : "The computer brings in Readout’s updates from GitHub every hour."),
+      el("li", {}, i.push ? "Notifications: set up on the computer." : "Notifications: not set up yet (Tune → Today → Alerts)."),
+      keys.length ? el("li", {}, `Not set on the computer: ${keys.join(", ")}. In a terminal there: sudo readout keys.`) : null,
+      el("li", {}, "In a terminal on the computer: readout status, readout run news, readout log news (readout help for the rest).")),
+    el("div", { class: "link-row" }, linkBtn("api/log/news", "The news job’s last log")));
 }
 
 function tokenSection() {
@@ -1605,10 +1672,11 @@ function pipelinePane() {
   loadRuns();
   return [
     el("h3", { class: "tune-group" }, "Update jobs"),
-    el("p", { class: "fine", style: "margin:2px 0 0" }, "The jobs on GitHub that build what you read. Change settings, in News, Watch, Radar and Coming up, applies at the next run."),
+    el("p", { class: "fine", style: "margin:2px 0 0" }, `The jobs on ${runsWhere()} that build what you read. Change settings, in News, Watch, Radar and Coming up, applies at the next run.`),
     typeof jobPendingTop === "function" ? jobPendingTop() : null,
-    setupSection(), tokenSection(), typeof guKeySection === "function" ? guKeySection() : null, papersJob(), importantJob(), newsJob(), exploreJob(), libraryJob(), horizonJob(), radarJob(), watchJob(), roadsJob(),
-    el("p", { class: "fine" }, ghToken() ? "Edit opens the settings file on GitHub. Run now starts the job on GitHub from here." : "Edit opens the settings file on GitHub. Sign in, tap the pencil, change a value and commit. Run now opens the job; tap Run workflow to start it instead of waiting."),
+    setupSection(), HOME.on ? homeSection() : tokenSection(), typeof guKeySection === "function" ? guKeySection() : null, papersJob(), importantJob(), newsJob(), exploreJob(), libraryJob(), horizonJob(), radarJob(), watchJob(), roadsJob(),
+    el("p", { class: "fine" }, HOME.on ? "Edit opens the settings file on GitHub; the computer brings the change in within the hour. Run now starts the job on the computer."
+      : ghToken() ? "Edit opens the settings file on GitHub. Run now starts the job on GitHub from here." : "Edit opens the settings file on GitHub. Sign in, tap the pencil, change a value and commit. Run now opens the job; tap Run workflow to start it instead of waiting."),
   ];
 }
 
