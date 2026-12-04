@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Launch: Starlink Group 31-3 (Starship Flight 16)
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:launch-82873f6f-dc68-46bd-a3cb-456a3871ed27@readout
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Launch: Starlink Group 31-3 (Starship Flight 16)
+DESCRIPTION:Starship · SpaceX 16th test flight of the two-stage Starship 
+ launch vehicle and 5th flight of Starship V3. 3rd Starship flight to depl
+ oy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. (no ea
+ rlier than this date) Source: Launch Library 2 (The Space Devs).
+LOCATION:SpaceX Starbase\, TX\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456
+ a3871ed27/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -288,6 +288,22 @@ DESCRIPTION:Holiday décor\, wrapping and gift sets\; returns and exchange
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:launch-82873f6f-dc68-46bd-a3cb-456a3871ed27@readout
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Launch: Starlink Group 31-3 (Starship Flight 16)
+DESCRIPTION:Starship · SpaceX 16th test flight of the two-stage Starship 
+ launch vehicle and 5th flight of Starship V3. 3rd Starship flight to depl
+ oy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. (no ea
+ rlier than this date) Source: Launch Library 2 (The Space Devs).
+LOCATION:SpaceX Starbase\, TX\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456
+ a3871ed27/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:yearend-2026@readout
 DTSTAMP:20261231T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -1241,25 +1257,6 @@ DESCRIPTION:FOMC meeting Apr 27–28. Statement at 2:00 pm ET\, press conf
  erence at 2:30. The Federal Reserve's interest-rate decision. Source: Fed
  eral Reserve.
 URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:launch-0d7dd3ae-0750-49be-a6ef-db40fd6ec5a5@readout
-DTSTAMP:20270429T000000Z
-DTSTART;VALUE=DATE:20270429
-DTEND;VALUE=DATE:20270430
-SUMMARY:Launch: Turkish Lunar Mission-1 (TLM-1)
-DESCRIPTION:Falcon 9 · SpaceX Turkish Lunar Mission-1 (TLM-1) is the firs
- t Turkish lunar exploration spacecraft mission. The TLM-1 spacecraft will
-  operate for at least 3 months (possibly extended to 6) in a 100-km circu
- lar lunar orbit above the lunar surface before concluding its mission wit
- h a controlled crash landing. It will test the 1st Turkish spacecraft hyb
- rid propulsion system and collect data about the Moon's water\, ma (no ea
- rlier than this date) Source: Launch Library 2 (The Space Devs).
-LOCATION:Cape Canaveral SFS\, FL\, USA
-URL:https://ll.thespacedevs.com/2.3.0/launches/0d7dd3ae-0750-49be-a6ef-db4
- 0fd6ec5a5/
-STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
