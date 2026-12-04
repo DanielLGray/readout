@@ -80,6 +80,37 @@ Nothing to do. On the computer:
 In the app, Tune → You shows **Runs on your computer**. Run now, pull-to-refresh, Apply settings and
 notifications all go to the computer there.
 
+## Your hard drive on your iPhone
+
+The Pi can also share a USB hard drive with the iPhone's Files app, at home and, with Tailscale on,
+anywhere. It's separate from Readout and optional. Plug the drive into one of the Pi's blue (USB 3)
+ports, then on the Pi:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/DanielLGray/readout/main/home/drive.sh | sudo bash
+```
+
+It finds the drive, asks you to pick a password for the share, and prints the address. On the iPhone:
+**Files → Browse → ⋯ → Connect to Server**, type that address (`smb://readout.….ts.net`), choose
+**Registered User**, sign in as `drive` with that password, and open **Drive**.
+
+- **Read-only.** You can open, play and copy anything on it, but nothing on the iPhone or the Pi can change
+  or delete its files. Add files by plugging the drive into the Mac, as now; the drive comes back to the Pi
+  unchanged.
+- **Mac drives work as they are**, with nothing to reformat: Mac OS Extended directly, and APFS through a
+  module the script builds for the Pi (a few minutes, the first time). An encrypted APFS drive can't be read
+  on Linux; decrypt it in Finder first. exFAT, FAT, NTFS and Linux drives work too.
+- **Every file is visible**, including folders that on the Mac belong to your Mac user only, and names with
+  characters like `:` or `?` show as they do on the Mac.
+- **Only your devices.** The share answers only on your home network and your Tailscale devices, never the
+  internet, and needs its own password (not your Pi's).
+- **Power.** A small portable drive runs from the Pi with the official power supply; a desktop drive
+  with its own power adapter always does. If the drive clicks or disappears, it needs more power than the
+  Pi can give: use a powered USB hub.
+- If you unplug it, plug it back in and run `sudo mount -a` (or restart the Pi). Run the command again
+  to share a different drive or change the password; to undo it, download it (`curl -fsSLO` and the same
+  address) and run `sudo bash drive.sh --remove`.
+
 ## How it works
 
 - **The jobs** are the same ones GitHub runs (`pipeline/`). `home/jobs.py` mirrors each workflow: its

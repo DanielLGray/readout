@@ -116,14 +116,15 @@ def test_installer_needs_a_64_bit_system(tmp_path):
         assert r.returncode == 1 and "sudo" in r.stderr
 
 
-def test_installer_cut_short_runs_nothing(tmp_path):
-    """curl ... | sudo bash runs the script as it arrives: a download cut off anywhere before the last line
-    must run nothing at all (everything is in main(), called on the last line)."""
-    text = (ROOT / "home" / "install.sh").read_bytes()
+@pytest.mark.parametrize("script, first", [("install.sh", "dpkg"), ("drive.sh", "id")])
+def test_script_cut_short_runs_nothing(tmp_path, script, first):
+    """curl ... | sudo bash runs a script as it arrives: one cut off anywhere before its last line must run
+    nothing at all (everything is in main(), called on the last line)."""
+    text = (ROOT / "home" / script).read_bytes()
     assert text.rstrip().endswith(b'\nmain "$@"')
     marker = tmp_path / "ran"
-    stub = tmp_path / "dpkg"                          # its first outside command: note it, then stop as 32-bit
-    stub.write_text(f"#!/bin/sh\ntouch {marker}\necho armhf\n")
+    stub = tmp_path / first                           # its first outside command: note it, then stop safely
+    stub.write_text(f"#!/bin/sh\ntouch {marker}\n" + ("echo armhf\n" if first == "dpkg" else "echo 1000\n"))
     stub.chmod(0o755)
     env = {"PATH": f"{tmp_path}:/usr/bin:/bin"}
     last = text.rstrip().rindex(b"\n") + 1
@@ -132,7 +133,7 @@ def test_installer_cut_short_runs_nothing(tmp_path):
         r = subprocess.run(["bash"], input=text[:cut], env=env, capture_output=True, cwd=tmp_path)
         assert not marker.exists() and r.stdout == b"", f"cut at byte {cut} ran: {text[max(0, cut - 60):cut]!r}"
     r = subprocess.run(["bash"], input=text, env=env, capture_output=True, cwd=tmp_path)
-    assert marker.exists() and r.returncode == 1 and b"64-bit" in r.stderr     # whole, it does run
+    assert marker.exists() and r.returncode == 1 and b"Stopped" in r.stderr     # whole, it does run
 
 
 # ── a throwaway copy of the app ────────────────────────────────────────────

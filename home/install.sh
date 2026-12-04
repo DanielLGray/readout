@@ -11,9 +11,8 @@
 # Everything is inside main(), which runs on the very last line. Piped into bash, the script runs as it
 # arrives, so a download cut short partway runs nothing, and no command inside can read the rest of the
 # script as its input.
-set -euo pipefail
-
 main() {
+set -euo pipefail
 cd /                                             # wherever it was started from, e.g. a private home folder
 # a Mac's terminal sends its own language settings over SSH (often one the Pi doesn't have, so apt warns
 # "Setting locale failed"): this one is always there
