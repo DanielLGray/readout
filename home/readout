@@ -2,6 +2,8 @@
 # readout: Readout at home, from the terminal. Installed by home/install.sh as /usr/local/bin/readout.
 set -euo pipefail
 [ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+cd /                                                  # wherever it was run from
+export LC_ALL=C.UTF-8                                 # not the Mac's language settings, sent over SSH
 . /etc/readout/home.conf                              # BASE, RUSER, LIB, UNITS, PORT, ETC, BIN
 APP="$BASE/app"; STATE="$BASE/state"; VENV="$BASE/venv"
 KEYS=(NCBI_EMAIL NCBI_API_KEY TMDB_TOKEN OPENALEX_API_KEY)

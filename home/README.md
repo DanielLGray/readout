@@ -25,20 +25,25 @@ computer free to sleep or be switched off. Any Pi that runs the 64-bit system wi
 
 A good card (marked A1 or A2) or a USB SSD lasts longest, and the official power supply avoids trouble.
 Most Pis have no clock that keeps time while they're off, so after a restart Readout's schedules wait
-until the network has set the time.
+until the network has set the time. In the first minutes after it starts, the Pi may also be updating
+itself; the installer says so and waits for that to finish.
 
 ## Set it up
 
 In a terminal on the Pi or computer (over SSH is fine):
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/DanielLGray/readout/main/home/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/DanielLGray/readout/main/home/install.sh | sudo bash
 ```
+
+(`wget -qO-` in place of `curl -fsSL` works too. If you'd rather read it first: download it with
+`curl -fsSLO` and the same address, look it over, then `sudo bash install.sh`.) Piping it in is safe even on
+a shaky connection: nothing runs until the whole script has arrived.
 
 It takes a few minutes and asks two things along the way: your keys (your email for PubMed, and the
 optional keys, which you can also add later with `sudo readout keys`), and whether to install
 Tailscale. If you say yes, it shows a link to sign in to Tailscale, and then prints Readout's address
-(something like `https://mint.tail1234.ts.net/`).
+(something like `https://readout.tail1234.ts.net/`).
 
 If Tailscale says HTTPS isn't on for your network, open the link it gives (or the Tailscale admin
 console → DNS → HTTPS Certificates), turn it on, and run `sudo readout url`.

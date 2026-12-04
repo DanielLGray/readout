@@ -2,12 +2,23 @@
 # Readout at home, on Linux Mint, Ubuntu, Debian or a Raspberry Pi (64-bit Raspberry Pi OS Lite, Trixie):
 # one command sets it all up.
 #
-#   wget -qO- https://raw.githubusercontent.com/DanielLGray/readout/main/home/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/DanielLGray/readout/main/home/install.sh | sudo bash
 #
-# or, from a copy of the repository:  sudo bash home/install.sh
+# (or wget -qO- in place of curl -fsSL), or, from a copy of the repository:  sudo bash home/install.sh
 # Run it again any time (sudo readout reinstall): it brings what's there up to date and keeps your data and keys.
 # What it does, step by step, is in home/README.md.
+#
+# Everything is inside main(), which runs on the very last line. Piped into bash, the script runs as it
+# arrives, so a download cut short partway runs nothing, and no command inside can read the rest of the
+# script as its input.
 set -euo pipefail
+
+main() {
+cd /                                             # wherever it was started from, e.g. a private home folder
+# a Mac's terminal sends its own language settings over SSH (often one the Pi doesn't have, so apt warns
+# "Setting locale failed"): this one is always there
+export LC_ALL=C.UTF-8
+export DEBIAN_FRONTEND=noninteractive        # apt never stops to ask a question
 
 BASE=${READOUT_BASE:-/var/lib/readout}           # Readout's code, data, history and Python packages
 ETC=${READOUT_ETC:-/etc/readout}                 # the keys, and where things are
@@ -52,8 +63,9 @@ mem=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo 2>/dev/null || ech
 
 say "1/7  Packages: git, Python and curl"
 if [ -z "${READOUT_SKIP_APT:-}" ]; then
-  apt-get update -qq
-  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git python3 python3-venv curl ca-certificates >/dev/null
+  wait_clock
+  apt_get update -qq
+  apt_get install -y -qq git python3 python3-venv curl ca-certificates >/dev/null
 fi
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' \
   || die "Readout needs Python 3.11 or newer; this computer has $(python3 -V 2>&1). Linux Mint 22 or newer has it."
@@ -139,3 +151,37 @@ cat <<EOF
 
   On this computer: readout status, readout run news, readout keys, readout url (more: readout help).
 EOF
+}
+
+# apt-get, waiting while the system's own updater has apt busy (often in the first minutes after a Pi
+# starts). DPkg::Lock::Timeout covers installing, but not "apt-get update", which would stop at once with
+# "Could not get lock": so that's tried again every 5 seconds, for up to 10 minutes.
+apt_get() {
+  local i err rc
+  err=$(mktemp)
+  for i in $(seq 120); do
+    rc=0; apt-get -o DPkg::Lock::Timeout=600 "$@" 2>"$err" || rc=$?
+    if [ "$rc" -eq 0 ] || ! grep -qE "Could not get lock|Unable to lock" "$err"; then
+      cat "$err" >&2; rm -f "$err"; return "$rc"
+    fi
+    [ "$i" -eq 1 ] && echo "  Waiting for the system's own software update to finish (up to 10 minutes)..."
+    sleep 5
+  done
+  cat "$err" >&2; rm -f "$err"; return 1
+}
+
+# A Raspberry Pi has no clock that keeps time while it's off. Until the network sets it, apt turns the
+# package lists down as "not valid yet", so this waits up to 2 minutes for the time to be set.
+wait_clock() {
+  local i
+  command -v timedatectl >/dev/null || return 0
+  [ "$(timedatectl show -p NTP --value 2>/dev/null)" = yes ] || return 0
+  for i in $(seq 40); do
+    [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = yes ] && return 0
+    [ "$i" -eq 1 ] && echo "  Waiting for the clock to be set from the internet..."
+    sleep 3
+  done
+  echo "  The clock still isn't set; trying anyway."
+}
+
+main "$@"
