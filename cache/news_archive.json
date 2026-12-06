@@ -12356,8 +12356,8 @@
   "5df1ce01032c": [
     "2026-11-30T10:00:13Z",
     "Using only body shape, AI model predicts disease risk",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "461323b30d73": [
     "2026-11-30T10:00:11Z",
@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -20508,7 +20508,7 @@
     "science"
   ],
   "c6d30e2aae52": [
-    "2026-12-05T03:17:04Z",
+    "2026-12-05T18:15:11Z",
     "Chi McBride, a Versatile Actor Across Film and Television, Dies at 65",
     "New York Times",
     "general"
@@ -20760,8 +20760,8 @@
     "general"
   ],
   "2e85b3299bc6": [
-    "2026-12-05T11:46:11Z",
-    "Five killed and foreign hostages seized in militant attack on Pakistan mine",
+    "2026-12-05T23:09:51Z",
+    "Three foreigners among eight killed in militant attack on Pakistan mine",
     "BBC News",
     "general"
   ],
@@ -21106,5 +21106,65 @@
     "Scientists discover a hidden backup power system inside the heart",
     "ScienceDaily",
     "health"
+  ],
+  "17736ef2739a": [
+    "2026-12-06T00:19:00Z",
+    "The Lawyer With Unenviable Task of Investigating What Happened at Nvidia",
+    "Wall Street Journal",
+    "general"
+  ],
+  "5ee112f56bf8": [
+    "2026-12-06T00:00:00Z",
+    "Did Warren Buffett Say It? Take Our Quiz",
+    "WSJ Markets",
+    "business"
+  ],
+  "2093284fd351": [
+    "2026-12-05T23:51:00Z",
+    "10 of the Best Wealth Management Firms: Well-Known Fiduciary Investment Companies to Consider",
+    "WSJ Markets",
+    "business"
+  ],
+  "eada3c60c0d9": [
+    "2026-12-05T23:47:23Z",
+    "Casino Executive and Seller of Military Arms Among Trump’s Recent Pardon Recipients",
+    "New York Times",
+    "general"
+  ],
+  "a847d4d6bc0e": [
+    "2026-12-05T23:17:00Z",
+    "U.S. Investigating Whether Friendly Fire Brought Down F-16 Near Iran",
+    "Wall Street Journal",
+    "general"
+  ],
+  "9d97d5f04c7a": [
+    "2026-12-05T22:59:01Z",
+    "Watch: What we know about attack on Pakistan mine",
+    "BBC News",
+    "general"
+  ],
+  "59cd9f504633": [
+    "2026-12-05T22:48:43Z",
+    "Young Nigerians going off campus and getting online as social media industry booms",
+    "NPR News",
+    "general"
+  ],
+  "a6f8de214e1c": [
+    "2026-12-05T22:44:14Z",
+    "Susan Russo, Who Challenged Her Firing Over the Pledge of Allegiance, Has Died",
+    "New York Times",
+    "general"
+  ],
+  "442adce6a9b0": [
+    "2026-12-05T22:42:54Z",
+    "This podcast brings you to the frontlines of Operation Metro Surge in Minnesota",
+    "NPR News",
+    "general"
+  ],
+  "db1fa22ad2fd": [
+    "2026-12-05T11:00:00Z",
+    "News Quiz for Dec. 5, 2026",
+    "WSJ Business",
+    "business"
   ]
 }
