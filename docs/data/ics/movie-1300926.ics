@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:The Angry Birds Movie 3
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1300926@readout
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:The Angry Birds Movie 3
+DESCRIPTION:Adventure\, Animation\, Comedy Red faces his greatest challeng
+ e yet—surviving fatherhood… while saving the world. Source: TMDB.
+URL:https://www.imdb.com/title/tt32557122/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

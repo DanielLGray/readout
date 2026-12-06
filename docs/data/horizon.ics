@@ -6,56 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:movie-1198746@readout
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:Above the Below
-DESCRIPTION:Action\, Thriller\, Science Fiction Three astronauts survive a
-  violently destructive re-entry\, only to discover their landing capsule 
- is sinking into the uncharted depths of the ocean. Completely cut off fro
- m the world\, they must battle both the sea and their isolation to surviv
- e. Source: TMDB.
-URL:https://www.imdb.com/title/tt29634374/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-940009@readout
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:Ray Gunn
-DESCRIPTION:Animation\, Science Fiction\, Crime In Metropia\, a gigantic c
- ity in an alternate future as seen from 1939\, private eye Raymond Gunn i
- s drawn into a case involving aliens\, murder and a multimedia star named
-  Venus Nova. Source: TMDB.
-URL:https://www.imdb.com/title/tt18270542/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1045968@readout
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:The Fox
-DESCRIPTION:Comedy\, Fantasy An affable foxhunter encounters a talking Fox
-  who offers him an opportunity to transform his fiancée into the perfect
-  woman. Source: TMDB.
-URL:https://www.imdb.com/title/tt12525406/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bls-jobs-report-2026-12-04@readout
-DTSTAMP:20261204T133000Z
-DTSTART:20261204T133000Z
-DTEND:20261204T143000Z
-SUMMARY:Jobs report
-DESCRIPTION:November 2026 numbers Payrolls and the unemployment rate\, fro
- m the Bureau of Labor Statistics. Source: BLS.
-URL:https://www.bls.gov/schedule/news_release/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:globes-noms-2026@readout
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261207
@@ -186,6 +136,17 @@ DESCRIPTION:Seasonal\, over the holidays (it also flew Nov 21–30) Reno
  –Dallas Love Field on Southwest for the holidays. Source: Reno-Tahoe ai
  rport's holiday schedule\, as reported Nov 24\, 2026.
 URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1300926@readout
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:The Angry Birds Movie 3
+DESCRIPTION:Adventure\, Animation\, Comedy Red faces his greatest challeng
+ e yet—surviving fatherhood… while saving the world. Source: TMDB.
+URL:https://www.imdb.com/title/tt32557122/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -395,6 +356,19 @@ DESCRIPTION:At 12:24 PM Reno time: the darkest nights of the month for sta
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:movie-1151265@readout
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Cloud Girl
+DESCRIPTION:Animation\, Adventure\, Fantasy The adventures of a young girl
+  named Providence\, who is entrusted with a magic quill that makes everyt
+ hing she writes come true. Faced with this incredible power\, she has to 
+ choose between living her dreams and saving the world. Source: TMDB.
+URL:https://www.imdb.com/title/tt20259240/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bls-jobs-report-2027-01-08@readout
 DTSTAMP:20270108T133000Z
 DTSTART:20270108T133000Z
@@ -477,10 +451,10 @@ DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Children of Blood and Bone
-DESCRIPTION:Fantasy\, Adventure In the world of Orïsha\, a young woman go
- es on a quest to reclaim the magic that was violently stolen from her peo
- ple. She and her brother ally with the daughter and son of the king to fi
- ght back against his brutal rule. Source: TMDB.
+DESCRIPTION:Fantasy\, Adventure\, Action In the world of Orïsha\, a young
+  woman goes on a quest to reclaim the magic that was violently stolen fro
+ m her people. She and her brother ally with the daughter and son of the k
+ ing to fight back against his brutal rule. Source: TMDB.
 URL:https://www.imdb.com/title/tt6779038/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -792,6 +766,21 @@ URL:https://www.nyse.com/markets/hours-calendars
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:movie-1480503@readout
+DTSTAMP:20270219T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:CoComelon: The Movie
+DESCRIPTION:Animation\, Family\, Adventure JJ embarks on the biggest adven
+ ture of his life: Kindergarten. But when\, on his first day at school\, J
+ J discovers that his beloved stuffed bear Boba has gone missing\, JJ and 
+ his friends Cody\, CeCe and Nina will begin a quest that will transport t
+ hem into a magical land ruled by Princess Harmony\, who has created a wor
+ ld with one rule: No singing. Source: TMDB.
+URL:https://www.imdb.com/title/tt31339071/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:eclipse-2027-02-20@readout
 DTSTAMP:20270220T000000Z
 DTSTART;VALUE=DATE:20270220
@@ -948,11 +937,11 @@ DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Sonic the Hedgehog 4
 DESCRIPTION:Comedy\, Action\, Family From a parallel universe where Eggman
-  has won and rules the entire world in San Francisco\, 2099\, alongside h
- is best friend Neo Metal Sonic\, in a post-apocalyptic future\, Amy trave
- ls back to the present\, where Sonic\, Tails\, and Knuckles are\, to help
-  them on a mission to travel through time\, destroy the Metal Sonics\, an
- d collect the Time Stones before the… Source: TMDB.
+  has won and rules the entire world in Tel Aviv\, 2099\, alongside his be
+ st friend Zavok\, in a post-apocalyptic future\, Amy travels back to the 
+ present\, where Sonic\, Tails\, and Knuckles are\, to help them on a miss
+ ion to travel through time\, destroy the Deadly Six\, and collect the Tim
+ e Stones before the dangerous… Source: TMDB.
 URL:https://www.imdb.com/title/tt16744566/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1563,12 +1552,12 @@ DTSTAMP:20270618T000000Z
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
 SUMMARY:Spider-Man: Beyond the Spider-Verse
-DESCRIPTION:Animation\, Action\, Adventure Hunted by Miguel O'Hara's Spide
- r Society and betrayed by his friends\, Miles finds himself in the darkes
- t corners of the Spider-Verse in search of a way home. Knowing that his f
- amily has been not only fractured but endangered by his calling\, it's a 
- race against the clock for Miles to travel across the wildest reaches of 
- time and space to fight for and… Source: TMDB.
+DESCRIPTION:Animation\, Action\, Adventure Hunted by Miguel O’Hara’s S
+ pider Society and uncertain whether he can trust the friends who once sto
+ od beside him\, Miles finds himself trapped in a universe where he comes 
+ face-to-face with the Prowler - an alternate version of himself who never
+  became Spider-Man. With his father’s life at stake\, Miles has to find
+  his way home and fight to change a… Source: TMDB.
 URL:https://www.imdb.com/title/tt16360004/
 TRANSP:TRANSPARENT
 END:VEVENT
