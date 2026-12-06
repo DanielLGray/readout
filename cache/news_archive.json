@@ -12356,8 +12356,8 @@
   "5df1ce01032c": [
     "2026-11-30T10:00:13Z",
     "Using only body shape, AI model predicts disease risk",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "461323b30d73": [
     "2026-11-30T10:00:11Z",
@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -20472,7 +20472,7 @@
     "health"
   ],
   "9ce2cd78e069": [
-    "2026-12-05T03:53:04Z",
+    "2026-12-06T02:39:28Z",
     "Man Dies A Week After Subway Attack, Family Says",
     "New York Times",
     "general"
@@ -20808,7 +20808,7 @@
     "sff"
   ],
   "5b1b5852dac8": [
-    "2026-12-05T10:02:35Z",
+    "2026-12-05T23:13:49Z",
     "Army Set to Execute Nidal Hasan by Firing Squad",
     "New York Times",
     "general"
@@ -21166,5 +21166,77 @@
     "News Quiz for Dec. 5, 2026",
     "WSJ Business",
     "business"
+  ],
+  "f2c74cb25d48": [
+    "2026-12-06T02:41:51Z",
+    "C.I.A. Chief Broadly Confirms Alice Huang’s Ties to Chinese Intelligence",
+    "New York Times",
+    "general"
+  ],
+  "533a345a8324": [
+    "2026-12-06T02:37:57Z",
+    "SpaceX launches classified spy satellites from California for US National Reconnaissance Office (photos)",
+    "Space.com",
+    "science"
+  ],
+  "da5bba2c1d1f": [
+    "2026-12-06T02:32:44Z",
+    "Military Execution of Mass Shooter Brings Closure, Opposition in Fort Hood",
+    "New York Times",
+    "general"
+  ],
+  "398fb2bf5057": [
+    "2026-12-06T02:26:00Z",
+    "Pixel Scroll 12/5/26 It’s A Pixel Party, Who Could Scroll For More; Everybody’s Filing, Leave Your Comments At The Door",
+    "File 770",
+    "sff"
+  ],
+  "75ac37139c53": [
+    "2026-12-06T01:30:01Z",
+    "Simulations reveal what governs particle motion as a liquid approaches the glass transition",
+    "Phys.org",
+    "science"
+  ],
+  "9db285762d31": [
+    "2026-12-06T01:00:05Z",
+    "The Firing Squad Execution of the Fort Hood Killer",
+    "New York Times",
+    "general"
+  ],
+  "028e252560ae": [
+    "2026-12-06T01:00:00Z",
+    "The Hardest Financial Decision in Retirement Isn’t Your Portfolio. It’s Your House.",
+    "WSJ Markets",
+    "business"
+  ],
+  "17f2e595fbe8": [
+    "2026-12-06T00:56:38Z",
+    "Wisconsin G.O.P. Votes Out Chairman After Dismal Midterm Election",
+    "New York Times",
+    "general"
+  ],
+  "f4c36d7f1f96": [
+    "2026-12-06T00:43:39Z",
+    "China Tested a Space-Based Weapon, U.S. Official Says",
+    "New York Times",
+    "general"
+  ],
+  "3cf9cfdf5356": [
+    "2026-12-06T00:28:49Z",
+    "Trump renames 2 California landmarks in honor of John Wayne after airport name change",
+    "NPR News",
+    "general"
+  ],
+  "7608216b8bac": [
+    "2026-12-05T22:43:00Z",
+    "Bidders for Future Worldcons and Smofcons Heard from in Smofcon 43 Q&A Session",
+    "File 770",
+    "sff"
+  ],
+  "5f43b14d67c3": [
+    "2026-11-30T23:01:14Z",
+    "Some older players are opting for \"walking soccer\" to avoid injury",
+    "NPR Health",
+    "health"
   ]
 }
