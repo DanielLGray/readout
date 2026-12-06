@@ -12356,8 +12356,8 @@
   "5df1ce01032c": [
     "2026-11-30T10:00:13Z",
     "Using only body shape, AI model predicts disease risk",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "461323b30d73": [
     "2026-11-30T10:00:11Z",
@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -21374,8 +21374,8 @@
   "25887d852a25": [
     "2026-12-06T12:00:00Z",
     "Could a new treatment for West Nile and dengue come from… iguanas?",
-    "NPR Health",
-    "health"
+    "NPR Science",
+    "science"
   ],
   "3416b40be8a6": [
     "2026-12-06T12:00:00Z",
@@ -21438,8 +21438,8 @@
     "general"
   ],
   "ef9f5dd46fea": [
-    "2026-12-06T10:02:24Z",
-    "Some Californians Call John Wayne Renaming Fight a ‘Waste of Time’",
+    "2026-12-06T20:54:49Z",
+    "Trump’s Renaming of California Landmarks for John Wayne Is a ‘Waste of Time,’ Some Say",
     "New York Times",
     "general"
   ],
@@ -21450,10 +21450,10 @@
     "business"
   ],
   "e0bb434e69ff": [
-    "2026-12-06T10:02:14Z",
+    "2026-12-06T16:46:39Z",
     "El Niño Is Weakening a Key Natural Defense Against Warming",
-    "New York Times",
-    "general"
+    "New York Times Science",
+    "science"
   ],
   "15683596fab0": [
     "2026-12-06T10:01:55Z",
@@ -21742,5 +21742,83 @@
     "Sympathy and Indignation in China After Huang’s Grilling in Congress",
     "New York Times Business",
     "business"
+  ],
+  "f2adb76ff77f": [
+    "2026-12-06T22:20:01Z",
+    "Elephant seal tracking suggests birds are more likely to carry bird flu between seal colonies",
+    "Phys.org",
+    "science"
+  ],
+  "5437f9ff5fe0": [
+    "2026-12-06T21:51:50Z",
+    "‘Incorrect Targeting’ by Another U.S. Aircraft Downed F-16 in Strait of Hormuz",
+    "New York Times",
+    "general"
+  ],
+  "7a1f44bdcc00": [
+    "2026-12-06T21:49:58Z",
+    "Senator Chuck Schumer Announces Retirement Plan: What to Know",
+    "New York Times",
+    "general"
+  ],
+  "0c75a2ff7cd7": [
+    "2026-12-06T21:45:07Z",
+    "I found out I had incurable bowel cancer at 21 - you're never 'too young'",
+    "BBC Health",
+    "health"
+  ],
+  "61873173899c": [
+    "2026-12-06T21:34:20Z",
+    "U.S. to Buy Delaney Hall Detention Center in Newark, Records Show",
+    "New York Times",
+    "general"
+  ],
+  "6fa99fa370e5": [
+    "2026-12-06T21:27:27Z",
+    "Watch: Destruction as tornadoes hit southern US states",
+    "BBC News",
+    "general"
+  ],
+  "b4b14c610195": [
+    "2026-12-06T21:20:01Z",
+    "Gaia observes the movements of galaxies—millions of light-years away",
+    "Phys.org",
+    "science"
+  ],
+  "0d6cb3eadc1b": [
+    "2026-12-06T20:46:57Z",
+    "Gadi Eisenkot set to become Israel's next prime minister: Here's what to know",
+    "NPR News",
+    "general"
+  ],
+  "7342952161f9": [
+    "2026-12-06T20:31:20Z",
+    "Schumer’s Retirement Sharpens a Dilemma for Ocasio-Cortez: Run for Senate or President?",
+    "New York Times",
+    "general"
+  ],
+  "f4bf38ea38a7": [
+    "2026-12-06T20:18:18Z",
+    "Trump Posts Renderings of a Transformed Kennedy Center to Truth Social",
+    "New York Times",
+    "general"
+  ],
+  "495e7c723d96": [
+    "2026-12-06T20:06:54Z",
+    "Hiker’s Fatal Fall in Colorado Mountains Is the Second in Less Than Two Weeks",
+    "New York Times",
+    "general"
+  ],
+  "701f72528b6c": [
+    "2026-12-06T20:00:02Z",
+    "How nickel water‑splitting electrodes work: Active layers seen in real time",
+    "Phys.org",
+    "science"
+  ],
+  "ea0de2212b44": [
+    "2026-12-06T19:55:10Z",
+    "Here are 5 things to know about Gadi Eisenkot.",
+    "New York Times",
+    "general"
   ]
 }
