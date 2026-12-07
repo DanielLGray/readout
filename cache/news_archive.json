@@ -12356,8 +12356,8 @@
   "5df1ce01032c": [
     "2026-11-30T10:00:13Z",
     "Using only body shape, AI model predicts disease risk",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "461323b30d73": [
     "2026-11-30T10:00:11Z",
@@ -12882,10 +12882,10 @@
     "science"
   ],
   "0d926f8e3e53": [
-    "2026-11-30T16:49:17Z",
+    "2026-12-07T18:51:37Z",
     "Unions Put Health Care Atop Wish List for Democrats in Congress",
-    "New York Times Health",
-    "health"
+    "New York Times Business",
+    "business"
   ],
   "04d0c3497737": [
     "2026-11-30T16:43:10Z",
@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -20814,8 +20814,8 @@
     "general"
   ],
   "a33567c427c1": [
-    "2026-12-05T10:02:30Z",
-    "Fact-Checking Trump’s Statements on A.I.",
+    "2026-12-07T18:17:04Z",
+    "Fact-Checking Trump’s Statements on Nvidia’s Chips, A.I. and Data Centers",
     "New York Times",
     "general"
   ],
@@ -21474,7 +21474,7 @@
     "business"
   ],
   "9119ab617321": [
-    "2026-12-06T10:00:11Z",
+    "2026-12-07T19:35:51Z",
     "Babylist Expands to Stores and Media to Compete in the Momfluencer Era",
     "New York Times Business",
     "business"
@@ -22045,7 +22045,7 @@
   ],
   "d49bf06a9b56": [
     "2026-12-07T16:42:58Z",
-    "Dozens of Arkansas Lawyers With Altered Bar Scores Will Lose Licenses",
+    "Scores of Arkansas Lawyers With Altered Bar Results Will Lose Licenses",
     "New York Times",
     "general"
   ],
@@ -22082,8 +22082,8 @@
   "25dd2bdfa626": [
     "2026-12-07T16:19:46Z",
     "Elizabeth Warren Is Back and Ready to Take On Trump and Corporate America",
-    "New York Times Business",
-    "business"
+    "New York Times",
+    "general"
   ],
   "ee4bad33c69e": [
     "2026-12-07T16:16:27Z",
@@ -22166,8 +22166,8 @@
   "4f8228145340": [
     "2026-12-07T15:38:23Z",
     "Tesla and SpaceX call off a merger — at least for now",
-    "NPR Business",
-    "business"
+    "NPR News",
+    "general"
   ],
   "50ad4f59abb1": [
     "2026-12-07T15:38:13Z",
@@ -22382,8 +22382,8 @@
   "c151d2a2683e": [
     "2026-12-07T10:01:00Z",
     "He loved his public radio job. Then Alabama passed the 'Gulf of America' law",
-    "NPR Business",
-    "business"
+    "NPR News",
+    "general"
   ],
   "d94f5fa9451b": [
     "2026-12-07T10:00:58Z",
@@ -22600,5 +22600,227 @@
     "The JPMorgan Sexual Assault Lawsuit Is Having One Problem After Another",
     "WSJ Business",
     "business"
+  ],
+  "c6ab6afea5e9": [
+    "2026-12-07T20:40:11Z",
+    "Foundation model for super-resolution microscopy simplifies nanoscale image analysis",
+    "Phys.org",
+    "science"
+  ],
+  "91744fc5af0e": [
+    "2026-12-07T20:36:18Z",
+    "Key Lawmakers Agree on New Aviation Rules After 2025 Midair Collision",
+    "New York Times",
+    "general"
+  ],
+  "c456cbf71110": [
+    "2026-12-07T20:30:00Z",
+    "My husband’s family cut us out of his grandmother’s will and ghosted us. How can we get justice?",
+    "MarketWatch",
+    "business"
+  ],
+  "0c0ef9233989": [
+    "2026-12-07T20:26:16Z",
+    "White House uses $300m in settlement funds for Trump's DC projects",
+    "BBC News",
+    "general"
+  ],
+  "ce5e80b01af4": [
+    "2026-12-07T20:24:00Z",
+    "A growing share of retirees say they saved far too little — and rising costs are hitting hard",
+    "MarketWatch",
+    "business"
+  ],
+  "c52121750b60": [
+    "2026-12-07T20:22:00Z",
+    "Oil Settles Lower for Third Straight Session",
+    "WSJ Markets",
+    "business"
+  ],
+  "ff3e720d5485": [
+    "2026-12-07T20:21:48Z",
+    "Chris Murphy In Video Says He’s Recovering From Stroke",
+    "New York Times",
+    "general"
+  ],
+  "258354b28d5d": [
+    "2026-12-07T20:20:08Z",
+    "Social grooming by mice slows spread of tick-borne disease, study finds",
+    "Phys.org",
+    "science"
+  ],
+  "f5ffb02e53d1": [
+    "2026-12-07T20:20:06Z",
+    "How mammals re-engineered their backbones to return to the sea",
+    "Phys.org",
+    "science"
+  ],
+  "53b7d5944b53": [
+    "2026-12-07T20:08:00Z",
+    "Nvidia’s stock drops as 10-Q delay raises fresh questions for investors",
+    "MarketWatch",
+    "business"
+  ],
+  "d4906debe65c": [
+    "2026-12-07T20:06:00Z",
+    "Tesla’s stock slides as SpaceX merger talks are called off, but one analyst sees a ‘silver lining’",
+    "MarketWatch",
+    "business"
+  ],
+  "f3050da6db9d": [
+    "2026-12-07T20:00:25Z",
+    "Florida mangroves account for over $14 billion in home asset value, new study finds",
+    "Phys.org",
+    "science"
+  ],
+  "9800265c88f1": [
+    "2026-12-07T19:55:48Z",
+    "1st trailer for 'The Simpsons vs. The Future' drops, spoofing 'Avengers: Doomsday' with Homer as Captain America and Bart as Thor (video)",
+    "Space.com",
+    "science"
+  ],
+  "bd17dd9d3429": [
+    "2026-12-07T19:46:45Z",
+    "Radiology needs seat at table for mass casualty care",
+    "AuntMinnie",
+    "industry"
+  ],
+  "a9e1043fd2b9": [
+    "2026-12-07T19:45:33Z",
+    "Can A.I. Help Houses Go Up Faster?",
+    "New York Times Business",
+    "business"
+  ],
+  "818dee97e1bf": [
+    "2026-12-07T19:44:35Z",
+    "STAT+: Eli Lilly to advance monthly obesity drug to late-stage trials",
+    "STAT",
+    "health"
+  ],
+  "0b1a743a5041": [
+    "2026-12-07T19:43:35Z",
+    "Justices Seem Receptive to Parental Rights in Case Over Trans Minors",
+    "New York Times",
+    "general"
+  ],
+  "d0f3472dd6d8": [
+    "2026-12-07T19:38:29Z",
+    "Overwatch Teases Official Fallout Crossover",
+    "Polygon",
+    "sff"
+  ],
+  "c9a07b9d1b98": [
+    "2026-12-07T19:35:00Z",
+    "Stocks Decline, Tesla Shares Slide After SpaceX Merger Talks End",
+    "WSJ Markets",
+    "business"
+  ],
+  "094ccb4589ad": [
+    "2026-12-07T19:27:00Z",
+    "U.S. Treasury Yields Steady",
+    "WSJ Markets",
+    "business"
+  ],
+  "9edefa9699f1": [
+    "2026-12-07T19:20:13Z",
+    "Glow-in-the-dark scorpion found in the Atacama Desert is a never-before-seen species",
+    "Live Science",
+    "science"
+  ],
+  "10dc66b493dc": [
+    "2026-12-07T19:06:03Z",
+    "These Classic Cars Also Have a Secret Weapon",
+    "New York Times Business",
+    "business"
+  ],
+  "f9f4b12a1c23": [
+    "2026-12-07T19:00:00Z",
+    "The Yellowjackets Attend Their Own Funeral in “She’s Made of Iron, Sir”",
+    "Reactor",
+    "sff"
+  ],
+  "20c67b5e8722": [
+    "2026-12-07T18:47:09Z",
+    "Food Banks Need Protein, Too. Will a Herd of Bison Help?",
+    "New York Times Business",
+    "business"
+  ],
+  "270292557de2": [
+    "2026-12-07T18:40:15Z",
+    "Golden Globes Snubs and Surprises: ‘Dune: Part Three,’ ‘You Can See Everything’ and More",
+    "New York Times",
+    "general"
+  ],
+  "d67b23f1d255": [
+    "2026-12-07T18:35:26Z",
+    "Trump Officials Issue Synthetic Kratom Ban but Spare Plant Used in Supplements",
+    "MedPage Today",
+    "health"
+  ],
+  "23a7f1b52f35": [
+    "2026-12-07T18:30:18Z",
+    "BG3 Is the 'Perfect' D&D Experience, WOTC Boss Says. He's Completely Wrong",
+    "Polygon",
+    "sff"
+  ],
+  "43c2d6647a04": [
+    "2026-12-07T18:13:00Z",
+    "Without Tesla, SpaceX Is on Its Own Dime",
+    "WSJ Business",
+    "business"
+  ],
+  "7f0440a45882": [
+    "2026-12-07T18:08:00Z",
+    "Kelvin waves from the Super El Niño are about to push California’s sea levels even higher",
+    "Scientific American",
+    "science"
+  ],
+  "e34ef3b68a2a": [
+    "2026-12-07T18:01:11Z",
+    "Senior doctors in Scotland vote to strike in pay dispute",
+    "BBC Health",
+    "health"
+  ],
+  "a95043a82526": [
+    "2026-12-07T18:00:00Z",
+    "Why Shoppers Are Suddenly Flocking Back to Gap",
+    "WSJ Business",
+    "business"
+  ],
+  "3dc77706fbd4": [
+    "2026-12-07T18:00:00Z",
+    "Babylon 5 Rewatch: Crusade’s “The Rules of the Game”",
+    "Reactor",
+    "sff"
+  ],
+  "4922e5b8ba1d": [
+    "2026-12-07T17:34:58Z",
+    "After Youth Gender Care Bans, Hormone Prescription Fills Fell",
+    "MedPage Today",
+    "health"
+  ],
+  "332c42c717f1": [
+    "2026-12-07T17:19:31Z",
+    "Watch China's Tianwen-2 asteroid probe collect rare samples from Earth's 'mini-moon' Kamo'oalewa (video)",
+    "Space.com",
+    "science"
+  ],
+  "383ab4645fef": [
+    "2026-12-07T16:55:56Z",
+    "Biomarker Shows Promise in Testicular Germ Cell Tumors",
+    "MedPage Today",
+    "health"
+  ],
+  "9c9bf6b1b1d1": [
+    "2026-12-07T16:25:38Z",
+    "New Option for Lupus Gets FDA's Blessing",
+    "MedPage Today",
+    "health"
+  ],
+  "c90a40b60da9": [
+    "2026-12-07T16:10:45Z",
+    "Parasitic Twin Removed From 10-Year-Old's Abdomen",
+    "MedPage Today",
+    "health"
   ]
 }
