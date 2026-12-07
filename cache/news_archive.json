@@ -12356,8 +12356,8 @@
   "5df1ce01032c": [
     "2026-11-30T10:00:13Z",
     "Using only body shape, AI model predicts disease risk",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "461323b30d73": [
     "2026-11-30T10:00:11Z",
@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -21374,8 +21374,8 @@
   "25887d852a25": [
     "2026-12-06T12:00:00Z",
     "Could a new treatment for West Nile and dengue come from… iguanas?",
-    "NPR Science",
-    "science"
+    "NPR Health",
+    "health"
   ],
   "3416b40be8a6": [
     "2026-12-06T12:00:00Z",
@@ -22146,7 +22146,7 @@
     "sff"
   ],
   "10d695bf0ca6": [
-    "2026-12-07T15:56:07Z",
+    "2026-12-07T21:41:17Z",
     "Charles O’Rear, Whose Verdant Landscape Became the Backdrop for Windows XP, Dies",
     "New York Times",
     "general"
@@ -22166,8 +22166,8 @@
   "4f8228145340": [
     "2026-12-07T15:38:23Z",
     "Tesla and SpaceX call off a merger — at least for now",
-    "NPR News",
-    "general"
+    "NPR Business",
+    "business"
   ],
   "50ad4f59abb1": [
     "2026-12-07T15:38:13Z",
@@ -22188,8 +22188,8 @@
     "science"
   ],
   "0eeba9623b1f": [
-    "2026-12-07T15:29:00Z",
-    "Natural Gas Falls as Traders Evaluate Weather Outlook",
+    "2026-12-07T20:29:00Z",
+    "Natural Gas Tumbles 3% on Warmer Trend",
     "WSJ Markets",
     "business"
   ],
@@ -22224,7 +22224,7 @@
     "business"
   ],
   "d78c8723b864": [
-    "2026-12-07T15:09:32Z",
+    "2026-12-07T21:50:53Z",
     "Tesla and SpaceX End Merger Talks as Companies Disgree on Valuation",
     "New York Times Business",
     "business"
@@ -22382,8 +22382,8 @@
   "c151d2a2683e": [
     "2026-12-07T10:01:00Z",
     "He loved his public radio job. Then Alabama passed the 'Gulf of America' law",
-    "NPR News",
-    "general"
+    "NPR Business",
+    "business"
   ],
   "d94f5fa9451b": [
     "2026-12-07T10:00:58Z",
@@ -22687,7 +22687,7 @@
   ],
   "a9e1043fd2b9": [
     "2026-12-07T19:45:33Z",
-    "Can A.I. Help Houses Go Up Faster?",
+    "Housing Is Expensive. Red Tape Makes It Worse. Could A.I. Help?",
     "New York Times Business",
     "business"
   ],
@@ -22822,5 +22822,317 @@
     "Parasitic Twin Removed From 10-Year-Old's Abdomen",
     "MedPage Today",
     "health"
+  ],
+  "c434642f9925": [
+    "2026-12-07T22:40:07Z",
+    "Independent tests back up EPA: No rise in lead levels found after Iowa Army explosion",
+    "Phys.org",
+    "science"
+  ],
+  "a41a291efaa3": [
+    "2026-12-07T22:40:01Z",
+    "New software estimates how much CO₂ crushed rock can remove on farmland",
+    "Phys.org",
+    "science"
+  ],
+  "160dcb786246": [
+    "2026-12-07T22:33:51Z",
+    "Man Sentenced for Igniting 2024 Park Fire, One of California’s Largest Blazes",
+    "New York Times",
+    "general"
+  ],
+  "4d4182d8b1cd": [
+    "2026-12-07T22:30:01Z",
+    "Diabetics are willing to consider insulin from a transgenic dairy cow",
+    "Phys.org",
+    "science"
+  ],
+  "22e71ca9e314": [
+    "2026-12-07T22:28:00Z",
+    "AT&T Anticipates Customer Growth in Fourth Quarter",
+    "WSJ Business",
+    "business"
+  ],
+  "f4de81bbc900": [
+    "2026-12-07T22:20:10Z",
+    "New research explores connection between stem cells and plant growth",
+    "Phys.org",
+    "science"
+  ],
+  "8c62189af904": [
+    "2026-12-07T22:16:39Z",
+    "Vance Defends Jensen Huang and Calls on Congress to Strengthen Export Controls",
+    "New York Times",
+    "general"
+  ],
+  "75ec4c98cf46": [
+    "2026-12-07T22:15:45Z",
+    "Pilot Who Dropped Leaflets Over Cuba Is Hiding in the Everglades",
+    "New York Times",
+    "general"
+  ],
+  "89b511b7e334": [
+    "2026-12-07T22:15:03Z",
+    "In-N-Out Ordered to Pay More Than $21 Million in Disability Lawsuit",
+    "New York Times",
+    "general"
+  ],
+  "29bab3f1f638": [
+    "2026-12-07T22:12:38Z",
+    "Death of Chinese immigrant attacked on NYC subway sparks outcry",
+    "NPR News",
+    "general"
+  ],
+  "fbf9586e0e75": [
+    "2026-12-07T22:12:00Z",
+    "12,000 Books Banned In Ireland Will Be Made Available To The Public; Will These Comics Be Among Them?",
+    "File 770",
+    "sff"
+  ],
+  "a56a3db26615": [
+    "2026-12-07T22:11:00Z",
+    "What Nvidia’s Legal Chief Told Congress About the Jensen Huang Saga",
+    "WSJ Business",
+    "business"
+  ],
+  "309096f22dc9": [
+    "2026-12-07T22:01:33Z",
+    "Beware of Food Wrappers With Potentially Heart-Harming Chemicals, Study Says",
+    "MedPage Today",
+    "health"
+  ],
+  "323f76c47498": [
+    "2026-12-07T22:01:20Z",
+    "Snow season kicks off well in the Sierra Nevada mountain range",
+    "NPR News",
+    "general"
+  ],
+  "7c9a4b125df2": [
+    "2026-12-07T22:01:14Z",
+    "How power factors into the Jacky Liang tragedy",
+    "NPR News",
+    "general"
+  ],
+  "59e5b831e16b": [
+    "2026-12-07T22:00:34Z",
+    "Haley Stevens, Democratic Outcast, Plans to Meet With Trump",
+    "New York Times",
+    "general"
+  ],
+  "b1f994b4483d": [
+    "2026-12-07T21:58:57Z",
+    "Beyond the Spider-Verse Writers Say the Trilogy’s Final Movie Hasn’t Changed Much Despite the Delay",
+    "Reactor",
+    "sff"
+  ],
+  "0725890f98b3": [
+    "2026-12-07T21:57:52Z",
+    "First images from NASA's Roman Space Telescope capture the universe like never before",
+    "NPR News",
+    "general"
+  ],
+  "88bcd97df5e5": [
+    "2026-12-07T21:57:00Z",
+    "Toll Bros. Says Rising Rates Weighed Further on Housing Demand",
+    "WSJ Business",
+    "business"
+  ],
+  "66d4aeebaaf1": [
+    "2026-12-07T21:51:50Z",
+    "Will Ocasio-Cortez Seek Schumer’s Seat? Here’s Who Else Might Run.",
+    "New York Times",
+    "general"
+  ],
+  "b8b58f62e887": [
+    "2026-12-07T21:51:39Z",
+    "RSNA: Electrode choice comes into focus in electrosclerotherapy",
+    "AuntMinnie Europe",
+    "industry"
+  ],
+  "86f2dee48d32": [
+    "2026-12-07T21:51:00Z",
+    "Bitcoin’s doomsday clock is ticking again. Is the AI encryption scare just a blip, or something worse?",
+    "MarketWatch",
+    "business"
+  ],
+  "2d123e6b2af0": [
+    "2026-12-07T21:46:05Z",
+    "After Years of Supporting Doctor-Assisted Death, Diane Rehm Plans Her Own",
+    "New York Times Health",
+    "health"
+  ],
+  "150f4f61306b": [
+    "2026-12-07T21:45:02Z",
+    "EUSOBI issues first recommendations on contrast-enhanced mammography",
+    "AuntMinnie Europe",
+    "industry"
+  ],
+  "b954f6ef16c9": [
+    "2026-12-07T21:42:39Z",
+    "Trump Threatens to Halt Ukraine Aid if Government Shuts Down",
+    "New York Times",
+    "general"
+  ],
+  "8a5fb8b5613f": [
+    "2026-12-07T21:39:52Z",
+    "T. Cullen Davis, Among Richest Men Ever Tried for Murder in U.S., Has Died",
+    "New York Times",
+    "general"
+  ],
+  "75edc883f622": [
+    "2026-12-07T21:39:32Z",
+    "Deep learning promising for kidney cancer screening",
+    "AuntMinnie Europe",
+    "industry"
+  ],
+  "ebd71c781fac": [
+    "2026-12-07T21:38:05Z",
+    "Vietnamese flavors have made their way into dessert at this Brooklyn bakery",
+    "NPR News",
+    "general"
+  ],
+  "7772f62ad96d": [
+    "2026-12-07T21:33:37Z",
+    "See the first images from NASA’s Roman space telescope",
+    "Science News",
+    "science"
+  ],
+  "09f8cd5eaab6": [
+    "2026-12-07T21:30:00Z",
+    "Speculation swirls around Chinese test of space-based weapon system",
+    "Scientific American",
+    "science"
+  ],
+  "4b5e7ed3f78c": [
+    "2026-12-07T21:30:00Z",
+    "Micron is ‘the canary in the AI coal mine,’ raising the stakes for next week’s earnings",
+    "MarketWatch",
+    "business"
+  ],
+  "6a1e031bf6a0": [
+    "2026-12-07T21:29:34Z",
+    "Gold-covered wreaths discovered in lavish 2,200-year-old burial mound the length of a football field in Romania",
+    "Live Science",
+    "science"
+  ],
+  "b24668056470": [
+    "2026-12-07T21:27:00Z",
+    "Lilly’s newest weight-loss shot helped patients lose more weight than Zepbound",
+    "MarketWatch",
+    "business"
+  ],
+  "a36b2577ef05": [
+    "2026-12-07T21:26:00Z",
+    "Grand Jury Indicts 17-Year-Old on Murder Charge in Subway Beating Death",
+    "Wall Street Journal",
+    "general"
+  ],
+  "232bb70e885b": [
+    "2026-12-07T21:26:00Z",
+    "U.S. Stocks Fall as Flight From Tech Continues",
+    "WSJ Markets",
+    "business"
+  ],
+  "c52a3aa5facf": [
+    "2026-12-07T21:17:11Z",
+    "NASA unveils stunning 1st images from Nancy Grace Roman Space Telescope to reveal 'just how extraordinarily beautiful the universe really is'",
+    "Space.com",
+    "science"
+  ],
+  "a1958459c427": [
+    "2026-12-07T21:13:50Z",
+    "How 23/5 stock trading could change the markets",
+    "NPR Business",
+    "business"
+  ],
+  "787019ba964e": [
+    "2026-12-07T21:12:05Z",
+    "No Clear Graft Function Gain With Eplerenone After Kidney Transplant",
+    "MedPage Today",
+    "health"
+  ],
+  "98d41d74a14b": [
+    "2026-12-07T21:10:06Z",
+    "NASA’s Roman Telescope Delivers Its Jaw-Dropping First Images",
+    "New York Times Science",
+    "science"
+  ],
+  "8edabee42b37": [
+    "2026-12-07T21:09:53Z",
+    "Nancy Grace Roman telescope shows off its 'superpowers' with stunning debut photos of the universe",
+    "Live Science",
+    "science"
+  ],
+  "fb520e2f9994": [
+    "2026-12-07T21:04:18Z",
+    "5 Years Later, D&D’s Best Magic: The Gathering Crossover Deserves a Second Look",
+    "Polygon",
+    "sff"
+  ],
+  "d24c0312d33b": [
+    "2026-12-07T20:56:22Z",
+    "'Spider-Man: Beyond The Spider-Verse' Delivers Another Historic First For Animation",
+    "Inverse",
+    "sff"
+  ],
+  "614e0ecc8ec4": [
+    "2026-12-07T20:45:00Z",
+    "First images from NASA’s Roman Space Telescope kick off new astronomical era",
+    "Scientific American",
+    "science"
+  ],
+  "db9b358c5144": [
+    "2026-12-07T20:37:09Z",
+    "NASA Releases First Images From Nancy Grace Roman Space Telescope",
+    "NASA",
+    "science"
+  ],
+  "d0da4563dcab": [
+    "2026-12-07T20:36:30Z",
+    "NASA’s Roman Image of Orion Nebula Showcases Widespread Star Birth",
+    "NASA",
+    "science"
+  ],
+  "cfb36465f7e3": [
+    "2026-12-07T20:36:13Z",
+    "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+    "NASA",
+    "science"
+  ],
+  "ce7594ffc85d": [
+    "2026-12-07T20:23:10Z",
+    "Low-Intensity Ultrasound Shows Promise in Early Study for Schizophrenia Delusions",
+    "MedPage Today",
+    "health"
+  ],
+  "81a82572d99c": [
+    "2026-12-07T20:19:59Z",
+    "Weekly Bestsellers, 7 December 2026",
+    "Locus",
+    "sff"
+  ],
+  "2f50df50e4e6": [
+    "2026-12-07T19:27:00Z",
+    "U.S. Treasury Yields Steady",
+    "WSJ Business",
+    "business"
+  ],
+  "a3b26baf1fe0": [
+    "2026-12-07T18:40:31Z",
+    "Liver CT imaging may detect early signs of heart failure",
+    "Cardiovascular Business",
+    "industry"
+  ],
+  "22f2b5f35dec": [
+    "2026-12-07T17:53:51Z",
+    "Farm bill deal would delay increased state cost-share for nutrition assistance",
+    "Stateline",
+    "general"
+  ],
+  "6f73acb6689b": [
+    "2026-12-07T04:00:00Z",
+    "NASA’s Roman telescope reveals its first sweeping views",
+    "Science",
+    "science"
   ]
 }
