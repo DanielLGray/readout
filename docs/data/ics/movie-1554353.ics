@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:The Simpsons vs. the Future: The Movie
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1554353@readout
+DTSTAMP:20270903T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:The Simpsons vs. the Future: The Movie
+DESCRIPTION:Animation\, Comedy\, Science Fiction Twenty years after their 
+ big-screen debut\, the Simpsons are back in theaters\, and this time they
+ ’re taking on their future selves. Source: TMDB.
+URL:https://www.imdb.com/title/tt38561132/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

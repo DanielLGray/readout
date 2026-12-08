@@ -318,19 +318,6 @@ DESCRIPTION:At 12:24 PM Reno time: the darkest nights of the month for sta
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:movie-1151265@readout
-DTSTAMP:20270108T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:Cloud Girl
-DESCRIPTION:Animation\, Adventure\, Fantasy The adventures of a young girl
-  named Providence\, who is entrusted with a magic quill that makes everyt
- hing she writes come true. Faced with this incredible power\, she has to 
- choose between living her dreams and saving the world. Source: TMDB.
-URL:https://www.imdb.com/title/tt20259240/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:bls-jobs-report-2027-01-08@readout
 DTSTAMP:20270108T133000Z
 DTSTART:20270108T133000Z
@@ -707,12 +694,11 @@ DTSTAMP:20270212T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Wishful Thinking
-DESCRIPTION:Romance\, Comedy\, Science Fiction Julia\, an ambitious game d
- esigner\, and Charlie\, a struggling musician\, are at a loss for how to 
- repair their volatile relationship. After attending a couples-therapy sem
- inar run by mysterious twin healers\, they find that the ups-and-downs of
-  their relationship have supernatural effects on the world around them. W
- ith earthquakes\, the stock market\, and… Source: TMDB.
+DESCRIPTION:Romance\, Comedy\, Science Fiction An ambitious game designer 
+ and a struggling musician attend a couples-therapy seminar led by mysteri
+ ous twin healers\, only to discover that their volatile relationship has 
+ supernatural effects on the world around them\, putting entire nations at
+  risk. Source: TMDB.
 URL:https://www.imdb.com/title/tt37599264/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -916,12 +902,8 @@ DTSTAMP:20270319T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Sonic the Hedgehog 4
-DESCRIPTION:Comedy\, Action\, Family When a new threat emerges from a frac
- tured timeline\, Team Sonic finds themselves facing an adventure unlike a
- nything they've encountered before. With the Chaos Emeralds scattered acr
- oss different periods in time\, Sonic—alongside new friends and old—m
- ust journey through the past\, present\, and future to recover them befor
- e a dangerous alternate timeline… Source: TMDB.
+DESCRIPTION:Comedy\, Action\, Family The fourth installment in the Sonic t
+ he Hedgehog film franchise. Plot TBA. Source: TMDB.
 URL:https://www.imdb.com/title/tt16744566/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1552,9 +1534,9 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:movie-911916@readout
-DTSTAMP:20270616T000000Z
-DTSTART;VALUE=DATE:20270616
-DTEND;VALUE=DATE:20270617
+DTSTAMP:20270618T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
 SUMMARY:Spider-Man: Beyond the Spider-Verse
 DESCRIPTION:Animation\, Action\, Adventure Hunted by Miguel O'Hara's Spide
  r Society and uncertain whether he can trust the friends who once stood b
@@ -1982,6 +1964,18 @@ DESCRIPTION:Appliances and mattresses around Labor Day\; last year's iPhon
  e The pattern consumer sites (Consumer Reports\, NerdWallet and others) r
  eport year after year: discounts follow new models\, holidays and the sea
  sons. Source: Consumer price patterns.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1554353@readout
+DTSTAMP:20270903T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:The Simpsons vs. the Future: The Movie
+DESCRIPTION:Animation\, Comedy\, Science Fiction Twenty years after their 
+ big-screen debut\, the Simpsons are back in theaters\, and this time they
+ ’re taking on their future selves. Source: TMDB.
+URL:https://www.imdb.com/title/tt38561132/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
