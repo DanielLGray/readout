@@ -7,16 +7,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:movie-911916@readout
-DTSTAMP:20270618T000000Z
-DTSTART;VALUE=DATE:20270618
-DTEND;VALUE=DATE:20270619
+DTSTAMP:20270616T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
 SUMMARY:Spider-Man: Beyond the Spider-Verse
-DESCRIPTION:Animation\, Action\, Adventure Hunted by Miguel O’Hara’s S
- pider Society and uncertain whether he can trust the friends who once sto
- od beside him\, Miles finds himself trapped in a universe where he comes 
- face-to-face with the Prowler - an alternate version of himself who never
-  became Spider-Man. With his father’s life at stake\, Miles has to find
-  his way home and fight to change a… Source: TMDB.
+DESCRIPTION:Animation\, Action\, Adventure Hunted by Miguel O'Hara's Spide
+ r Society and uncertain whether he can trust the friends who once stood b
+ eside him\, Miles finds himself trapped in a universe where he comes face
+ -to-face with the Prowler - an alternate version of himself who never bec
+ ame Spider-Man. With his father's life at stake\, Miles has to find his w
+ ay home and fight to change a… Source: TMDB.
 URL:https://www.imdb.com/title/tt16360004/
 TRANSP:TRANSPARENT
 END:VEVENT
