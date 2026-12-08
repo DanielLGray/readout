@@ -12356,8 +12356,8 @@
   "5df1ce01032c": [
     "2026-11-30T10:00:13Z",
     "Using only body shape, AI model predicts disease risk",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "461323b30d73": [
     "2026-11-30T10:00:11Z",
@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -21374,8 +21374,8 @@
   "25887d852a25": [
     "2026-12-06T12:00:00Z",
     "Could a new treatment for West Nile and dengue come from… iguanas?",
-    "NPR Science",
-    "science"
+    "NPR Health",
+    "health"
   ],
   "3416b40be8a6": [
     "2026-12-06T12:00:00Z",
@@ -22968,7 +22968,7 @@
     "industry"
   ],
   "b954f6ef16c9": [
-    "2026-12-07T21:42:39Z",
+    "2026-12-07T22:59:26Z",
     "Trump Threatens to Halt Ukraine Aid if Government Shuts Down",
     "New York Times",
     "general"
@@ -23149,7 +23149,7 @@
   ],
   "a4231212148c": [
     "2026-12-08T01:56:00Z",
-    "Asian Currencies Mixed; Softer Dollar Likely Supportive",
+    "Stronger Yen Seen Favoring Japan’s Domestic Earners",
     "WSJ Markets",
     "business"
   ],
@@ -23404,5 +23404,107 @@
     "Buyer of Bankrupt Hospitals Lands in Bankruptcy Itself",
     "WSJ Markets",
     "business"
+  ],
+  "358d487e18a4": [
+    "2026-12-08T04:40:01Z",
+    "AI platform fills missing slices and sharpens 3D electron microscope images",
+    "Phys.org",
+    "science"
+  ],
+  "da10804db9b9": [
+    "2026-12-08T04:20:02Z",
+    "NASA's DART mission created a huge crater on the asteroid Dimorphos",
+    "Phys.org",
+    "science"
+  ],
+  "1598219898d7": [
+    "2026-12-08T04:13:00Z",
+    "Chinese exports jumped more than 30% from a year earlier in November, putting the country on track to surpass its $1.19 trillion trade surplus last year",
+    "WSJ Business",
+    "business"
+  ],
+  "12085c1c7b06": [
+    "2026-12-08T04:12:00Z",
+    "Reserve Bank of Australia Holds Rates Steady but Remains Vigilant on Inflation",
+    "WSJ Business",
+    "business"
+  ],
+  "bc7a6e474414": [
+    "2026-12-08T03:53:35Z",
+    "The Hospital Discharged a Woman in Labor. She Gave Birth in an Uber.",
+    "New York Times",
+    "general"
+  ],
+  "2ff3143e0ce9": [
+    "2026-12-08T03:39:13Z",
+    "ICE Seeks Custody of Man Arrested in Minnesota Police Chief’s Death",
+    "New York Times",
+    "general"
+  ],
+  "095f8e62ce7c": [
+    "2026-12-08T03:24:00Z",
+    "How Jensen Huang and His Top Lawyer Differed in Their Testimony",
+    "WSJ Business",
+    "business"
+  ],
+  "2ae6eacf2004": [
+    "2026-12-08T03:23:00Z",
+    "Japan Economy Shrank More Than Initially Thought in Third Quarter",
+    "WSJ Business",
+    "business"
+  ],
+  "a174123aef2a": [
+    "2026-12-08T03:20:04Z",
+    "Astronomers refine estimates of how often fast radio bursts occur and how much energy they release",
+    "Phys.org",
+    "science"
+  ],
+  "be58e02e4a44": [
+    "2026-12-08T03:15:00Z",
+    "Asian Stocks Mixed After Tesla-SpaceX Merger Talks Collapse",
+    "WSJ Markets",
+    "business"
+  ],
+  "5ac06b3b7153": [
+    "2026-12-08T03:07:00Z",
+    "Pixel Scroll 12/7/26 The Claude Of The Conciliator",
+    "File 770",
+    "sff"
+  ],
+  "fb7daec40871": [
+    "2026-12-08T02:40:04Z",
+    "Three water molecules may form the core of a hydrated proton",
+    "Phys.org",
+    "science"
+  ],
+  "daa6a3d779a2": [
+    "2026-12-08T02:25:21Z",
+    "NASA's Roman telescope opens its eyes to an infinitude of galactic wonders",
+    "Ars Technica",
+    "science"
+  ],
+  "1f039c7e2cd9": [
+    "2026-12-08T02:25:00Z",
+    "Gold Falls as Investors Await Fed Policy Signals",
+    "WSJ Markets",
+    "business"
+  ],
+  "44b0e9069230": [
+    "2026-12-08T02:17:00Z",
+    "Oil Falls; Crude Market Likely Remains Vulnerable",
+    "WSJ Markets",
+    "business"
+  ],
+  "659df2b334a5": [
+    "2026-12-08T02:06:45Z",
+    "Navy Reports 14 Suicides and 124 Attempts on Carriers This Year",
+    "New York Times",
+    "general"
+  ],
+  "b147cee087a7": [
+    "2026-12-08T00:11:27Z",
+    "Low Back Pain Hits Women Harder Than Men. But Why?",
+    "New York Times Health",
+    "health"
   ]
 }
