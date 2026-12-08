@@ -12356,8 +12356,8 @@
   "5df1ce01032c": [
     "2026-11-30T10:00:13Z",
     "Using only body shape, AI model predicts disease risk",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "461323b30d73": [
     "2026-11-30T10:00:11Z",
@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -21374,8 +21374,8 @@
   "25887d852a25": [
     "2026-12-06T12:00:00Z",
     "Could a new treatment for West Nile and dengue come from… iguanas?",
-    "NPR Health",
-    "health"
+    "NPR Science",
+    "science"
   ],
   "3416b40be8a6": [
     "2026-12-06T12:00:00Z",
@@ -21846,8 +21846,8 @@
     "general"
   ],
   "ef308e55b563": [
-    "2026-12-07T03:22:00Z",
-    "Dollar Expected to Lose Steam",
+    "2026-12-07T23:22:00Z",
+    "The WSJ Dollar Index Falls 0.17% to 99.34",
     "WSJ Markets",
     "business"
   ],
@@ -21912,8 +21912,8 @@
     "general"
   ],
   "fc9e9da38f7f": [
-    "2026-12-07T01:39:00Z",
-    "Gold Falls as Investors Assess Outlook for U.S. Monetary Policy",
+    "2026-12-07T23:20:00Z",
+    "Comex Gold Settles 0.05% Higher at $3758.40",
     "WSJ Markets",
     "business"
   ],
@@ -22152,7 +22152,7 @@
     "general"
   ],
   "662f3bf909f2": [
-    "2026-12-07T15:54:00Z",
+    "2026-12-07T22:53:00Z",
     "SpaceX, Tesla Call Off Talks to Execute Largest Merger in History",
     "WSJ Business",
     "business"
@@ -22928,8 +22928,8 @@
   "0725890f98b3": [
     "2026-12-07T21:57:52Z",
     "First images from NASA's Roman Space Telescope capture the universe like never before",
-    "NPR News",
-    "general"
+    "NPR Science",
+    "science"
   ],
   "88bcd97df5e5": [
     "2026-12-07T21:57:00Z",
@@ -23134,5 +23134,275 @@
     "NASA’s Roman telescope reveals its first sweeping views",
     "Science",
     "science"
+  ],
+  "673f073964c4": [
+    "2026-12-08T02:00:02Z",
+    "New research establishes acoustic baseline for Churchill's beluga population",
+    "Phys.org",
+    "science"
+  ],
+  "300c5e287c95": [
+    "2026-12-08T02:00:00Z",
+    "A Valuation Hurdle Torpedoed the Tesla-SpaceX Merger at the 11th Hour",
+    "WSJ Business",
+    "business"
+  ],
+  "a4231212148c": [
+    "2026-12-08T01:56:00Z",
+    "Asian Currencies Mixed; Softer Dollar Likely Supportive",
+    "WSJ Markets",
+    "business"
+  ],
+  "04188ba65ad0": [
+    "2026-12-08T01:53:29Z",
+    "Nvidia’s Top Lawyer Says He Wonders if Affair Colored Jensen Huang’s Decisions",
+    "New York Times",
+    "general"
+  ],
+  "95242e6efd78": [
+    "2026-12-08T01:52:45Z",
+    "Why Even College-Educated Workers Are Falling Behind",
+    "New York Times Business",
+    "business"
+  ],
+  "2ffcb7f4fe64": [
+    "2026-12-08T01:52:40Z",
+    "Michael Jackson’s ‘Thriller’ Jacket Sells for More Than $13 Million",
+    "New York Times",
+    "general"
+  ],
+  "b8ff0a44b3af": [
+    "2026-12-08T01:40:03Z",
+    "Team builds ultrafast 'stopwatch' for particle detectors",
+    "Phys.org",
+    "science"
+  ],
+  "911e4fd82d43": [
+    "2026-12-08T01:30:58Z",
+    "'Star Wars Episode X' Casting Rumors Give Rey Skywalker A Second Life",
+    "Inverse",
+    "sff"
+  ],
+  "64ed205241bb": [
+    "2026-12-08T01:23:59Z",
+    "Trump Says He’s Paying for His D.C. Projects. He’s Actually Using Public Money.",
+    "New York Times",
+    "general"
+  ],
+  "7bf98aee0145": [
+    "2026-12-08T01:11:00Z",
+    "Northern Star Rejects Latest $25 Billion Bid by Gold Fields, Declines to Talk",
+    "WSJ Business",
+    "business"
+  ],
+  "8daafdda2bb7": [
+    "2026-12-08T01:10:34Z",
+    "STAT+: Public health leaders approve new definition for measles-associated deaths",
+    "STAT",
+    "health"
+  ],
+  "87ade50ae3b0": [
+    "2026-12-08T01:06:58Z",
+    "Meta Ends Confidentiality Agreements for Data Center Projects",
+    "New York Times Business",
+    "business"
+  ],
+  "29fbd45d2973": [
+    "2026-12-08T01:00:44Z",
+    "U.S. Plans to Oust Canadian Military From Key American-Led Exercises",
+    "New York Times",
+    "general"
+  ],
+  "d4e92da42089": [
+    "2026-12-08T01:00:00Z",
+    "Carmakers Brace for Another Chip Shortage as AI Data Centers Soak Up Supply",
+    "WSJ Business",
+    "business"
+  ],
+  "b1157d99eed9": [
+    "2026-12-08T00:52:34Z",
+    "It Was a Quiet Night in an Arkansas Town. Then Came the Tornado.",
+    "New York Times",
+    "general"
+  ],
+  "f5efadba4ae0": [
+    "2026-12-08T00:38:00Z",
+    "How Apple’s stock earned the title of ‘super’ staple within your portfolio, according to an analyst",
+    "MarketWatch",
+    "business"
+  ],
+  "5108d7d7f31f": [
+    "2026-12-08T00:28:25Z",
+    "Allow scientists to experiment on more advanced embryos, says major report",
+    "BBC Health",
+    "health"
+  ],
+  "1458d2a9f43b": [
+    "2026-12-08T00:28:14Z",
+    "Biden’s Search for a Presidential Library Site May Be Nearing a Conclusion",
+    "New York Times",
+    "general"
+  ],
+  "fb4f67c97712": [
+    "2026-12-08T00:27:00Z",
+    "How 23/5 stock trading is going as Nasdaq and NYSE Arca launch overnight hours",
+    "MarketWatch",
+    "business"
+  ],
+  "73346e70ab42": [
+    "2026-12-08T00:23:00Z",
+    "Nikkei Falls 1.1%, Dragged by Electronics Makers, Trading Houses",
+    "WSJ Markets",
+    "business"
+  ],
+  "8c83e64c3250": [
+    "2026-12-08T00:13:14Z",
+    "Know How Trump Is Funding His Washington Projects? We Want to Hear From You.",
+    "New York Times",
+    "general"
+  ],
+  "ddc9ccdd65d9": [
+    "2026-12-08T00:00:09Z",
+    "Unraveling the iridescence of peacock feathers: How genetics influence nanostructures",
+    "Phys.org",
+    "science"
+  ],
+  "55e44941f0ea": [
+    "2026-12-08T00:00:07Z",
+    "'Nuisance Bear': A polar bear film that is really about people",
+    "Phys.org",
+    "science"
+  ],
+  "af432edad949": [
+    "2026-12-08T00:00:00Z",
+    "How to watch 'Klara and the Sun' online — stream the Kazuo Ishiguro adaptation from anywhere",
+    "Space.com",
+    "science"
+  ],
+  "bb86ca36af06": [
+    "2026-12-08T00:00:00Z",
+    "The Feedback Loops and Risky Bets Driving the Stock Market’s Wild Swings",
+    "WSJ Markets",
+    "business"
+  ],
+  "ac486c21e290": [
+    "2026-12-07T23:47:25Z",
+    "Watch a Chinese Spacecraft Scoop Up Bits of an Asteroid",
+    "New York Times Science",
+    "science"
+  ],
+  "4e30f5af825b": [
+    "2026-12-07T23:40:05Z",
+    "Eruptions in what is now China may explain why life took millions of years to recover after a mass extinction",
+    "Phys.org",
+    "science"
+  ],
+  "c55674e0ef32": [
+    "2026-12-07T23:38:32Z",
+    "Trump Team Raised Over $250 Million in His First Year From Secret Donors",
+    "New York Times",
+    "general"
+  ],
+  "68872d2740d6": [
+    "2026-12-07T23:32:10Z",
+    "Funding Cuts Force Housing Watchdog to End 150 Fraud Investigations",
+    "New York Times Business",
+    "business"
+  ],
+  "baffa9f6a4a6": [
+    "2026-12-07T23:30:32Z",
+    "How Chuck Schumer Turned Weekend News Conferences Into His Political Brand",
+    "New York Times",
+    "general"
+  ],
+  "f94cbfed6c0f": [
+    "2026-12-07T23:26:57Z",
+    "A.I. May Threaten Vital Tool for Digital Security, N.S.A. Fears",
+    "New York Times",
+    "general"
+  ],
+  "72ab493004d1": [
+    "2026-12-07T23:20:04Z",
+    "A distant planetary system may resemble our own in its early stages",
+    "Phys.org",
+    "science"
+  ],
+  "fe97bc12234f": [
+    "2026-12-07T23:12:16Z",
+    "NASA’s Roman Space Telescope First Images Revealed",
+    "NASA",
+    "science"
+  ],
+  "b90870b5d7e4": [
+    "2026-12-07T23:07:28Z",
+    "Gov. Andy Beshear of Kentucky Sounds Off on 2028 Presidential Race",
+    "New York Times",
+    "general"
+  ],
+  "7149253e6643": [
+    "2026-12-07T23:05:36Z",
+    "Two new mobile systems, one portfolio strategy: Why Carestream is deepening Its investment in DR",
+    "AuntMinnie",
+    "industry"
+  ],
+  "eff28eca3608": [
+    "2026-12-07T23:00:01Z",
+    "Ultrafast process turns untreated wood and agricultural materials into cellulose nanocrystals",
+    "Phys.org",
+    "science"
+  ],
+  "f1bd01c60035": [
+    "2026-12-07T22:59:54Z",
+    "Federal court blocks Trump administration's posting of unredacted 'USAID files'",
+    "NPR News",
+    "general"
+  ],
+  "91b6011e60ed": [
+    "2026-12-07T22:57:10Z",
+    "Muslims, South Asians in Texas hope their time as political targets is ending",
+    "NPR News",
+    "general"
+  ],
+  "f332e21c3614": [
+    "2026-12-07T22:51:10Z",
+    "Study finds fentanyl deaths fell broadly in supply shortage",
+    "Stateline",
+    "general"
+  ],
+  "935c278817f7": [
+    "2026-12-07T22:50:08Z",
+    "An octopus-like enzyme uses 'tentacles' to capture hard-to-reach proteins",
+    "Phys.org",
+    "science"
+  ],
+  "cd2b53b940e6": [
+    "2026-12-07T22:41:43Z",
+    "Dementia Risk Tied to Subtle Thinking Changes, Even in Healthy Older Adults",
+    "MedPage Today",
+    "health"
+  ],
+  "3550de8062e0": [
+    "2026-12-07T22:25:27Z",
+    "FDA Clears First TMS for Comorbid PTSD and Depression",
+    "MedPage Today",
+    "health"
+  ],
+  "377409a28685": [
+    "2026-12-07T22:09:26Z",
+    "Alcohol Use May Blunt Immunotherapy Effectiveness in Some Cancers",
+    "MedPage Today",
+    "health"
+  ],
+  "52138a5a0da5": [
+    "2026-12-07T21:46:46Z",
+    "This 'structural marvel' is likely sitting in your fridge right now",
+    "NPR Science",
+    "science"
+  ],
+  "bca7f7bae372": [
+    "2026-12-07T21:42:00Z",
+    "Buyer of Bankrupt Hospitals Lands in Bankruptcy Itself",
+    "WSJ Markets",
+    "business"
   ]
 }
