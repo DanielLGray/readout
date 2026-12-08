@@ -820,81 +820,259 @@
         }
       ],
       "at": "2026-12-05"
+    },
+    "auto-riemann-hypothesis": {
+      "years": {
+        "2026": 6253,
+        "2025": 915,
+        "2024": 274,
+        "2020": 266,
+        "2023": 248,
+        "2021": 242,
+        "2022": 214,
+        "2018": 195,
+        "2019": 190,
+        "2016": 183,
+        "2017": 166,
+        "2012": 158,
+        "2014": 153,
+        "2013": 141,
+        "2010": 133,
+        "2015": 121,
+        "2008": 107,
+        "2011": 100,
+        "2009": 91,
+        "2007": 90,
+        "2006": 86,
+        "2003": 73,
+        "2005": 63,
+        "2004": 62,
+        "2000": 52,
+        "2001": 47,
+        "2002": 45,
+        "1999": 39,
+        "1997": 32,
+        "1996": 31,
+        "1998": 31,
+        "1990": 25,
+        "1993": 22,
+        "1992": 21,
+        "1989": 20,
+        "1991": 20,
+        "1987": 19,
+        "1994": 17,
+        "1995": 15,
+        "1986": 14,
+        "1988": 13,
+        "1982": 11,
+        "1984": 11,
+        "1974": 10,
+        "1985": 10,
+        "1966": 8,
+        "1975": 8,
+        "1976": 8,
+        "1977": 8,
+        "1983": 8,
+        "1971": 5,
+        "1972": 5,
+        "1973": 5,
+        "1978": 5,
+        "1979": 5,
+        "1980": 5,
+        "1981": 5,
+        "1962": 4,
+        "1968": 4,
+        "1935": 2,
+        "1941": 2,
+        "1943": 2,
+        "1947": 2,
+        "1949": 2,
+        "1952": 2,
+        "1953": 2,
+        "1954": 2,
+        "1961": 2,
+        "1969": 2,
+        "1970": 2,
+        "1927": 1,
+        "1932": 1,
+        "1934": 1,
+        "1936": 1,
+        "1937": 1,
+        "1939": 1,
+        "1942": 1,
+        "1944": 1,
+        "1951": 1,
+        "1957": 1,
+        "1958": 1,
+        "1960": 1,
+        "1963": 1,
+        "1964": 1,
+        "1965": 1,
+        "1967": 1,
+        "2027": 1
+      },
+      "papers": [
+        {
+          "title": "The Riemann Hypothesis from the Standard Model Framework: Two Conditional Reductions via A₄-Invariant Projection and Kubota-Iwaniec Eisenstein Scattering",
+          "venue": "arXiv",
+          "date": "2026-11-24",
+          "cites": 284,
+          "link": "https://doi.org/10.5281/zenodo.24495464"
+        },
+        {
+          "title": "Zeta spectral triples",
+          "venue": "EMS series of lectures in mathematics",
+          "date": "2026-06-23",
+          "cites": 56,
+          "link": "https://doi.org/10.4171/elm/37/3"
+        },
+        {
+          "title": "The Riemann Hypothesis: Past, Present and a Letter Through Time",
+          "venue": "arXiv",
+          "date": "2026-02-03",
+          "cites": 50,
+          "link": "https://doi.org/10.48550/arxiv.2602.04022"
+        },
+        {
+          "title": "Trisduction · The Geometric Mother Codex · The Unabridged Register of Record",
+          "venue": "PhilPapers (PhilPapers Foundation)",
+          "date": "2026-06-07",
+          "cites": 35,
+          "link": "https://doi.org/10.5281/zenodo.20576757"
+        },
+        {
+          "title": "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane \\Re s>7/8",
+          "venue": "Valency Hub",
+          "date": "2026-10-06",
+          "cites": 34,
+          "link": "https://doi.org/10.83295/w5xd-xxqj"
+        }
+      ],
+      "at": "2026-12-08"
+    },
+    "auto-cop31": {
+      "years": {
+        "2026": 237,
+        "2025": 13,
+        "2024": 5,
+        "1983": 1,
+        "2014": 1,
+        "2015": 1,
+        "2021": 1
+      },
+      "papers": [
+        {
+          "title": "Financing the Jute Value Chain and Its Ecosystem Services: Financial and Equity Opportunities for the Global South",
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "date": "2026-11-11",
+          "cites": 4,
+          "link": "https://doi.org/10.5281/zenodo.24143796"
+        },
+        {
+          "title": "Fixing Paris: a comprehensiveness and long-term climate-strategy assessment of UNFCCC COP decisions post 2015",
+          "venue": "Frontiers in Political Science",
+          "date": "2026-04-24",
+          "cites": 3,
+          "link": "https://doi.org/10.3389/fpos.2026.1778910"
+        },
+        {
+          "title": "Global security crisis and COP31: a duty to accelerate phasing out fossil fuels",
+          "venue": "BMJ",
+          "date": "2026-10-22",
+          "cites": 2,
+          "link": "https://doi.org/10.1136/bmj-2026-101167"
+        },
+        {
+          "title": "How a no new coal mining treaty could align climate and coal mining interests ahead of COP31",
+          "venue": "Australian Journal Of International Affairs",
+          "date": "2025-12-22",
+          "cites": 2,
+          "link": "https://doi.org/10.1080/10357718.2025.2599295"
+        },
+        {
+          "title": "Avoiding the ‘F word’: Australia and Turkey dance around fossil fuels at COP31 summit",
+          "venue": "The Conversation",
+          "date": "2026-11-13",
+          "cites": 1,
+          "link": "https://doi.org/10.64628/aa.pwtqv5fxf"
+        }
+      ],
+      "at": "2026-12-08"
     }
   },
   "preprints": {
     "fusion": [
       {
-        "id": "arxiv:2612.08584",
-        "title": "Depth-dependent Anisotropic Stellar Stretching in the Small Magellanic Cloud Revealed by Gaia DR4",
+        "id": "arxiv:2612.11680",
+        "title": "Gaia BH15: an ancient, massive, proto-Milky Way black hole",
         "source": "arXiv",
-        "date": "2026-12-05T05:19:45Z",
-        "link": "https://arxiv.org/abs/2612.08584",
-        "summary": "The stellar component of the Small Magellanic Cloud (SMC) has been strongly disturbed by its interactions with the Large Magellanic Cloud (LMC). Given the substantial line-of-sight extent of the SMC, its stellar populations may have experienced different gravitational perturbations depending on…",
-        "authors": "Satoya Nakano"
+        "date": "2026-12-07T18:52:20Z",
+        "link": "https://arxiv.org/abs/2612.11680",
+        "summary": "The discovery of Gaia BH15, a 37 M_( ⊙) dormant black hole (BH) with a 0.8 M_( ⊙) giant companion, was recently announced by the Gaia Collaboration. We conduct a joint dynamical, chemical, and temporal analysis of the system to determine its origin within the Milky Way. We use the present-day…",
+        "authors": "Tom Wagg, Danny Horta, Adrian M. Price-Whelan et al."
       },
       {
-        "id": "arxiv:2612.08500",
-        "title": "Investigating the effect of profile shaping on Trapped Electron Mode turbulence in the Helically Symmetric eXperiment with global gyrokinetics",
+        "id": "arxiv:2612.11672",
+        "title": "Wayfinding: Stellar Streams Discovered with Gaia DR4 and DELVE DR3",
         "source": "arXiv",
-        "date": "2026-12-05T02:43:59Z",
-        "link": "https://arxiv.org/abs/2612.08500",
-        "summary": "As the world's only quasi-helically symmetric (QHS) stellarator, the Helically Symmetric eXperiment (HSX) provides a unique testbed for investigating turbulent transport in low shear quasi-symmetric stellarators. Global gyrokinetic simulations with the GENE-3D code are used, for the first time in…",
-        "authors": "J. L. Marshall, A. Bañón Navarro, P. W. Terry et al."
+        "date": "2026-12-07T18:49:28Z",
+        "link": "https://arxiv.org/abs/2612.11672",
+        "summary": "We present $19$ new stellar stream candidates, $8$ of which we consider strong, and $3$ candidate extensions of known streams, found by combining deep DECam photometry from DELVE DR3 (the DECam Local Volume Exploration survey, Data Release 3) with proper motions from Gaia Data Release 4 (DR4). The…",
+        "authors": "Peter S. Ferguson, Nora Shipp"
       },
       {
-        "id": "arxiv:2612.08338",
-        "title": "Searching for the origin of the runaway star HD 254577 in the supernova remnant IC 443",
+        "id": "arxiv:2612.11665",
+        "title": "Intrinsic Rates of Gamma-Ray Bursts",
         "source": "arXiv",
-        "date": "2026-12-04T21:43:49Z",
-        "link": "https://arxiv.org/abs/2612.08338",
-        "summary": "Runaway stars originate through dynamical ejection from a dense cluster (Dynamical Ejection Scenario, DES) or binary disruption by a Supernova (Binary Supernova Scenario, BSS). HD 254577 is a massive runaway star (B0.5II) on the eastern rim of IC 443, proposed as the pre-supernova (SN) binary…",
-        "authors": "Sai Nathin Aruna Ravi, Baha Dinçel, Ralph Neuhäuser et al."
+        "date": "2026-12-07T18:47:03Z",
+        "link": "https://arxiv.org/abs/2612.11665",
+        "summary": "Gamma-ray bursts (GRBs) are the most luminous events in the universe. Study of these extreme events has advanced our understanding of gravity, particle acceleration, dense matter, stellar evolution, and the origin of heavy elements. We utilize a holistic approach to calculate the range of local…",
+        "authors": "Eric Burns"
       },
       {
-        "id": "arxiv:2612.08333",
-        "title": "Physically Motivated Gaussian Processes for Stellar Variability I: A Starspot Kernel with Differential Rotation",
+        "id": "arxiv:2612.11600",
+        "title": "Generating a synthetic population of gamma-ray pulsar wind nebulae and halos",
         "source": "arXiv",
-        "date": "2026-12-04T21:32:31Z",
-        "link": "https://arxiv.org/abs/2612.08333",
-        "summary": "We present a novel, physically motivated Gaussian process (GP) kernel designed to model starspot variability from photometric lightcurves. Using an analytic flux model, we derive a kernel function that describes the temporal correlations induced by rotating starspots as a function of spot…",
-        "authors": "Jessica Birky, Eric Agol, Rory Barnes"
+        "date": "2026-12-07T18:06:20Z",
+        "link": "https://arxiv.org/abs/2612.11600",
+        "summary": "Pulsar associations constitute the most numerous class of Galactic TeV sources, with pulsar wind nebulae (PWNe) and pulsar halos playing a crucial role in high-energy astrophysics and being major targets of next-generation Cherenkov observatories. Their formation and evolution is strongly connected…",
+        "authors": "L. M. de Sá, G. Cozzolongo, T. Wach et al."
       },
       {
-        "id": "arxiv:2612.08306",
-        "title": "Already eccentric on the asymptotic giant branch: Gaia DR4 orbits and convective photocentre motion of AGB stars",
+        "id": "arxiv:2612.11510",
+        "title": "A fast X-ray transient consistent with the cocoon emission from a neutron star merger",
         "source": "arXiv",
-        "date": "2026-12-04T20:44:39Z",
-        "link": "https://arxiv.org/abs/2612.08306",
-        "summary": "Context: For more than three decades, the orbits of post-AGB, barium (Ba), S and symbiotic binaries have posed a puzzle. Tides and mass transfer on the asymptotic giant branch (AGB) should circularise them, and the few AGB binaries with known orbits are indeed mostly nearly circular. Yet most…",
-        "authors": "L. Decin, J. De Ridder, M. Esseldeurs et al."
+        "date": "2026-12-07T17:09:27Z",
+        "link": "https://arxiv.org/abs/2612.11510",
+        "summary": "Neutron star mergers are established gravitational-wave sources and progenitors of short-duration gamma-ray bursts (GRBs). As the GRB jet propagates through the merger ejecta, it deposits energy into the surrounding material, inflating a hot cocoon. Unlike the narrowly collimated jet, cocoon…",
+        "authors": "Cui-Yuan Dai, Yu-Han Yang, Xiang-Yu Wang et al."
       },
       {
-        "id": "arxiv:2612.08244",
-        "title": "Same Mass, Different Explosions: Understanding the Progenitor-Supernova Connection through the Simulation of the Explosion of Four 25 Solar Mass Progenitors",
+        "id": "arxiv:2612.11361",
+        "title": "TEMPLATES: A Highly Magnified Point-Like Source with Significant Flux Asymmetry at z=1.6",
         "source": "arXiv",
-        "date": "2026-12-04T19:44:16Z",
-        "link": "https://arxiv.org/abs/2612.08244",
-        "summary": "Core-collapse supernovae are the violent deaths of massive stars. Their explosion properties are determined by their progenitor stars' evolutionary histories; however, understanding the progenitor-supernova connection remains a long-standing problem in supernova research. In this research, we…",
-        "authors": "Zhendong Zhang, W. Raphael Hix, Eric J. Lentz et al."
+        "date": "2026-12-07T16:01:39Z",
+        "link": "https://arxiv.org/abs/2612.11361",
+        "summary": "We report the discovery of a highly magnified point source at $z=1.6045$ behind the strongly lensed galaxy cluster SGAS J1226+2149 using multiband James Webb Space Telescope (JWST) NIRCam observations. We observe an image and counter-image with a flux asymmetry of ~ 2× in the best-measured F150W…",
+        "authors": "Yashpranav Sairam, Athish Thiruvengadam, Brian Welch et al."
       },
       {
-        "id": "arxiv:2612.08205",
-        "title": "The KMOS+ALMA Observations of Sub-mm Sources (KAOSS) Survey: Testing the link between high redshift submillimetre galaxies and local massive early-types",
+        "id": "arxiv:2612.11239",
+        "title": "Galaxy quenching in the mass--structure--environment space",
         "source": "arXiv",
-        "date": "2026-12-04T19:00:10Z",
-        "link": "https://arxiv.org/abs/2612.08205",
-        "summary": "We present near-infrared spectroscopy from VLT/KMOS of 88 ALMA-identified submillimetre galaxies. These lie at a median redshift of z=2.2+/-0.1 and multi-wavelength spectral energy distribution fitting indicates median star-formation rates and stellar masses of 215+/-17 Mo/yr and 10^(11.1+/-0.1)…",
-        "authors": "D. J. Taylor, A. M. Swinbank, Ian Smail et al."
+        "date": "2026-12-07T14:57:47Z",
+        "link": "https://arxiv.org/abs/2612.11239",
+        "summary": "The cessation of star formation in galaxies is known to correlate with stellar mass, galaxy structure, and environment. Previous studies have generally focused on individual effects or two-dimensional parameter spaces, leaving the relative roles of these parameters uncertain. We investigate the…",
+        "authors": "Guangwen Chen, J. Alfonso L. Aguerri, Carlos del Burgo et al."
       },
       {
-        "id": "arxiv:2612.08200",
-        "title": "Multiphase supernova-driven galactic outflows in the first billion years: insights from the star-by-star VESTRAL simulations",
+        "id": "arxiv:2612.11142",
+        "title": "A path to a wide black hole-white dwarf binary: a 25M_⊙ progenitor for the white dwarf",
         "source": "arXiv",
-        "date": "2026-12-04T19:00:04Z",
-        "link": "https://arxiv.org/abs/2612.08200",
-        "summary": "VESTRAL is a suite of high resolution cosmological zoom-in simulations, targeting the stellar mass range 10⁵ - 10⁹ M_⊙ at z = 5.5. Achieving a baryonic mass resolution of 3 M_⊙ and modelling star formation and stellar feedback with a star-by-star approach, provided by the Imladris model, VESTRAL is…",
-        "authors": "Matthew C. Smith, Dylan Nelson, Annalisa Pillepich et al."
+        "date": "2026-12-07T14:01:21Z",
+        "link": "https://arxiv.org/abs/2612.11142",
+        "summary": "Gaia Data Release 4 has largely increased the number of dormant stellar-mass black holes (BHs), of which Gaia BH21 and BH27 host white dwarfs (WDs) in wide orbits. While wide BH+WD binaries can form through mass transfer from low/intermediate-mass donors, we present an alternative evolutionary…",
+        "authors": "Xiao-Tian Xu"
       }
     ],
     "space-elevator": [
@@ -1047,79 +1225,97 @@
     ],
     "quantum": [
       {
-        "id": "arxiv:2612.08566",
-        "title": "ChatQEC: An Assistant for Quantum Error Correction with Cited Answers, Simulations, and Hardware Runs",
+        "id": "arxiv:2612.11714",
+        "title": "Low-overhead quantum memories with higher-weight stabilizers",
         "source": "arXiv",
-        "date": "2026-12-05T04:41:34Z",
-        "link": "https://arxiv.org/abs/2612.08566",
-        "summary": "Quantum computers need quantum error correction (QEC) to run long computations, yet QEC is hard to learn and its software hard to use. General-purpose chat models do not close the gap: they quote wrong thresholds, confuse code parameters, and often cannot run the circuit they describe. We present…",
-        "authors": "Sharmin Afrose, Vicente A. Leyton-Ortega, Ethan Seefried et al."
+        "date": "2026-12-07T18:59:47Z",
+        "link": "https://arxiv.org/abs/2612.11714",
+        "summary": "Bivariate bicycle codes can encode more logical qubits than the surface code. Allowing each stabilizer check to act on more qubits can improve both the encoding rate and the code distance, but measuring a larger check requires more gates and might create more faults. In this work, we investigate…",
+        "authors": "Zijian Liang, Guangqi Zhao, Yiqiu Han et al."
       },
       {
-        "id": "arxiv:2612.08241",
-        "title": "Similar Correlations, Different Physics: Quantum Mixed Models and Optimal Quantum Predictions",
+        "id": "arxiv:2612.11713",
+        "title": "Online Neural Postselection of Fault-Tolerant Quantum Resources",
         "source": "arXiv",
-        "date": "2026-12-04T19:40:09Z",
-        "link": "https://arxiv.org/abs/2612.08241",
-        "summary": "Statistical inference involves estimating unknown parameters and predicting random quantities from experimental data. While quantum estimation theory is well established, quantum prediction remains comparatively unexplored. Here, we introduce quantum linear mixed models and establish a general…",
-        "authors": "S. Alipour, I. Tittonen"
+        "date": "2026-12-07T18:59:35Z",
+        "link": "https://arxiv.org/abs/2612.11713",
+        "summary": "Postselection can suppress logical errors in quantum error-correcting codes. Applying it to resource states before use allows rejected resources to be prepared again without restarting the entire computation. However, selection must then rely on incomplete detector records, making it challenging to…",
+        "authors": "Hongkun Chen, Grace M. Sommers, J. Wilson Staples et al."
       },
       {
-        "id": "arxiv:2612.07888",
-        "title": "How to take the continuum limit of a gravity algebra",
+        "id": "arxiv:2612.11609",
+        "title": "Improving Weighted Union-Find Decoding Toward MWPM for Near-Term Surface-Code Quantum Computing",
         "source": "arXiv",
-        "date": "2026-12-04T17:56:18Z",
-        "link": "https://arxiv.org/abs/2612.07888",
-        "summary": "Many finite-dimensional models of holography describe a subregion by an algebra with a non-trivial center. Far from being incidental, this center contains an area operator that plays a crucial physical role, for example in the connection between quantum error correction and holographic entanglement…",
-        "authors": "Chris Akers, Mudassir Moosa, Johannes Reinking"
+        "date": "2026-12-07T18:13:13Z",
+        "link": "https://arxiv.org/abs/2612.11609",
+        "summary": "Real-time fault-tolerant quantum error correction (QEC) on planar surface codes motivates decoders combining high accuracy with hardware-amenable operations. Weighted Union-Find (WUF) is an attractive alternative to Minimum-Weight Perfect Matching (MWPM), but suffers a persistent logical error rate…",
+        "authors": "Heramb Kumar Karil, Selvagangai C., Foram P. Shingala et al."
       },
       {
-        "id": "arxiv:2612.07634",
-        "title": "Spectral Recovery Learning for Measurement-Free Quantum Error Correction",
+        "id": "arxiv:2612.11582",
+        "title": "Fault-Tolerant Compilation of Guppy Programs",
         "source": "arXiv",
-        "date": "2026-12-04T15:18:51Z",
-        "link": "https://arxiv.org/abs/2612.07634",
-        "summary": "We introduce Spectral Recovery Learning (SRL), a framework for measurement-free quantum error correction (QEC) using quantum autoencoders (QAEs). Instead of viewing QEC as a state-recovery problem, SRL reframes it in the Pauli transfer matrix (PTM) representation, where noise attenuates and…",
-        "authors": "Chia-Tso Lai, Andreas Sturm, Jan Schnabel"
+        "date": "2026-12-07T17:58:08Z",
+        "link": "https://arxiv.org/abs/2612.11582",
+        "summary": "We present Guppy FT, an open-source framework for fault-tolerant compilation of quantum programs written in Guppy. With Guppy FT, users with no QEC background can automatically encode their programs using quantum error correction (QEC) architectures that are independently developed by experts. QEC…",
+        "authors": "Pablo Andres-Martinez, Henry Semenenko, Maximilian Rüsch et al."
       },
       {
-        "id": "arxiv:2612.07547",
-        "title": "Predicting when hybrid quantum models fail on hardware: a case study on quantum PDE solvers",
+        "id": "arxiv:2612.11514",
+        "title": "Ultra-high-rate qLDPC codes with static qubits",
         "source": "arXiv",
-        "date": "2026-12-04T14:28:27Z",
-        "link": "https://arxiv.org/abs/2612.07547",
-        "summary": "Hybrid quantum machine-learning models pass the measured outputs of a small quantum circuit to a classical network. Such models are almost always developed on noiseless simulators, but real quantum computers return noisy measurements, so a model that does well in simulation can fail on hardware. We…",
-        "authors": "Pranav Nagendra Bykampadi, Shabnam Jabeen"
+        "date": "2026-12-07T17:11:07Z",
+        "link": "https://arxiv.org/abs/2612.11514",
+        "summary": "Quantum error correction can enable reliable quantum computation, but its physical-qubit overhead remains a major obstacle. High-rate codes, which encode many logical qubits within one block, reduce this overhead, but at the highest rates their connectivity requirements have mostly tied them to…",
+        "authors": "Laura Pecorari, Guido Pupillo"
       },
       {
-        "id": "arxiv:2612.07454",
-        "title": "Hardware-Aware Scheduling and Resource Estimates with qLDPC Codes on Neutral-Atom Arrays",
+        "id": "arxiv:2612.11329",
+        "title": "Learning from the classical part of quantum echoes",
         "source": "arXiv",
-        "date": "2026-12-04T13:23:50Z",
-        "link": "https://arxiv.org/abs/2612.07454",
-        "summary": "Resource estimation provides key guidance for the design of efficient fault-tolerant quantum computers. In particular, quantum attack on ECC-256 is a cryptographically-relevant widespread benchmark. Quantum low-density parity-check (qLDPC) codes allow for spatially efficient computing architectures…",
-        "authors": "Diane Zink, Louis Vignoli"
+        "date": "2026-12-07T15:44:52Z",
+        "link": "https://arxiv.org/abs/2612.11329",
+        "summary": "Quantum experiments with access to time-reversal can efficiently measure properties such as out-of-time-ordered correlators (OTOCs) and operator space entanglement, even when ordinary correlators have decayed to zero. This has motivated recent quantum advantage proposals to employ instance-wise…",
+        "authors": "Namit Anand, Ahmed A. Akhtar, Gaurav Gyawali et al."
       },
       {
-        "id": "arxiv:2612.07350",
-        "title": "Robust spin qubit with fidelity exceeding 99.9% enabled by frequency-modulated concatenated continuous driving",
+        "id": "arxiv:2612.11020",
+        "title": "Fault-tolerant quantum simulation of diatomic molecule--surface reactive scattering on fitted potential energy surfaces",
         "source": "arXiv",
-        "date": "2026-12-04T11:52:21Z",
-        "link": "https://arxiv.org/abs/2612.07350",
-        "summary": "High-fidelity and robust qubit control is a fundamental requirement for scalable fault-tolerant quantum computation. In semiconductor platforms, however, achieving this goal is particularly challenging due to the presence of substantial charge noise. Here,we introduce a frequency-modulated…",
-        "authors": "Wei-Zhu Liao, Ao-Ran Li, Zhen-Zhen Kong et al."
+        "date": "2026-12-07T13:08:44Z",
+        "link": "https://arxiv.org/abs/2612.11020",
+        "summary": "We present an end-to-end quantum algorithm with explicit fault-tolerant resource estimates for simulating the full six-dimensional nuclear dynamics of a diatomic molecule scattering from a metal surface on a classically fitted potential energy surface. Its central component is a quantum circuit…",
+        "authors": "Yingjian Liu, César Feniou, Emiel Koridon et al."
       },
       {
-        "id": "arxiv:2612.07034",
-        "title": "SynQBench: Hardware-Grounded Synthetic Benchmarks for Neural Quantum Error Correction Decoders",
+        "id": "arxiv:2612.11014",
+        "title": "Entropy Inequalities and Saturations",
         "source": "arXiv",
-        "date": "2026-12-04T08:03:57Z",
-        "link": "https://arxiv.org/abs/2612.07034",
-        "summary": "Neural decoders for quantum error correction (QEC) rely heavily on synthetic data for both training and evaluation. However, the field currently lacks standardized, hardware-grounded benchmarks. Consequently, existing studies commonly depend on custom datasets with simplified noise assumptions…",
-        "authors": "Adrian Liu, Yifei Cui, Boyu Jin et al."
+        "date": "2026-12-07T13:07:02Z",
+        "link": "https://arxiv.org/abs/2612.11014",
+        "summary": "Entropy inequalities are basic consistency conditions for quantum states, but their equality cases contain substantially more information than the inequalities alone. This paper gives a self-contained finite-dimensional account of subadditivity, the Araki-Lieb triangle inequality, strong…",
+        "authors": "Lin Zhang, Mengxin Lai"
       }
     ],
     "bci": [
+      {
+        "id": "arxiv:2612.11012",
+        "title": "Electroencephalogram Signal Acquisition System with Machine Learning for Robotic Prosthesis Control: In Vivo Dataset",
+        "source": "arXiv",
+        "date": "2026-12-07T13:05:57Z",
+        "link": "https://arxiv.org/abs/2612.11012",
+        "summary": "This study addresses the increasing global need for upper limb prostheses (ULPs), particularly those controlled by electroencephalogram (EEG) signals, due to the rising number of amputations. Focusing on an EEG signal acquisition system integrated with a machine learning (ML)-driven pattern…",
+        "authors": "Bruno Santos, Alysson Avila, Marcelo Barboza et al."
+      },
+      {
+        "id": "arxiv:2612.08884",
+        "title": "Identity Leakage in EEG-BCI Command Streams and Causal On-Device Equalization",
+        "source": "arXiv",
+        "date": "2026-12-05T13:29:32Z",
+        "link": "https://arxiv.org/abs/2612.08884",
+        "summary": "Wearable electroencephalography (EEG) brain-computer interfaces (BCIs) that stream raw signals or learned features expose the wearer's biometric identity. When an actuator requires only discrete commands, on-device decoding can restrict transmission to a finite command or abstention symbol. This…",
+        "authors": "Dinanath Padhya"
+      },
       {
         "id": "arxiv:2612.07192",
         "title": "Zero-Shot Brain-to-Image Retrieval",
@@ -1173,27 +1369,18 @@
         "link": "https://arxiv.org/abs/2611.40625",
         "summary": "Existing EEG systems struggle with degraded signal fidelity under motion and limited responsiveness due to latency and power constraints of tethered processing - limiting their use in real-world Brain-Computer Interface (BCI) applications. We present EdgeWizard, a fully integrated, motion-resilient…",
         "authors": "Teck Lun Goh, Rohan Juneja, Vishruti Ranjan et al."
-      },
-      {
-        "id": "arxiv:2611.38468",
-        "title": "BrainPhone: A Passive Side-Channel Attack for Speech and Identity Inference Using Consumer BCI Headsets",
-        "source": "arXiv",
-        "date": "2026-11-28T03:10:53Z",
-        "link": "https://arxiv.org/abs/2611.38468",
-        "summary": "Consumer brain-computer interfaces (BCIs) that read the electroencephalogram (EEG) are an emerging class of wireless peripherals for gaming, meditation, and productivity. Once paired, they stream continuous raw neural data to applications with no runtime permission prompt and no recording…",
-        "authors": "Anuradha Mandal, Cagri Arisoy, Sonjoy Kumar Paul et al."
-      },
-      {
-        "id": "arxiv:2611.37568",
-        "title": "Temporal shortcuts confound non-invasive auditory language decoding and motivate shortcut-free evaluation",
-        "source": "arXiv",
-        "date": "2026-11-27T14:56:16Z",
-        "link": "https://arxiv.org/abs/2611.37568",
-        "summary": "Non-invasive neural decoding of perceived speech could enable scalable brain-computer interfaces, but its evaluation often relies on temporal information unavailable during practical decoding. Here we identify three temporal shortcuts in electroencephalography (EEG)- and magnetoencephalography…",
-        "authors": "Chao Zhang, Baoxiang Li, Wen Wu et al."
       }
     ],
     "gene-editing": [
+      {
+        "id": "arxiv:2612.11625",
+        "title": "Disentangling the causal roles of cell state and abundance in spatial omics",
+        "source": "arXiv",
+        "date": "2026-12-07T18:24:18Z",
+        "link": "https://arxiv.org/abs/2612.11625",
+        "summary": "Spatial omics links neighboring cells to molecular responses, but prevailing analyses conflate neighborhood composition with cellular activity. We introduce SpatialCausal, an open-source framework for spatial transcriptomics, protein imaging, and RNA-protein co-assays that distinguishes changes in…",
+        "authors": "Amir Asiaee, Siyuan Ma, Hirak Sarkar"
+      },
       {
         "id": "arxiv:2612.08545",
         "title": "Counterfactual Concept Edits for Grounded Analysis of Representations and Steering in Vision Models",
@@ -1256,89 +1443,80 @@
         "link": "https://arxiv.org/abs/2611.37237",
         "summary": "A film's look is authored in the grading suite, where a colourist times every shot to a consistent visual signature, i.e., palette, tonality and texture. Matching new footage to that look remains a largely manual, time-consuming process. We study the still-image form of this step, which we term…",
         "authors": "Feifan Song, Mengyu Ma, Yuntian Bo et al."
-      },
-      {
-        "id": "arxiv:2611.36186",
-        "title": "Edit2MeshGS: Bridging 3D Scene Editing and Mesh Reconstruction with 2D Gaussian Splatting",
-        "source": "arXiv",
-        "date": "2026-11-26T14:45:44Z",
-        "link": "https://arxiv.org/abs/2611.36186",
-        "summary": "3D scene editing transforms source scenes into target scenes according to instructions. However, existing Gaussian Splatting-based scene editing methods degrade scene geometry and leave source structures behind, failing to achieve both high-fidelity editing and reliable mesh reconstruction.…",
-        "authors": "Bingzhi Fan, Wei Jing, Yaoteng Zhang et al."
       }
     ],
     "humanoids": [
       {
-        "id": "arxiv:2612.08389",
-        "title": "BeyondContact: Function-Aware Retargeting of Human-Object Interactions to Humanoids and New Objects",
+        "id": "arxiv:2612.11498",
+        "title": "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
         "source": "arXiv",
-        "date": "2026-12-04T22:49:07Z",
-        "link": "https://arxiv.org/abs/2612.08389",
-        "summary": "Teaching humanoid robots to interact with objects is bottlenecked by data, and motion capture of human-object interaction is the most scalable source of it. Yet each demonstration records one person with one object, whereas a robot has different proportions and meets objects that differ in shape…",
-        "authors": "Yusu Fang, Zhenyu Wei, Jingze Zhang et al."
+        "date": "2026-12-07T17:05:02Z",
+        "link": "https://arxiv.org/abs/2612.11498",
+        "summary": "Humanoid robots need to coordinate locomotion, posture, and dexterous hand actions in human environments, yet collecting demonstrations by teleoperation is costly and hard to scale across embodiments. Simulation is a scalable alternative, but existing humanoid benchmarks assemble scenes from…",
+        "authors": "Kuangji Zuo, Jiaqi Bai, Zhuoyuan Yu et al."
       },
       {
-        "id": "arxiv:2612.08327",
-        "title": "Online Motion Similarity Assessment of Robot-Guided Arm Imitation for Children with Autism Spectrum Disorder",
+        "id": "arxiv:2612.11355",
+        "title": "Learning Natural Humanoid Locomotion across Morphologies: From Whole-Body Walking to Perceptive Stair Traversal",
         "source": "arXiv",
-        "date": "2026-12-04T21:19:29Z",
-        "link": "https://arxiv.org/abs/2612.08327",
-        "summary": "Objective quantitative assessment of motion imitation is important for robot-guided motor interaction, particularly in applications involving children with Autism Spectrum Disorder (ASD). Dynamic Time Warping (DTW) is a dynamic programming approach that has long been used to compare the shape of…",
-        "authors": "Ali Ashary, Jordan Dowdy, Payman SharafianArdakani et al."
+        "date": "2026-12-07T15:57:08Z",
+        "link": "https://arxiv.org/abs/2612.11355",
+        "summary": "Natural humanoid locomotion requires more than stable velocity tracking: upper-body coordination, energetic efficiency and gait characteristics depend on the robot's morphology, while uneven terrain introduces additional constraints on foot placement. We investigate these aspects through a…",
+        "authors": "Duarte Santos, Rita Cunha, Pedro U. Lima"
       },
       {
-        "id": "arxiv:2612.07450",
-        "title": "AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models",
+        "id": "arxiv:2612.10561",
+        "title": "RoboDeliberator: Benchmarking Agentic Cognitive Capabilities in Interactive Embodied Tasks",
         "source": "arXiv",
-        "date": "2026-12-04T13:20:59Z",
-        "link": "https://arxiv.org/abs/2612.07450",
-        "summary": "Vision-language-action (VLA) models provide general-purpose capabilities for robotic manipulation. However, adapting them to downstream sensory configurations does not always benefit from richer inputs: single-view observations can outperform multi-view fusion, while introducing modalities scarce…",
-        "authors": "Shichao Fan, Kun Wu, Zhuo Zhou et al."
+        "date": "2026-12-07T07:58:36Z",
+        "link": "https://arxiv.org/abs/2612.10561",
+        "summary": "In embodied tasks, agents must link what they observe, what they remember, how they act, and when they verify. Yet overall task success alone cannot show whether a failure comes from basic interaction, one weak capability, or poor coordination across steps. We introduce RoboDeliberator, a benchmark…",
+        "authors": "Yuanshuai Li, Yuping Yan, Jiaqi Gu et al."
       },
       {
-        "id": "arxiv:2612.07435",
-        "title": "AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction",
+        "id": "arxiv:2612.10029",
+        "title": "What questions can your data answer? Evidence-Grounded Question-Answer Datasets from Process Records",
         "source": "arXiv",
-        "date": "2026-12-04T13:12:28Z",
-        "link": "https://arxiv.org/abs/2612.07435",
-        "summary": "Humanoid robots for general-purpose applications must handle interactions beyond their predefined skills, but acquiring new skills should not require retraining the controller. We present AgentHOI, an agentic framework for humanoid loco-manipulation that integrates an interaction behavior…",
-        "authors": "Yufei Liu, Xieyuanli Chen, Zilong Zhang et al."
+        "date": "2026-12-06T21:33:13Z",
+        "link": "https://arxiv.org/abs/2612.10029",
+        "summary": "Researchers evaluating temporal reasoning in language models build benchmarks from simulations, system logs, and reports - process records, yet often lack clarity on what insights can be derived from such data. Specifically, there is lack of clarity on the types of questions that the underlying…",
+        "authors": "Ashraf Abdul-Muumin, Himanshu Tripathi, Aniruddha Chattopadhyay et al."
       },
       {
-        "id": "arxiv:2612.06981",
-        "title": "Perspective-Aware Visual Harm Anticipation with Pain Memory for Humanoid Safety",
+        "id": "arxiv:2612.09601",
+        "title": "Physics-Aware Retargeting and Minute-Scale Motion Tracking on a Real Robot",
         "source": "arXiv",
-        "date": "2026-12-04T07:11:11Z",
-        "link": "https://arxiv.org/abs/2612.06981",
-        "summary": "Anticipating physical harm is crucial for humanoid robots acting in unstructured environments. We propose an approach that estimates pain and damage risks for robot collisions with open-set objects directly from scene images. Beyond the damage risk to the robot itself, we perform counterfactual…",
-        "authors": "Jonas Kiemel, Minoru Asada, Erhan Öztop et al."
+        "date": "2026-12-06T10:35:35Z",
+        "link": "https://arxiv.org/abs/2612.09601",
+        "summary": "We show that a whole-body motion tracking policy trained in 15 minutes on one GPU can run on a real humanoid robot when two things match the hardware: the reference motions and the training robot. The reference motions come from physics-aware retargeting performed on a model of the target robot…",
+        "authors": "Huy Quang Dao, Le Chuong Nguyen"
       },
       {
-        "id": "arxiv:2612.06923",
-        "title": "CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation",
+        "id": "arxiv:2612.09190",
+        "title": "Touch Is Not Enough: Context-Dependent Interpretation and Prediction of Affective Haptics",
         "source": "arXiv",
-        "date": "2026-12-04T06:04:29Z",
-        "link": "https://arxiv.org/abs/2612.06923",
-        "summary": "Agile whole-body loco-manipulation requires a humanoid robot to use egocentric perception to time contact with objects while maintaining balance. Existing approaches often learn complete pixel-to-action policies through computationally expensive visual reinforcement learning or policy distillation…",
-        "authors": "Zhixing Zhang, Yinhuai Wang, Zixuan Zhuang et al."
+        "date": "2026-12-05T21:36:44Z",
+        "link": "https://arxiv.org/abs/2612.09190",
+        "summary": "Affective interaction is an embodied and situated process in which emotional meaning emerges through interaction rather than isolated sensory signals. Although affective computing has extensively examined visual and auditory cues, the role of haptic feedback in situational emotional contexts and…",
+        "authors": "Qiaoqiao Ren, Yuanbo Hou, Madeline Balaam et al."
       },
       {
-        "id": "arxiv:2612.06297",
-        "title": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+        "id": "arxiv:2612.09076",
+        "title": "PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations",
         "source": "arXiv",
-        "date": "2026-12-03T18:57:03Z",
-        "link": "https://arxiv.org/abs/2612.06297",
-        "summary": "For general-purpose and humanoid robots to be useful in human-centric worlds (e.g., homes, clinics, and offices), they must be able to navigate safely in dynamic, multi-person environments and interact with people during an ongoing task. While existing works study social navigation or…",
-        "authors": "Mingfei Chen, Amrita Mazumdar, Elie Aljalbout et al."
+        "date": "2026-12-05T17:49:36Z",
+        "link": "https://arxiv.org/abs/2612.09076",
+        "summary": "Live working and switching operations in power distribution networks require precise manipulation and reliable execution under strict grid safety codes and procedural constraints. Existing Vision-Language-Action (VLA) models lack explicit modeling of arm-hand coordination and task progress in…",
+        "authors": "Guowei Wang, Congjia Su, Ran Zhao et al."
       },
       {
-        "id": "arxiv:2612.06159",
-        "title": "RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model",
+        "id": "arxiv:2612.09024",
+        "title": "PhysBridge: Learning Humanoid Skill Transitions to Target Motion States",
         "source": "arXiv",
-        "date": "2026-12-03T17:45:35Z",
-        "link": "https://arxiv.org/abs/2612.06159",
-        "summary": "Humanoid robots have made significant progress in motion control and whole-body motion tracking. However, existing systems predominantly rely on preplanned trajectories or teleoperation. Enabling autonomous and stable whole-body motion control from high-level task instructions remains a key…",
-        "authors": "Chenhui Dong, Zhipeng Wang, Haozhe Xu et al."
+        "date": "2026-12-05T16:48:17Z",
+        "link": "https://arxiv.org/abs/2612.09024",
+        "summary": "To execute multiple skills seamlessly, humanoid robots must be able to enter the next skill not only at its initial frame but also at arbitrary phases, such as the flight phase of a jump. This requires a bridge, a transition motion connecting two skills. However, existing motion in-betweening…",
+        "authors": "Jeong tae Lee, Seokju Lee, Jeonghyeok Lim et al."
       }
     ],
     "moon-mars": [
@@ -1413,6 +1591,303 @@
         "link": "https://arxiv.org/abs/2610.25720",
         "summary": "Future lunar surface missions require reliable positioning for autonomous rover operations. Lunar navigation satellite systems may provide limited vertical positioning accuracy due to satellite availability and observation geometry, particularly during early deployment. This study investigates a…",
         "authors": "Toshiki Tanaka, Satoshi Ikari"
+      }
+    ],
+    "auto-riemann-hypothesis": [
+      {
+        "id": "arxiv:2612.09915",
+        "title": "A mean-square lower bound for the Ford-circle density",
+        "source": "arXiv",
+        "date": "2026-12-06T17:49:58Z",
+        "link": "https://arxiv.org/abs/2612.09915",
+        "summary": "This note is motivated by the author's earlier work on boxes in the unit tangent bundle of the modular orbifold, where the exponent $1/2$ was shown to be optimal for indicator functions whose boundary is transverse to the closed horocycles. Here we treat the cusp region, whose boundary is tangent…",
+        "authors": "Alberto Verjovsky"
+      },
+      {
+        "id": "arxiv:2612.09198",
+        "title": "The Alpöge-Claude proof of the Riemann hypothesis",
+        "source": "arXiv",
+        "date": "2026-12-05T21:50:04Z",
+        "link": "https://arxiv.org/abs/2612.09198",
+        "summary": "This paper is an expository account of the Alpöge-Claude proof, formalized in Lean, of the Riemann hypothesis for Dirichlet L-functions.",
+        "authors": "William D. Banks"
+      },
+      {
+        "id": "arxiv:2612.08225",
+        "title": "The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib's Riemann hypothesis",
+        "source": "arXiv",
+        "date": "2026-12-04T19:18:41Z",
+        "link": "https://arxiv.org/abs/2612.08225",
+        "summary": "In November 2026 Levent Alpöge announced a proof of the Riemann hypothesis found with Claude, with a Lean formalisation of about 17.4 million lines. Luke Sernau and colleagues at Anthropic have since released a readable rewrite whose Lean text was written by Claude: about 300,000 lines of code that…",
+        "authors": "Ahmad B. Hassanat"
+      },
+      {
+        "id": "arxiv:2612.07562",
+        "title": "Goldbach-Linnik and binary Hua-Goldbach problems with almost equal primes under GRH",
+        "source": "arXiv",
+        "date": "2026-12-04T14:37:25Z",
+        "link": "https://arxiv.org/abs/2612.07562",
+        "summary": "We study two sparse approximations to the binary Goldbach problem with almost equal primes: 2N = p₁ + p₂ + 2^(ν₁) + + 2^(ν_K) (Linnik's problem) and 2N = p₁ + p₂ + (2p₃)ᵏ (a binary Hua-Goldbach problem), with |pᵢ - N| ≤ N^θ for $i = 1, 2$, where 1/2 < θ≤ 1. We assume the Generalized Riemann…",
+        "authors": "Hao Yu"
+      },
+      {
+        "id": "arxiv:2612.05104",
+        "title": "A Restricted Primorial Criterion Equivalent to the Riemann Hypothesis",
+        "source": "arXiv",
+        "date": "2026-12-03T06:54:51Z",
+        "link": "https://arxiv.org/abs/2612.05104",
+        "summary": "Let p₁=2 e^{γ_k}\\log\\log N_j^{(k)}\\qquad(j\\ge1). \\] The proof defines a restricted comparison function and obtains an exact identity expressing it as Nicolas's classical comparison function multiplied by a finite-factor correction. The logarithm of this correction is asymptotic to - log N_k/(x log…",
+        "authors": "Abdelhai Doukali"
+      },
+      {
+        "id": "arxiv:2612.04283",
+        "title": "Primes between consecutive real powers under the Riemann hypothesis",
+        "source": "arXiv",
+        "date": "2026-12-02T18:22:51Z",
+        "link": "https://arxiv.org/abs/2612.04283",
+        "summary": "Assume the Riemann hypothesis. We prove that, for every real x ≥ 1 and every α≥ 2.2158, the interval [x^α,(x+1)^α] contains a prime. To our knowledge, this improves the best previously established exponent for all real x ≥ 1, namely $2.25$, due to Chamberland and Straub, and their indicated…",
+        "authors": "Balakrishnan Varadarajan"
+      },
+      {
+        "id": "arxiv:2612.04205",
+        "title": "Normalizations and recursions in the Lean proof of GRH",
+        "source": "arXiv",
+        "date": "2026-12-02T17:29:13Z",
+        "link": "https://arxiv.org/abs/2612.04205",
+        "summary": "In previous studies on the moment conjectures of the Riemann zeta function, the following has been observed: these conjectures take a simpler form when the Hardy phase is used, which corresponds to a normalization at the infinite places respectful of a global norm equal to 1; and lower order terms…",
+        "authors": "Paul-Olivier Dehaye, Marcel Fröhlich"
+      },
+      {
+        "id": "arxiv:2612.03144",
+        "title": "The Riemann Hypothesis for humans",
+        "source": "arXiv",
+        "date": "2026-12-02T04:45:37Z",
+        "link": "https://arxiv.org/abs/2612.03144",
+        "summary": "Following Alpöge/Claude Lean proof, its simplification by Sernau, and Rubinstein's exposition, we provide a short derivation of the Riemann Hypothesis from a one-sided average of a weighted inert-prime sum at the integers j⁴. The sampling preserves every pole of the relevant Mellin transform in…",
+        "authors": "Olga Holtz"
+      }
+    ],
+    "auto-cop31": [],
+    "auto-el-ni-o": [
+      {
+        "id": "arxiv:2612.09865",
+        "title": "High ENSO Self-Predictability in CM4-Trained SamudrACE Does Not Translate into Better Forecast Skill",
+        "source": "arXiv",
+        "date": "2026-12-06T16:39:49Z",
+        "link": "https://arxiv.org/abs/2612.09865",
+        "summary": "Coupled climate emulators permit long integrations and large ensembles at low computational cost, but their apparent predictability depends on the variability they reproduce. We assess El Niño-Southern Oscillation (ENSO) predictability in the CM4-trained SamudrACE, an atmosphere-ocean emulator…",
+        "authors": "Jia-Rui Shi, Laure Zanna, Alistair Adcroft"
+      },
+      {
+        "id": "arxiv:2612.02784",
+        "title": "ENSO Simulation in a Coupled AI Climate Emulator",
+        "source": "arXiv",
+        "date": "2026-12-01T21:13:20Z",
+        "link": "https://arxiv.org/abs/2612.02784",
+        "summary": "Coupled climate emulators based on artificial intelligence simulate centuries of climate at a fraction of the cost of their training models. Their evaluation has focused on El Niño-Southern Oscillation (ENSO) statistics, and whether they reproduce the processes that generate it remains largely…",
+        "authors": "Gerardo A. Rivera Tello, Jake W. Casselman, Christina Karamperidou"
+      },
+      {
+        "id": "arxiv:2611.34718",
+        "title": "ENSO-linked redistribution of post-monsoon tropical cyclone energy between the Arabian Sea and the Bay of Bengal: 1982--2025",
+        "source": "arXiv",
+        "date": "2026-11-25T17:08:59Z",
+        "link": "https://arxiv.org/abs/2611.34718",
+        "summary": "Tropical cyclones in the North Indian Ocean (NIO) form in two sub-basins, the Arabian Sea (AS) and the Bay of Bengal (BoB), which are usually studied separately, with their relationship to the El Niño-Southern Oscillation (ENSO) treated as stationary. We develop a joint inter-basin statistical…",
+        "authors": "Prashant Saini, Rishikesh Yadav, Sarita Azad"
+      },
+      {
+        "id": "arxiv:2611.34296",
+        "title": "LatENSO v1.0: a learned latent state of the tropical Pacific for seasonal ENSO operators and forecasting",
+        "source": "arXiv",
+        "date": "2026-11-25T12:49:39Z",
+        "link": "https://arxiv.org/abs/2611.34296",
+        "summary": "Here we present LatENSO v1.0, a machine-learning forecast system for the El Niño-Southern Oscillation (ENSO) built around a learned, 32-dimensional state of the tropical Pacific. A Swin-transformer autoencoder compresses thirteen monthly-averaged ocean and atmosphere fields into 32 numbers, trained…",
+        "authors": "Milad Panahi, Annalisa Bracco"
+      },
+      {
+        "id": "arxiv:2611.18188",
+        "title": "A Bayesian approach to technological emergence, climate variability, and demographic stability in northern South America",
+        "source": "arXiv",
+        "date": "2026-11-13T13:56:57Z",
+        "link": "https://arxiv.org/abs/2611.18188",
+        "summary": "Human communities produce technology in almost every environment, but the conditions that enable technologies in the tropics are not well understood. We test two competing hypotheses---that technological emergence is triggered by environmental stress and that technology tracks growth in effective…",
+        "authors": "Sebastian Fajardo, Philip Riris, María Vélez et al."
+      },
+      {
+        "id": "arxiv:2611.17854",
+        "title": "Tracing Uncertainties of Extreme El Niño Prediction to Mesoscale Ocean Currents",
+        "source": "arXiv",
+        "date": "2026-11-13T07:39:38Z",
+        "link": "https://arxiv.org/abs/2611.17854",
+        "summary": "The predictability of the El Niño-Southern Oscillation (ENSO) has historically been linked to large-scale errors in models' initial conditions such as heat content and surface wind stress. Here we demonstrate that these slowly evolving errors may ultimately originate from mesoscale errors in…",
+        "authors": "Bo Qin, Zeyun Yang, Qiaofei Xue et al."
+      },
+      {
+        "id": "arxiv:2611.14868",
+        "title": "Data-driven Reconstruction of the Phase Dynamics for the El Niño-Southern Oscillation Reveals Seasonality and Statistical Synchronization with the Annual Cycle",
+        "source": "arXiv",
+        "date": "2026-11-11T00:43:17Z",
+        "link": "https://arxiv.org/abs/2611.14868",
+        "summary": "In this study, we treat the El Niño-Southern Oscillation (ENSO) as a rhythmic system periodically forced by the annual cycle. We examine ENSO event seasonality and synchronization between the annual and ENSO cycles. We compute phase time series for both cycles from sea surface temperature data…",
+        "authors": "Takahiro Arai, Yoji Kawamura"
+      },
+      {
+        "id": "arxiv:2610.39281",
+        "title": "Dynamic invisibility of implicit and nested state-dependent delays in a class of externally forced delay equations",
+        "source": "arXiv",
+        "date": "2026-10-29T03:33:16Z",
+        "link": "https://arxiv.org/abs/2610.39281",
+        "summary": "Delayed feedback is a fundamental mechanism in many systems and is often modeled by delay differential equations (DDEs). While delays are frequently assumed to be constant, in realistic feedback processes they may depend on the state and even be defined implicitly or in a nested fashion by the…",
+        "authors": "Samuel Bolduc-St-Aubin, Priya Subramanian, Bernd Krauskopf"
+      }
+    ],
+    "auto-climate-change": [
+      {
+        "id": "arxiv:2612.07794",
+        "title": "Summertime midlatitude circulation trends: important mechanisms, their representation in a seasonal prediction system, and the role of external forcing",
+        "source": "arXiv",
+        "date": "2026-12-04T16:48:21Z",
+        "link": "https://arxiv.org/abs/2612.07794",
+        "summary": "Several recent extremely hot boreal summers have featured a Northern Hemisphere extratropical circulation pattern resembling an amplified circumglobal Rossby wave. Consistent with this, upper-level circulation trends in reanalyses over recent decades exhibit a pronounced wave-5 pattern. However…",
+        "authors": "Jacob W. Maddison, Daniel J. Befort, Michael Mayer et al."
+      },
+      {
+        "id": "arxiv:2612.07784",
+        "title": "Cross-Source Disagreement in U.S. News Is Concentrated in a Minority of Matched Claims",
+        "source": "arXiv",
+        "date": "2026-12-04T16:44:25Z",
+        "link": "https://arxiv.org/abs/2612.07784",
+        "summary": "News sources covering the same events often diverge in the claims they report. Existing measures summarize this divergence with a single score per news source. In contrast, we present a claim-level statistical analysis of cross-source disagreement. Analyzing year-long corpora of sixteen mainstream…",
+        "authors": "Yigit Ege Bayiz, Jennifer Rozenblit, Roman Hlatky et al."
+      },
+      {
+        "id": "arxiv:2612.07527",
+        "title": "Can Humanized Multi-Agent Systems Simulate Online Political Discussion? Evidence from a Collective Turing Test",
+        "source": "arXiv",
+        "date": "2026-12-04T14:11:53Z",
+        "link": "https://arxiv.org/abs/2612.07527",
+        "summary": "Recent work asks whether people can tell humans from LLM-based agents on the basis of text alone, as in a Turing test. In one-on-one exchanges these agents increasingly pass undetected, but in the Collective Turing Test, which extends the paradigm to multi-party discussions, participants have…",
+        "authors": "Alejandro de la Fuente Cuesta, Martín García Ortiz, Alex Casadevall Bover et al."
+      },
+      {
+        "id": "arxiv:2612.06788",
+        "title": "RESPOND: Realistic Environment Simulation of Population and Natural Disasters with LLM-Driven Agents",
+        "source": "arXiv",
+        "date": "2026-12-04T03:25:24Z",
+        "link": "https://arxiv.org/abs/2612.06788",
+        "summary": "Climate change is driving more frequent and severe disasters, putting people and infrastructure at risk. Protecting communities requires models that capture both natural disasters dynamics and how people behave under extreme conditions. This demo presents RESPOND, a multi-agent LLM-enhanced…",
+        "authors": "Roman Sultimov, Mikhail Mozikov, Dmitrii Abramov et al."
+      },
+      {
+        "id": "arxiv:2612.01073",
+        "title": "Beware of Sharp Minima: Loss Landscape Geometry Predicts the Generalizability of Hydrological Models",
+        "source": "arXiv",
+        "date": "2026-12-01T06:19:15Z",
+        "link": "https://arxiv.org/abs/2612.01073",
+        "summary": "In hydrology, many parameter configurations exhibit comparable performance on training data, but a (seemingly random) subset of these fail to generalize under climate change, leading to poor post-deployment performance. In this paper, we aim to demonstrate that this failure to generalize may be a…",
+        "authors": "Max Nghiem Lee, Joseph Janssen, Ching-Yao Lai"
+      },
+      {
+        "id": "arxiv:2612.00522",
+        "title": "Exploring Global Climate Projections in a Socioeconomic Context through Guided Storytelling and Population Exposure Analysis",
+        "source": "arXiv",
+        "date": "2026-11-30T23:11:48Z",
+        "link": "https://arxiv.org/abs/2612.00522",
+        "summary": "This paper introduces an interactive visual analytics prototype for examining the geographical, temporal and multivariate aspects of climate change. The system combines monthly snapshots of projected temperature and humidity with scenario-based population exposure, and supports a global-to-local…",
+        "authors": "Peter Waldert, Matthias Berger, Elisabeth Kleint et al."
+      },
+      {
+        "id": "arxiv:2611.40849",
+        "title": "Emerging Thermal-Metabolic Control of Phytoplankton Annual Cycles: Extending the Critical Depth Hypothesis",
+        "source": "arXiv",
+        "date": "2026-11-30T10:14:16Z",
+        "link": "https://arxiv.org/abs/2611.40849",
+        "summary": "While the Critical Depth Hypothesis (CDH) established physical mixing and light availability as primary drivers of phytoplankton annual cycle, global thermal restructuring requires expanding this paradigm to incorporate temperature-dependent biological kinetics. We introduce a non-autonomous…",
+        "authors": "Matías Neto, Pablo Marquet, Mara Freilich et al."
+      },
+      {
+        "id": "arxiv:2611.40375",
+        "title": "Clash of Languages: Political Neutrality of LLMs Shifts with the Prompting Language",
+        "source": "arXiv",
+        "date": "2026-11-30T03:58:39Z",
+        "link": "https://arxiv.org/abs/2611.40375",
+        "summary": "Large language models are used globally in dozens of languages, yet most studies of their political bias vary one factor at a time. In this work, we evaluate 11 models, developed in 5 countries, under 16 languages and 14 socio-political topics, generating ~74,000 passages and scoring each cell's…",
+        "authors": "Alfonso Amayuelas, Efstathios Siatras, Nikolas Belle et al."
+      }
+    ],
+    "auto-black-holes": [
+      {
+        "id": "arxiv:2612.11708",
+        "title": "Operator-Graph Theory of Bayesian Networks: Applications to Binary Black Hole Population Inference and Model Classification",
+        "source": "arXiv",
+        "date": "2026-12-07T18:59:10Z",
+        "link": "https://arxiv.org/abs/2612.11708",
+        "summary": "Bayesian networks are probabilistic graphical models built from conditional probability distributions (CPDs) and are widely used in science. We present a formalism that combines operator theory and graph theory by representing each CPD of a Bayesian network as the transition kernel of a bounded…",
+        "authors": "Nathan Steinle, Aaron Rossi, Pablo Misael Contreras Barron et al."
+      },
+      {
+        "id": "arxiv:2612.11696",
+        "title": "Waveform inaccuracy and missing physics in LISA inference of heavy, aligned-spin black hole binaries",
+        "source": "arXiv",
+        "date": "2026-12-07T18:55:30Z",
+        "link": "https://arxiv.org/abs/2612.11696",
+        "summary": "The Laser Interferometer Space Antenna (LISA) will observe gravitational waves from massive black hole binaries (MBHBs) with signal-to-noise ratios (SNRs) up to ~ 10⁴. At such SNRs, modeling errors can bias the inferred parameters and compromise LISA's science goals. We study systematic biases in…",
+        "authors": "Aurora Abbondanza, Arnab Dhani, Diganta Bandopadhyay et al."
+      },
+      {
+        "id": "arxiv:2612.11693",
+        "title": "Nonlinear gravitational tails of Minkowski spacetime: mimickers, spacetime formulae, and the curvature origin of second-order black hole tails",
+        "source": "arXiv",
+        "date": "2026-12-07T18:55:06Z",
+        "link": "https://arxiv.org/abs/2612.11693",
+        "summary": "Minkowski spacetime, the simplest solution of Einstein's equations, is the end state of gravitational dynamics without collapse and the far zone of any asymptotically flat black hole. For gravitational waves relaxing to it, we show that noncompact initial data produce exact tail mimickers; that…",
+        "authors": "Andrzej Rostworowski"
+      },
+      {
+        "id": "arxiv:2612.11680",
+        "title": "Gaia BH15: an ancient, massive, proto-Milky Way black hole",
+        "source": "arXiv",
+        "date": "2026-12-07T18:52:20Z",
+        "link": "https://arxiv.org/abs/2612.11680",
+        "summary": "The discovery of Gaia BH15, a 37 M_( ⊙) dormant black hole (BH) with a 0.8 M_( ⊙) giant companion, was recently announced by the Gaia Collaboration. We conduct a joint dynamical, chemical, and temporal analysis of the system to determine its origin within the Milky Way. We use the present-day…",
+        "authors": "Tom Wagg, Danny Horta, Adrian M. Price-Whelan et al."
+      },
+      {
+        "id": "arxiv:2612.11449",
+        "title": "Ergoregion Mergers in a New Light: Five-Dimensional Myers-Perry Binaries",
+        "source": "arXiv",
+        "date": "2026-12-07T16:43:04Z",
+        "link": "https://arxiv.org/abs/2612.11449",
+        "summary": "We present a complete analytical classification of ergoregion mergers in aligned binaries of extremal 5D Myers--Perry black holes within a recently constructed family of regular multicentered vacuum solutions. By recasting the ergosurface condition as a level-set problem, we uncover an exact…",
+        "authors": "Enrique Mier-Alonso, María J. Rodríguez, Samuel Rosende Herrero"
+      },
+      {
+        "id": "arxiv:2612.11420",
+        "title": "Forming Gaia BH21 through isolated binary evolution",
+        "source": "arXiv",
+        "date": "2026-12-07T16:30:12Z",
+        "link": "https://arxiv.org/abs/2612.11420",
+        "summary": "Gaia DR4 has revealed more than twenty new dormant black holes (BHs) in binaries. At ~200 pc, Gaia BH21 is among the nearest and one of only two known BHs with a white dwarf (WD) companion. Its nearly circular 173-day orbit is far smaller than the radius the BH progenitor would have reached, and…",
+        "authors": "A. Santos-García, S. Torres, A. Rebassa-Mansergas et al."
+      },
+      {
+        "id": "arxiv:2612.11403",
+        "title": "The Threshold for Primordial Black Hole Formation: Acoustic Response and Shape Parameters",
+        "source": "arXiv",
+        "date": "2026-12-07T16:20:21Z",
+        "link": "https://arxiv.org/abs/2612.11403",
+        "summary": "In a radiation dominated universe the linear gravitational potential is the uniform volume average of its primordial value within a sphere whose radius is the sound horizon. This simple real-space picture retains the full wavelength dependence and allows us to follow the linear acoustic response of…",
+        "authors": "Ilia Musco, Antonio Riotto"
+      },
+      {
+        "id": "arxiv:2612.11275",
+        "title": "Time-dependent population statistics of gravitational-wave driven compact binaries",
+        "source": "arXiv",
+        "date": "2026-12-07T15:14:19Z",
+        "link": "https://arxiv.org/abs/2612.11275",
+        "summary": "We develop a fully time-dependent analytical framework for the statistical evolution of compact binary populations driven by gravitational-wave emission. Starting from the non-stationary continuity equation in the period-eccentricity phase space, we derive an exact solution via the method of…",
+        "authors": "Vincenzo Pierro, Alessandro D. A. M. Spallicci"
       }
     ]
   },
@@ -2701,16 +3176,6 @@
     }
   },
   "candidates": {
-    "bepicolombo": {
-      "term": "BepiColombo",
-      "kind": "science",
-      "first": "2026-11-26",
-      "last": "2026-12-04",
-      "weeks": [
-        "2026-W48",
-        "2026-W49"
-      ]
-    },
     "homo erectus": {
       "term": "homo erectus",
       "kind": "science",
@@ -2832,9 +3297,10 @@
       "term": "dark matter",
       "kind": "science",
       "first": "2026-12-02",
-      "last": "2026-12-06",
+      "last": "2026-12-08",
       "weeks": [
-        "2026-W49"
+        "2026-W49",
+        "2026-W50"
       ]
     },
     "blood test": {
@@ -2912,6 +3378,33 @@
       "weeks": [
         "2026-W50"
       ]
+    },
+    "roman space": {
+      "term": "roman space",
+      "kind": "science",
+      "first": "2026-12-08",
+      "last": "2026-12-08",
+      "weeks": [
+        "2026-W50"
+      ]
+    },
+    "stem cell": {
+      "term": "stem cells",
+      "kind": "science",
+      "first": "2026-12-08",
+      "last": "2026-12-08",
+      "weeks": [
+        "2026-W50"
+      ]
+    },
+    "ai boom": {
+      "term": "AI boom",
+      "kind": "business",
+      "first": "2026-12-08",
+      "last": "2026-12-08",
+      "weeks": [
+        "2026-W50"
+      ]
     }
   },
   "auto": {
@@ -2923,7 +3416,8 @@
       "kind": "science",
       "added": "2026-12-08",
       "why": "Spotted 2026-11-26: kept turning up in science headlines for 3 weeks",
-      "heated": false
+      "heated": true,
+      "last_hit": "2026-12-08"
     },
     "auto-cop31": {
       "name": "COP31",
@@ -2933,7 +3427,8 @@
       "kind": "science",
       "added": "2026-12-08",
       "why": "Spotted 2026-11-26: kept turning up in science headlines for 3 weeks",
-      "heated": false
+      "heated": true,
+      "last_hit": "2026-11-28"
     },
     "auto-el-ni-o": {
       "name": "el niño",
@@ -2943,7 +3438,8 @@
       "kind": "science",
       "added": "2026-12-08",
       "why": "Spotted 2026-11-26: kept turning up in science headlines for 3 weeks",
-      "heated": false
+      "heated": true,
+      "last_hit": "2026-12-07"
     },
     "auto-climate-change": {
       "name": "climate change",
@@ -2953,12 +3449,24 @@
       "kind": "science",
       "added": "2026-12-08",
       "why": "Spotted 2026-11-26: kept turning up in science headlines for 3 weeks",
-      "heated": false
+      "heated": true,
+      "last_hit": "2026-12-08"
     },
     "auto-black-holes": {
       "name": "black holes",
       "words": [
         "black holes"
+      ],
+      "kind": "science",
+      "added": "2026-12-08",
+      "why": "Spotted 2026-11-26: kept turning up in science headlines for 3 weeks",
+      "heated": true,
+      "last_hit": "2026-12-06"
+    },
+    "auto-bepicolombo": {
+      "name": "BepiColombo",
+      "words": [
+        "BepiColombo"
       ],
       "kind": "science",
       "added": "2026-12-08",
