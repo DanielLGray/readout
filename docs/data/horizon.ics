@@ -6,16 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:globes-noms-2026@readout
-DTSTAMP:20261207T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Golden Globe nominations
-DESCRIPTION:Source: Golden Globes.
-URL:https://goldenglobes.com/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:moon-new-2026-12-08@readout
 DTSTAMP:20261209T005213Z
 DTSTART:20261209T005213Z
@@ -417,6 +407,20 @@ DESCRIPTION:4th-quarter payment for 2026 For income without enough withhol
  ding: self-employment\, investments\, side work. Source: IRS deadline rul
  es.
 URL:https://www.irs.gov/newsroom/tax-calendars
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1450980@readout
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:FING!
+DESCRIPTION:Adventure\, Family\, Fantasy Myrtle's parents will do anything
+  to make her happy\, even track down a strange creature in a remote jungl
+ e. But when a greedy wildlife park owner takes the rare Fing\, the family
+  must pull off a daring rescue to save their magical friend. Source: TMDB
+ .
+URL:https://www.imdb.com/title/tt31888498/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -902,8 +906,12 @@ DTSTAMP:20270319T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Sonic the Hedgehog 4
-DESCRIPTION:Comedy\, Action\, Family The fourth installment in the Sonic t
- he Hedgehog film franchise. Plot TBA. Source: TMDB.
+DESCRIPTION:Comedy\, Action\, Family Just when life in Green Hills seems b
+ ack to normal\, a mysterious hammer-wielding hedgehog named Amy arrives t
+ o deliver a warning\; Sonic's arch nemesis Dr. Robotnik is alive and plan
+ ning to rewrite history in order to rule the world. Now it's up to Sonic 
+ and his friends\, along with Shadow\, to embark on a high-speed thrill ri
+ de through time to stop… Source: TMDB.
 URL:https://www.imdb.com/title/tt16744566/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -924,12 +932,12 @@ DTSTAMP:20270326T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Godzilla x Kong: Supernova
-DESCRIPTION:Science Fiction\, Action\, Adventure Godzilla and Kong are bac
- k\, bigger than ever. When a mysterious cosmic threat crashes on Earth\, 
- nature is turned on itself and catastrophic Titan activity breaks out all
-  over the world. Kong is infected and turned into a foe\, while Godzilla 
- is faced with his deadliest opponent to date. Now people and the Titans m
- ust join forces to prevent a global disaster. Source: TMDB.
+DESCRIPTION:Science Fiction\, Action\, Adventure When crystalline meteors 
+ crash to Earth\, rookie Monarch employee Jesse discovers they are the fir
+ st sign of a far more dangerous cosmic threat. Alliances both human and T
+ itan are tested as she convinces her superiors\, including Titan veterina
+ rian Trapper\, to join forces with Godzilla and Kong against an impending
+  global cataclysm. But when Kong is… Source: TMDB.
 URL:https://www.imdb.com/title/tt32561550/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1497,17 +1505,6 @@ SUMMARY:CPI inflation report
 DESCRIPTION:May 2027 numbers Consumer prices\, from the Bureau of Labor St
  atistics. Source: BLS.
 URL:https://www.bls.gov/schedule/news_release/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1458319@readout
-DTSTAMP:20270611T000000Z
-DTSTART;VALUE=DATE:20270611
-DTEND;VALUE=DATE:20270612
-SUMMARY:How to Train Your Dragon 2
-DESCRIPTION:Action\, Adventure\, Family The second live-action adaptation 
- of the animated trilogy. Plot TBA. Source: TMDB.
-URL:https://www.imdb.com/title/tt36416299/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2499,6 +2496,16 @@ SUMMARY:PCE inflation report
 DESCRIPTION:November 2027 numbers Personal income and spending\, with the 
  PCE price index the Fed watches most closely. Source: BEA.
 URL:https://www.bea.gov/news/schedule
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nyse-2027-12-24@readout
+DTSTAMP:20271224T000000Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271225
+SUMMARY:Stock market closed
+DESCRIPTION:Christmas Source: NYSE holiday rules.
+URL:https://www.nyse.com/markets/hours-calendars
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:FING!
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1450980@readout
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:FING!
+DESCRIPTION:Adventure\, Family\, Fantasy Myrtle's parents will do anything
+  to make her happy\, even track down a strange creature in a remote jungl
+ e. But when a greedy wildlife park owner takes the rare Fing\, the family
+  must pull off a daring rescue to save their magical friend. Source: TMDB
+ .
+URL:https://www.imdb.com/title/tt31888498/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
