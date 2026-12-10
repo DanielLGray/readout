@@ -378,10 +378,10 @@
   "41f30c300846": [
     "2026-11-18T22:10:12Z",
     "Scalable photonic quantum computer provides new insights into the fundamentals that shape its performance",
-    "Phys.org",
+    "Phys.org research",
     "https://phys.org/news/2026-11-scalable-photonic-quantum-insights-fundamentals.html",
     "Photonics-based quantum computers open up new possibilities for investigating highly complex problems in mathematics and have the potential to revolutionize fields ranging from energy and chemical research to secure communications. By utilizing the unusual properties of light…",
-    "science"
+    "radar"
   ],
   "28255f8b8063": [
     "2026-11-18T16:00:13Z",
@@ -3754,10 +3754,10 @@
   "662bfae69a3e": [
     "2026-11-24T23:20:08Z",
     "Blind sample test reveals how BepiColombo could decode Mercury's mineral makeup",
-    "Phys.org research",
+    "Phys.org",
     "https://phys.org/news/2026-11-sample-reveals-bepicolombo-decode-mercury.html",
     "An international team of researchers, including scientists from Planetary Science Institute (PSI), has demonstrated that instruments aboard the BepiColombo spacecraft can operate together to identify the minerals that make up Mercury's surface, addressing a longstanding…",
-    "radar"
+    "science"
   ],
   "274d8b00e16c": [
     "2026-11-23T22:00:01Z",
@@ -6578,10 +6578,10 @@
   "e52b9d83980a": [
     "2026-12-08T23:00:05Z",
     "Hidden quantum state identified in 2D materials could offer another way to store information",
-    "Phys.org research",
+    "Phys.org",
     "https://phys.org/news/2026-12-hidden-quantum-state-2d-materials.html",
     "A research team led by physicists at the University of California, Riverside, has observed the first clear evidence of a 2p orbital state in an excitonic system in a two-dimensional material. The finding demonstrates a new quantum property of these systems that could advance…",
-    "radar"
+    "science"
   ],
   "5e9a4c4b1d96": [
     "2026-12-08T19:40:10Z",
@@ -6594,10 +6594,10 @@
   "997df3303495": [
     "2026-12-08T19:10:02Z",
     "Quantum correlations help qubit clocks to correct their own ticks",
-    "Phys.org",
+    "Phys.org research",
     "https://phys.org/news/2026-12-quantum-qubit-clocks.html",
     "Atomic and optical clocks are the most stable timekeepers ever built, keeping steady time by locking an oscillating signal to a precisely defined energy jump inside atoms. When these clocks are read out at very short timescales, however, the process of detecting each individual…",
-    "science"
+    "radar"
   ],
   "321e804a0c4d": [
     "2026-12-08T17:40:11Z",
@@ -7074,10 +7074,10 @@
   "aabd4d50dd5d": [
     "2026-12-08T19:00:00Z",
     "Trump cut funding for an Arctic climate report. Scientists produced it anyway",
-    "NPR News",
+    "NPR Science",
     "https://www.npr.org/2026/12/08/nx-s1-6065986/trump-stopped-funding-climate-report-scientists-arctic",
     "This year's Arctic Report Card finds climate change continues to warm the region faster than the rest of the planet. The scientific community rallied to finish the report after it lost federal funding.",
-    "general"
+    "science"
   ],
   "9e5253bccfa8": [
     "2026-12-08T18:04:11Z",
@@ -7517,6 +7517,598 @@
     "New York Times Science",
     "https://www.nytimes.com/2026/11/18/climate/nepal-disaster-aid-cop31.html",
     "A deadly glacier collapse left the country with $5 billion in recovery costs. So far, few have stepped up with aid.",
+    "science"
+  ],
+  "bffb4b4378ca": [
+    "2026-12-09T22:40:06Z",
+    "Unlocking a decade of data from fusion energy experiments with machine learning",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-decade-fusion-energy-machine.html",
+    "A new machine learning system for fusion energy research significantly speeds up the analysis of important plasma measurements that could hold the key to moving fusion from an experimental stage to devices that can generate electricity for the power grid. The machine learning…",
+    "radar"
+  ],
+  "27b108af761a": [
+    "2026-12-09T00:40:04Z",
+    "Second law of thermodynamics links fluid flow, Newtonian gravity and the Schrödinger equation",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-law-thermodynamics-links-fluid-newtonian.html",
+    "In a paper published in Physics of Fluids, Mátyás Szücs (BME, HUN-REN Wigner RCP) and Péter Ván (HUN-REN Wigner RCP, BME) show that the equations of ordinary fluids and of self-gravitating gas clouds, as well as the fundamental equation of quantum mechanics, the Schrödinger…",
+    "radar"
+  ],
+  "727b84ed15e8": [
+    "2026-12-09T23:20:06Z",
+    "When AI isn't sure: Mapping the uncertainty of electron microscopy AI in 3D",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-ai-isnt-uncertainty-electron-microscopy.html",
+    "The Korea Research Institute of Standards and Science (KRISS) announced that it has developed a technology that uses a three-dimensional (3D) map to show not only the results of artificial intelligence (AI) analysis of cell images taken with an electron microscope but also the…",
+    "radar"
+  ],
+  "ac7a52ea026b": [
+    "2026-12-09T21:30:02Z",
+    "NIR single-photon sources created at preselected locations mark a new step toward quantum communication",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-nir-photon-sources-preselected-quantum.html",
+    "Quantum communication technologies require light sources capable of emitting single particles of light, known as photons, exactly where they are needed. Conventional light sources, such as incandescent bulbs, LEDs and lasers, emit vast numbers of photons simultaneously, making…",
+    "radar"
+  ],
+  "b31aa0b09489": [
+    "2026-12-09T18:40:09Z",
+    "Quantum entanglement between free electrons and photons generated for the first time",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-quantum-entanglement-free-electrons-photons.html",
+    "Photons are the elementary particles of light, whether it comes from the sun, a lamp or a screen. Electrons are among the fundamental building blocks of matter. They enable chemical bonds, carry electric current and can generate light by emitting photons. How these two…",
+    "radar"
+  ],
+  "fdf22a3a6d0a": [
+    "2026-12-09T16:50:02Z",
+    "Scrambled, not lost: A black-hole-inspired route to two-way quantum teleportation",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-scrambled-lost-black-hole-route.html",
+    "In a recent Physical Review Letters (PRL) study, researchers showed theoretically that quantum information scrambling can be used to swap the collective states of two many-body systems.",
+    "radar"
+  ],
+  "90eecfb81480": [
+    "2026-12-10T02:20:04Z",
+    "NASA's EXCITE balloon mission ready for Antarctic flight",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-nasa-balloon-mission-ready-antarctic.html",
+    "NASA's EXCITE (EXoplanet Climate Infrared TElescope) scientific balloon mission has completed preparations for a multiday flight from Antarctica to study the atmospheres of exoplanets, or worlds beyond our solar system. It will launch during NASA's austral summer 2026–2027…",
+    "radar"
+  ],
+  "cd49e3c6f4b2": [
+    "2026-12-09T23:00:08Z",
+    "Europa Clipper snaps Earth images on way to Jupiter's icy moon",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-europa-clipper-snaps-earth-images.html",
+    "NASA's Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet's gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter's moon Europa after entering orbit around the giant planet…",
+    "radar"
+  ],
+  "d13712d0cae6": [
+    "2026-12-09T23:40:01Z",
+    "Stacked nanosheets produce laser-like emission at ultralow power",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-stacked-nanosheets-laser-emission-ultralow.html",
+    "An advanced material developed by UCLA researchers produced continuous, laser-like emission at room temperature. The basis for the material, a semiconductor called molybdenum disulfide, interacts strongly with light when formed into an atomically thin sheet. The researchers…",
+    "radar"
+  ],
+  "3ffabb07bba6": [
+    "2026-12-09T23:30:01Z",
+    "New transfer method brings graphene electronics closer to large-scale manufacturing",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-method-graphene-electronics-closer-large.html",
+    "Graphene has long been regarded as a promising material for the electronics and quantum technologies of the future. However, one major obstacle has been the production of larger areas of graphene that meet the required quality standards and can be transferred to electronic…",
+    "radar"
+  ],
+  "4c36efd1a873": [
+    "2026-12-09T23:00:06Z",
+    "Oxide fragments that weaken impact-bonded metal can also strengthen it",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-oxide-fragments-weaken-impact-bonded.html",
+    "Cornell researchers have taken a long-standing challenge in cold-spray and solid-state metal manufacturing and turned it into an advantage. The team devised a way to strengthen impact-bonded aluminum: crystallizing the structure of the oxide film that naturally forms on a…",
+    "radar"
+  ],
+  "45d595609f41": [
+    "2026-12-09T16:20:06Z",
+    "UV-powered treatment breaks down two 'forever chemicals' in water at room temperature",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-uv-powered-treatment-chemicals-room.html",
+    "Per- and polyfluoroalkyl substances (PFAS), the so-called \"forever chemicals,\" are now found in water and soil around the world, and exposure to them has been linked to a range of health effects in people. Getting rid of them has proved difficult for the same reason they are…",
+    "radar"
+  ],
+  "a1bda455ed0c": [
+    "2026-12-09T00:10:08Z",
+    "Paper-based bottle stores water for 28 days without a plastic lining",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-paper-based-bottle-days-plastic.html",
+    "Researchers at UCL have developed a paper-based bottle that can store water for one month and could transform sustainable packaging.",
+    "radar"
+  ],
+  "b1b4caa6fccc": [
+    "2026-12-10T03:40:01Z",
+    "New absorber unlocks high-performance mid-infrared lasers",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-absorber-high-mid-infrared-lasers.html",
+    "A newly developed vanadium dioxide (VO₂)-based dynamic saturable absorber enables the generation of high-energy, high-peak-power mid-infrared laser pulses at low pump power. The researchers also developed a battery-powered portable prototype that operated stably in outdoor…",
+    "radar"
+  ],
+  "7eeadcbb29b2": [
+    "2026-12-10T02:40:02Z",
+    "Crowding history controls collective mechanics and muscle formation in myoblasts",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-crowding-history-mechanics-muscle-formation.html",
+    "A research team led by Professor K Jimmy Hsia, now at the Eastern Institute of Technology (EIT), Ningbo, China, together with collaborators at Nanyang Technological University (NTU), Singapore, has shown that the mechanical and functional state of crowded cell layers depends not…",
+    "radar"
+  ],
+  "ae51633a561c": [
+    "2026-12-10T00:40:03Z",
+    "Researchers paint roses without pigments: Hot air makes the colors more vivid",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-roses-pigments-hot-air-vivid.html",
+    "Is it possible to paint a red rose or a purple flower without pigments? A research team led by Professor Shin-Hyun Kim of the Department of Chemical and Biomolecular Engineering at the Korea Advanced Institute of Science and Technology (KAIST) has developed a paint that produces…",
+    "radar"
+  ],
+  "ea7732c64108": [
+    "2026-12-09T22:50:01Z",
+    "Lipid tail shape determines how fats affect cellular stress",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-lipid-tail-fats-affect-cellular.html",
+    "The dietary fats we consume can have a large effect on our health, providing essential energy and support for various functions, while also contributing to obesity, cardiovascular disease and metabolic conditions. But not all fats—a type of lipid—are created equal: Saturated…",
+    "radar"
+  ],
+  "ca95b5658d3f": [
+    "2026-12-09T22:20:03Z",
+    "Virtually shaped light pulses let researchers peer into tissue or through fog",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-virtually-pulses-peer-tissue-fog.html",
+    "Capturing fast-moving action invisible to the eye—the wings of a hummingbird hovering at a flower or a rifle bullet tearing through an apple—wasn't possible until the advent of high-speed photography, which can freeze fast-moving objects in still images. But what does it take to…",
+    "radar"
+  ],
+  "0c510e9a98ba": [
+    "2026-12-09T22:00:08Z",
+    "X-rays reveal alternating electron patterns in an altermagnet for the first time",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-rays-reveal-alternating-electron-patterns.html",
+    "Magnets are traditionally classified into two categories based on how their magnetic moments align: ferromagnets and antiferromagnets. However, a newer class of materials, altermagnets, is challenging this conventional picture. Altermagnets combine features of both types of…",
+    "radar"
+  ],
+  "72b8894090ee": [
+    "2026-12-09T19:50:04Z",
+    "Tracking ultrafast electrons with light and table salt",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-tracking-ultrafast-electrons-table-salt.html",
+    "Water is the medium of life. Much of chemistry and almost all biochemistry take place in an aqueous solution. In many chemical and biological reactions, electrons are the first to move right at the beginning: whether it is light that excites a molecule, charge that is…",
+    "radar"
+  ],
+  "7b6966019a5d": [
+    "2026-12-09T16:00:25Z",
+    "Scientists discover how living tissues wrinkle and learn to control it",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-scientists-tissues-wrinkle.html",
+    "Crush an empty soda can or bunch up a shirt sleeve, and a smooth surface suddenly develops folds and wrinkles. This response to compression, known as buckling, can damage thin structures and create unwanted creases. It can also produce organized patterns and help explain how…",
+    "radar"
+  ],
+  "f58dd07fa3da": [
+    "2026-12-09T15:40:12Z",
+    "Generative AI decodes structural fingerprints in quantum materials",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-generative-ai-decodes-fingerprints-quantum.html",
+    "How microscopic structure governs material properties is a central question in condensed matter physics. But uncovering that structure can be challenging when measurements are limited or noisy. Researchers at Tohoku University and collaborating institutions have developed a…",
+    "radar"
+  ],
+  "efa832da31d2": [
+    "2026-12-09T01:00:01Z",
+    "Using computer science to help predict the perfect pitch",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-science-pitch.html",
+    "Computer science graduate student Sreeya Batta's willingness to explore new fields took her, unexpectedly, onto the baseball field.",
+    "radar"
+  ],
+  "3cc5f5d53ca1": [
+    "2026-12-09T21:10:03Z",
+    "First look inside discharging lithium-metal batteries reveals a shrinking protective layer",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-discharging-lithium-metal-batteries-reveals.html",
+    "The lithium-ion battery that is likely powering the device you're using to read this story has a longer-lived cousin waiting in the wings. Lithium-metal battery technology, still under development, holds double the energy. Such a dramatic increase in energy density could extend…",
+    "radar"
+  ],
+  "e4b8f503667d": [
+    "2026-12-09T19:40:08Z",
+    "Simple cone geometry lets a robot and an eye scanner sync in 28 seconds",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-simple-cone-geometry-robot-eye.html",
+    "A robot makes a precise movement. Where will it appear in an image of the eye? Researchers at ICTER showed how to align the robotic arm with an OCT scanner in 28 seconds. A shape reminiscent of a rose thorn helped them do it. Thanks to the simple geometry of a cone, two quick…",
+    "radar"
+  ],
+  "4412ed8ebfa0": [
+    "2026-12-09T16:20:09Z",
+    "A rolling edible robot could feed disaster survivors",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-edible-robot-disaster-survivors.html",
+    "When natural disasters or other emergencies occur and people become trapped, time is of the essence. The longer they go without food and water, the slimmer their chances of survival. While search-and-rescue robots can help deliver emergency supplies, their bulky mechanical and…",
+    "radar"
+  ],
+  "8b29521bb20c": [
+    "2026-12-09T21:40:08Z",
+    "Neural network connections can fall into patterns on their own during training",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-neural-network-fall-patterns.html",
+    "Can artificial neural networks develop unexpected properties that go beyond what they learn from examples? LMU physicists have discovered structures that form spontaneously during training and uncovered the physical principles behind them.",
+    "radar"
+  ],
+  "7af84844bc0a": [
+    "2026-12-09T20:20:13Z",
+    "Q&A: How are fears that AI could weaken encryption affecting the cryptocurrency industry?",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-qa-ai-weaken-encryption-affecting.html",
+    "On Dec. 2, the National Security Agency released guidance recommending immediate cybersecurity updates to its systems due to recent advances in the ability of artificial intelligence (AI) to solve high-level mathematical equations.",
+    "radar"
+  ],
+  "878dee95bb9c": [
+    "2026-12-09T20:20:01Z",
+    "Building mechanical intelligence through phononic wave dynamics",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-mechanical-intelligence-phononic-dynamics.html",
+    "A new hardware platform in the form of a phononic metastructure mechanically stores memory and reads it out using elastic waves—vibrational waves traveling through an architected solid material. The analog neural network can accurately classify geometric shapes and handwritten…",
+    "radar"
+  ],
+  "f10a58af4a31": [
+    "2026-12-09T20:01:13Z",
+    "'Artificial synaptic fiber' can remember chemical signals like the brain does",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-artificial-synaptic-fiber-chemical-brain.html",
+    "A research team has successfully developed a flexible fiber-based artificial synaptic device that closely mimics the way brain cells communicate. Their research is published in Science Advances.",
+    "radar"
+  ],
+  "f1ea29c3f8a5": [
+    "2026-12-09T19:20:01Z",
+    "Superconducting chip could unlock new terahertz quantum and communications tech",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-superconducting-chip-terahertz-quantum-communications.html",
+    "A superconducting device that can generate coherent terahertz radiation directly on a chip could help unlock new developments in quantum technologies, advanced sensing and next-generation wireless communications. Researchers from universities in Scotland, Japan and the U.S. are…",
+    "radar"
+  ],
+  "333727180015": [
+    "2026-12-09T17:32:17Z",
+    "Aligning crystals to unlock a new generation of semiconductors",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-aligning-crystals-generation-semiconductors.html",
+    "Semiconductors form the foundation of almost all modern electronics and play an important role in technologies that convert light into electricity or drive chemical reactions. A new scientific discovery could unlock the full potential of certain semiconductor materials for a…",
+    "radar"
+  ],
+  "033473434030": [
+    "2026-12-09T16:40:06Z",
+    "AI regulation in Asian countries focuses more on stability and efficiency",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-asian-countries-focuses-stability.html",
+    "Asian countries make extensive use of AI to carry out government tasks. What are their core principles and what are the consequences for global AI policy?",
+    "radar"
+  ],
+  "09174c3de2db": [
+    "2026-12-09T16:20:13Z",
+    "Civil engineering lab reveals a bright idea for safer crosswalks",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-civil-lab-reveals-bright-idea.html",
+    "Does the color \"temperature\" of lighting at crosswalks help drivers detect pedestrians earlier, giving them more time to react? The answer could be lifesaving, said Tom Shi, a University of Wisconsin–Milwaukee (UWM) assistant professor of civil and environmental engineering.",
+    "radar"
+  ],
+  "f67c5b97737a": [
+    "2026-12-09T16:00:27Z",
+    "Vibrations at the wrist can produce localized sensations across the hand for more immersive virtual experiences",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-vibrations-wrist-localized-sensations-immersive.html",
+    "Imagine pressing a virtual button and feeling it beneath your fingertip or reaching out to touch a digital object and feeling it against your palm—all without wearing a glove or holding a controller. Researchers at Rice University are exploring how the natural mechanics of the…",
+    "radar"
+  ],
+  "e648c2f91540": [
+    "2026-12-09T16:00:11Z",
+    "Q&A: Why self-driving cars aren't everywhere yet",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-qa-cars.html",
+    "Driverless taxis now carry paying riders, but it's not just government policies that restrict the technology to a handful of cities. Expanding robotaxi operations to new environments and scenarios can reduce safety in situations that these vehicles had previously mastered…",
+    "radar"
+  ],
+  "63517bb2d900": [
+    "2026-12-09T15:40:03Z",
+    "Designing deep-learning models that require less memory and power when deployed",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-deep-require-memory-power-deployed.html",
+    "When creating deep-learning models, engineers are often forced to use certain model designs because they are easier to train—even if the model, once deployed, is less efficient or less interpretable (meaning its reasoning is difficult for a human to discern).",
+    "radar"
+  ],
+  "62ee6bdb5655": [
+    "2026-12-09T15:20:01Z",
+    "Engineers use existing fiber-optic cables to detect ground vibrations",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-fiber-optic-cables-ground-vibrations.html",
+    "Over three days this spring, tens of thousands of fans of K-pop supergroup BTS streamed into Stanford Stadium for a trio of sold-out shows. The university routed traffic, closed roads and set up a special pickup and drop-off area for rideshares to manage the massive crowds. As…",
+    "radar"
+  ],
+  "967fbfdff567": [
+    "2026-12-09T15:13:15Z",
+    "AI method helps recover hidden information from quantum computations",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-method-recover-hidden-quantum.html",
+    "To make sense of the often error-ridden results of quantum computations, researchers in Sweden have now developed a machine-learning method that can recover information that would otherwise be obscured. Published in the journal Algorithms, the research aims to solve a persistent…",
+    "radar"
+  ],
+  "22598014657f": [
+    "2026-12-09T13:50:01Z",
+    "AI saves time for a sliver of the workforce, survey shows",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-sliver-workforce-survey.html",
+    "From digging through databases to farming out emails to bots, using AI at work might seem like the new normal. Hand off the busywork and get some of your day back—that's the hope.",
+    "radar"
+  ],
+  "602e89608971": [
+    "2026-12-09T10:00:36Z",
+    "Anthropic CEO welcomes California's plans to regulate AI",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-anthropic-ceo-california-ai.html",
+    "Anthropic's CEO on Tuesday welcomed California's latest regulatory efforts on artificial intelligence (AI) development, which could allow the state to block the release of models and embed independent evaluators inside companies.",
+    "radar"
+  ],
+  "bdd9f87dc86d": [
+    "2026-12-09T09:40:01Z",
+    "Samsung to buy Modexus Solutions for $14.5 billion in AI data center push",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-samsung-buy-modexus-solutions-billion.html",
+    "South Korean chip giant Samsung Electronics said on Wednesday it would buy U.S. cooling systems maker Modexus Solutions for about $14.5 billion, reportedly the largest overseas acquisition by a South Korean company.",
+    "radar"
+  ],
+  "6e706abe9bf8": [
+    "2026-12-09T09:14:49Z",
+    "Anthropic restricts Claude's cryptography work as concerns mount over AI's rapid development",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-anthropic-restricts-claude-cryptography-mount.html",
+    "Anthropic said Tuesday it is restricting the use of its Claude models to prevent them from breaking cryptography, days after word of AI advances set off alarms over the future vulnerability of some encryption systems designed to keep online information secure.",
+    "radar"
+  ],
+  "be259d1ef87d": [
+    "2026-12-09T02:20:04Z",
+    "Researchers tackle three challenges facing artificial intelligence",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-tackle-artificial-intelligence.html",
+    "What if artificial intelligence could process speech more reliably in noisy environments? What if people could tell a recommendation system to stop suggesting certain movies? And what if supposedly efficient AI methods aren't as effective as researchers thought?",
+    "radar"
+  ],
+  "86b09b5e5a7d": [
+    "2026-12-10T00:20:08Z",
+    "Deep-learning tool could speed the search for treatments for genetic diseases",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-deep-tool-treatments-genetic-diseases.html",
+    "University of Virginia School of Medicine scientists have developed a powerful artificial intelligence tool to determine how subtle changes in the proteins our cells make can affect our health and drive disease. The new tool will accelerate the development of new drugs and…",
+    "radar"
+  ],
+  "c1290159c2c4": [
+    "2026-12-09T23:20:08Z",
+    "New laser-free method enables rapid detection of PKU biomarkers",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-laser-free-method-enables-rapid.html",
+    "A research team at the Hefei Institutes of Physical Science (HFIPS) of the Chinese Academy of Sciences has developed a thermally assisted paper spray ionization-ion mobility spectrometry (TA-PSI-IMS) technique for rapid detection of phenylketonuria (PKU) biomarkers. The method…",
+    "radar"
+  ],
+  "79b705e2175d": [
+    "2026-12-09T23:20:02Z",
+    "How age-related blood mutations can quietly drive inflammation and cancer risk",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-age-blood-mutations-quietly-inflammation.html",
+    "Many healthy older adults carry mutations in their blood stem cells, causing the cells to expand over time in a condition known as clonal hematopoiesis. While most people with clonal hematopoiesis remain healthy, some will go on to develop blood cancers, cardiovascular disease…",
+    "radar"
+  ],
+  "da2c9f8b8aba": [
+    "2026-12-09T17:00:08Z",
+    "Genetic scores could help identify breast cancer survivors at higher risk of developing a second tumor",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-genetic-scores-breast-cancer-survivors.html",
+    "In 2024 alone, an estimated 2.4 million women worldwide were diagnosed with breast cancer, and 694,000 died of the disease. About 10% of breast cancers are linked to inheriting damaged genes. These cases include those linked to mutations in breast cancer (BRCA) genes such as…",
+    "radar"
+  ],
+  "ca79924d2272": [
+    "2026-12-09T16:00:03Z",
+    "'Disorder builds order': Scientists reveal how immune proteins assemble to activate inflammation",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-disorder-scientists-reveal-immune-proteins.html",
+    "Researchers at Boston Children's Hospital have identified a key molecular process that helps control how the immune system activates inflammation. The findings, published in Nature, could help explain how genetic mutations contribute to familial Mediterranean fever (FMF), an…",
+    "radar"
+  ],
+  "9230acb23b8b": [
+    "2026-12-09T15:20:05Z",
+    "Genetic testing can provide fast answers for babies with epilepsy",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-genetic-fast-babies-epilepsy.html",
+    "Rapid genetic testing can identify the cause of seizures in nearly half of babies with epilepsy, a new study says. About 45% of infants with epilepsy had a genetic cause of their seizures that was identified by rapid DNA testing, researchers reported at the annual meeting of the…",
+    "radar"
+  ],
+  "003e0bd876a2": [
+    "2026-12-10T01:40:01Z",
+    "Patients experience delays getting their antiseizure medications",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-patients-delays-antiseizure-medications.html",
+    "Almost all neurology clinicians report that their patients have experienced delays getting antiseizure medications (ASMs), according to a study presented at the annual meeting of the American Epilepsy Society, held from Dec. 4 to 8 in Denver.",
+    "radar"
+  ],
+  "220fbc126cd3": [
+    "2026-12-09T21:00:03Z",
+    "Poor sensation in the feet associated with risk of earlier death in older adults",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-poor-sensation-feet-earlier-death.html",
+    "A new study of older people with poor sensation in the feet and other signs of impaired peripheral nerve function found that they were more likely to die earlier than people without such impairments. The study was published in Neurology. Peripheral nerves carry messages between…",
+    "radar"
+  ],
+  "9442b30c580d": [
+    "2026-12-09T21:00:01Z",
+    "Spinal cord stimulation helps people with paralysis move their legs on command",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-spinal-cord-people-paralysis-legs.html",
+    "In the largest study of its kind, continuous epidural spinal cord stimulation through surgically implanted electrodes enabled all 47 participants with motor-complete spinal cord injury to voluntarily move their legs, regardless of age, injury level or years since injury. Kessler…",
+    "radar"
+  ],
+  "dabc7e03e8e2": [
+    "2026-12-09T20:30:01Z",
+    "How sensory nerves shape the development of heat-producing fat",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-sensory-nerves-fat.html",
+    "Fat is more than a storage site for excess energy. It is a dynamic tissue that responds to signals from the nervous system, helping the body adapt to changes in temperature and nutritional conditions. But how do sensory nerves, best known for detecting pain and temperature…",
+    "radar"
+  ],
+  "a30c6ca84959": [
+    "2026-12-09T20:00:49Z",
+    "Jekyll-and-Hyde cells could be key to new multiple sclerosis treatments",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-jekyll-hyde-cells-key-multiple.html",
+    "As multiple sclerosis progresses, it causes vision problems, memory troubles, mobility challenges and much, much more. It affects just about every aspect of a person's life, and although new drugs have made it easier to live with MS, there is no cure.",
+    "radar"
+  ],
+  "319b224729d6": [
+    "2026-12-09T19:40:12Z",
+    "When the brain goes blank: Mechanisms behind the absence of thoughts revealed",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-brain-blank-mechanisms-absence-thoughts.html",
+    "Why do we sometimes feel as though we're thinking of nothing? An international team of neuroscientists, comprising researchers from the University of Liège (Belgium), Monash University (Australia), the French National Institute for Health Research (Inserm) and the Paris Brain…",
+    "radar"
+  ],
+  "57dde2f6fc4a": [
+    "2026-12-09T18:30:01Z",
+    "Study explores surprising power of the brain's internal GPS system",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-explores-power-brain-internal-gps.html",
+    "A University of Missouri researcher has developed mathematical models suggesting that the brain's navigation systems may be capable of more than helping us find our way around.",
+    "radar"
+  ],
+  "a445d3e1a166": [
+    "2026-12-09T18:00:04Z",
+    "Neural stem cells influence brain inflammation",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-neural-stem-cells-brain-inflammation.html",
+    "Neural stem cells can not only generate new cells in the nervous system but can also influence how inflammation develops in the brain, according to a research team at the University of Freiburg led by Dr. Christian Schachtrup, a professor at the Institute for Anatomy and Cell…",
+    "radar"
+  ],
+  "b71430b72f27": [
+    "2026-12-09T16:40:08Z",
+    "Psychedelic fires up brain mitochondria in mice",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-psychedelic-brain-mitochondria-mice.html",
+    "Studies of psychedelics, such as psilocybin, suggest that the drugs may have the potential to help people with depression and other mood disorders by activating brain receptors and altering neural circuitry. Now, new research at Columbia University and McGill University suggests…",
+    "radar"
+  ],
+  "7540c69e7a99": [
+    "2026-12-09T13:50:05Z",
+    "Local brain environments, sex differences dictate where lasting damage takes hold during multiple sclerosis",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-local-brain-environments-sex-differences.html",
+    "About 1 million people in the U.S. live with multiple sclerosis, a chronic immune-mediated disease that affects the brain and spinal cord and leads to progressive neurodegeneration. Loss of myelin, the protective insulation surrounding nerve fibers, is a hallmark of the disease…",
+    "radar"
+  ],
+  "849dd3577bf7": [
+    "2026-12-09T12:30:01Z",
+    "New study explores how age-related muscle decline affects multitasking",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-explores-age-muscle-decline-affects.html",
+    "Ohio University Distinguished Professor Brian Clark has co-authored a new study that offers insight into how age-related muscle decline affects the body's ability to maintain stable muscle control when performing more than one task at a time.",
+    "radar"
+  ],
+  "626bb5dc884f": [
+    "2026-12-09T10:16:19Z",
+    "Short bursts of incidental vigorous physical activity may substantially lower dementia risk",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-short-incidental-vigorous-physical-substantially.html",
+    "Brief 1–2-minute bursts of incidental vigorous physical activity, such as stair climbing, brisk walking or carrying heavy shopping bags, may substantially lower the risk of dementia, with meaningful benefits even when the bursts are infrequent, finds a large study published…",
+    "radar"
+  ],
+  "c83d3f2dd6bf": [
+    "2026-12-09T10:00:12Z",
+    "Tiny ion clouds help neurons grow and fire together",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-tiny-ion-clouds-neurons.html",
+    "Every thought, movement and memory depends on the carefully orchestrated flow of electrically charged particles called ions. Without them, neurons cannot communicate, form connections or properly function.",
+    "radar"
+  ],
+  "60fce490efb8": [
+    "2026-12-09T04:40:01Z",
+    "Food insecurity linked to increased dementia risk in older Australians",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-food-insecurity-linked-dementia-older.html",
+    "New research has found that people experiencing food insecurity have significantly higher levels of modifiable dementia risk, raising concerns that rising living costs and unequal access to nutritious food could have long-term consequences for brain health. The study, a…",
+    "radar"
+  ],
+  "43aa0f6a67d9": [
+    "2026-12-09T22:59:23Z",
+    "An Explosion Rocked Its Launchpad. Blue Origin Still Expects a Busy Year Ahead.",
+    "New York Times Science",
+    "https://www.nytimes.com/2026/12/09/science/blue-origin-launchpad-rebuild.html",
+    "The space company has been hustling to rebuild ahead of planned launches meant to play a crucial role in NASA’s Artemis program.",
+    "science"
+  ],
+  "44aed5a88bdf": [
+    "2026-12-09T20:36:12Z",
+    "Google will spin up quantum computer at MIT in 2028",
+    "Ars Technica",
+    "https://arstechnica.com/gadgets/2026/12/google-will-spin-up-quantum-computer-at-mit-in-2028/",
+    "Google is being paid an undisclosed sum to build and operate the computer for MIT.",
+    "science"
+  ],
+  "6af217fdb179": [
+    "2026-12-09T18:59:29Z",
+    "NASA shuts down Mars Odyssey orbiter after historic 25-year mission",
+    "Live Science",
+    "https://www.livescience.com/space/mars/nasa-shuts-down-mars-odyssey-orbiter-after-historic-25-year-mission",
+    "NASA's longest-running Mars mission, the Mars Odyssey orbiter, came to an abrupt end this week after 25 years of science.",
+    "science"
+  ],
+  "51998ce4b227": [
+    "2026-12-09T15:13:00Z",
+    "Chiding EPA, scientists say it’s clear climate change impacts health",
+    "Ars Technica",
+    "https://arstechnica.com/science/2026/12/chiding-epa-scientists-say-its-clear-climate-change-impacts-health/",
+    "Review calls emissions an “indisputable danger to human health.”",
+    "science"
+  ],
+  "4902443d39b6": [
+    "2026-12-09T11:30:00Z",
+    "El Niño is causing Earth’s CO2 levels to rise twice as fast",
+    "Scientific American",
+    "https://www.scientificamerican.com/article/el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast/",
+    "Drought and wildfires are releasing massive amounts of greenhouse gases into the atmosphere",
+    "science"
+  ],
+  "a1fffc0d2d48": [
+    "2026-12-09T08:00:00Z",
+    "The big problem with using AI in science",
+    "NPR Short Wave",
+    "https://www.npr.org/2026/12/09/nx-s1-6054167/ai-google-science-chess-chatgpt",
+    "In the past few years, we’ve seen modern AI systems – usually advanced neural networks – predict solutions to a number of problems that humans have spent decades on: protein folding, the Navier-Stokes problem, and most recently, the Riemann hypothesis. But we don’t always know…",
+    "science"
+  ],
+  "ac6f16f527ae": [
+    "2026-12-09T00:00:00Z",
+    "Humanoid robots have achieved a surgical first — what comes next?",
+    "Nature",
+    "https://www.nature.com/articles/d41586-026-03786-6",
+    "With the technology for remote-controlled surgery developing quickly, Lucas Liang considers its future uses.",
+    "science"
+  ],
+  "f89eb23e1517": [
+    "2026-11-23T22:48:15Z",
+    "BepiColombo ends 8-year interplanetary journey to Mercury. What's next for the ambitious spacecraft?",
+    "Live Science",
+    "https://www.livescience.com/space/bepicolombo-spacecraft-becomes-2nd-ever-mission-to-orbit-mercury-ending-8-year-interplanetary-journey",
+    "The BepiColombo spacecraft has overcome a last-minute computer glitch to enter orbit around Mercury — the 2nd craft in history to orbit the closest planet to the sun.",
+    "science"
+  ],
+  "d99763bdbef1": [
+    "2026-11-23T11:00:00Z",
+    "Voyager 1, SpaceX Starship and BepiColombo mark major space milestones",
+    "Scientific American",
+    "https://www.scientificamerican.com/podcast/episode/voyager-1-spacex-starship-and-bepicolombo-mark-major-space-milestones/",
+    "Three major milestones showcase the next era of space exploration",
+    "science"
+  ],
+  "efaa63624f86": [
+    "2026-11-21T00:00:00Z",
+    "BepiColombo finally reaches Mercury after eight-year odyssey",
+    "Nature",
+    "https://www.nature.com/articles/d41586-026-03803-8",
+    "European and Japanese probes will trace different paths around the planet to study its surface and its surroundings.",
     "science"
   ]
 }
