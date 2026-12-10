@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -25712,8 +25712,8 @@
   "891fbb560beb": [
     "2026-12-09T19:05:41Z",
     "The Federal Reserve raises key interest rate despite pressure from Trump to cut",
-    "NPR News",
-    "general"
+    "NPR Business",
+    "business"
   ],
   "ee28a8915b17": [
     "2026-12-09T19:05:35Z",
@@ -26792,8 +26792,8 @@
   "2e70c617fad9": [
     "2026-12-10T03:00:29Z",
     "Global Warming Surpassed a Grim Marker in November",
-    "New York Times",
-    "general"
+    "New York Times Science",
+    "science"
   ],
   "bef5b5b7ec9e": [
     "2026-12-10T03:00:03Z",
@@ -26872,5 +26872,425 @@
     "It Looks Like You in the Dark by Mathilda Zeller",
     "Strange Horizons",
     "sff"
+  ],
+  "67b8014766ae": [
+    "2026-12-10T11:14:00Z",
+    "Nestle Data Breached in Cyberattack",
+    "WSJ Business",
+    "business"
+  ],
+  "81ac2b28af22": [
+    "2026-12-10T11:10:25Z",
+    "Flu cases in hospital hit record high as NHS warns of tough winter",
+    "BBC Health",
+    "health"
+  ],
+  "9af6679c85d8": [
+    "2026-12-10T11:06:00Z",
+    "A $44.6 billion AI deal with Anthropic is on the line as Nvidia-backed Nscale pauses data-center construction",
+    "MarketWatch",
+    "business"
+  ],
+  "fcc2f8f399de": [
+    "2026-12-10T11:00:18Z",
+    "Lord of the Rings: The Rings of Power Season 7 Confirmed? Release Date, Plot, and Everything You Need to Know",
+    "Polygon",
+    "sff"
+  ],
+  "652976dd5c60": [
+    "2026-12-10T11:00:01Z",
+    "Atomic clocks in space could detect gravitational waves that current observatories miss",
+    "Phys.org",
+    "science"
+  ],
+  "df657c6d7d73": [
+    "2026-12-10T11:00:00Z",
+    "When the Nobel Prize flops—a brief history of prestigious failures",
+    "Scientific American",
+    "science"
+  ],
+  "129e0d990800": [
+    "2026-12-10T11:00:00Z",
+    "This endangered California fish spotlights controversial changes to Endangered Species Act",
+    "Scientific American",
+    "science"
+  ],
+  "adbf2c02ef0a": [
+    "2026-12-10T11:00:00Z",
+    "Last big question in topology solved by AI through infinite hordes of exotic spheres",
+    "Scientific American",
+    "science"
+  ],
+  "d5fd9c993059": [
+    "2026-12-10T11:00:00Z",
+    "First Roman Space Telescope images + Backyard \"smart telescopes\"",
+    "Science Friday",
+    "science"
+  ],
+  "4c81ebf9833f": [
+    "2026-12-10T11:00:00Z",
+    "Claude AI discovered a possible dwarf planet hiding in public data in just 5 hours",
+    "Space.com",
+    "science"
+  ],
+  "bdc08033fbb6": [
+    "2026-12-10T10:58:00Z",
+    "Why Dan Schulman Says Playing to Win Is More Than a Slogan",
+    "WSJ Business",
+    "business"
+  ],
+  "3c7be3eccfe4": [
+    "2026-12-10T10:55:51Z",
+    "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
+    "BBC News",
+    "general"
+  ],
+  "6ccac7899306": [
+    "2026-12-10T10:43:20Z",
+    "Do High Interest Rates Actually Bring Down Prices?",
+    "New York Times Business",
+    "business"
+  ],
+  "b381e410ba7c": [
+    "2026-12-10T10:42:00Z",
+    "Gold has plunged a third from its record high. Why Morgan Stanley and the World Gold Council still see potential for a rebound.",
+    "MarketWatch",
+    "business"
+  ],
+  "7c493fda7cfb": [
+    "2026-12-10T10:30:00Z",
+    "After Fueling a Rent Surge, AI Giants Put $200 Million Toward San Francisco Housing",
+    "Wall Street Journal",
+    "general"
+  ],
+  "6e503813cc54": [
+    "2026-12-10T10:30:00Z",
+    "AI Selloff Creates Opportunity in Uranium Stocks",
+    "WSJ Markets",
+    "business"
+  ],
+  "7a3e84e76f26": [
+    "2026-12-10T10:27:49Z",
+    "New York City Mayor Mamdani apologised for response to subway attack, community leaders say",
+    "BBC News",
+    "general"
+  ],
+  "3b1b37fa72b9": [
+    "2026-12-10T10:26:42Z",
+    "Star Wars: Knights of the Old Republic Remake Trailer Leaks, Revealing a Key Detail",
+    "Polygon",
+    "sff"
+  ],
+  "2bfc8d34f01a": [
+    "2026-12-10T10:18:59Z",
+    "Bodies fed to crocodiles by Ecuadorean drug gang, say officials",
+    "BBC News",
+    "general"
+  ],
+  "9a8b624de199": [
+    "2026-12-10T10:16:00Z",
+    "‘I work full-time’: I’m 69, have a $4,000-a-month income and $146,000 in debt. How do I recover?",
+    "MarketWatch",
+    "business"
+  ],
+  "007143ad85b6": [
+    "2026-12-10T10:09:00Z",
+    "One more rate hike, two or three? Wall Street economists split after Kevin Warsh’s Fed press conference.",
+    "MarketWatch",
+    "business"
+  ],
+  "a3255c0788ae": [
+    "2026-12-10T10:05:05Z",
+    "More Than 6,000 Newfound Objects Are Cruising Through the Solar System",
+    "New York Times Science",
+    "science"
+  ],
+  "ef3e377e16d8": [
+    "2026-12-10T10:04:37Z",
+    "Nvidia CEO Jensen Huang to Testify Before House Intelligence Panel in Closed-Door Hearing",
+    "New York Times",
+    "general"
+  ],
+  "43dcc7af22e9": [
+    "2026-12-10T10:04:35Z",
+    "Democrats Propose Bill Putting Congress on Record Against an A.I. Bailout",
+    "New York Times",
+    "general"
+  ],
+  "d31626f1d7a5": [
+    "2026-12-10T10:04:24Z",
+    "Tools to Measure the Economy Are Getting an Upgrade",
+    "New York Times Business",
+    "business"
+  ],
+  "79ab27359d96": [
+    "2026-12-10T10:04:12Z",
+    "Debate in Massachusetts Town Over a Form to Track Hate Speech Online",
+    "New York Times",
+    "general"
+  ],
+  "b675302088bb": [
+    "2026-12-10T10:03:31Z",
+    "Nvidia Saga Is a ‘Game Changer’ for Europe’s Ties to the U.S. and China",
+    "New York Times Business",
+    "business"
+  ],
+  "0a8a3eecaf7b": [
+    "2026-12-10T10:03:23Z",
+    "Democrats Won Big in Texas. Now Mayors Want Their Power Back.",
+    "New York Times",
+    "general"
+  ],
+  "5c00e2eda07b": [
+    "2026-12-10T10:03:08Z",
+    "Must-See Items From the NBC Archives: ‘Seinfeld’ Costumes, ‘Friends’ Props and More",
+    "New York Times Business",
+    "business"
+  ],
+  "6859728ce86f": [
+    "2026-12-10T10:02:50Z",
+    "Trump Won These House Districts in Louisiana by 30 Points. Could Republicans Lose?",
+    "New York Times",
+    "general"
+  ],
+  "a371e88bb921": [
+    "2026-12-10T10:02:18Z",
+    "Newly Powerful, State Democrats Collide With Fresh Challenges",
+    "New York Times",
+    "general"
+  ],
+  "37c4483646d7": [
+    "2026-12-10T10:02:14Z",
+    "I Wrapped My Mom in a Real-Life Hallmark Christmas",
+    "New York Times Business",
+    "business"
+  ],
+  "624bbb22d8c1": [
+    "2026-12-10T10:02:08Z",
+    "Drone Strikes in the Black Sea Imperil Civilian Ships and Test NATO",
+    "New York Times",
+    "general"
+  ],
+  "dd79527d3c32": [
+    "2026-12-10T10:01:58Z",
+    "Saudi Arabian Sands Yield Ancient Chemical-Coated Weapons",
+    "New York Times Science",
+    "science"
+  ],
+  "2c2fdd1fb10a": [
+    "2026-12-10T10:01:49Z",
+    "Can Extremely Online 20-Something Horror Influencers Save Hollywood?",
+    "New York Times",
+    "general"
+  ],
+  "0ef532ed60a7": [
+    "2026-12-10T10:01:07Z",
+    "Can Parkinson’s Be Stopped When It First Starts?",
+    "New York Times Science",
+    "science"
+  ],
+  "f164d36fa6ee": [
+    "2026-12-10T10:00:46Z",
+    "State Medicaid spending expected to grow even as enrollment declines, survey finds",
+    "Stateline",
+    "general"
+  ],
+  "e01bd1b72aec": [
+    "2026-12-10T10:00:13Z",
+    "AI and radiologists do best when each helps the other",
+    "Medical Xpress Radiology",
+    "industry"
+  ],
+  "ccadbb404306": [
+    "2026-12-10T10:00:02Z",
+    "Riding the Kuroshio: Small robotic boat tracks seafloor shifts to the centimeter",
+    "Phys.org",
+    "science"
+  ],
+  "6d2091eb5759": [
+    "2026-12-10T10:00:00Z",
+    "In Election Focused on Affordability, Voters in This California City Doubled a Soda Tax",
+    "KFF Health News",
+    "health"
+  ],
+  "0d6559bbf141": [
+    "2026-12-10T10:00:00Z",
+    "This California city already had a soda tax. Voters just agreed to double it",
+    "NPR News",
+    "general"
+  ],
+  "c9289e2ca137": [
+    "2026-12-10T10:00:00Z",
+    "Stock Futures Slide as AI Worries, Hawkish Fed Drag on Sentiment",
+    "WSJ Markets",
+    "business"
+  ],
+  "b9b229de4bbf": [
+    "2026-12-10T10:00:00Z",
+    "Commentary: The northern Nevada lands bill contains a poison pill for the West",
+    "Nevada Current",
+    "local"
+  ],
+  "f0e10793c021": [
+    "2026-12-10T09:58:08Z",
+    "Stock Market Today: Stock Futures Fall After Data-Center Firm Flags Financing Holdup",
+    "WSJ Markets",
+    "business"
+  ],
+  "1c2d6fc088c5": [
+    "2026-12-10T09:48:00Z",
+    "French Broadcasters TF1, M6 Shares Climb on Plan to Revive Tie-Up",
+    "WSJ Business",
+    "business"
+  ],
+  "c51029d88158": [
+    "2026-12-10T09:47:41Z",
+    "Morning news brief",
+    "NPR News",
+    "general"
+  ],
+  "1584b4b2fc17": [
+    "2026-12-10T09:46:36Z",
+    "DOJ wants to used new permitting reform law to advance DC golf course plan",
+    "NPR News",
+    "general"
+  ],
+  "e25a9e4baa6d": [
+    "2026-12-10T09:45:59Z",
+    "Labor Department to release cost-of-living report",
+    "NPR Business",
+    "business"
+  ],
+  "ece4eb043721": [
+    "2026-12-10T09:45:53Z",
+    "How the Fed's interest rate hike could affect consumer prices",
+    "NPR Business",
+    "business"
+  ],
+  "751f442d7835": [
+    "2026-12-10T09:44:44Z",
+    "What to know about Israel's new government",
+    "NPR News",
+    "general"
+  ],
+  "0a3aa04e8e34": [
+    "2026-12-10T09:37:00Z",
+    "Oil Remains in Tight Range as Growing Supply Outweighs Escalating Mideast Attacks",
+    "WSJ Business",
+    "business"
+  ],
+  "582a7c0e2f17": [
+    "2026-12-10T09:30:00Z",
+    "Opinion: A chronic pain condition upended my life. It also made me lose the plot",
+    "STAT",
+    "health"
+  ],
+  "a591750e46d7": [
+    "2026-12-10T09:30:00Z",
+    "Alzheimer’s research success brings ‘hope’ to Down syndrome community",
+    "STAT",
+    "health"
+  ],
+  "fba6adf8f9bf": [
+    "2026-12-10T09:30:00Z",
+    "Opinion: STAT+: Combined B.S./M.D. programs trap teenagers who aren’t ready to commit to medicine",
+    "STAT",
+    "health"
+  ],
+  "cf08e3f45d51": [
+    "2026-12-10T09:30:00Z",
+    "STAT+: In a first, mouse embryos were grown entirely outside the womb until organs began forming",
+    "STAT",
+    "health"
+  ],
+  "08fd565f6aa1": [
+    "2026-12-10T09:00:01Z",
+    "Longhorn beetle genome reveals gene clusters that could help the pest switch host trees",
+    "Phys.org",
+    "science"
+  ],
+  "1a0dcfca08be": [
+    "2026-12-10T08:00:01Z",
+    "Gas found in youngest 'dead' galaxy deepens mystery of why it stopped forming stars",
+    "Phys.org",
+    "science"
+  ],
+  "ca6f3f1dd43c": [
+    "2026-12-10T08:00:00Z",
+    "How GTA VI could fix the gender gap",
+    "Planet Money and The Indicator",
+    "business"
+  ],
+  "2cd8d59354ee": [
+    "2026-12-10T07:13:14Z",
+    "Napoleon's sword outlived his empire. Now it could fetch millions",
+    "NPR News",
+    "general"
+  ],
+  "3e6ada449d3e": [
+    "2026-12-10T05:05:00Z",
+    "APOD: 2026 December 10 – Toward the Galactic Center Roman",
+    "NASA",
+    "science"
+  ],
+  "dd0861786cf5": [
+    "2026-12-10T05:01:07Z",
+    "Behind World War II’s Big Code-Breaking Secret, Hidden Polish Hands",
+    "New York Times Science",
+    "science"
+  ],
+  "cdd52ea9b09a": [
+    "2026-12-10T05:01:00Z",
+    "A Wet Turnaround for the Four Corners",
+    "NASA",
+    "science"
+  ],
+  "b981980dca03": [
+    "2026-12-10T02:59:00Z",
+    "Pixel Scroll 12/9/26 That Thou Canst Not Scroll A Filer, Without Tribbling Of A Star",
+    "File 770",
+    "sff"
+  ],
+  "65cde65c771c": [
+    "2026-12-10T02:22:38Z",
+    "Study identifies CT changes preceding smoking-related interstitial lung disease",
+    "Radiology Business",
+    "industry"
+  ],
+  "ccd27c9f4b03": [
+    "2026-12-10T00:00:00Z",
+    "Know your Santa Claws from your ski jumps? Take Nature ’s festive science quiz",
+    "Nature",
+    "science"
+  ],
+  "a42e9c537184": [
+    "2026-12-09T23:09:13Z",
+    "Has Australia's under-16s social media ban worked, one year on?",
+    "BBC News",
+    "general"
+  ],
+  "b5d66989a0bc": [
+    "2026-12-09T23:05:22Z",
+    "Chinese graduates are paying to secure office jobs - only to find they may have been scammed",
+    "BBC News",
+    "general"
+  ],
+  "98bbdf6f8f71": [
+    "2026-12-09T22:52:33Z",
+    "MRI safety concerns driven by increasing clinical complexity, survey says",
+    "Radiology Business",
+    "industry"
+  ],
+  "d8aab014f439": [
+    "2026-12-09T22:49:00Z",
+    "Cleerly countersues Heartflow over alleged false marketing, anticompetitive pricing",
+    "Radiology Business",
+    "industry"
+  ],
+  "1f3d963fb583": [
+    "2026-12-09T21:39:11Z",
+    "Medicaid cuts could create growing uncompensated care challenge for radiology practices",
+    "Radiology Business",
+    "industry"
   ]
 }
