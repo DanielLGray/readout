@@ -6,18 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:moon-new-2026-12-08@readout
-DTSTAMP:20261209T005213Z
-DTSTART:20261209T005213Z
-DTEND:20261209T015213Z
-SUMMARY:New moon
-DESCRIPTION:At 4:52 PM Reno time: the darkest nights of the month for star
- gazing No moonlight on the nights around it: the best time for the Milky 
- Way\, faint stars and meteors away from city lights. Source: Readout (Mee
- us's lunar phase method).
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:fomc-2026-12-09@readout
 DTSTAMP:20261209T190000Z
 DTSTART:20261209T190000Z
@@ -192,6 +180,17 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:Stock market closed
 DESCRIPTION:Christmas Source: NYSE holiday rules.
 URL:https://www.nyse.com/markets/hours-calendars
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1421903@readout
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Werwulf
+DESCRIPTION:Fantasy\, Horror A harrowing tale of devotion\, damnation and 
+ the devil within. Source: TMDB.
+URL:https://www.imdb.com/title/tt35514120/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -410,20 +409,6 @@ URL:https://www.irs.gov/newsroom/tax-calendars
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:movie-1450980@readout
-DTSTAMP:20270115T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:FING!
-DESCRIPTION:Adventure\, Family\, Fantasy Myrtle's parents will do anything
-  to make her happy\, even track down a strange creature in a remote jungl
- e. But when a greedy wildlife park owner takes the rare Fing\, the family
-  must pull off a daring rescue to save their magical friend. Source: TMDB
- .
-URL:https://www.imdb.com/title/tt31888498/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:movie-822653@readout
 DTSTAMP:20270116T000000Z
 DTSTART;VALUE=DATE:20270116
@@ -529,21 +514,6 @@ SUMMARY:PCE inflation report
 DESCRIPTION:December 2026 numbers Personal income and spending\, with the 
  PCE price index the Fed watches most closely. Source: BEA.
 URL:https://www.bea.gov/news/schedule
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-920167@readout
-DTSTAMP:20270129T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:Witch on the Holy Night
-DESCRIPTION:Animation\, Fantasy\, Drama Aoko Aozaki\, an ordinary high sch
- ool girl\, is actually a Magician who lives in the modern world...though 
- she is still only an apprentice. As she spends her days living alongside 
- her housemate\, Alice Kuonji\, striving to become a full-fledged Magician
- ...she meets a boy\, beginning of one young girl's story — the tale of 
- a Witch. Source: TMDB.
-URL:https://www.imdb.com/title/tt31970593/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -895,8 +865,8 @@ DTSTART:20270317T180000Z
 DTEND:20270317T190000Z
 SUMMARY:Fed rate decision
 DESCRIPTION:FOMC meeting Mar 16–17. Statement at 2:00 pm ET\, press conf
- erence at 2:30. The Federal Reserve's interest-rate decision. Source: Fed
- eral Reserve.
+ erence at 2:30\, with new economic projections. The Federal Reserve's int
+ erest-rate decision. Source: Federal Reserve.
 URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -952,17 +922,22 @@ URL:https://www.nyse.com/markets/hours-calendars
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:launch-98ec4234-8c4e-4365-b6c5-6b89da53f8dd@readout
+UID:launch-f0460950-3cb6-4889-8cbe-707f063d0565@readout
 DTSTAMP:20270330T000000Z
 DTSTART;VALUE=DATE:20270330
 DTEND;VALUE=DATE:20270331
-SUMMARY:Launch: Blue Moon Pathfinder
-DESCRIPTION:New Glenn · Blue Origin First flight of Blue Origin's Blue Mo
- on MK1 lunar lander\, MK1-SN001 "Endurance". (no earlier than this date) 
- Source: Launch Library 2 (The Space Devs).
+SUMMARY:Launch: BlueBird 17-19 (Block 2 #12-14)
+DESCRIPTION:New Glenn · Blue Origin AST SpaceMobile’s Block 2 BlueBird 
+ satellites are designed to deliver up to 10 times the bandwidth capacity 
+ of the BlueBird Block 1 satellites\, required to achieve 24/7 continuous 
+ cellular broadband service coverage in the United States\, with beams des
+ igned to support a capacity of up to 40 MHz\, enabling peak data transmis
+ sion speeds up to 120 Mbps\, supporting voice\, full data and video appli
+ catio (no earlier than this date) Source: Launch Library 2 (The Space Dev
+ s).
 LOCATION:Cape Canaveral SFS\, FL\, USA
-URL:https://ll.thespacedevs.com/2.3.0/launches/98ec4234-8c4e-4365-b6c5-6b8
- 9da53f8dd/
+URL:https://ll.thespacedevs.com/2.3.0/launches/f0460950-3cb6-4889-8cbe-707
+ f063d0565/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1491,8 +1466,8 @@ DTSTART:20270609T180000Z
 DTEND:20270609T190000Z
 SUMMARY:Fed rate decision
 DESCRIPTION:FOMC meeting Jun 8–9. Statement at 2:00 pm ET\, press confer
- ence at 2:30. The Federal Reserve's interest-rate decision. Source: Feder
- al Reserve.
+ ence at 2:30\, with new economic projections. The Federal Reserve's inter
+ est-rate decision. Source: Federal Reserve.
 URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1505,6 +1480,21 @@ SUMMARY:CPI inflation report
 DESCRIPTION:May 2027 numbers Consumer prices\, from the Bureau of Labor St
  atistics. Source: BLS.
 URL:https://www.bls.gov/schedule/news_release/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1458319@readout
+DTSTAMP:20270611T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:How to Train Your Dragon 2
+DESCRIPTION:Action\, Adventure\, Family Two years after Hiccup\, Toothless
+ \, Astrid\, and their friends united Vikings and dragons\, harmony reigns
+  on the island of Berk. Chief Stoick the Vast is now beginning to prepare
+  Hiccup to lead\, even if Hiccup himself isn’t quite sure about that pl
+ an. He would much rather be traveling the wider world with Toothless\, he
+ lping to resolve human-dragon… Source: TMDB.
+URL:https://www.imdb.com/title/tt36416299/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2034,8 +2024,8 @@ DTSTART:20270915T180000Z
 DTEND:20270915T190000Z
 SUMMARY:Fed rate decision
 DESCRIPTION:FOMC meeting Sep 14–15. Statement at 2:00 pm ET\, press conf
- erence at 2:30. The Federal Reserve's interest-rate decision. Source: Fed
- eral Reserve.
+ erence at 2:30\, with new economic projections. The Federal Reserve's int
+ erest-rate decision. Source: Federal Reserve.
 URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -2301,8 +2291,8 @@ DTSTART:20271117T190000Z
 DTEND:20271117T200000Z
 SUMMARY:Fed rate decision
 DESCRIPTION:FOMC meeting Nov 16–17. Statement at 2:00 pm ET\, press conf
- erence at 2:30. The Federal Reserve's interest-rate decision. Source: Fed
- eral Reserve.
+ erence at 2:30\, with new economic projections. The Federal Reserve's int
+ erest-rate decision. Source: Federal Reserve.
 URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 TRANSP:TRANSPARENT
 END:VEVENT
