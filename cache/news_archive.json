@@ -14180,8 +14180,8 @@
   "faf02aec71b7": [
     "2026-12-01T10:00:07Z",
     "Young contact-sport athletes lag in 'brain gain'",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "c7b60f389cb5": [
     "2026-12-01T10:00:05Z",
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "ACR (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -27462,7 +27462,7 @@
     "general"
   ],
   "45aa65e1e68d": [
-    "2026-12-10T21:53:02Z",
+    "2026-12-10T23:03:46Z",
     "Jensen Huang Pledges to Remake Nvidia’s Chip Business to Prevent Smuggling",
     "New York Times",
     "general"
@@ -27475,7 +27475,7 @@
   ],
   "d3ccf511cc7a": [
     "2026-12-10T21:51:00Z",
-    "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote",
+    "Israeli PM Gadi Eisenkot chairs first cabinet meeting after ousting Netanyahu",
     "BBC News",
     "general"
   ],
@@ -28063,7 +28063,7 @@
   ],
   "cbb9afb50948": [
     "2026-12-11T01:36:00Z",
-    "Japan Might Tap Fed Facility to Defend Yen",
+    "Asian Currencies Weaken as U.S. CPI Data Firms Rate-Hike Bets",
     "WSJ Markets",
     "business"
   ],
@@ -28207,7 +28207,7 @@
   ],
   "b97bc2956907": [
     "2026-12-10T23:14:57Z",
-    "Shutdown Threat Dims as Senate Plans Vote on Stopgap Spending Bill",
+    "Government Shutdown Threat Dims as Senate Plans Vote on Stopgap Spending Bill",
     "New York Times",
     "general"
   ],
@@ -28312,5 +28312,119 @@
     "Simple, cheap treatment cuts cholera risk in children",
     "Science",
     "science"
+  ],
+  "30b93b7f7e76": [
+    "2026-12-11T04:19:00Z",
+    "Candidates Wanted for 2027 DUFF Race",
+    "File 770",
+    "sff"
+  ],
+  "3c5edadf9d4f": [
+    "2026-12-11T04:04:47Z",
+    "Star Wars: Knights of the Old Republic Remake Gets Official Reveal After Numerous Leaks",
+    "Polygon",
+    "sff"
+  ],
+  "c04c899273db": [
+    "2026-12-11T03:41:22Z",
+    "Naughty Dog Vet Reveals the Bonkers Sci-Fi Behind 2027's Weirdest New Shooter",
+    "Polygon",
+    "sff"
+  ],
+  "d86babc502a9": [
+    "2026-12-11T03:40:01Z",
+    "Irrigating green spaces and saving drinking water",
+    "Phys.org",
+    "science"
+  ],
+  "19fa54461024": [
+    "2026-12-11T03:33:54Z",
+    "Netanyahu’s Ouster May Purge Some of the Anger at Israel in Washington",
+    "New York Times",
+    "general"
+  ],
+  "211fae698e4f": [
+    "2026-12-11T03:20:01Z",
+    "NASA's space station research advances future moon, Mars infrastructure",
+    "Phys.org",
+    "science"
+  ],
+  "e7b18d921fee": [
+    "2026-12-11T03:00:01Z",
+    "NASA's IMAP takes its turn in the spotlight, reveals new structures in the heliosphere",
+    "Phys.org",
+    "science"
+  ],
+  "e195cd66c44f": [
+    "2026-12-11T02:52:00Z",
+    "Australian Government’s Budget Cuts Won’t Help RBA",
+    "WSJ Business",
+    "business"
+  ],
+  "f11e8f02acaf": [
+    "2026-12-11T02:40:01Z",
+    "Electron microscopy reveals how spiral grooves emerge on chiral gold nanoparticles",
+    "Phys.org",
+    "science"
+  ],
+  "4a8b1b9900ff": [
+    "2026-12-11T02:33:00Z",
+    "Asian Markets Slide as Tech Selloff, Fed Concerns Weigh",
+    "WSJ Markets",
+    "business"
+  ],
+  "8e88eba1c1b9": [
+    "2026-12-11T02:26:29Z",
+    "‘Nice Feet’: Republicans Release Texts Meant to Tarnish Fauci",
+    "New York Times",
+    "general"
+  ],
+  "e4efd88ba700": [
+    "2026-12-11T02:24:00Z",
+    "Oil Declines; Robust Supply Expectations Likely Offset Mideast Conflict",
+    "WSJ Business",
+    "business"
+  ],
+  "ef8e47367869": [
+    "2026-12-11T02:21:00Z",
+    "Pixel Scroll 12/10/26 900 Grandfather Clocks",
+    "File 770",
+    "sff"
+  ],
+  "f048d467368b": [
+    "2026-12-11T02:00:00Z",
+    "The Warning Signs Flashing Red About America’s Unprecedented Bet on AI",
+    "WSJ Markets",
+    "business"
+  ],
+  "c1314a79b686": [
+    "2026-12-11T00:57:03Z",
+    "Watch: BBC inside court as Thomas Markle pleads not guilty",
+    "BBC News",
+    "general"
+  ],
+  "05d4f51dd1de": [
+    "2026-12-11T00:12:22Z",
+    "Gadi Eisenkot is Israel's new PM – how could it change the country?",
+    "BBC News",
+    "general"
+  ],
+  "1e1dbb174ab2": [
+    "2026-12-10T23:43:05Z",
+    "'We don't need cowardly public figures': China celebrities urged to condemn killing of New York chef",
+    "BBC News",
+    "general"
+  ],
+  "2de859b57eaa": [
+    "2026-12-10T23:36:17Z",
+    "Gadi Eisenkot Replaces Benjamin Netanyahu as Israel’s Prime Minister",
+    "New York Times",
+    "general"
+  ],
+  "9f51cc07513c": [
+    "2026-12-10T23:06:34Z",
+    "Judge Orders Afghan Migrant’s Release as U.S. Push for Deportation Stalls",
+    "New York Times",
+    "general"
   ]
 }
