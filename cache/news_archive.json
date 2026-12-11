@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -20084,8 +20084,8 @@
   "5bc8b624e097": [
     "2026-12-04T17:26:04Z",
     "How Trump and Kennedy Have Overruled F.D.A. Scientists on Product Safety",
-    "New York Times Science",
-    "science"
+    "New York Times Health",
+    "health"
   ],
   "25eda718e260": [
     "2026-12-04T17:19:39Z",
@@ -23916,7 +23916,7 @@
     "science"
   ],
   "8bc9b56efc1e": [
-    "2026-12-08T10:01:52Z",
+    "2026-12-10T17:36:49Z",
     "Solar Savings May Vanish for Many Californians Amid New Tax Hit",
     "New York Times Science",
     "science"
@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "ACR (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -27060,7 +27060,7 @@
     "general"
   ],
   "37c4483646d7": [
-    "2026-12-11T01:21:14Z",
+    "2026-12-11T22:00:32Z",
     "I Wrapped My Mom in a Real-Life Hallmark Christmas",
     "New York Times Business",
     "business"
@@ -28380,8 +28380,8 @@
     "general"
   ],
   "e4efd88ba700": [
-    "2026-12-11T02:24:00Z",
-    "Oil Declines; Robust Supply Expectations Likely Offset Mideast Conflict",
+    "2026-12-11T20:42:00Z",
+    "Crude Oil Closes Lower as Rig Count Trends Above Average",
     "WSJ Business",
     "business"
   ],
@@ -28531,7 +28531,7 @@
   ],
   "d36056c18958": [
     "2026-12-11T16:06:00Z",
-    "Appeals Court Won’t Allow Pentagon Censure of Sen. Mark Kelly",
+    "Appeals Court Won’t Allow Pentagon to Punish Sen. Mark Kelly Over Video",
     "Wall Street Journal",
     "general"
   ],
@@ -28549,9 +28549,9 @@
   ],
   "359a6f033374": [
     "2026-12-11T16:00:06Z",
-    "N.I.H. Slowed Grant Funding While Hunting for Words Like ‘Minority’",
-    "New York Times",
-    "general"
+    "N.I.H. Slowed Grant Funding While Hunting for Words Like ‘Gender’",
+    "New York Times Science",
+    "science"
   ],
   "bbe1c7a09a57": [
     "2026-12-11T16:00:00Z",
@@ -29079,6 +29079,462 @@
     "2026-12-10T17:26:38Z",
     "The once-unthinkable idea gaining traction in college sports: collective bargaining",
     "NPR News",
+    "general"
+  ],
+  "e7b4db4002af": [
+    "2026-12-11T22:00:04Z",
+    "Next-generation ALMA Band 6 receiver achieves first light",
+    "Phys.org",
+    "science"
+  ],
+  "3cd8ad3d4192": [
+    "2026-12-11T21:55:56Z",
+    "ICE buys immigration detention facilities from private prisons for billions of dollars",
+    "NPR News",
+    "general"
+  ],
+  "2b3d238516db": [
+    "2026-12-11T21:44:00Z",
+    "2027 Prometheus Hall Of Fame Award Finalists Announced",
+    "File 770",
+    "sff"
+  ],
+  "e52250362178": [
+    "2026-12-11T21:42:57Z",
+    "Supreme Court Will Review Trump’s U.S. Attorney Appointments",
+    "New York Times",
+    "general"
+  ],
+  "65dc5053e2b0": [
+    "2026-12-11T21:42:44Z",
+    "Court Orders Trump Administration to Release California Highway Funds",
+    "New York Times",
+    "general"
+  ],
+  "a0db2bdfd2dc": [
+    "2026-12-11T21:41:46Z",
+    "5 Things to Know About Gadi Eisenkot, Israel’s Next Prime Minister",
+    "New York Times",
+    "general"
+  ],
+  "16aab0f403ec": [
+    "2026-12-11T21:41:00Z",
+    "The 10-year Treasury yield is falling fast in December as investors flip between relief and fear",
+    "MarketWatch",
+    "business"
+  ],
+  "42c39bdea8dc": [
+    "2026-12-11T21:40:06Z",
+    "Newly identified Zanzibar tree hyrax already at risk of extinction",
+    "Phys.org",
+    "science"
+  ],
+  "b83688ee820c": [
+    "2026-12-11T21:40:02Z",
+    "Hello, Earth, goodbye, Earth. The Europa Clipper's parting shots of our planet",
+    "Phys.org",
+    "science"
+  ],
+  "46f23ee18e74": [
+    "2026-12-11T21:40:00Z",
+    "Treasury Yields Bounce Back Up as Stocks Recover",
+    "WSJ Markets",
+    "business"
+  ],
+  "3c2302f5ca60": [
+    "2026-12-11T21:39:00Z",
+    "Multiple Casualties in Milwaukee Mosque Shooting",
+    "Wall Street Journal",
+    "general"
+  ],
+  "d2de4c9e7f8d": [
+    "2026-12-11T21:31:00Z",
+    "U.S. Stocks Mixed as Major Indexes Slide for the Week",
+    "WSJ Markets",
+    "business"
+  ],
+  "a52232c64211": [
+    "2026-12-11T21:29:00Z",
+    "COVID cases are spiking as a new ‘perijove’ variant looks ‘primed to infect more people’",
+    "MarketWatch",
+    "business"
+  ],
+  "6f00cbeb6bb0": [
+    "2026-12-11T21:28:05Z",
+    "Cerebriu wins EY award",
+    "AuntMinnie Europe",
+    "industry"
+  ],
+  "6f2944270fea": [
+    "2026-12-11T21:26:41Z",
+    "Inside the Tumult at New York Public Radio",
+    "New York Times Business",
+    "business"
+  ],
+  "f808213a9d3a": [
+    "2026-12-11T21:24:47Z",
+    "Mississippi Passes State Legislative Redistricting Plan in Bid to Help Republicans",
+    "New York Times",
+    "general"
+  ],
+  "5b1f67bb519e": [
+    "2026-12-11T21:20:06Z",
+    "Swiss lake mud helps uncover signs of microbial life from 2.7 billion years ago",
+    "Phys.org",
+    "science"
+  ],
+  "bb0f86a2f577": [
+    "2026-12-11T21:17:50Z",
+    "Oil Prices Drop to Lowest Level in Months",
+    "New York Times Business",
+    "business"
+  ],
+  "5fa1b66d1e6b": [
+    "2026-12-11T21:05:26Z",
+    "Trump and Putin Announce Holiday Cease-Fire in Ukraine War",
+    "New York Times",
+    "general"
+  ],
+  "f8609bc8691f": [
+    "2026-12-11T21:04:17Z",
+    "27 Years Later, Science-Fiction's Groundbreaking 4-Part Saga Is Free to Watch on Streaming",
+    "Polygon",
+    "sff"
+  ],
+  "41b7c1b45011": [
+    "2026-12-11T21:02:00Z",
+    "What Mamdani’s Amazon Bill Means for America’s Largest Company—and Its Customers",
+    "WSJ Business",
+    "business"
+  ],
+  "8beffb7ed023": [
+    "2026-12-11T21:00:00Z",
+    "Too cold for meteors? How to make your camera watch the Geminid meteor shower for you",
+    "Space.com",
+    "science"
+  ],
+  "a6ae235ca1f9": [
+    "2026-12-11T21:00:00Z",
+    "My brother stole $550,000 from our dying mother in hospital — right in front of me. Don’t let this happen to you.",
+    "MarketWatch",
+    "business"
+  ],
+  "8e57eaf81137": [
+    "2026-12-11T20:55:06Z",
+    "Democrats May Not Keep House Panel That Pressed Jensen Huang on Nvidia and China",
+    "New York Times",
+    "general"
+  ],
+  "7547b09753db": [
+    "2026-12-11T20:51:38Z",
+    "Can Jensen Huang survive as Nvidia CEO?",
+    "NPR Business",
+    "business"
+  ],
+  "d56fd38308e8": [
+    "2026-12-11T20:51:34Z",
+    "Police came to their house 55 times. No crime had been committed there.",
+    "NPR News",
+    "general"
+  ],
+  "67e3e018f039": [
+    "2026-12-11T20:51:10Z",
+    "Police respond to Milwaukee shooting, mayor's office says possibly 'multiple victims'",
+    "NPR News",
+    "general"
+  ],
+  "58b7b5359c0e": [
+    "2026-12-11T20:51:02Z",
+    "What's the Latest COVID Variant Called?",
+    "MedPage Today",
+    "health"
+  ],
+  "fd814b0fb7b5": [
+    "2026-12-11T20:46:22Z",
+    "ACR, ASCP leaders outline projects in collaboration",
+    "AuntMinnie",
+    "industry"
+  ],
+  "12e7ebb60d14": [
+    "2026-12-11T20:44:27Z",
+    "Radiation imaging in infancy linked to higher cancer risk",
+    "AuntMinnie",
+    "industry"
+  ],
+  "4bec6c260687": [
+    "2026-12-11T20:43:00Z",
+    "How encryption works, and why AI has cryptographers worried",
+    "Scientific American",
+    "science"
+  ],
+  "53649b13e96a": [
+    "2026-12-11T20:30:46Z",
+    "Study Backs Therapy Cessation in Advanced HER2-Positive Breast Cancer",
+    "MedPage Today",
+    "health"
+  ],
+  "07f6778f1432": [
+    "2026-12-11T20:08:06Z",
+    "Chicago’s Finances Are a Mess. Taxpayers Could Pay the Price.",
+    "New York Times",
+    "general"
+  ],
+  "926036df3126": [
+    "2026-12-11T20:05:47Z",
+    "In Georgia, a Growing Mosque Faces a Wave of anti-Muslim Backlash",
+    "New York Times",
+    "general"
+  ],
+  "1b7e82c1ea63": [
+    "2026-12-11T20:02:42Z",
+    "More Protein, Less Sugar: What to Make of the Proposed School Lunch Rules",
+    "MedPage Today",
+    "health"
+  ],
+  "9e28bb08b84d": [
+    "2026-12-11T20:02:00Z",
+    "Can’t Buy a New Car? Fixing Your Old One Is Pushing You Into High-Interest Debt",
+    "WSJ Business",
+    "business"
+  ],
+  "b43b9efab9ba": [
+    "2026-12-11T20:01:53Z",
+    "FDA clears AI software that flags incidental findings in chest CT imaging",
+    "Cardiovascular Business",
+    "industry"
+  ],
+  "95c33f21a5b2": [
+    "2026-12-11T19:53:47Z",
+    "Maryland Declares Emergency Amid Cyberattack on Unemployment Systems",
+    "New York Times Business",
+    "business"
+  ],
+  "2da031316cf7": [
+    "2026-12-11T19:51:52Z",
+    "Netflix Is Said to Pay More Than $3.5 Billion for U.S. World Cup Rights",
+    "New York Times Business",
+    "business"
+  ],
+  "2566f41c6430": [
+    "2026-12-11T19:49:57Z",
+    "Trump pushes states to adopt tougher criminal penalties, prosecute more minors as adults",
+    "Stateline",
+    "general"
+  ],
+  "dcd2801b132e": [
+    "2026-12-11T19:36:43Z",
+    "CDC measles death tally now matches what’s been reported by states",
+    "STAT",
+    "health"
+  ],
+  "60105ce57c6f": [
+    "2026-12-11T19:35:00Z",
+    "A Giant 401(k) Provider’s Tech Outage Has Blocked Customer Access for Nine Days",
+    "WSJ Markets",
+    "business"
+  ],
+  "8c80faa08d2b": [
+    "2026-12-11T19:28:07Z",
+    "Florida's Dengue Outbreak Waning, but Experts Worry the Disease Could Be Taking Root",
+    "MedPage Today",
+    "health"
+  ],
+  "db8ad5ad9115": [
+    "2026-12-11T19:24:43Z",
+    "Feds move to shutter 10 organ donation groups",
+    "Stateline",
+    "general"
+  ],
+  "5da5767a60c8": [
+    "2026-12-11T19:22:28Z",
+    "Historical Wind Tunnel Gallery",
+    "NASA",
+    "science"
+  ],
+  "1ff505a8e796": [
+    "2026-12-11T19:22:05Z",
+    "A Hit and a Miss for Targeted Brain Cooling With Stroke Thrombectomy",
+    "MedPage Today",
+    "health"
+  ],
+  "baecf31d312b": [
+    "2026-12-11T19:07:15Z",
+    "T-DXd Shows Promising Activity in HER2-Low Breast Cancer Brain Metastases",
+    "MedPage Today",
+    "health"
+  ],
+  "a4443fd3934a": [
+    "2026-12-11T19:02:59Z",
+    "Pricey Drugs Get Pricier; Cancer Screening Pioneer Dies; Myeloma Drugs' Uses Expand",
+    "MedPage Today",
+    "health"
+  ],
+  "bddd8792ef68": [
+    "2026-12-11T19:02:25Z",
+    "Sports romance is scoring big right now — and real-life teams are trying to cash in",
+    "NPR News",
+    "general"
+  ],
+  "782e5681ae11": [
+    "2026-12-11T19:00:00Z",
+    "Hannukah in space! NASA astronaut spins a dreidel aboard the International Space Station (video)",
+    "Space.com",
+    "science"
+  ],
+  "3795c7955223": [
+    "2026-12-11T18:56:18Z",
+    "Eritreans flee to the mountains as military call-up intensifies",
+    "BBC News",
+    "general"
+  ],
+  "98ad46b0f5b7": [
+    "2026-12-11T18:36:08Z",
+    "STAT+: NIH to study Ozempic as long Covid treatment",
+    "STAT",
+    "health"
+  ],
+  "8400979a9c0f": [
+    "2026-12-11T18:26:52Z",
+    "Guggenheim Abu Dhabi opens, casting a light on global pop art",
+    "NPR News",
+    "general"
+  ],
+  "1ec838a69061": [
+    "2026-12-11T18:05:31Z",
+    "C.D.C. Updates Measles Death Tally to 17, Ending Feud With States",
+    "New York Times Health",
+    "health"
+  ],
+  "0e8dd013a9ec": [
+    "2026-12-11T18:03:00Z",
+    "Lisa Cook’s Lawyer Says Upcoming White House Hearing Could be an ‘Ambush’",
+    "Wall Street Journal",
+    "general"
+  ],
+  "a1c4a5de76e4": [
+    "2026-12-11T18:00:58Z",
+    "Trump end to American Bar Association’s accreditation power follows similar state actions",
+    "Stateline",
+    "general"
+  ],
+  "883f61550845": [
+    "2026-12-11T18:00:23Z",
+    "'Fallout' Season 3 Teaser Reveals 2027 Release Date And An Iconic Villain",
+    "Inverse",
+    "sff"
+  ],
+  "070f12e11bbd": [
+    "2026-12-11T18:00:00Z",
+    "Watch the Geminid meteor shower peak online with these free livestreams",
+    "Space.com",
+    "science"
+  ],
+  "aed53419e43a": [
+    "2026-12-11T17:30:00Z",
+    "Scientists call out Anthropic, OpenAI, saying preventing AI from code breaking is riskier in the long term",
+    "Scientific American",
+    "science"
+  ],
+  "17026b1793d3": [
+    "2026-12-11T17:25:54Z",
+    "Largest-ever search for alien life ends on hopeful note: 'There's no reason to stop.'",
+    "Live Science",
+    "science"
+  ],
+  "045b364a7122": [
+    "2026-12-11T17:20:20Z",
+    "For Mildly Obstructed COPD, Report Offers Treatment Algorithm",
+    "MedPage Today",
+    "health"
+  ],
+  "d89ecae9d565": [
+    "2026-12-11T17:07:15Z",
+    "China's oldest complete iron armor discovered near Terracotta Army — and it was in a lavish burial near the emperor's tomb",
+    "Live Science",
+    "science"
+  ],
+  "a33f0d863b4e": [
+    "2026-12-11T17:05:34Z",
+    "Basic Object Motion",
+    "NASA",
+    "science"
+  ],
+  "eff0be95d6ba": [
+    "2026-12-11T17:04:57Z",
+    "Motion of Free Falling Object",
+    "NASA",
+    "science"
+  ],
+  "53bcd3a59c94": [
+    "2026-12-11T17:03:26Z",
+    "Cyclone lashes Maldives after triggering floods in Sri Lanka",
+    "BBC News",
+    "general"
+  ],
+  "9c8c6bf9abab": [
+    "2026-12-11T17:00:00Z",
+    "The race to talk to animals now has a $10-million XPRIZE",
+    "Scientific American",
+    "science"
+  ],
+  "b3b72192ef99": [
+    "2026-12-11T16:42:02Z",
+    "Healthcare groups warn of 'serious concerns' over flu preparations",
+    "BBC Health",
+    "health"
+  ],
+  "022f6b0c68f6": [
+    "2026-12-11T16:25:10Z",
+    "Want to avoid mosquito bites? Skip the beer and sleep alone.",
+    "Ars Technica",
+    "science"
+  ],
+  "9acb63c7cdf7": [
+    "2026-12-11T12:41:00Z",
+    "DNA hidden in stalagmite may lead to new way to date ancient genetic material",
+    "Science",
+    "science"
+  ],
+  "2ce7e1b9ea0c": [
+    "2026-12-11T11:00:00Z",
+    "What goes into the open world of GTA 6?",
+    "Science Friday",
+    "science"
+  ],
+  "5ab15d613a32": [
+    "2026-12-11T03:25:00Z",
+    "Federal research spending at U.S. universities rose last year despite Trump. Surprised?",
+    "Science",
+    "science"
+  ],
+  "59f719f0e863": [
+    "2026-12-11T02:05:00Z",
+    "The early evolution of flight took a twisty path",
+    "Science",
+    "science"
+  ],
+  "2a03f390df72": [
+    "2026-12-11T00:00:00Z",
+    "Author Correction: Ultrahigh-mobility semiconducting epitaxial graphene on silicon carbide",
+    "Nature",
+    "science"
+  ],
+  "e41253e6ca7a": [
+    "2026-12-11T00:00:00Z",
+    "Surge in delayed grant renewals at NIH linked to political screening",
+    "Nature",
+    "science"
+  ],
+  "34b289443903": [
+    "2026-12-10T21:49:53Z",
+    "Can Parkinson’s Be Stopped When It First Starts?",
+    "New York Times Science",
+    "science"
+  ],
+  "1b6a5960dc00": [
+    "2026-12-10T17:50:00Z",
+    "Fire Injures Three in Beleaguered Manhattan Tower",
+    "Wall Street Journal",
     "general"
   ]
 }
