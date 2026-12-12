@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Launch: Starlink Group 30-1 (Starship Flight 17)
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:launch-edede59d-b2c5-4596-8f5a-78230d7aca4b@readout
+DTSTAMP:20270130T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Launch: Starlink Group 30-1 (Starship Flight 17)
+DESCRIPTION:Starship · SpaceX 17th test flight of the two-stage Starship 
+ launch vehicle and 6th flight of Starship V3. 4th Starship flight to depl
+ oy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Curren
+ tly planned to be the first ever Starship launch from Cape Canaveral\, Fl
+ orida. (no earlier than this date) Source: Launch Library 2 (The Space De
+ vs).
+LOCATION:Kennedy Space Center\, FL\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-782
+ 30d7aca4b/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

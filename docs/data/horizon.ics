@@ -6,18 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:fomc-2026-12-09@readout
-DTSTAMP:20261209T190000Z
-DTSTART:20261209T190000Z
-DTEND:20261209T200000Z
-SUMMARY:Fed rate decision
-DESCRIPTION:FOMC meeting Dec 8–9. Statement at 2:00 pm ET\, press confer
- ence at 2:30\, with new economic projections. The Federal Reserve's inter
- est-rate decision. Source: Federal Reserve.
-URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:bls-cpi-inflation-report-2026-12-10@readout
 DTSTAMP:20261210T133000Z
 DTSTART:20261210T133000Z
@@ -180,17 +168,6 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:Stock market closed
 DESCRIPTION:Christmas Source: NYSE holiday rules.
 URL:https://www.nyse.com/markets/hours-calendars
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1421903@readout
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Werwulf
-DESCRIPTION:Fantasy\, Horror A harrowing tale of devotion\, damnation and 
- the devil within. Source: TMDB.
-URL:https://www.imdb.com/title/tt35514120/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -517,6 +494,21 @@ URL:https://www.bea.gov/news/schedule
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:movie-920167@readout
+DTSTAMP:20270129T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Witch on the Holy Night
+DESCRIPTION:Animation\, Fantasy\, Drama Aoko Aozaki\, an ordinary high sch
+ ool girl\, is actually a Magician who lives in the modern world...though 
+ she is still only an apprentice. As she spends her days living alongside 
+ her housemate\, Alice Kuonji\, striving to become a full-fledged Magician
+ ...she meets a boy\, beginning of one young girl's story — the tale of 
+ a Witch. Source: TMDB.
+URL:https://www.imdb.com/title/tt31970593/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:launch-a5e81552-ecdd-4d89-b6bd-b594e22ca891@readout
 DTSTAMP:20270130T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -551,6 +543,24 @@ DESCRIPTION:Falcon Heavy · SpaceX Demonstration flight of the Astrobotic
 LOCATION:Kennedy Space Center\, FL\, USA
 URL:https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee
  07d2fde67/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:launch-edede59d-b2c5-4596-8f5a-78230d7aca4b@readout
+DTSTAMP:20270130T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Launch: Starlink Group 30-1 (Starship Flight 17)
+DESCRIPTION:Starship · SpaceX 17th test flight of the two-stage Starship 
+ launch vehicle and 6th flight of Starship V3. 4th Starship flight to depl
+ oy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Curren
+ tly planned to be the first ever Starship launch from Cape Canaveral\, Fl
+ orida. (no earlier than this date) Source: Launch Library 2 (The Space De
+ vs).
+LOCATION:Kennedy Space Center\, FL\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-782
+ 30d7aca4b/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -919,26 +929,6 @@ DTEND;VALUE=DATE:20270327
 SUMMARY:Stock market closed
 DESCRIPTION:Good Friday Source: NYSE holiday rules.
 URL:https://www.nyse.com/markets/hours-calendars
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:launch-f0460950-3cb6-4889-8cbe-707f063d0565@readout
-DTSTAMP:20270330T000000Z
-DTSTART;VALUE=DATE:20270330
-DTEND;VALUE=DATE:20270331
-SUMMARY:Launch: BlueBird 17-19 (Block 2 #12-14)
-DESCRIPTION:New Glenn · Blue Origin AST SpaceMobile’s Block 2 BlueBird 
- satellites are designed to deliver up to 10 times the bandwidth capacity 
- of the BlueBird Block 1 satellites\, required to achieve 24/7 continuous 
- cellular broadband service coverage in the United States\, with beams des
- igned to support a capacity of up to 40 MHz\, enabling peak data transmis
- sion speeds up to 120 Mbps\, supporting voice\, full data and video appli
- catio (no earlier than this date) Source: Launch Library 2 (The Space Dev
- s).
-LOCATION:Cape Canaveral SFS\, FL\, USA
-URL:https://ll.thespacedevs.com/2.3.0/launches/f0460950-3cb6-4889-8cbe-707
- f063d0565/
-STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1488,12 +1478,12 @@ DTSTAMP:20270611T000000Z
 DTSTART;VALUE=DATE:20270611
 DTEND;VALUE=DATE:20270612
 SUMMARY:How to Train Your Dragon 2
-DESCRIPTION:Action\, Adventure\, Family Two years after Hiccup\, Toothless
- \, Astrid\, and their friends united Vikings and dragons\, harmony reigns
-  on the island of Berk. Chief Stoick the Vast is now beginning to prepare
-  Hiccup to lead\, even if Hiccup himself isn’t quite sure about that pl
- an. He would much rather be traveling the wider world with Toothless\, he
- lping to resolve human-dragon… Source: TMDB.
+DESCRIPTION:Fantasy\, Family\, Action Two years after Hiccup\, Toothless\,
+  Astrid\, and their friends united Vikings and dragons\, harmony reigns o
+ n the island of Berk. Chief Stoick the Vast is now beginning to prepare H
+ iccup to lead\, even if Hiccup himself isn’t quite sure about that plan
+ . He would much rather be traveling the wider world with Toothless\, help
+ ing to resolve human-dragon… Source: TMDB.
 URL:https://www.imdb.com/title/tt36416299/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1584,10 +1574,10 @@ DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:Shrek 5
 DESCRIPTION:Comedy\, Animation\, Fantasy Shrek\, Donkey and Fiona team up 
- for another whirlwind\, big-city adventure—this time\, along with their
-  sons Fergus and Farkle\, they travel to the magical city of Further\, Fu
- rther Away to rescue Felicia\, who has left the swamp to learn magic. Sou
- rce: TMDB.
+ for another whirlwind\, big-city adventure—this time\, along with Fiona
+  and their sons Fergus and Farkle\, they travel to the magical city of Fu
+ rther\, Further Away to rescue Felicia\, who has left the swamp to learn 
+ magic. Source: TMDB.
 URL:https://www.imdb.com/title/tt6113186/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -2496,6 +2486,16 @@ DTEND;VALUE=DATE:20271225
 SUMMARY:Stock market closed
 DESCRIPTION:Christmas Source: NYSE holiday rules.
 URL:https://www.nyse.com/markets/hours-calendars
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sale-dec26-2027@readout
+DTSTAMP:20271226T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:After-Christmas sales
+DESCRIPTION:Holiday décor\, wrapping and gift sets\; returns and exchange
+ s Source: Retail calendar.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
