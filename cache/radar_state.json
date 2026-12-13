@@ -472,29 +472,29 @@
     },
     "bci": {
       "years": {
-        "2025": 459,
-        "2026": 447,
-        "2024": 383,
-        "2014": 357,
-        "2013": 348,
-        "2023": 336,
-        "2018": 335,
-        "2019": 327,
-        "2021": 325,
-        "2017": 316,
-        "2015": 313,
-        "2020": 312,
+        "2025": 462,
+        "2026": 460,
+        "2024": 385,
+        "2014": 365,
+        "2013": 347,
+        "2018": 334,
+        "2023": 331,
+        "2019": 330,
+        "2021": 322,
+        "2017": 320,
+        "2015": 314,
+        "2020": 314,
         "2016": 311,
         "2022": 307,
-        "2011": 258,
-        "2012": 224,
-        "2009": 193,
-        "2010": 177,
-        "2008": 130,
-        "2007": 117,
+        "2011": 256,
+        "2012": 226,
+        "2009": 194,
+        "2010": 176,
+        "2008": 129,
+        "2007": 115,
         "2005": 53,
         "2006": 51,
-        "2004": 47,
+        "2004": 48,
         "2003": 17,
         "2000": 3,
         "2001": 3,
@@ -515,14 +515,14 @@
           "title": "Long-term independent use of an intracortical brain–computer interface for speech and cursor control",
           "venue": "Nature Medicine",
           "date": "2026-06-15",
-          "cites": 43,
+          "cites": 44,
           "link": "https://doi.org/10.1038/s41591-026-04414-6"
         },
         {
           "title": "Long-term unsupervised recalibration of cursor-based intracortical brain–computer interfaces using a hidden Markov model",
           "venue": "Nature Biomedical Engineering",
           "date": "2025-12-08",
-          "cites": 40,
+          "cites": 42,
           "link": "https://doi.org/10.1038/s41551-025-01536-z"
         },
         {
@@ -543,36 +543,36 @@
           "title": "Neural vs Neuromorphic Interfaces: Where Are We Standing?",
           "venue": "Chemical Reviews",
           "date": "2025-09-23",
-          "cites": 32,
+          "cites": 34,
           "link": "https://doi.org/10.1021/acs.chemrev.4c00862"
         }
       ],
-      "at": "2026-12-04"
+      "at": "2026-12-13"
     },
     "gene-editing": {
       "years": {
-        "2026": 2141,
-        "2025": 1352,
-        "2024": 928,
-        "2023": 774,
-        "2022": 617,
-        "2021": 505,
-        "2020": 379,
-        "2019": 315,
-        "2018": 204,
-        "2017": 126,
-        "2016": 94,
+        "2026": 2260,
+        "2025": 1358,
+        "2024": 926,
+        "2023": 775,
+        "2022": 618,
+        "2021": 496,
+        "2020": 374,
+        "2019": 314,
+        "2018": 202,
+        "2017": 125,
+        "2016": 91,
         "2015": 36,
-        "2012": 32,
+        "2012": 31,
+        "2013": 31,
         "2014": 31,
-        "2013": 29,
-        "2010": 26,
+        "2010": 25,
         "2011": 25,
         "2006": 21,
-        "2007": 20,
         "2008": 20,
         "2009": 20,
-        "2005": 18,
+        "2007": 19,
+        "2005": 17,
         "1990": 13,
         "2000": 11,
         "1995": 10,
@@ -603,42 +603,42 @@
       },
       "papers": [
         {
-          "title": "AnyEdit: Mastering Unified High-Quality Image Editing for Any Idea",
-          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conferen",
-          "date": "2025-06-10",
-          "cites": 333,
-          "link": "https://doi.org/10.1109/cvpr52734.2025.02433"
-        },
-        {
           "title": "Flowedit: Inversion-Free Text-Based Editing Using Pre-Trained Flow Models",
           "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
           "date": "2025-10-19",
-          "cites": 325,
+          "cites": 332,
           "link": "https://doi.org/10.1109/iccv51701.2025.01834"
         },
         {
           "title": "Design of highly functional genome editors by modelling CRISPR–Cas sequences",
           "venue": "Nature",
           "date": "2025-07-30",
-          "cites": 247,
+          "cites": 256,
           "link": "https://doi.org/10.1038/s41586-025-09298-z"
         },
         {
           "title": "Kling-Omni Technical Report",
           "venue": "arXiv",
           "date": "2025-12-18",
-          "cites": 162,
+          "cites": 167,
           "link": "https://doi.org/10.48550/arxiv.2512.16776"
         },
         {
           "title": "Revolutionizing CRISPR technology with artificial intelligence",
           "venue": "Experimental & Molecular Medicine",
           "date": "2025-07-31",
-          "cites": 109,
+          "cites": 113,
           "link": "https://doi.org/10.1038/s12276-025-01462-9"
+        },
+        {
+          "title": "Tissue-specific mRNA delivery and prime editing with peptide–ionizable lipid nanoparticles",
+          "venue": "Nature Materials",
+          "date": "2025-09-01",
+          "cites": 108,
+          "link": "https://doi.org/10.1038/s41563-025-02320-9"
         }
       ],
-      "at": "2026-12-04"
+      "at": "2026-12-13"
     },
     "humanoids": {
       "years": {
@@ -3863,7 +3863,7 @@
       "term": "MAHA",
       "kind": "health",
       "first": "2026-11-26",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W48",
         "2026-W49",
@@ -3940,7 +3940,7 @@
       "term": "brain cells",
       "kind": "radar",
       "first": "2026-11-27",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W48",
         "2026-W49",
@@ -3990,7 +3990,7 @@
       "term": "warning sign",
       "kind": "health",
       "first": "2026-12-02",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W49",
         "2026-W50"
@@ -4000,7 +4000,7 @@
       "term": "trump administration",
       "kind": "health",
       "first": "2026-12-03",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W49",
         "2026-W50"
@@ -4019,7 +4019,7 @@
       "term": "nvidia CEO",
       "kind": "business",
       "first": "2026-12-03",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W49",
         "2026-W50"
@@ -4029,7 +4029,7 @@
       "term": "AI agents",
       "kind": "business",
       "first": "2026-12-05",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W49",
         "2026-W50"
@@ -4039,7 +4039,7 @@
       "term": "OpenAI",
       "kind": "radar",
       "first": "2026-12-06",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W49",
         "2026-W50"
@@ -4049,7 +4049,7 @@
       "term": "space telescope",
       "kind": "science",
       "first": "2026-12-08",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W50"
       ]
@@ -4058,7 +4058,7 @@
       "term": "roman space",
       "kind": "science",
       "first": "2026-12-08",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W50"
       ]
@@ -4067,7 +4067,7 @@
       "term": "stem cells",
       "kind": "science",
       "first": "2026-12-08",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W50"
       ]
@@ -4094,7 +4094,7 @@
       "term": "space station",
       "kind": "science",
       "first": "2026-12-11",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W50"
       ]
@@ -4103,7 +4103,7 @@
       "term": "know about",
       "kind": "science",
       "first": "2026-12-12",
-      "last": "2026-12-12",
+      "last": "2026-12-13",
       "weeks": [
         "2026-W50"
       ]
