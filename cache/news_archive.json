@@ -13566,7 +13566,7 @@
     "industry"
   ],
   "cbb47ad7196a": [
-    "2026-12-08T14:16:00Z",
+    "2026-12-12T20:17:00Z",
     "11 of the Best Financial Advisor Companies: Well-Known Fiduciary Investment Firms to Consider",
     "WSJ Markets",
     "business"
@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "ACR (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -25236,7 +25236,7 @@
     "industry"
   ],
   "3629c79350d7": [
-    "2026-12-11T15:30:00Z",
+    "2026-12-12T22:45:00Z",
     "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
     "MarketWatch",
     "business"
@@ -26988,7 +26988,7 @@
     "general"
   ],
   "9a8b624de199": [
-    "2026-12-12T02:01:00Z",
+    "2026-12-12T23:00:00Z",
     "‘I work full time’: I have a $4,000-a-month income and $146,000 in debt. At 69, how do I dig myself out of this hole?",
     "MarketWatch",
     "business"
@@ -29832,13 +29832,13 @@
     "general"
   ],
   "a0f04d5aa60d": [
-    "2026-12-12T10:02:04Z",
+    "2026-12-12T22:37:02Z",
     "Ethel Caterham, World’s Oldest Person, Dies at 117",
     "New York Times Health",
     "health"
   ],
   "2f21a5ff2eaf": [
-    "2026-12-12T10:02:03Z",
+    "2026-12-13T01:09:50Z",
     "The Final Midterms: What to Know About Louisiana’s House Runoffs on Saturday.",
     "New York Times",
     "general"
@@ -30157,7 +30157,7 @@
   ],
   "a489c32ff952": [
     "2026-12-12T18:21:24Z",
-    "Nationwide rallies to honor Jacky Liang, Chinese chef killed in the New York subway",
+    "Nationwide rallies honor Jacky Liang, Chinese chef killed in the New York subway",
     "NPR News",
     "general"
   ],
@@ -30283,7 +30283,7 @@
   ],
   "93fdb378b482": [
     "2026-12-12T13:00:06Z",
-    "The Lavish Company Holiday Party is Back. $20,000 Tuna Anyone?",
+    "The Lavish Company Holiday Party Is Back. $20,000 Tuna Anyone?",
     "New York Times Business",
     "business"
   ],
@@ -30327,6 +30327,216 @@
     "2026-12-12T02:06:26Z",
     "Scientists discover a way to rebuild aging bones and slow bone loss",
     "ScienceDaily",
+    "health"
+  ],
+  "0f282541a7db": [
+    "2026-12-13T04:07:31Z",
+    "Midterms End With Republican Victories in Louisiana House Runoffs",
+    "New York Times",
+    "general"
+  ],
+  "c018078b3c0a": [
+    "2026-12-13T03:27:00Z",
+    "Pixel Scroll 12/12/26 Filer, You Always Have A Home At This Scroll",
+    "File 770",
+    "sff"
+  ],
+  "495446fe0908": [
+    "2026-12-13T03:05:41Z",
+    "Mosque’s Volunteer Security Guard Was Latest Bystander to Stop a Shooting",
+    "New York Times",
+    "general"
+  ],
+  "e2e1850d6322": [
+    "2026-12-13T03:02:46Z",
+    "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
+    "NPR News",
+    "general"
+  ],
+  "e13ecdf87029": [
+    "2026-12-13T02:09:38Z",
+    "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
+    "BBC News",
+    "general"
+  ],
+  "e62dc6592aa4": [
+    "2026-12-13T02:00:00Z",
+    "The World’s Hardest Math Class Has a Brutal New Problem—and AI Can’t Solve It",
+    "Wall Street Journal",
+    "general"
+  ],
+  "d291662e644f": [
+    "2026-12-13T02:00:00Z",
+    "Wall Street Crusader Carl Icahn Is Fighting to Save His Crumbling Empire",
+    "WSJ Markets",
+    "business"
+  ],
+  "05c99a1d474c": [
+    "2026-12-13T01:16:06Z",
+    "New Yorkers Gather, With Candles and Song, for Liang Jiecai’s Vigil",
+    "New York Times",
+    "general"
+  ],
+  "da395fe3ed30": [
+    "2026-12-13T01:08:30Z",
+    "'We called it our morning coffee': The deadly rise of cocaine in everyday life",
+    "BBC Health",
+    "health"
+  ],
+  "561735adb7ea": [
+    "2026-12-13T01:00:17Z",
+    "5 Sci-Fi Sequels That Are 10/10 Masterpieces",
+    "Polygon",
+    "sff"
+  ],
+  "29dd587d059c": [
+    "2026-12-13T01:00:00Z",
+    "AI Fears Push Bitcoin’s Rebels Into an Unlikely Alliance With Wall Street",
+    "WSJ Markets",
+    "business"
+  ],
+  "e4995308531d": [
+    "2026-12-13T00:41:00Z",
+    "Vance Urges Executives to Share Wealth With Workers",
+    "WSJ Business",
+    "business"
+  ],
+  "6ef43f4dbc97": [
+    "2026-12-13T00:33:20Z",
+    "It was never my intention to be patriarchal': Karan Johar on Kabhi Khushi Kabhie Gham at 25",
+    "BBC News",
+    "general"
+  ],
+  "d9d9f759c528": [
+    "2026-12-13T00:31:11Z",
+    "Real-Life ‘Up’ House Travels 80 Miles by With Helium Balloons",
+    "New York Times",
+    "general"
+  ],
+  "df7fcfe01650": [
+    "2026-12-13T00:30:01Z",
+    "Doppelgänger frogs reveal separate evolutionary origins",
+    "Phys.org",
+    "science"
+  ],
+  "e33e580f8dd2": [
+    "2026-12-13T00:20:00Z",
+    "Math war erupts as OpenAI undercuts Anthropic proof claims",
+    "Scientific American",
+    "science"
+  ],
+  "02ecface52ef": [
+    "2026-12-13T00:13:23Z",
+    "Family of slain chef Liang Jie Cai calls for unity as rallies honour him across US",
+    "BBC News",
+    "general"
+  ],
+  "76a8b65b7679": [
+    "2026-12-13T00:00:00Z",
+    "Value Stocks Are Outperforming High-Growth Firms by Widest Margin Since 2000",
+    "WSJ Markets",
+    "business"
+  ],
+  "1a4df1b3f026": [
+    "2026-12-12T23:30:01Z",
+    "New biosensor could save millions of birds and halt the animal-to-human spread of avian influenza",
+    "Phys.org",
+    "science"
+  ],
+  "70f94ecdf795": [
+    "2026-12-12T23:22:38Z",
+    "Canada and India Reach Sweeping Trade Deal",
+    "New York Times",
+    "general"
+  ],
+  "f0714a8b6109": [
+    "2026-12-12T23:00:17Z",
+    "5 Years Later, Oscar Isaac’s Best Dune Line Is Still the Greatest Quote About Power in Sci-Fi History",
+    "Polygon",
+    "sff"
+  ],
+  "561bc33965ea": [
+    "2026-12-12T22:59:55Z",
+    "500 applications and no luck: A top student's battle to find a job in China",
+    "BBC News",
+    "general"
+  ],
+  "2abbf49cd2ed": [
+    "2026-12-12T22:49:42Z",
+    "STAT+: At ASH, excitement over Beam’s sickle cell candidate and advances in multiple myeloma",
+    "STAT",
+    "health"
+  ],
+  "e10c33692c89": [
+    "2026-12-12T22:35:43Z",
+    "How poetry can help you when you have a beauty emergency",
+    "NPR Business",
+    "business"
+  ],
+  "1938d7d3a7f5": [
+    "2026-12-12T22:33:45Z",
+    "Why AOC's Senate bid didn't come as a surprise to those who were watching",
+    "NPR News",
+    "general"
+  ],
+  "5e444c8b9883": [
+    "2026-12-12T22:30:00Z",
+    "I’m giving my grandkids money when they turn 25 — and the rest when I die. Is that a good plan?",
+    "MarketWatch",
+    "business"
+  ],
+  "77d80894498f": [
+    "2026-12-12T22:28:11Z",
+    "Milwaukee's Muslim community reeling after mosque shooting",
+    "NPR News",
+    "general"
+  ],
+  "1767f33af73b": [
+    "2026-12-12T22:26:01Z",
+    "Trio of Treatments Offers Hope in Sickle Cell Disease",
+    "MedPage Today",
+    "health"
+  ],
+  "e57385aaa756": [
+    "2026-12-12T22:03:18Z",
+    "Trump’s G20 arrives with notable absences and low expectations – but it could signal a future of smaller, more focused summits",
+    "The Conversation Economy",
+    "business"
+  ],
+  "dc5592e13c65": [
+    "2026-12-12T21:52:05Z",
+    "I suffered the agony of losing my dad when I was five - now I help other grieving children",
+    "BBC Health",
+    "health"
+  ],
+  "a187a75027b8": [
+    "2026-12-12T21:28:17Z",
+    "Star Trek Is No Longer TV's Best Space Exploration Sci-Fi Thanks to Apple's 5-Part Series",
+    "Polygon",
+    "sff"
+  ],
+  "54b6d8fc0524": [
+    "2026-12-12T21:00:01Z",
+    "How cells use protein levels to control genes",
+    "Phys.org",
+    "science"
+  ],
+  "7bb1a77a8eaa": [
+    "2026-12-12T19:49:44Z",
+    "What We Know About Liang Jiecai’s Fatal Subway Attack",
+    "New York Times",
+    "general"
+  ],
+  "7ed7d03b3a46": [
+    "2026-12-12T15:32:22Z",
+    "Serbian Authorities Are Not Ruling Out Sabotage as Possible Cause of Explosion",
+    "New York Times",
+    "general"
+  ],
+  "a27f2a317728": [
+    "2026-12-09T15:42:03Z",
+    "Families of Trans Children and Teens Adrift Amid Shifting Landscape",
+    "New York Times Health",
     "health"
   ]
 }
