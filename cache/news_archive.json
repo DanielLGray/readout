@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "Medical Xpress Radiology",
-    "industry"
+    "ACR (via Medical Xpress)",
+    "societies"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -30056,8 +30056,8 @@
   "fa0937dc61fc": [
     "2026-12-12T20:20:28Z",
     "One of the biggest meteor showers of the year peaks Sunday. Here's how to see it",
-    "NPR News",
-    "general"
+    "NPR Science",
+    "science"
   ],
   "c64fb57af198": [
     "2026-12-12T20:15:30Z",
@@ -30642,13 +30642,13 @@
     "general"
   ],
   "f09b4b765bc6": [
-    "2026-12-13T16:35:23Z",
-    "A New Mayor and New Promises for L.A., With the Same Thorny Challenges",
+    "2026-12-14T00:48:39Z",
+    "A New L.A. Mayor Is Sworn In to Face the Same Thorny Challenges",
     "New York Times",
     "general"
   ],
   "37e118c88067": [
-    "2026-12-13T16:23:15Z",
+    "2026-12-14T00:44:36Z",
     "Trump and China at Odds Over Nuclear Arms Control Ahead of G20",
     "New York Times",
     "general"
@@ -30660,7 +30660,7 @@
     "general"
   ],
   "adbbafea8569": [
-    "2026-12-13T15:13:05Z",
+    "2026-12-13T22:37:14Z",
     "After a $1 Billion Gamble in the Gulf, the Guggenheim Is Struggling at Home",
     "New York Times",
     "general"
@@ -30997,7 +30997,7 @@
   ],
   "f1ba953712be": [
     "2026-12-14T01:11:00Z",
-    "Yen Consolidates, But May Strengthen Amid Forex Intervention Risks",
+    "Yen Falls to Four-Month Low Vs. Dollar",
     "WSJ Markets",
     "business"
   ],
@@ -31126,5 +31126,185 @@
     "Wall Street Crusader Carl Icahn Is Fighting to Save His Crumbling Empire",
     "WSJ Business",
     "business"
+  ],
+  "2c7a66a15adf": [
+    "2026-12-14T09:30:00Z",
+    "Opinion: Invivyd CEO: The measles discussion-to-innovation ratio is all wrong",
+    "STAT",
+    "health"
+  ],
+  "06dfb7b21b37": [
+    "2026-12-14T09:30:00Z",
+    "AI could make the biggest impact at safety-net hospitals. Can they implement it safely?",
+    "STAT",
+    "health"
+  ],
+  "b4436d7bb965": [
+    "2026-12-14T09:30:00Z",
+    "Rio Tinto Expects to Raise Iron Ore, Copper Output Next Year",
+    "WSJ Markets",
+    "business"
+  ],
+  "c80b036907aa": [
+    "2026-12-14T09:28:00Z",
+    "U.S. Futures Rise Ahead of Busy Week For Central Bank Rate Decisions",
+    "WSJ Markets",
+    "business"
+  ],
+  "727b3c8ca0f3": [
+    "2026-12-14T09:24:00Z",
+    "Morgan Stanley Revises Japanese Government Bond Yield Forecasts",
+    "WSJ Markets",
+    "business"
+  ],
+  "cf20c54a27cb": [
+    "2026-12-14T09:16:45Z",
+    "Father remembers son killed in Milwaukee mosque shooting",
+    "NPR News",
+    "general"
+  ],
+  "4d30ee44a563": [
+    "2026-12-14T09:16:03Z",
+    "Milwaukee's Muslim community recount mosque shooting",
+    "NPR News",
+    "general"
+  ],
+  "48fc7bf0d334": [
+    "2026-12-14T09:15:49Z",
+    "Burnham will call out Putin if he joins G20 via video",
+    "BBC News",
+    "general"
+  ],
+  "95d0ff6e3a47": [
+    "2026-12-14T09:14:41Z",
+    "Judge blocks Trump's DC golf course redo",
+    "NPR News",
+    "general"
+  ],
+  "5f8e6503cf2f": [
+    "2026-12-14T09:09:37Z",
+    "Meat grown from animal cells is showing up on menus. What is it?",
+    "NPR Health",
+    "health"
+  ],
+  "8e8a127b0dda": [
+    "2026-12-14T09:08:00Z",
+    "Japan Business Optimism Hits 35-Year High in Boost for BOJ Hikes",
+    "WSJ Business",
+    "business"
+  ],
+  "d3cbfa3e3b6c": [
+    "2026-12-14T09:06:52Z",
+    "China’s Leader Tells Europe the Answer to Trade Tensions Is More Trade",
+    "New York Times",
+    "general"
+  ],
+  "b3ffc56fc985": [
+    "2026-12-14T09:02:32Z",
+    "NEWSBRIEF: TRUMP G20 AT DORAL, CONGRESS' UNFINISHED BUSINESS, TRUMP'S LISA COOK 'HEARING'",
+    "NPR News",
+    "general"
+  ],
+  "88605a3a3280": [
+    "2026-12-14T09:01:00Z",
+    "Oil Nudges Higher After Friday’s Losses Amid Surplus Prospects, Gulf Risks",
+    "WSJ Business",
+    "business"
+  ],
+  "f5132956d52c": [
+    "2026-12-14T08:57:34Z",
+    "Rad Partners, Everlight Radiology CEOs discuss global expansion at RSNA 2026",
+    "Radiology Business",
+    "industry"
+  ],
+  "7bdaa6f1372b": [
+    "2026-12-14T08:37:00Z",
+    "Meta, Microsoft Suffer Outages Across Services",
+    "WSJ Business",
+    "business"
+  ],
+  "8104e4cf0690": [
+    "2026-12-14T08:30:36Z",
+    "Radiology practice warns of AI job interview scam",
+    "Radiology Business",
+    "industry"
+  ],
+  "2b3f51c01aed": [
+    "2026-12-14T08:21:38Z",
+    "Electronic scooter accidents (and related imaging) are on the rise, radiologists say",
+    "Radiology Business",
+    "industry"
+  ],
+  "5a81414b6f33": [
+    "2026-12-14T08:15:00Z",
+    "European Gas Prices Fall on Easing Supply Fears",
+    "WSJ Business",
+    "business"
+  ],
+  "9ac39bd80be3": [
+    "2026-12-14T08:00:04Z",
+    "Does it cost more to be buried next to grandma?",
+    "Planet Money and The Indicator",
+    "business"
+  ],
+  "5da2bb41b9b6": [
+    "2026-12-14T08:00:00Z",
+    "What's wrong with the carbon cycle?",
+    "NPR Short Wave",
+    "science"
+  ],
+  "80c0f704b5b5": [
+    "2026-12-14T07:54:07Z",
+    "India's biggest airline cancels more than 200 flights after Microsoft outage",
+    "BBC News",
+    "general"
+  ],
+  "e32c28cd3e54": [
+    "2026-12-14T06:57:45Z",
+    "Race to find survivors as dozens feared trapped in India coal mine",
+    "BBC News",
+    "general"
+  ],
+  "b0b0a72147b6": [
+    "2026-12-14T06:46:24Z",
+    "Earthquake in China kills at least 61 as rescuers search in freezing temperatures",
+    "NPR News",
+    "general"
+  ],
+  "dbca27633f25": [
+    "2026-12-14T05:05:00Z",
+    "APOD: 2026 December 14 – Wings of the Seagull Nebula",
+    "NASA",
+    "science"
+  ],
+  "15b37a160d4d": [
+    "2026-12-14T05:01:00Z",
+    "Record Heat in California’s Coastal Waters",
+    "NASA",
+    "science"
+  ],
+  "03707f3d7316": [
+    "2026-12-14T04:25:23Z",
+    "SpaceX launches classified Space Force mission from California (photos)",
+    "Space.com",
+    "science"
+  ],
+  "2fddbe3751c7": [
+    "2026-12-14T03:46:56Z",
+    "X-Ray’s Workforce Impact on RTs",
+    "The Imaging Wire",
+    "industry"
+  ],
+  "2c094d7578b5": [
+    "2026-12-14T03:11:17Z",
+    "Star Wars Officially Bringing Back Ezra and Thrawn for New 2027 Release",
+    "Polygon",
+    "sff"
+  ],
+  "e7047a84b4c4": [
+    "2026-12-14T02:35:17Z",
+    "Cyberpunk 2077 Is Getting an Official Sci-fi Movie Adaptation",
+    "Polygon",
+    "sff"
   ]
 }
