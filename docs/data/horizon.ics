@@ -6,20 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:meteors-2026-12-13@readout
-DTSTAMP:20261213T000000Z
-DTSTART;VALUE=DATE:20261213
-DTEND;VALUE=DATE:20261214
-SUMMARY:Geminids meteor shower peaks
-DESCRIPTION:Night of Dec 13–14 · Moon 29% lit Up to about 150 an hour u
- nder ideal dark skies\; fewer from town. The year's richest shower\, and 
- good from mid-evening\, not just before dawn. (about this date) Source: R
- eadout (yearly peaks\; the Moon worked out).
-URL:https://www.imo.net/resources/calendar/
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:oscar-shortlists-2026@readout
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20261215
@@ -91,6 +77,24 @@ DESCRIPTION:Seasonal\, over the holidays (it also flew Nov 21–30) Reno
  –Dallas Love Field on Southwest for the holidays. Source: Reno-Tahoe ai
  rport's holiday schedule\, as reported Nov 24\, 2026.
 URL:https://www.renoairport.com/flights/non-stop-destinations/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:launch-82873f6f-dc68-46bd-a3cb-456a3871ed27@readout
+DTSTAMP:20261220T210000Z
+DTSTART:20261220T210000Z
+DTEND:20261220T220000Z
+SUMMARY:Launch: Starlink Group 31-3 (Starship Flight 16)
+DESCRIPTION:Starship · SpaceX 16th test flight of the two-stage Starship 
+ launch vehicle and 5th flight of Starship V3. 3rd Starship flight to depl
+ oy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both t
+ he booster and the ship are planned to be returned to their launch site a
+ t Pad 2 of Starbase by catching. The ship is expected to fly at an altitu
+ de approximately 275 km above Earth and complete approximately 14 Source:
+  Launch Library 2 (The Space Devs).
+LOCATION:SpaceX Starbase\, TX\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456
+ a3871ed27/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -167,22 +171,6 @@ DTEND;VALUE=DATE:20261227
 SUMMARY:After-Christmas sales
 DESCRIPTION:Holiday décor\, wrapping and gift sets\; returns and exchange
  s Source: Retail calendar.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:launch-82873f6f-dc68-46bd-a3cb-456a3871ed27@readout
-DTSTAMP:20261230T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Launch: Starlink Group 31-3 (Starship Flight 16)
-DESCRIPTION:Starship · SpaceX 16th test flight of the two-stage Starship 
- launch vehicle and 5th flight of Starship V3. 3rd Starship flight to depl
- oy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. (no ea
- rlier than this date) Source: Launch Library 2 (The Space Devs).
-LOCATION:SpaceX Starbase\, TX\, USA
-URL:https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456
- a3871ed27/
-STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -620,20 +608,6 @@ DTEND;VALUE=DATE:20270208
 SUMMARY:Grammy Awards
 DESCRIPTION:69th Grammys\, now on ABC after more than 50 years on CBS\, st
  reaming on Disney+ and Hulu Source: Recording Academy and ABC.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1514328@readout
-DTSTAMP:20270210T000000Z
-DTSTART;VALUE=DATE:20270210
-DTEND;VALUE=DATE:20270211
-SUMMARY:Wishful Thinking
-DESCRIPTION:Romance\, Comedy\, Science Fiction An ambitious game designer 
- and a struggling musician attend a couples-therapy seminar led by mysteri
- ous twin healers\, only to discover that their volatile relationship has 
- supernatural effects on the world around them\, putting entire nations at
-  risk. Source: TMDB.
-URL:https://www.imdb.com/title/tt37599264/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1310,6 +1284,21 @@ DESCRIPTION:Exactly full at 3:59 AM Reno time Rises around sunset and is u
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:movie-1458319@readout
+DTSTAMP:20270521T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:How to Train Your Dragon 2
+DESCRIPTION:Fantasy\, Family\, Action Two years after Hiccup\, Toothless\,
+  Astrid\, and their friends united Vikings and dragons\, harmony reigns o
+ n the island of Berk. Chief Stoick the Vast is now beginning to prepare H
+ iccup to lead\, even if Hiccup himself isn’t quite sure about that plan
+ . He would much rather be traveling the wider world with Toothless\, help
+ ing to resolve human-dragon… Source: TMDB.
+URL:https://www.imdb.com/title/tt36416299/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:rei-anniversary-2027@readout
 DTSTAMP:20270521T000000Z
 DTSTART;VALUE=DATE:20270521
@@ -1459,21 +1448,6 @@ SUMMARY:CPI inflation report
 DESCRIPTION:May 2027 numbers Consumer prices\, from the Bureau of Labor St
  atistics. Source: BLS.
 URL:https://www.bls.gov/schedule/news_release/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1458319@readout
-DTSTAMP:20270611T000000Z
-DTSTART;VALUE=DATE:20270611
-DTEND;VALUE=DATE:20270612
-SUMMARY:How to Train Your Dragon 2
-DESCRIPTION:Fantasy\, Family\, Action Two years after Hiccup\, Toothless\,
-  Astrid\, and their friends united Vikings and dragons\, harmony reigns o
- n the island of Berk. Chief Stoick the Vast is now beginning to prepare H
- iccup to lead\, even if Hiccup himself isn’t quite sure about that plan
- . He would much rather be traveling the wider world with Toothless\, help
- ing to resolve human-dragon… Source: TMDB.
-URL:https://www.imdb.com/title/tt36416299/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1750,6 +1724,17 @@ SUMMARY:PCE inflation report
 DESCRIPTION:June 2027 numbers Personal income and spending\, with the PCE 
  price index the Fed watches most closely. Source: BEA.
 URL:https://www.bea.gov/news/schedule
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1324923@readout
+DTSTAMP:20270730T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:A Quiet Place Part III
+DESCRIPTION:Horror\, Science Fiction\, Thriller The third installment in t
+ he franchise. Plot TBA. Source: TMDB.
+URL:https://www.imdb.com/title/tt36495786/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
