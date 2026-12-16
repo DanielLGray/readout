@@ -824,59 +824,59 @@
     },
     "auto-riemann-hypothesis": {
       "years": {
-        "2026": 6253,
-        "2025": 915,
-        "2024": 274,
-        "2020": 266,
-        "2023": 248,
-        "2021": 242,
-        "2022": 214,
-        "2018": 195,
-        "2019": 190,
+        "2026": 6532,
+        "2025": 898,
+        "2020": 262,
+        "2024": 261,
+        "2023": 237,
+        "2021": 229,
+        "2022": 203,
+        "2018": 193,
+        "2019": 188,
         "2016": 183,
-        "2017": 166,
-        "2012": 158,
-        "2014": 153,
-        "2013": 141,
-        "2010": 133,
-        "2015": 121,
-        "2008": 107,
-        "2011": 100,
-        "2009": 91,
-        "2007": 90,
-        "2006": 86,
-        "2003": 73,
-        "2005": 63,
-        "2004": 62,
-        "2000": 52,
-        "2001": 47,
+        "2017": 162,
+        "2012": 156,
+        "2014": 147,
+        "2013": 139,
+        "2010": 136,
+        "2015": 123,
+        "2008": 105,
+        "2011": 101,
+        "2009": 93,
+        "2006": 89,
+        "2007": 89,
+        "2003": 72,
+        "2005": 62,
+        "2004": 61,
+        "2000": 51,
+        "2001": 48,
         "2002": 45,
-        "1999": 39,
-        "1997": 32,
-        "1996": 31,
-        "1998": 31,
-        "1990": 25,
+        "1999": 40,
+        "1996": 32,
+        "1997": 31,
+        "1998": 30,
+        "1990": 26,
         "1993": 22,
+        "1989": 21,
+        "1991": 21,
         "1992": 21,
-        "1989": 20,
-        "1991": 20,
         "1987": 19,
-        "1994": 17,
-        "1995": 15,
-        "1986": 14,
+        "1986": 18,
+        "1994": 18,
+        "1995": 16,
+        "1985": 13,
         "1988": 13,
-        "1982": 11,
-        "1984": 11,
-        "1974": 10,
-        "1985": 10,
+        "1982": 12,
+        "1984": 12,
+        "1974": 11,
+        "1976": 10,
+        "1973": 9,
+        "1975": 9,
         "1966": 8,
-        "1975": 8,
-        "1976": 8,
         "1977": 8,
         "1983": 8,
-        "1971": 5,
-        "1972": 5,
-        "1973": 5,
+        "1971": 6,
+        "1972": 6,
         "1978": 5,
         "1979": 5,
         "1980": 5,
@@ -892,6 +892,7 @@
         "1953": 2,
         "1954": 2,
         "1961": 2,
+        "1965": 2,
         "1969": 2,
         "1970": 2,
         "1927": 1,
@@ -908,7 +909,6 @@
         "1960": 1,
         "1963": 1,
         "1964": 1,
-        "1965": 1,
         "1967": 1,
         "2027": 1
       },
@@ -917,43 +917,43 @@
           "title": "The Riemann Hypothesis from the Standard Model Framework: Two Conditional Reductions via A₄-Invariant Projection and Kubota-Iwaniec Eisenstein Scattering",
           "venue": "arXiv",
           "date": "2026-11-24",
-          "cites": 284,
+          "cites": 282,
           "link": "https://doi.org/10.5281/zenodo.24495464"
         },
         {
           "title": "Zeta spectral triples",
           "venue": "EMS series of lectures in mathematics",
           "date": "2026-06-23",
-          "cites": 56,
+          "cites": 53,
           "link": "https://doi.org/10.4171/elm/37/3"
         },
         {
           "title": "The Riemann Hypothesis: Past, Present and a Letter Through Time",
           "venue": "arXiv",
           "date": "2026-02-03",
-          "cites": 50,
+          "cites": 46,
           "link": "https://doi.org/10.48550/arxiv.2602.04022"
         },
         {
           "title": "Trisduction · The Geometric Mother Codex · The Unabridged Register of Record",
           "venue": "PhilPapers (PhilPapers Foundation)",
           "date": "2026-06-07",
-          "cites": 35,
+          "cites": 44,
           "link": "https://doi.org/10.5281/zenodo.20576757"
         },
         {
-          "title": "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane \\Re s>7/8",
-          "venue": "Valency Hub",
-          "date": "2026-10-06",
-          "cites": 34,
-          "link": "https://doi.org/10.83295/w5xd-xxqj"
+          "title": "More than two thirds of the zeta zeros are simple and on the critical line",
+          "venue": "arXiv",
+          "date": "2026-08-13",
+          "cites": 41,
+          "link": "https://doi.org/10.48550/arxiv.2608.13637"
         }
       ],
-      "at": "2026-12-08"
+      "at": "2026-12-16"
     },
     "auto-cop31": {
       "years": {
-        "2026": 237,
+        "2026": 261,
         "2025": 13,
         "2024": 5,
         "1983": 1,
@@ -973,7 +973,7 @@
           "title": "Fixing Paris: a comprehensiveness and long-term climate-strategy assessment of UNFCCC COP decisions post 2015",
           "venue": "Frontiers in Political Science",
           "date": "2026-04-24",
-          "cites": 3,
+          "cites": 4,
           "link": "https://doi.org/10.3389/fpos.2026.1778910"
         },
         {
@@ -998,7 +998,7 @@
           "link": "https://doi.org/10.64628/aa.pwtqv5fxf"
         }
       ],
-      "at": "2026-12-08"
+      "at": "2026-12-16"
     },
     "auto-el-ni-o": {
       "years": {
@@ -4452,6 +4452,15 @@
         "2026-W50",
         "2026-W51"
       ]
+    },
+    "ai model": {
+      "term": "AI models",
+      "kind": "radar",
+      "first": "2026-12-16",
+      "last": "2026-12-16",
+      "weeks": [
+        "2026-W51"
+      ]
     }
   },
   "auto": {
@@ -4486,7 +4495,7 @@
       "added": "2026-12-08",
       "why": "Spotted 2026-11-26: kept turning up in science headlines for 3 weeks",
       "heated": true,
-      "last_hit": "2026-12-15"
+      "last_hit": "2026-12-16"
     },
     "auto-climate-change": {
       "name": "climate change",
@@ -4497,7 +4506,7 @@
       "added": "2026-12-08",
       "why": "Spotted 2026-11-26: kept turning up in science headlines for 3 weeks",
       "heated": true,
-      "last_hit": "2026-12-14"
+      "last_hit": "2026-12-16"
     },
     "auto-black-holes": {
       "name": "black holes",
