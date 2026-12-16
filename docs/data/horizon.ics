@@ -98,6 +98,17 @@ URL:https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:movie-1300926@readout
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:The Angry Birds Movie 3
+DESCRIPTION:Adventure\, Animation\, Comedy Red faces his greatest challeng
+ e yet—surviving fatherhood… while saving the world. Source: TMDB.
+URL:https://www.imdb.com/title/tt32557122/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bea-gdp-report-2026-12-23@readout
 DTSTAMP:20261223T133000Z
 DTSTART:20261223T133000Z
@@ -486,26 +497,6 @@ URL:https://www.imdb.com/title/tt31970593/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:launch-a5e81552-ecdd-4d89-b6bd-b594e22ca891@readout
-DTSTAMP:20270130T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Launch: Blue Ring-1
-DESCRIPTION:New Glenn · Blue Origin The first mission of Blue Ring\, Blue
-  Origin's all-in-one\, high-powered hybrid solar electric and chemical pr
- opelled spacecraft\, will test the spacecraft's operations in Geostationa
- ry Transfer Orbit (GTO)\, as well as subsequent operations after reaching
-  Geostationary Orbit (GEO). It will carry one of Scout Space's flagship n
- ext-generation space domain awareness (SDA) Owl sensors\, which is design
- ed  (no earlier than this date) Source: Launch Library 2 (The Space Devs)
- .
-LOCATION:Cape Canaveral SFS\, FL\, USA
-URL:https://ll.thespacedevs.com/2.3.0/launches/a5e81552-ecdd-4d89-b6bd-b59
- 4e22ca891/
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:launch-d3bd7fb2-fac6-49fc-ae52-cee07d2fde67@readout
 DTSTAMP:20270130T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -520,6 +511,25 @@ DESCRIPTION:Falcon Heavy · SpaceX Demonstration flight of the Astrobotic
 LOCATION:Kennedy Space Center\, FL\, USA
 URL:https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee
  07d2fde67/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:launch-a5e81552-ecdd-4d89-b6bd-b594e22ca891@readout
+DTSTAMP:20270130T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Launch: Raven-1
+DESCRIPTION:New Glenn · Blue Origin The first mission of Raven (formerly 
+ known as Blue Ring)\, Blue Origin's all-in-one\, high-powered hybrid sola
+ r electric and chemical propelled spacecraft\, will test the spacecraft's
+  operations in Geostationary Transfer Orbit (GTO)\, as well as subsequent
+  operations after reaching Geostationary Orbit (GEO). It will carry one o
+ f Scout Space's flagship next-generation space domain awareness (SDA) Owl
+  s (no earlier than this date) Source: Launch Library 2 (The Space Devs).
+LOCATION:Cape Canaveral SFS\, FL\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/a5e81552-ecdd-4d89-b6bd-b59
+ 4e22ca891/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -676,21 +686,6 @@ DTEND;VALUE=DATE:20270216
 SUMMARY:Stock market closed
 DESCRIPTION:Washington's Birthday Source: NYSE holiday rules.
 URL:https://www.nyse.com/markets/hours-calendars
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1480503@readout
-DTSTAMP:20270219T000000Z
-DTSTART;VALUE=DATE:20270219
-DTEND;VALUE=DATE:20270220
-SUMMARY:CoComelon: The Movie
-DESCRIPTION:Animation\, Family\, Adventure JJ embarks on the biggest adven
- ture of his life: Kindergarten. But when\, on his first day at school\, J
- J discovers that his beloved stuffed bear Boba has gone missing\, JJ and 
- his friends Cody\, CeCe and Nina will begin a quest that will transport t
- hem into a magical land ruled by Princess Harmony\, who has created a wor
- ld with one rule: No singing. Source: TMDB.
-URL:https://www.imdb.com/title/tt31339071/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1052,6 +1047,21 @@ DESCRIPTION:At 4:51 PM Reno time: the darkest nights of the month for star
  gazing No moonlight on the nights around it: the best time for the Milky 
  Way\, faint stars and meteors away from city lights. Source: Readout (Mee
  us's lunar phase method).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1586876@readout
+DTSTAMP:20270409T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Chiikawa the Movie: The Secret of the Mermaid Island
+DESCRIPTION:Animation\, Family\, Adventure Chiikawa and friends set off on
+  a whimsical summer adventure to a mysterious island said to hide a long-
+ lost mermaid secret. What starts as a fun getaway quickly turns into a he
+ artwarming journey filled with surprises\, gentle thrills\, and adorable 
+ chaos. With sparkling seas\, strange legends\, and unforgettable encounte
+ rs\, the trio learns about courage\,… Source: TMDB.
+URL:https://www.imdb.com/title/tt39026173/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1724,17 +1734,6 @@ SUMMARY:PCE inflation report
 DESCRIPTION:June 2027 numbers Personal income and spending\, with the PCE 
  price index the Fed watches most closely. Source: BEA.
 URL:https://www.bea.gov/news/schedule
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:movie-1324923@readout
-DTSTAMP:20270730T000000Z
-DTSTART;VALUE=DATE:20270730
-DTEND;VALUE=DATE:20270731
-SUMMARY:A Quiet Place Part III
-DESCRIPTION:Horror\, Science Fiction\, Thriller The third installment in t
- he franchise. Plot TBA. Source: TMDB.
-URL:https://www.imdb.com/title/tt36495786/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2482,6 +2481,18 @@ DESCRIPTION:At 12:12 PM Reno time: the darkest nights of the month for sta
  rgazing No moonlight on the nights around it: the best time for the Milky
   Way\, faint stars and meteors away from city lights. Source: Readout (Me
  eus's lunar phase method).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:yearend-2027@readout
+DTSTAMP:20271231T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Year-end money deadlines
+DESCRIPTION:Last day for this year's 401(k) and 403(b) payroll contributio
+ ns\, charitable gifts and required minimum distributions Deductible gifts
+  have to be made (or mailed) by December 31. Check your FSA's own deadlin
+ e: some plans give a grace period. Source: Calendar.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

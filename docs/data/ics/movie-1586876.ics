@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Chiikawa the Movie: The Secret of the Mermaid Island
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1586876@readout
+DTSTAMP:20270409T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Chiikawa the Movie: The Secret of the Mermaid Island
+DESCRIPTION:Animation\, Family\, Adventure Chiikawa and friends set off on
+  a whimsical summer adventure to a mysterious island said to hide a long-
+ lost mermaid secret. What starts as a fun getaway quickly turns into a he
+ artwarming journey filled with surprises\, gentle thrills\, and adorable 
+ chaos. With sparkling seas\, strange legends\, and unforgettable encounte
+ rs\, the trio learns about courage\,… Source: TMDB.
+URL:https://www.imdb.com/title/tt39026173/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
