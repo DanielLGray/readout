@@ -15818,14 +15818,14 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
     "Minimally invasive treatment blocks chronic pain after knee replacement",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "968d336d456b": [
     "2026-12-02T10:00:01Z",
@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "Medical Xpress Radiology",
-    "industry"
+    "ACR (via Medical Xpress)",
+    "societies"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -31368,7 +31368,7 @@
     "general"
   ],
   "e13705322f97": [
-    "2026-12-14T20:43:00Z",
+    "2026-12-14T21:46:00Z",
     "Stellantis to Idle Nine Plants to Realign North American Inventory",
     "WSJ Business",
     "business"
@@ -32502,7 +32502,7 @@
     "industry"
   ],
   "d84fe838186c": [
-    "2026-12-15T01:00:11Z",
+    "2026-12-16T02:29:30Z",
     "The Universities Coming Out Ahead Under Trump",
     "New York Times Science",
     "science"
@@ -33036,7 +33036,7 @@
     "general"
   ],
   "519f5c9a036e": [
-    "2026-12-15T16:47:20Z",
+    "2026-12-15T22:16:14Z",
     "F.D.A. Approves Blood Test to Detect Multiple Cancers",
     "New York Times Business",
     "business"
@@ -33667,7 +33667,7 @@
   ],
   "bbc0583faadd": [
     "2026-12-15T22:19:29Z",
-    "Before a Judge Dismissed Charges, a Grand Jury Also Rejected Efforts to Indict Comey",
+    "Before Judge Dismissed Charges, a Grand Jury Also Rejected Efforts to Indict Comey",
     "New York Times",
     "general"
   ],
@@ -33690,7 +33690,7 @@
     "general"
   ],
   "21a5e8f6070c": [
-    "2026-12-15T22:11:20Z",
+    "2026-12-15T23:52:48Z",
     "Rubio and Witkoff Appear Split on Russia’s Intentions for Ukraine",
     "New York Times",
     "general"
@@ -33726,7 +33726,7 @@
     "general"
   ],
   "1393e6459077": [
-    "2026-12-15T22:01:34Z",
+    "2026-12-16T02:03:37Z",
     "Dashcam Video Recorded Slain Driver Olivia Kim Quinn’s Rage",
     "New York Times",
     "general"
@@ -33750,7 +33750,7 @@
     "science"
   ],
   "ff73f76f997b": [
-    "2026-12-15T21:48:04Z",
+    "2026-12-15T23:33:08Z",
     "Alex Pretti Was a Nurse and Legal Gun Owner Who Had Protested ICE",
     "New York Times",
     "general"
@@ -34180,5 +34180,119 @@
     "Gunman Kills One in Milwaukee Mosque Shooting",
     "Wall Street Journal",
     "general"
+  ],
+  "f3518a6d4562": [
+    "2026-12-16T02:47:48Z",
+    "Trump Brings the G20 Into His World, on His Terms, and With His Brand",
+    "New York Times",
+    "general"
+  ],
+  "63a619054256": [
+    "2026-12-16T02:40:04Z",
+    "Seagrass meadows rebound when given a break from turtle grazing",
+    "Phys.org",
+    "science"
+  ],
+  "bfbc64f6a32b": [
+    "2026-12-16T02:38:00Z",
+    "Japan Export Growth Slows But Rises for 15th Straight Month on AI Boost",
+    "WSJ Business",
+    "business"
+  ],
+  "e5b3a50dc4bc": [
+    "2026-12-16T02:35:08Z",
+    "F.B.I. Investigating Tasering of 70-Year-Old Woman in Oklahoma",
+    "New York Times",
+    "general"
+  ],
+  "ebfee5e362f4": [
+    "2026-12-16T02:34:59Z",
+    "Trump closes G20 summit by defending relationship with Putin",
+    "BBC News",
+    "general"
+  ],
+  "892c94249c54": [
+    "2026-12-16T02:31:00Z",
+    "Asian Stocks Fall on AI Jitters, Inflation Worries",
+    "WSJ Markets",
+    "business"
+  ],
+  "79f5a617c357": [
+    "2026-12-16T02:20:01Z",
+    "Oceania's eternity glaciers are about to vanish. A recent project maps the remaining ice",
+    "Phys.org",
+    "science"
+  ],
+  "9f4e9ccdc045": [
+    "2026-12-16T02:13:49Z",
+    "5 Takeaways From the G20 Summit",
+    "New York Times",
+    "general"
+  ],
+  "9b1cd0483df4": [
+    "2026-12-16T02:12:45Z",
+    "As G20 Summit Ends, Trump Blames Zelensky for Ukraine War",
+    "New York Times",
+    "general"
+  ],
+  "87523e24da4f": [
+    "2026-12-16T02:03:40Z",
+    "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
+    "NPR News",
+    "general"
+  ],
+  "1d0d84476947": [
+    "2026-12-16T02:00:01Z",
+    "Shipbuilding: Alternative to teak shows promise",
+    "Phys.org",
+    "science"
+  ],
+  "edb466c16c92": [
+    "2026-12-16T02:00:00Z",
+    "‘We’re Dead Persons Walking’: The Age of the Tenured Professor Is Ending",
+    "Wall Street Journal",
+    "general"
+  ],
+  "98ea3907f7e5": [
+    "2026-12-16T02:00:00Z",
+    "Hunt for Mystery ‘Blue Goo’ in Small Planes Grips Pilots and Regulators",
+    "WSJ Business",
+    "business"
+  ],
+  "1a67f696109e": [
+    "2026-12-16T01:51:00Z",
+    "LaGuardia Air-Traffic Controllers Fired After Leaving Work Early Before Collision",
+    "Wall Street Journal",
+    "general"
+  ],
+  "9d5fb48077c9": [
+    "2026-12-16T01:49:03Z",
+    "House Revives College Sports Bill, but Its Fate Remains Uncertain",
+    "New York Times",
+    "general"
+  ],
+  "18242001953d": [
+    "2026-12-16T01:44:27Z",
+    "G20 exposes rifts between Trump and allies on Russia",
+    "BBC News",
+    "general"
+  ],
+  "ffa22a89c4c8": [
+    "2026-12-16T01:40:05Z",
+    "Using computational materials science to engineer higher-burnup fuels",
+    "Phys.org",
+    "science"
+  ],
+  "7f65e0587100": [
+    "2026-12-16T01:18:00Z",
+    "Oil Steady as Market Hopes for Gradual Supply Normalization",
+    "WSJ Markets",
+    "business"
+  ],
+  "f14b0992fdea": [
+    "2026-12-15T20:54:55Z",
+    "Trump seeks tariffs on Brazil’s jets, which could increase US airfares without boosting US aircraft sales",
+    "The Conversation Economy",
+    "business"
   ]
 }
