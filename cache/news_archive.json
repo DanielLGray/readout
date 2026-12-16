@@ -15818,8 +15818,8 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "Medical Xpress Radiology",
-    "industry"
+    "RSNA (via Medical Xpress)",
+    "societies"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "Medical Xpress Radiology",
-    "industry"
+    "ACR (via Medical Xpress)",
+    "societies"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -31675,7 +31675,7 @@
   ],
   "8019bed516e0": [
     "2026-12-14T17:57:31Z",
-    "Man Who Saved a Bird From Extinction Has Died",
+    "Man Who Saved a Rare Seabird From Extinction Has Died",
     "New York Times Science",
     "science"
   ],
@@ -32328,7 +32328,7 @@
     "business"
   ],
   "09c3f0607567": [
-    "2026-12-15T16:55:48Z",
+    "2026-12-16T15:16:24Z",
     "Plane Collision at JFK Airport Leaves at Least 3 Injured",
     "New York Times Business",
     "business"
@@ -33666,7 +33666,7 @@
     "business"
   ],
   "bbc0583faadd": [
-    "2026-12-15T22:19:29Z",
+    "2026-12-15T22:39:43Z",
     "Before Judge Dismissed Charges, a Grand Jury Also Rejected Efforts to Indict Comey",
     "New York Times",
     "general"
@@ -33870,14 +33870,14 @@
     "general"
   ],
   "091ba67e3c19": [
-    "2026-12-16T00:43:00Z",
-    "Yen Consolidates Against Dollar, But May Strengthen Before BOJ Meeting",
+    "2026-12-16T15:15:00Z",
+    "Euro Struggles as Markets Expect Limited ECB Rate Rises",
     "WSJ Markets",
     "business"
   ],
   "9e1b4340107d": [
-    "2026-12-16T00:37:00Z",
-    "Gold Falls as Data Firms Fed Rate-Hike Case",
+    "2026-12-16T13:10:00Z",
+    "Gold Weighed Down by Interest-Rates Outlook",
     "WSJ Markets",
     "business"
   ],
@@ -34076,8 +34076,8 @@
   "2b4d2ee5e287": [
     "2026-12-15T22:37:17Z",
     "BBC lawyers to question Trump under oath next month in defamation case",
-    "NPR Business",
-    "business"
+    "NPR News",
+    "general"
   ],
   "f130720bc56b": [
     "2026-12-15T22:29:21Z",
@@ -34284,8 +34284,8 @@
     "science"
   ],
   "7f65e0587100": [
-    "2026-12-16T01:18:00Z",
-    "Oil Steady as Market Hopes for Gradual Supply Normalization",
+    "2026-12-16T14:36:00Z",
+    "Oil Futures Pick Up From Four-Month Lows",
     "WSJ Markets",
     "business"
   ],
@@ -34339,7 +34339,7 @@
   ],
   "57d18171b8d5": [
     "2026-12-16T13:00:00Z",
-    "Here’s how to read the greatest map of our galaxy ever made",
+    "2026 gave us the greatest map of our galaxy ever. Here’s how to read it",
     "Scientific American",
     "science"
   ],
@@ -34435,7 +34435,7 @@
   ],
   "af4c99218e70": [
     "2026-12-16T12:00:17Z",
-    "Rich in Gas but Short on Power, a Battered Iran Faces a Winter Crisis",
+    "Schools, Factories, Businesses: Iran Shuts Down Under Energy Crisis",
     "New York Times",
     "general"
   ],
@@ -34804,5 +34804,227 @@
     "Breast cancer screening increased after USPSTF lowered recommended starting age",
     "Radiology Business",
     "industry"
+  ],
+  "898a4557298a": [
+    "2026-12-16T16:00:47Z",
+    "Bubble breakthrough: Solution to cold water pollution will help protect fish populations",
+    "Phys.org",
+    "science"
+  ],
+  "2775874100e9": [
+    "2026-12-16T16:00:43Z",
+    "Hidden Atlantic 'chimney' lifts deep Antarctic water more than 6,600 feet",
+    "Phys.org",
+    "science"
+  ],
+  "1b71386f8ecc": [
+    "2026-12-16T16:00:32Z",
+    "Evolutionary time machines: 'Living fossil' worms preserve genome organization stretching back 540 million years",
+    "Phys.org",
+    "science"
+  ],
+  "b513bc0f2eff": [
+    "2026-12-16T16:00:28Z",
+    "Spacecraft aids in search for seas beyond our solar system by spotting Earth's ocean glint",
+    "Phys.org",
+    "science"
+  ],
+  "22de866cd2b5": [
+    "2026-12-16T16:00:00Z",
+    "Duncan Jones Is Bringing an Iconic Comic To Life With Rogue Trooper",
+    "Den of Geek",
+    "sff"
+  ],
+  "4b5bd53c9e57": [
+    "2026-12-16T15:55:00Z",
+    "Nvidia’s stock rallies, but the company’s challenges are mounting",
+    "MarketWatch",
+    "business"
+  ],
+  "6a48a1236763": [
+    "2026-12-16T15:44:23Z",
+    "Supreme Court Will Review Bans on High-Capacity Gun Magazines",
+    "New York Times",
+    "general"
+  ],
+  "67b8c2ee4de0": [
+    "2026-12-16T15:41:00Z",
+    "Global central banks are poised for a rare wave of synchronized rate hikes. Here is what markets expect.",
+    "MarketWatch",
+    "business"
+  ],
+  "87953b40299a": [
+    "2026-12-16T15:38:52Z",
+    "Trump’s Envoys, Witkoff and Kushner, Observe Russia-Ukraine Prisoner Swap",
+    "New York Times",
+    "general"
+  ],
+  "ccded184f88f": [
+    "2026-12-16T15:36:00Z",
+    "U.S., Europe Falter as Asia Prospers, Business Surveys Show",
+    "WSJ Business",
+    "business"
+  ],
+  "b0c71778a8f1": [
+    "2026-12-16T15:30:00Z",
+    "How did Jonathan the tortoise, the world's oldest living land animal, live to 194?",
+    "Live Science",
+    "science"
+  ],
+  "7c2d15f2a3cf": [
+    "2026-12-16T15:30:00Z",
+    "Read Receipts: End of Year Receipts — Project Hail Mary, The Devils, Angel Down, and Teenage Sex and Death at Camp Miasma",
+    "Reactor",
+    "sff"
+  ],
+  "0ccd03449535": [
+    "2026-12-16T15:28:00Z",
+    "Not-so-merry Christmas? U.S. economy appears to stumble at the end of the year.",
+    "MarketWatch",
+    "business"
+  ],
+  "f1f82a8a2f79": [
+    "2026-12-16T15:24:44Z",
+    "Supreme Court agrees to hear Trump's appeal in E Jean Carroll case",
+    "BBC News",
+    "general"
+  ],
+  "1bf91f9727c1": [
+    "2026-12-16T15:21:23Z",
+    "Supreme Court to Hear Appeal of $83 Million E. Jean Carroll Verdict Against Trump",
+    "New York Times",
+    "general"
+  ],
+  "8b58c097207d": [
+    "2026-12-16T15:20:39Z",
+    "New York’s Attorney General Opens Investigation Into Nvidia",
+    "New York Times",
+    "general"
+  ],
+  "73479b9f1d5b": [
+    "2026-12-16T15:00:00Z",
+    "'The Rottweiler in the raptor world': Newly identified fossils reveal dinosaur species that was more powerful than Velociraptor",
+    "Live Science",
+    "science"
+  ],
+  "5ff676516380": [
+    "2026-12-16T15:00:00Z",
+    "Astronaut captures rare red sprite from ISS | Space photo of the day for Dec. 16, 2026",
+    "Space.com",
+    "science"
+  ],
+  "abf4921956d2": [
+    "2026-12-16T14:58:00Z",
+    "Supreme Court to Hear Appeal of $83 Million E. Jean Carroll Verdict Against Trump",
+    "Wall Street Journal",
+    "general"
+  ],
+  "96aaeb7846f9": [
+    "2026-12-16T14:51:00Z",
+    "Akzo Nobel, Axalta Outline $25 Billion Merger Details",
+    "WSJ Business",
+    "business"
+  ],
+  "a54c064c3aad": [
+    "2026-12-16T14:50:00Z",
+    "Nasdaq Jumps on Chip Hopes",
+    "WSJ Markets",
+    "business"
+  ],
+  "aad23bd59cb9": [
+    "2026-12-16T14:45:28Z",
+    "The Nvidia Scandal and A.I. Are Disrupting Trump’s Détente With China",
+    "New York Times",
+    "general"
+  ],
+  "09313bc550fb": [
+    "2026-12-16T14:41:00Z",
+    "Fed’s Bowman: I Am More Focused on Upside Risks to Inflation",
+    "WSJ Business",
+    "business"
+  ],
+  "8cd5f78fc77a": [
+    "2026-12-16T14:37:19Z",
+    "China Fends Off Another Push to Curb Its Cheap Exports",
+    "New York Times Business",
+    "business"
+  ],
+  "204705c776b2": [
+    "2026-12-16T14:35:40Z",
+    "AHA Reverses Research Retraction; Anthrax Hippo Meat Kills 5; ACA Deadline Extended",
+    "MedPage Today",
+    "health"
+  ],
+  "f0d3dfd1e73a": [
+    "2026-12-16T14:21:56Z",
+    "France's National Rally rejects call not to attend Auschwitz survivor tribute",
+    "BBC News",
+    "general"
+  ],
+  "fe11b5fa8fee": [
+    "2026-12-16T14:21:19Z",
+    "New Legislation Would Prohibit Betting on Drug Trials and Approvals",
+    "New York Times Business",
+    "business"
+  ],
+  "2f39338130d1": [
+    "2026-12-16T14:15:31Z",
+    "How Hackers Are Stealing Your Deepest Secrets",
+    "New York Times Business",
+    "business"
+  ],
+  "a32fa0e729c7": [
+    "2026-12-16T14:08:00Z",
+    "U.S. Retail Sales Remained Stable in November",
+    "WSJ Business",
+    "business"
+  ],
+  "05b02828f0a7": [
+    "2026-12-16T14:06:03Z",
+    "China’s Glowing Review of the Trump-Xi Dinner Masks a Complicated Reality",
+    "New York Times",
+    "general"
+  ],
+  "38bb332c4f6c": [
+    "2026-12-16T14:00:00Z",
+    "STAT+: Democrats press legislation to bolster domestic pharmaceutical production",
+    "STAT",
+    "health"
+  ],
+  "978af4b1f9e7": [
+    "2026-12-16T14:00:00Z",
+    "The Best TV Shows of 2026",
+    "Den of Geek",
+    "sff"
+  ],
+  "69735264d4f4": [
+    "2026-12-16T13:58:16Z",
+    "Greetings from India's Himalayan village dotted with 'ghost houses'",
+    "NPR News",
+    "general"
+  ],
+  "b4a39176ea59": [
+    "2026-12-16T13:41:12Z",
+    "Pregnancy sickness campaigners call for more support",
+    "BBC Health",
+    "health"
+  ],
+  "e598f759739e": [
+    "2026-12-16T13:39:00Z",
+    "Scientists discover first new U.S. land mammal in eight decades",
+    "Scientific American",
+    "science"
+  ],
+  "8b93f40c120b": [
+    "2026-12-16T13:16:11Z",
+    "Contractor to Civil Servant: NASA Welcomes Micah Jones",
+    "NASA",
+    "science"
+  ],
+  "b1c23290e0d8": [
+    "2026-12-16T13:06:22Z",
+    "NASA’s Hubble Catches an Exploding Star",
+    "NASA",
+    "science"
   ]
 }
