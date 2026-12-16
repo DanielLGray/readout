@@ -15818,8 +15818,8 @@
   "36df8f74c3f9": [
     "2026-12-02T10:00:09Z",
     "AI measures abdominal fat on routine CT scans, revealing links to common deadly disorder",
-    "RSNA (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "6f678adedc84": [
     "2026-12-02T10:00:04Z",
@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "ACR (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -24792,7 +24792,7 @@
     "science"
   ],
   "c34f7255b69d": [
-    "2026-12-12T19:23:00Z",
+    "2026-12-14T21:58:00Z",
     "What We Know About the Fatal New York Subway Attack",
     "Wall Street Journal",
     "general"
@@ -28484,8 +28484,8 @@
   "d46cc97cfb02": [
     "2026-12-11T16:20:04Z",
     "FAPI PET outperforms CT in detecting peritoneal tumors in ovarian cancer patients",
-    "Medical Xpress Radiology",
-    "industry"
+    "SNMMI (via Medical Xpress)",
+    "societies"
   ],
   "44eceb460f4e": [
     "2026-12-11T16:20:01Z",
@@ -31580,8 +31580,8 @@
   "aade57fc43ac": [
     "2026-12-14T19:04:49Z",
     "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
-    "NPR News",
-    "general"
+    "NPR Science",
+    "science"
   ],
   "fb0aa2a9f663": [
     "2026-12-14T19:01:23Z",
@@ -33350,8 +33350,8 @@
   "4dbeb85bee4b": [
     "2026-12-15T19:43:55Z",
     "Blood Test Risks Fruitless Hunts for Cancer, Experts Warn",
-    "New York Times Science",
-    "science"
+    "New York Times Business",
+    "business"
   ],
   "e08a27277d40": [
     "2026-12-15T19:40:11Z",
@@ -33672,7 +33672,7 @@
     "general"
   ],
   "01442eb14c06": [
-    "2026-12-15T22:14:18Z",
+    "2026-12-15T22:49:07Z",
     "Trump Ally Tries to Advance Lincoln Memorial Promenade Before Democrats Take Power",
     "New York Times",
     "general"
@@ -33762,7 +33762,7 @@
     "business"
   ],
   "18d5e13673d9": [
-    "2026-12-15T21:44:00Z",
+    "2026-12-16T13:33:00Z",
     "Rand Paul’s new proposal: No Social Security for the children of rich people",
     "MarketWatch",
     "business"
@@ -34057,7 +34057,7 @@
   ],
   "fb8392ef6d4e": [
     "2026-12-15T22:48:00Z",
-    "Warren Buffett’s will: Radical transparency or TMI?",
+    "Is Warren Buffett’s will transparent in a good way — or ‘a little crazy’?",
     "MarketWatch",
     "business"
   ],
@@ -34171,7 +34171,7 @@
   ],
   "eb10ded64393": [
     "2026-12-14T21:57:08Z",
-    "A dog is used to smell for water pollution by a North Carolina county",
+    "A North Carolina county uses a dog to smell for water pollution",
     "NPR Science",
     "science"
   ],
@@ -34207,7 +34207,7 @@
   ],
   "ebfee5e362f4": [
     "2026-12-16T02:34:59Z",
-    "Trump closes G20 summit by defending relationship with Putin",
+    "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
     "BBC News",
     "general"
   ],
@@ -34294,5 +34294,515 @@
     "Trump seeks tariffs on Brazil’s jets, which could increase US airfares without boosting US aircraft sales",
     "The Conversation Economy",
     "business"
+  ],
+  "d62e331bd60d": [
+    "2026-12-16T13:28:55Z",
+    "Another Jensen Huang Bombshell",
+    "New York Times Business",
+    "business"
+  ],
+  "da7949e7c745": [
+    "2026-12-16T13:19:44Z",
+    "Packaged Bread Sold in 12 States Is Recalled Over Aluminum Risk",
+    "New York Times Business",
+    "business"
+  ],
+  "09926e652ab2": [
+    "2026-12-16T13:16:43Z",
+    "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap",
+    "BBC News",
+    "general"
+  ],
+  "5bf9b990af4c": [
+    "2026-12-16T13:09:46Z",
+    "The U.S. Takeover of Cuba’s Economy Has Already Begun",
+    "New York Times",
+    "general"
+  ],
+  "f20563a0e054": [
+    "2026-12-16T13:08:42Z",
+    "MacKenzie Scott Gives Record $1 Billion to Feeding America",
+    "New York Times Business",
+    "business"
+  ],
+  "6442ecdbd886": [
+    "2026-12-16T13:04:00Z",
+    "Microsoft, Apple and Alphabet need new dividend playbooks for the AI age, analyst says",
+    "MarketWatch",
+    "business"
+  ],
+  "bbff8a6896d5": [
+    "2026-12-16T13:00:03Z",
+    "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
+    "NPR News",
+    "general"
+  ],
+  "57d18171b8d5": [
+    "2026-12-16T13:00:00Z",
+    "Here’s how to read the greatest map of our galaxy ever made",
+    "Scientific American",
+    "science"
+  ],
+  "f654ab0d70fa": [
+    "2026-12-16T13:00:00Z",
+    "Building blocks of life found in asteroid samples NASA returned to Earth: 'This may be the biggest discovery of the mission'",
+    "Space.com",
+    "science"
+  ],
+  "10d3d7a075de": [
+    "2026-12-16T13:00:00Z",
+    "The Senate is set to hammer Howard Lutnick over Nvidia tomorrow. Here’s the possible danger to markets.",
+    "MarketWatch",
+    "business"
+  ],
+  "3d4be6348ce6": [
+    "2026-12-16T12:57:15Z",
+    "Cut Off From Nvidia, China’s A.I. Companies Fear Becoming ‘Cannon Fodder’",
+    "New York Times Business",
+    "business"
+  ],
+  "2ef9080bc977": [
+    "2026-12-16T12:52:53Z",
+    "Senate hearing puts pressure on whole-leaf kratom",
+    "STAT",
+    "health"
+  ],
+  "52b73c32d58d": [
+    "2026-12-16T12:50:50Z",
+    "Scientists make healthier bread using an ingredient we usually throw away",
+    "ScienceDaily",
+    "health"
+  ],
+  "5e86f17d47d7": [
+    "2026-12-16T12:37:00Z",
+    "First Majestic Silver to Acquire Endeavour Silver in $2.6 Billion Stock Deal",
+    "WSJ Business",
+    "business"
+  ],
+  "95d53bcb8789": [
+    "2026-12-16T12:33:00Z",
+    "Oil Rebounds After Tuesday’s Losses Amid Gulf Shipping Threats",
+    "WSJ Business",
+    "business"
+  ],
+  "9dd85cc13717": [
+    "2026-12-16T12:30:06Z",
+    "States Sue A.I. Companies Over ‘Ultrahazardous Activity’",
+    "New York Times",
+    "general"
+  ],
+  "24d0d8e9d8f3": [
+    "2026-12-16T12:30:00Z",
+    "CFOs Expect to Raise Prices 4.4% in 2027 as Inflation Sticks",
+    "WSJ Business",
+    "business"
+  ],
+  "3a4d88ca5c6b": [
+    "2026-12-16T12:21:39Z",
+    "Officer charged with murder in death of Alex Pretti. And, takeaways from G20",
+    "NPR News",
+    "general"
+  ],
+  "c06be567955a": [
+    "2026-12-16T12:15:43Z",
+    "Ancient Roman scrolls buried by Mount Vesuvius may finally reveal their secrets",
+    "ScienceDaily",
+    "health"
+  ],
+  "f277fb65b5f7": [
+    "2026-12-16T12:13:16Z",
+    "The Witcher 4 Director Officially Confirms the Game Will Address Ciri's Big Controversy",
+    "Polygon",
+    "sff"
+  ],
+  "22f111e63b0e": [
+    "2026-12-16T12:13:00Z",
+    "Volkswagen Approves New Audi Plant in U.S.",
+    "WSJ Business",
+    "business"
+  ],
+  "51a776eaafbb": [
+    "2026-12-16T12:07:00Z",
+    "Woman's Hour",
+    "BBC Health",
+    "health"
+  ],
+  "039b37c31d6a": [
+    "2026-12-16T12:02:45Z",
+    "How AIPAC Lost Washington",
+    "New York Times",
+    "general"
+  ],
+  "af4c99218e70": [
+    "2026-12-16T12:00:17Z",
+    "Rich in Gas but Short on Power, a Battered Iran Faces a Winter Crisis",
+    "New York Times",
+    "general"
+  ],
+  "dcea2f820907": [
+    "2026-12-16T12:00:11Z",
+    "A crystal-based nuclear clock exhibits sustained 30-hour operation",
+    "Phys.org",
+    "science"
+  ],
+  "82d6efdd23a4": [
+    "2026-12-16T12:00:07Z",
+    "California's landmark plastics law could prevent millions of tons of waste",
+    "Phys.org",
+    "science"
+  ],
+  "3ac4a054d18d": [
+    "2026-12-16T12:00:00Z",
+    "STAT+: GSK, hungry for data to fuel AI models of the immune system, strikes deal with Onyx Bio",
+    "STAT",
+    "health"
+  ],
+  "80dfdf334b4e": [
+    "2026-12-16T12:00:00Z",
+    "3,600-year-old tomb of ancient Egyptian governor discovered in Luxor, along with 4 'organ' jars and a rare washing stool",
+    "Live Science",
+    "science"
+  ],
+  "c68c136aa2f1": [
+    "2026-12-16T11:50:03Z",
+    "COVID-19 vaccines generated a stunning $809 in value for every dollar spent",
+    "ScienceDaily",
+    "health"
+  ],
+  "688082ba5532": [
+    "2026-12-16T11:46:28Z",
+    "At the G20 Summit",
+    "New York Times",
+    "general"
+  ],
+  "fc0377a5e3a3": [
+    "2026-12-16T11:46:00Z",
+    "Companies Tied to Dodgers Owner Mark Walter Get Reprieve in Federal Criminal Probe",
+    "WSJ Markets",
+    "business"
+  ],
+  "f064b2837ea2": [
+    "2026-12-16T11:45:27Z",
+    "Diane Rehm, Former NPR Host, on Choosing Medically Assisted Death",
+    "New York Times",
+    "general"
+  ],
+  "c48de8bd1bcb": [
+    "2026-12-16T11:44:47Z",
+    "'Agonising wait' for families of miners trapped in India's West Bengal",
+    "BBC News",
+    "general"
+  ],
+  "32e9798d36a9": [
+    "2026-12-16T11:42:17Z",
+    "Families of Sailors Killed in the Strait of Hormuz Face Hurdles to Bring Them Home",
+    "New York Times Business",
+    "business"
+  ],
+  "f27f25e6ace3": [
+    "2026-12-16T11:35:24Z",
+    "Stolen Nvidia Chips Worth $200 Million Are Recovered in Southern California",
+    "New York Times",
+    "general"
+  ],
+  "b94986e27e49": [
+    "2026-12-16T11:32:42Z",
+    "RadNet experiencing uptick in AI-driven cybersecurity intrusions",
+    "Radiology Business",
+    "industry"
+  ],
+  "a455d1be8e8e": [
+    "2026-12-16T11:30:20Z",
+    "Peptides are booming while regulators scramble to keep consumers safe",
+    "Stateline",
+    "general"
+  ],
+  "f5cba41f8a96": [
+    "2026-12-16T11:30:00Z",
+    "California’s ocean is turning tropical amid a devastating heat wave",
+    "Scientific American",
+    "science"
+  ],
+  "5a541071ced4": [
+    "2026-12-16T11:22:45Z",
+    "House passes healthcare bill with radiologist Medicare pay fix",
+    "Radiology Business",
+    "industry"
+  ],
+  "ac761034f119": [
+    "2026-12-16T11:14:50Z",
+    "Advanced practice providers increasingly ordering CT lung cancer screening exams",
+    "Radiology Business",
+    "industry"
+  ],
+  "fdf766723054": [
+    "2026-12-16T11:12:40Z",
+    "A deadly toxin has exposed bacteria’s hidden Achilles’ heel",
+    "ScienceDaily",
+    "health"
+  ],
+  "0ec7e6f44378": [
+    "2026-12-16T11:01:18Z",
+    "Forget 'Avengers: Doomsday,' a 10-Year-Old Superhero Special Is the Perfect Christmas Watch",
+    "Polygon",
+    "sff"
+  ],
+  "266084cfe978": [
+    "2026-12-16T11:00:00Z",
+    "The weird and wild history of chemistry",
+    "Scientific American",
+    "science"
+  ],
+  "86a4967c5cba": [
+    "2026-12-16T11:00:00Z",
+    "What is chronic wasting disease, and what can we do about it?",
+    "Science Friday",
+    "science"
+  ],
+  "46661713f8a8": [
+    "2026-12-16T11:00:00Z",
+    "Doctors couldn't explain a newborn's rare autoimmune disease until they uncovered a secret about how he was born",
+    "Live Science",
+    "science"
+  ],
+  "b27c0074a3fc": [
+    "2026-12-16T11:00:00Z",
+    "NASA's Roman Space Telescope could solve a mystery that the JWST couldn't: the universe's mysterious Little Red Dots",
+    "Space.com",
+    "science"
+  ],
+  "3712edb8de16": [
+    "2026-12-16T10:42:12Z",
+    "The secret to a longer life may involve less protein, not fewer calories",
+    "ScienceDaily",
+    "health"
+  ],
+  "04cf892bf13e": [
+    "2026-12-16T10:36:24Z",
+    "AI is developing its own language — but is 'neuralese' really a threat to humanity?",
+    "Live Science",
+    "science"
+  ],
+  "388b613a2c9d": [
+    "2026-12-16T10:30:00Z",
+    "Landlords Are Offering Deals to New Tenants. Their Neighbors May Soon Wise Up.",
+    "WSJ Markets",
+    "business"
+  ],
+  "fd799c1567c0": [
+    "2026-12-16T10:07:00Z",
+    "U.S. Treasury Yields Steady, Eurozone Yields Fall After Soft PMI Data",
+    "WSJ Markets",
+    "business"
+  ],
+  "f89ba8a4cad1": [
+    "2026-12-16T10:06:55Z",
+    "Why Are Nvidia’s Chips So Important to the A.I. Race?",
+    "New York Times Science",
+    "science"
+  ],
+  "c2f7d672f764": [
+    "2026-12-16T10:06:29Z",
+    "How Nvidia’s Chips Transformed A.I. Technology",
+    "New York Times Business",
+    "business"
+  ],
+  "92e73b058fd4": [
+    "2026-12-16T10:03:30Z",
+    "Dr. Jay N. Cohn, Inventor of Only Race-Specific Drug to Be Approved, Has Died",
+    "New York Times Science",
+    "science"
+  ],
+  "5359e607ed5c": [
+    "2026-12-16T10:00:14Z",
+    "Shared weak spots in pneumococcus strains could make existing antibiotics more effective",
+    "Phys.org",
+    "science"
+  ],
+  "9963b9699a07": [
+    "2026-12-16T10:00:10Z",
+    "Embryos have a genetic cleanup crew, but environmental pH can disrupt its work",
+    "Phys.org",
+    "science"
+  ],
+  "5955485477c2": [
+    "2026-12-16T10:00:00Z",
+    "How Indiana Businesses Got Republicans and Democrats To Tackle Hospital Prices",
+    "KFF Health News",
+    "health"
+  ],
+  "fc5f00c07871": [
+    "2026-12-16T10:00:00Z",
+    "New Maternity Billing System Rollout Is No Bundle of Joy",
+    "KFF Health News",
+    "health"
+  ],
+  "236c38de2bb0": [
+    "2026-12-16T10:00:00Z",
+    "'Screwed-up situation': Firm tied to Lutnick has secretive, Pentagon-funded customer",
+    "NPR News",
+    "general"
+  ],
+  "9b4c31fc2169": [
+    "2026-12-16T09:52:28Z",
+    "Alien: Romulus Sequel Status Remains Uncertain, Report Says",
+    "Polygon",
+    "sff"
+  ],
+  "646462bbbfa9": [
+    "2026-12-16T09:30:00Z",
+    "Opinion: Pennsylvania is at the center of the measles outbreak. Here’s how we’re fighting it",
+    "STAT",
+    "health"
+  ],
+  "8efca9173018": [
+    "2026-12-16T09:30:00Z",
+    "Opinion: What my OCD taught me about doctoring in the age of AI",
+    "STAT",
+    "health"
+  ],
+  "c28918e22aba": [
+    "2026-12-16T09:30:00Z",
+    "STAT+: Researchers lay bare AI’s limitations in biology at an international machine learning conference",
+    "STAT",
+    "health"
+  ],
+  "6421000dba21": [
+    "2026-12-16T09:30:00Z",
+    "STAT+: How Epic is helping draft legislation in its home state to oversee health AI pilots",
+    "STAT",
+    "health"
+  ],
+  "979cd003294a": [
+    "2026-12-16T09:30:00Z",
+    "STAT+: Best Biopharma CEO of 2026? It’s no contest",
+    "STAT",
+    "health"
+  ],
+  "ecad8235a3c4": [
+    "2026-12-16T09:30:00Z",
+    "2026 HWA Scholarship Recipients Announced",
+    "File 770",
+    "sff"
+  ],
+  "483269710a63": [
+    "2026-12-16T09:09:36Z",
+    "Border Patrol agent charged with murder in killing of Alex Pretti",
+    "NPR News",
+    "general"
+  ],
+  "62baabb91b55": [
+    "2026-12-16T09:07:57Z",
+    "Despite near-record taxpayer subsidies, farmers scrape by",
+    "NPR Business",
+    "business"
+  ],
+  "6d0b6720692b": [
+    "2026-12-16T09:04:12Z",
+    "Speaker Mike Johnson delivers farewell speech",
+    "NPR News",
+    "general"
+  ],
+  "9bd30746b483": [
+    "2026-12-16T08:00:00Z",
+    "2027 science to watch, plus 2026's biggest stories",
+    "NPR Short Wave",
+    "science"
+  ],
+  "53f82693d3fc": [
+    "2026-12-16T08:00:00Z",
+    "Nvidia hires a corporate babysitter",
+    "Planet Money and The Indicator",
+    "business"
+  ],
+  "2105ef799c7e": [
+    "2026-12-16T08:00:00Z",
+    "The rise of gift guides and the shop slop industrial complex",
+    "Planet Money and The Indicator",
+    "business"
+  ],
+  "1280a99062ae": [
+    "2026-12-16T05:05:00Z",
+    "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula",
+    "NASA",
+    "science"
+  ],
+  "b380fd94a446": [
+    "2026-12-16T05:01:00Z",
+    "Aqua Satellite Eyes Punjab Fires",
+    "NASA",
+    "science"
+  ],
+  "2340d0592693": [
+    "2026-12-16T04:25:00Z",
+    "Fish, chicken, or beef? One is linked to a 17% lower risk of depression",
+    "ScienceDaily",
+    "health"
+  ],
+  "de33a421eff4": [
+    "2026-12-16T03:53:00Z",
+    "New York Attorney General Probes Nvidia Over Huang’s Affairs, Megaspeed Dealings",
+    "Wall Street Journal",
+    "general"
+  ],
+  "aca6f42cda02": [
+    "2026-12-16T03:15:28Z",
+    "Scientists discover the brain’s secret weapon against cancer",
+    "ScienceDaily",
+    "health"
+  ],
+  "fe019702a10a": [
+    "2026-12-16T02:47:00Z",
+    "Pixel Scroll 12/15/26 Stroon, Glorious Stroon, Fresh Pixels And Mustard",
+    "File 770",
+    "sff"
+  ],
+  "bd311e11d0dd": [
+    "2026-12-16T00:00:00Z",
+    "Author Correction: Phonon Hall viscosity and the intrinsic thermal Hall effect of α-RuCl 3",
+    "Nature",
+    "science"
+  ],
+  "08e9b238780a": [
+    "2026-12-16T00:00:00Z",
+    "The UN loses a science-focused leader at a time of peril",
+    "Nature",
+    "science"
+  ],
+  "0ced7659afb6": [
+    "2026-12-16T00:00:00Z",
+    "Beware of creating digital hells: why decent treatment of AI matters for human safety",
+    "Nature",
+    "science"
+  ],
+  "e7f3ebdc0837": [
+    "2026-12-16T00:00:00Z",
+    "How the oil crisis is reshaping the electric-vehicle transition",
+    "Nature",
+    "science"
+  ],
+  "a5b859faae22": [
+    "2026-12-16T00:00:00Z",
+    "The UN is in turmoil — here’s how that could harm science",
+    "Nature",
+    "science"
+  ],
+  "79fe827ab1c6": [
+    "2026-12-15T22:04:34Z",
+    "Radiology reimbursement, No Surprises Act and workforce challenges remain key policy issues",
+    "Radiology Business",
+    "industry"
+  ],
+  "f6007738e1c8": [
+    "2026-12-15T20:09:05Z",
+    "Shine secures over $300M in financing for isotope facility, fusion development",
+    "Radiology Business",
+    "industry"
+  ],
+  "37e41847d1cb": [
+    "2026-12-15T18:25:43Z",
+    "Breast cancer screening increased after USPSTF lowered recommended starting age",
+    "Radiology Business",
+    "industry"
   ]
 }
