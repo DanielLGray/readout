@@ -244,17 +244,17 @@ a { color: inherit; }
 
 .evidence { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
 .meter { display: inline-flex; gap: 3px; align-items: center; }
-.meter i { width: 18px; height: 10px; border-radius: 2px; background: var(--h0); display: block; }
-.meter[data-s="1"] i:nth-child(-n+1) { background: var(--h1); }
-.meter[data-s="2"] i:nth-child(1) { background: var(--h1); }
-.meter[data-s="2"] i:nth-child(2) { background: var(--h2); }
-.meter[data-s="3"] i:nth-child(1) { background: var(--h1); }
-.meter[data-s="3"] i:nth-child(2) { background: var(--h2); }
-.meter[data-s="3"] i:nth-child(3) { background: var(--h3); }
-.meter[data-s="4"] i:nth-child(1) { background: var(--h2); }
-.meter[data-s="4"] i:nth-child(2) { background: var(--h3); }
-.meter[data-s="4"] i:nth-child(3) { background: var(--h4); }
-.meter[data-s="4"] i:nth-child(4) { background: var(--h5); }
+.meter i { width: 18px; height: 10px; border-radius: 2px; background: var(--c, var(--h0)); display: block; }
+.meter[data-s="1"] i:nth-child(-n+1) { --c: var(--h1); }
+.meter[data-s="2"] i:nth-child(1) { --c: var(--h1); }
+.meter[data-s="2"] i:nth-child(2) { --c: var(--h2); }
+.meter[data-s="3"] i:nth-child(1) { --c: var(--h1); }
+.meter[data-s="3"] i:nth-child(2) { --c: var(--h2); }
+.meter[data-s="3"] i:nth-child(3) { --c: var(--h3); }
+.meter[data-s="4"] i:nth-child(1) { --c: var(--h2); }
+.meter[data-s="4"] i:nth-child(2) { --c: var(--h3); }
+.meter[data-s="4"] i:nth-child(3) { --c: var(--h4); }
+.meter[data-s="4"] i:nth-child(4) { --c: var(--h5); }
 .ev-main { font-weight: 700; }
 .badge { font-size: 13px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
 .badge.text { border-style: dashed; }
@@ -481,7 +481,7 @@ a { color: inherit; }
   .card-title { font-size: calc(16px * var(--ts, 1)); }
   .card-title.clamp { -webkit-line-clamp: 2; }
   .act { height: 38px; }
-  .topic-tags .topic-tag:nth-child(n+2) { display: none; }
+  .topic-tags .topic-tag ~ .topic-tag, .topic-tags .sys-tag ~ .sys-tag { display: none; }
 }
 
 /* ── tune ───────────────────────────────────────────────────────────────── */
@@ -1195,7 +1195,9 @@ details.tfold, .tune-search { scroll-margin-top: 64px; }
 /* ── a card's last row: its buttons as icons at the right; at the left, a paper's design and size, and
    whatever the top line couldn't hold at full width (spillMeta in app.js) ─────────────────────────── */
 .card-foot { display: flex; align-items: center; gap: 8px; min-height: 40px; }
-.foot-meta { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-height: calc(3 * 1.5em); overflow: hidden; }
+.foot-meta { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-height: calc(3 * 1.5em + 5px); overflow: hidden; }
+/* (three lines and a few pixels: badges and centred words make a line a little taller than 1.5em, and the third
+   one's bottom edge was being cut; a fourth line still doesn't fit) */
 .spilled { display: contents; }
 .foot-meta > *, .spilled > *, .foot-meta .evidence > * { margin-right: 8px; vertical-align: middle; }     /* one flow of words, wrapping between them */
 .foot-meta .evidence > :not(.meter):not(.ev-main), .spilled > * { display: inline-block; }       /* each a unit: the row breaks between them */
@@ -1489,3 +1491,51 @@ details.tmore > details.tfold:first-of-type { margin-top: 0; }
 .toc-prog.done .progress i { background: var(--k-deal); }
 .wh-mk { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border-radius: 10px; background: var(--raise); font-size: 14px; line-height: 1.35; color: var(--ink); }
 .wh-mk .ph-step, .ph-next .ph-step { color: var(--muted); }     /* on the raised background, faint is too faint */
+
+/* ── Papers and Most important in colour ────────────────────────────────────
+   Each paper carries its organ system's colour, the way a segmentation label map gives every structure its
+   own: the conclusion is a region in that colour with a solid edge, and the labels under it name the
+   systems (tap one to see only that system). The hues stay out of red, orange and yellow, which remain the
+   PET hot-iron scale's: evidence strength. Elsewhere (Today, Field, World) cards stay as they were. */
+[data-sys="gi"] { --sh: 125; }
+[data-sys="liver"] { --sh: 145; }
+[data-sys="pancreas_biliary"] { --sh: 165; }
+[data-sys="gu"] { --sh: 185; }
+[data-sys="thyroid"] { --sh: 205; }
+[data-sys="chest"] { --sh: 228; }
+[data-sys="tech_ai"] { --sh: 250; }
+[data-sys="msk"] { --sh: 268; }
+[data-sys="neuro"] { --sh: 286; }
+[data-sys="onc_nm"] { --sh: 304; }
+[data-sys="gyn"] { --sh: 322; }
+[data-sys="breast"] { --sh: 340; }
+[data-sys="cardiac"] { --sh: 358; }
+[data-sys="practice"] { --sh: 250; --sc: .12; }        /* practice & policy: a quiet slate */
+/* --sys fills and edges; --sys-ink is for words (at least 5:1 on its own tint, in light and dark) */
+:is(.feed.vivid, .sys-legend) [data-sys] { --sys: oklch(.72 calc(.14 * var(--sc, 1)) var(--sh)); --sys-ink: oklch(.84 calc(.10 * var(--sc, 1)) var(--sh)); }
+@media (prefers-color-scheme: light) {
+  :is(.feed.vivid, .sys-legend) [data-sys] { --sys: oklch(.60 calc(.15 * var(--sc, 1)) var(--sh)); --sys-ink: oklch(.42 calc(.12 * var(--sc, 1)) var(--sh)); }
+}
+.feed.vivid .card[data-sys] .concl-text:not(.none) {
+  border-left: 3px solid var(--sys); border-radius: 0 10px 10px 0; padding: 7px 12px 8px 13px;
+  background: color-mix(in oklab, var(--sys) 15%, transparent);
+}
+@media (prefers-color-scheme: light) { .feed.vivid .card[data-sys] .concl-text:not(.none) { background: color-mix(in oklab, var(--sys) 13%, transparent); } }
+/* compact cards flow the text around a figure, which a filled region would run behind: only its edge */
+.feed.vivid.flow .card.has-fig[data-sys] .concl-text:not(.none) { background: none; border-radius: 0; padding: 0 0 0 13px; }
+.feed.vivid .card[data-sys] .runin { color: var(--sys-ink); }
+.sys-tag, .feed:not(.vivid) .topic-tags.sys-only { display: none; }
+.feed.vivid .topic-tags { align-items: center; }
+:is(.feed.vivid, .sys-legend) .sys-tag { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 2px 9px 2px 8px; border-radius: 7px;
+  font: 700 13px/1.2 var(--sans); color: var(--sys-ink); background: color-mix(in oklab, var(--sys) 20%, transparent); }
+:is(.feed.vivid, .sys-legend) .sys-tag i { width: 9px; height: 9px; border-radius: 2.5px; background: var(--sys); flex: none; }
+.feed.vivid .sys-tag[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--sys); }
+.feed.vivid .card[data-sys] .topic-tag { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 9px; border-radius: 7px;
+  color: var(--ink); text-decoration: none; background: color-mix(in oklab, var(--sys) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sys) 34%, transparent); }
+/* the evidence meter: in the dark its lit cells glow, as uptake does (its size stays: the line it shares
+   with the design and the sample has room for three lines and no more) */
+.feed.vivid .meter i { box-shadow: 0 0 8px -1px color-mix(in srgb, var(--c, transparent) 75%, transparent); }
+@media (prefers-color-scheme: light) { .feed.vivid .meter i { box-shadow: none; } }
+/* the key to the colours, in How cards are built */
+.sys-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }

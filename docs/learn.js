@@ -1489,7 +1489,7 @@ function guessCardEl(it) {
   const box = el("div", { class: "concl guess-box" }, inner);
   const reveal = el("button", { class: "reveal", onclick: () => doReveal() },
     el("b", {}, "What did they find?"), el("span", {}, "Guess, then tap for the conclusion"));
-  const card = el("article", { class: "card guess-card", "data-pmid": it.pmid, "data-key": it.pmid },
+  const card = el("article", { class: "card guess-card", "data-pmid": it.pmid, "data-key": it.pmid, "data-sys": paperSystems(it)[0] },
     el("div", { class: "card-meta" },
       el("span", { class: "card-journal" }, it.journal, leanEl(it)),
       el("span", {}, metaDate(it.epub || it.added)),

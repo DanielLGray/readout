@@ -469,7 +469,7 @@ function statsFor(days) {
 // event with no date) is dropped and a field of the wrong kind removed, so one odd item can't blank a whole
 // screen: a copy kept on this phone from an older version, or a slip in a job. Real data passes unchanged.
 const TIDY_TEXT = ["title", "summary", "journal", "journal_full", "authors", "source", "link", "date", "start", "end", "epub", "ppub", "added", "kind", "sub", "what", "topic", "doi", "url", "acr"];
-const TIDY_LIST = ["systems", "topics", "areas", "streams", "categories", "by", "extras", "pub_types"];
+const TIDY_LIST = ["systems", "topics", "areas", "streams", "categories", "by", "extras", "pub_types", "meetings"];
 const TIDY_OBJ = ["conclusion", "design", "cite", "fig", "impact", "metrics"];
 function tidyItem(x, need) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return null;
@@ -481,6 +481,7 @@ function tidyItem(x, need) {
   for (const f of TIDY_LIST) if (x[f] != null && !(Array.isArray(x[f]) && (f === "extras" || x[f].every((v) => typeof v === "string")))) delete x[f];
   for (const f of TIDY_OBJ) if (x[f] != null && (typeof x[f] !== "object" || Array.isArray(x[f]))) delete x[f];
   if (x.conclusion && typeof x.conclusion.text !== "string") delete x.conclusion;
+  if (x.design) x.design.badges = Array.isArray(x.design.badges) ? x.design.badges.filter((b) => b && typeof b === "object" && typeof b.label === "string") : [];
   return x;
 }
 const tidyList = (l, need) => (Array.isArray(l) ? l.map((x) => tidyItem(x, need)).filter(Boolean) : []);
@@ -491,6 +492,10 @@ function tidyData(path, d) {
   if (name === "feed") d.items = tidyList(d.items, ["pmid", "title"]);
   else if (name === "news") {
     d.items = tidyList(d.items, ["id", "title", "link", "date"]);
+    const story = (st) => st && typeof st === "object" && typeof st.title === "string" && st.title && Array.isArray(st.sources) && Array.isArray(st.items);
+    if (Array.isArray(d.top_stories)) d.top_stories = d.top_stories.filter(story);
+    else if (d.top_stories != null) d.top_stories = Object.fromEntries(Object.entries(typeof d.top_stories === "object" ? d.top_stories : {})
+      .map(([k, l]) => [k, Array.isArray(l) ? l.filter(story) : []]));
     for (const spans of Object.values(d.trending && typeof d.trending === "object" ? d.trending : {})) {     // each outlet kind's week and month
       for (const tr of Object.values(spans && typeof spans === "object" ? spans : {})) {
         if (tr && typeof tr === "object" && tr.terms != null) tr.terms = Array.isArray(tr.terms) ? tr.terms.filter((t) => t && Array.isArray(t.ids)) : [];
@@ -1001,6 +1006,7 @@ const listKey = (it) => (it.type === "top" ? `top:${it.only || ""}` : it.key && 
 // Phones show cards compact (as tall as what they hold) unless you chose one per screen; iPads and
 // computers always do, in as many columns as fit.
 const WIDE = matchMedia("(min-width: 700px)");
+const VIVID = new Set(["papers", "important"]);
 const isFlow = () => T.cardLayout !== "paged" || WIDE.matches;
 function applyLayout() {
   const v = $("#view-feed");
@@ -1058,6 +1064,7 @@ function refreshFeed(keepKey, keepIdx) {
   renderChips();
   const view = $("#view-feed");
   applyLayout();
+  view.classList.toggle("vivid", VIVID.has(S.kind));          // Papers and Most important: each paper in its system's colour
   gridRO?.disconnect();
   view.replaceChildren();
   view.scrollTop = 0;
@@ -1419,7 +1426,7 @@ function topStoryLists(only, withDeals = false) {
   const mutedSrc = new Set(T.mutedSources || []);
   const byId = new Map((S.news?.items || []).map((i) => [i.id, i]));
   const keep = (l) => l.filter((st) => !topHidden[storyKey(st)] && !mutedHit({ title: st.title, summary: byId.get(st.items?.[st.items.length - 1])?.summary }, mute)
-    && st.sources.some((x) => !mutedSrc.has(x))
+    && Array.isArray(st.sources) && st.sources.some((x) => !mutedSrc.has(x))      // (a story with no list of outlets is damaged: left out)
     && !obitHidden(byId.get(st.items?.[0])));
   if (Array.isArray(t)) return keep(t).length ? [["Industry news", keep(t)]] : [];
   const inOnly = (k) => (only === "field" || only === "world" ? kindGroup(k) === only && (withDeals || k !== "deals")
@@ -1544,14 +1551,24 @@ function openStory(st, byId) {
       el("button", { class: "act", onclick: () => { closeSheet(); hideStory(st); } }, "✕ Hide")));
 }
 
+// a paper's organ systems that this feed names, strongest match first: the first gives its card its colour in
+// Papers and Most important (the stylesheet's data-sys rules), and each gets a label that shows only those
+const paperSystems = (it) => (it.systems || []).filter((y) => S.feed?.systems?.[y]).slice(0, 2);
+function sysTagEl(y) {
+  const name = S.feed.systems[y];
+  return el("button", { class: "sys-tag", "data-sys": y, "aria-pressed": String(S.system === y),
+    "aria-label": S.system === y ? `${name}: show every system again` : `${name}: show only ${name}`,
+    onclick: () => { S.system = S.system === y ? "all" : y; leaveFixed(); refreshFeed(); } }, el("i", { "aria-hidden": "true" }), name);
+}
 function paperCardEl(it) {
   const isNew = S.newIds.has(it.pmid);
+  const sys = paperSystems(it), topics = (it.topics || []).slice(0, 3);
   const c = it.conclusion || { kind: "none" };
   const fig = figureEl(it);
   // a key result under a short conclusion; tall phones have room for it under longer ones too (fitCard drops it if not)
   const extra = !fig && c.kind === "structured" && (c.text || "").length < (innerHeight >= 880 ? 420 : 260) ? (it.extras || [])[0] : null;
   const old = Date.now() - Date.parse(it.added || it.epub || it.ppub || "") > 60 * 864e5;
-  const card = el("article", { class: "card" + (fig ? " has-fig" : ""), "data-pmid": it.pmid, "data-key": it.pmid },
+  const card = el("article", { class: "card" + (fig ? " has-fig" : ""), "data-pmid": it.pmid, "data-key": it.pmid, "data-sys": sys[0] },
     el("div", { class: "card-meta" },
       el("span", { class: "card-journal" }, it.journal, leanEl(it)),
       el("span", {}, metaDate(it.epub || it.added)),
@@ -1579,8 +1596,9 @@ function paperCardEl(it) {
         el("div", { class: "extra-label" }, extra.label),
         el("p", { class: "extra-text" }, extra.text)) : null))),
     it.classic ? classicLine(it) : it._wide ? wideLine(it) : impactEl(it),          // why it's worth reading: under what it says
-    (it.topics || []).length ? el("div", { class: "topic-tags" },
-      it.topics.slice(0, 3).map((t) => el("button", { class: "topic-tag", onclick: () => { S.topic = t; S.system = "all"; leaveFixed(); refreshFeed(); } }, topicName(t)))) : null,
+    sys.length || topics.length ? el("div", { class: "topic-tags" + (topics.length ? "" : " sys-only") },
+      sys.map(sysTagEl),
+      topics.map((t) => el("button", { class: "topic-tag", onclick: () => { S.topic = t; S.system = "all"; leaveFixed(); refreshFeed(); } }, topicName(t)))) : null,
     actionsEl(it, true, evidenceEl(it.design, false, it.sample)));
   return card;
 }
@@ -1666,8 +1684,9 @@ function fitFlow(card) {
   const tags = card.querySelector(".topic-tags");
   if (tags) {
     tags.hidden = false;
-    const kids = [...tags.children];
-    kids.forEach((t) => { t.hidden = false; });
+    const all = [...tags.children];
+    all.forEach((t) => { t.hidden = false; });
+    const kids = all.filter((t) => t.getClientRects().length);       // the ones this view shows (system labels only in colour)
     const y = kids[0]?.offsetTop;
     kids.forEach((t) => { t.hidden = t.offsetTop > y + 2; });      // one line of whole tags
   }
@@ -2147,6 +2166,10 @@ function openInfo() {
     el("h3", {}, "Evidence strength"),
     el("div", { class: "scale" }), el("div", { class: "scale-l" }, el("span", {}, "Case report, review"), el("span", {}, "Meta-analysis, RCT, guideline")),
     el("p", {}, "The colored scale borrows the PET hot-iron map. Solid badges come from PubMed’s indexing. Dashed badges were detected from words in the abstract (for example “retrospective”), so treat them as a hint. Sample size is read from the abstract the same way."),
+    el("h3", {}, "Colors in Papers"),
+    el("p", {}, "In Papers and Most important, each card takes the color of the paper’s organ system: its conclusion sits in that color, and the labels under it name its systems, the strongest match first. Tap a label to see only that system, and again for all of them. The colors stay clear of red, orange and yellow, which belong to the evidence scale. Today, Field and World stay plain."),
+    S.feed?.systems ? el("div", { class: "sys-legend", role: "list", "aria-label": "Organ system colors" },
+      Object.entries(S.feed.systems).map(([y, name]) => el("span", { class: "sys-tag", "data-sys": y, role: "listitem" }, el("i", { "aria-hidden": "true" }), name))) : null,
     el("h3", {}, "Explore"),
     el("p", {}, "Topic trends compare paper counts in PubMed for the last 1, 2 or 5 years with the same span before, adjusted for how fast imaging research grew overall. Citation figures come from NIH iCite; new trial counts from ClinicalTrials.gov. Citations take a year or two to build up, so the 1-year view leans on paper counts."),
     el("h3", {}, "News in the feed"),
