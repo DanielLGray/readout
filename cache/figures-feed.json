@@ -27,7 +27,7 @@
       "v": 3
     },
     "PMC13785431": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 0 figures",
       "v": 3
     },
@@ -97,7 +97,7 @@
       "v": 3
     },
     "PMC13769789": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 7 figures",
       "v": 3
     },
@@ -115,7 +115,7 @@
       "v": 3
     },
     "PMC13768539": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 9 figures",
       "v": 3
     },
@@ -133,12 +133,12 @@
       "v": 3
     },
     "PMC13751946": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 3 figures",
       "v": 3
     },
     "PMC13748144": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 7 figures",
       "v": 3
     },
@@ -234,12 +234,12 @@
       "v": 3
     },
     "PMC13737284": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 7 figures",
       "v": 3
     },
     "PMC13737363": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 6 figures",
       "v": 3
     },
@@ -270,7 +270,7 @@
       "v": 3
     },
     "PMC13728009": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 5 figures",
       "v": 3
     },
@@ -314,7 +314,7 @@
       "v": 3
     },
     "PMC13719943": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 6 figures",
       "v": 3
     },
@@ -384,7 +384,7 @@
       "v": 3
     },
     "PMC13773070": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 5 figures",
       "v": 3
     },
@@ -415,7 +415,7 @@
       "v": 3
     },
     "PMC13672765": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 4 figures",
       "v": 3
     },
@@ -446,7 +446,7 @@
       "v": 3
     },
     "PMC13661850": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 7 figures",
       "v": 3
     },
@@ -521,7 +521,7 @@
       "v": 3
     },
     "PMC13793516": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 1 figures",
       "v": 3
     },
@@ -531,7 +531,7 @@
       "v": 3
     },
     "PMC13793296": {
-      "t": "2026-11-25",
+      "t": "2026-12-17",
       "why": "no picture among 5 figures",
       "v": 3
     },
@@ -1360,6 +1360,60 @@
       "t": "2026-12-16",
       "why": "no picture among 7 figures",
       "v": 3
+    },
+    "PMC13874077": {
+      "t": "2026-12-17",
+      "fig": {
+        "src": "figs/PMC13874077.webp",
+        "w": 960,
+        "h": 528,
+        "n": "Fig. 1",
+        "cap": "Examples of brain [18F]FDG PET images (axial slices) with a semiquantitative analysis (MIM Neuro, MIM®). 1. A normal brain [18F]FDG PET scan in a 71-year-old man with depressive disorder and presenting confirmed cognitive symptoms with an MMSE score of 29 (significant alteration in attentional and executive function during neuropsychological assessment). During the 29-month follow-up, the patient presented no increase in cognitive or psychiatric symptoms. 2. Brain [18F]FDG PET with a psychiatric pattern (hypometabolism in the anterior cingulate and orbitofrontal regions) in a 65-year-old man with a psychotic episode and presenting confirmed cognitive symptoms with an MMSE score of 25 (significant alteration of memory in the neuropsychological evaluation). During a 20-month follow-up, the patient presented no increase in cognitive or psychiatric symptoms. 3. A brain [18F]FDG PET with a neurodegenerative pattern (hypometabolism in the left associative cortex posterior) in a 73-year-old man with depressive disorder presenting confirmed cognitive symptoms with an MMSE score of 24 (significant alteration of attention and memory in the neuropsychological evaluation). 4. The same…",
+        "lic": "CC BY-NC-ND",
+        "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13874348": {
+      "t": "2026-12-17",
+      "why": "no picture among 3 figures",
+      "v": 3
+    },
+    "PMC13874029": {
+      "t": "2026-12-17",
+      "fig": {
+        "src": "figs/PMC13874029.webp",
+        "w": 960,
+        "h": 374,
+        "n": "Fig. 2",
+        "cap": "Apparent total volume of distribution (VTapp) in murine brain post-vehicle or 0.5 mg/kg LPS administration. (A) Average VTapp [18F]LW223 brain PET images at 24 h post vehicle (left column) versus LPS (right column) administration. (B) VTapp of [18F]LW223 across the brain regions of vehicle (n = 6) and 0.5 mg/kg LPS (n = 6) mice. Data presented as mean ± SD, two-way ANOVA, Šidak’s multiple comparison test, *p < 0.05. Two factors (brain region and experimental group) and covariate was VTapp. Similar results were obtained when using FDR rather than Šidak’s multiple comparison test (Supplementary Fig. 8)",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
+    },
+    "PMC13873964": {
+      "t": "2026-12-17",
+      "why": "no picture among 2 figures",
+      "v": 3
+    },
+    "PMC13873942": {
+      "t": "2026-12-17",
+      "why": "no picture among 4 figures",
+      "v": 3
+    },
+    "PMC13873951": {
+      "t": "2026-12-17",
+      "fig": {
+        "src": "figs/PMC13873951.webp",
+        "w": 960,
+        "h": 277,
+        "n": "Fig. 1",
+        "cap": "Experimental design. Each trial began with a fixation cross, followed by a cue indicating whether participants should regulate their emotional response to the subsequent picture (red “X”) or simply view it and freely feel the emotions elicited by it (green “O”). To reinforce the instruction, the picture was framed with bars matching the cue color. After each picture, participants rated their emotional response on a 7-point scale ranging from unpleasant to pleasant. On both trial types, 50% of the pictures depicted positive and 50% negative emotional content. The example stimulus is AI-generated and is provided solely for illustrative purposes to avoid including identifiable photographs of individuals",
+        "lic": "CC BY",
+        "lu": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "v": 3
     }
   },
   "idconv": {
@@ -1816,17 +1870,17 @@
     "43099238": "2026-11-27",
     "43099226": "2026-11-27",
     "43102377": "2026-11-27",
-    "43102613": "2026-12-13",
+    "43102613": "2026-12-17",
     "43102606": "2026-11-27",
     "43102602": "2026-11-27",
     "43102593": "2026-11-27",
     "43102569": "2026-11-27",
-    "43102568": "2026-12-13",
-    "43096670": "2026-12-13",
-    "42972169": "2026-12-13",
-    "42969901": "2026-12-13",
-    "42963514": "2026-12-13",
-    "42955613": "2026-12-13",
+    "43102568": "2026-12-17",
+    "43096670": "2026-12-17",
+    "42972169": "2026-12-17",
+    "42969901": "2026-12-17",
+    "42963514": "2026-12-17",
+    "42955613": "2026-12-17",
     "43104171": "2026-11-28",
     "43104163": "2026-12-14",
     "43104130": "2026-11-28",
@@ -1839,28 +1893,28 @@
     "43106328": "2026-12-16",
     "43106304": "2026-12-16",
     "43106299": "2026-12-16",
-    "43117535": "2026-12-13",
-    "43117525": "2026-12-13",
+    "43117535": "2026-12-17",
+    "43117525": "2026-12-17",
     "43117381": "2026-12-01",
-    "43113928": "2026-12-13",
+    "43113928": "2026-12-17",
     "43113918": "2026-12-09",
-    "43113825": "2026-12-13",
-    "43113805": "2026-12-13",
-    "43112982": "2026-12-13",
-    "43112873": "2026-12-13",
-    "43112606": "2026-12-13",
-    "43111740": "2026-12-13",
-    "43111638": "2026-12-13",
-    "43111614": "2026-12-13",
-    "43111609": "2026-12-13",
-    "43111544": "2026-12-13",
-    "43111543": "2026-12-13",
-    "43111464": "2026-12-13",
-    "43111454": "2026-12-13",
-    "43111080": "2026-12-13",
-    "43111079": "2026-12-13",
-    "43109849": "2026-12-13",
-    "43109841": "2026-12-13",
+    "43113825": "2026-12-17",
+    "43113805": "2026-12-17",
+    "43112982": "2026-12-17",
+    "43112873": "2026-12-17",
+    "43112606": "2026-12-17",
+    "43111740": "2026-12-17",
+    "43111638": "2026-12-17",
+    "43111614": "2026-12-17",
+    "43111609": "2026-12-17",
+    "43111544": "2026-12-17",
+    "43111543": "2026-12-17",
+    "43111464": "2026-12-17",
+    "43111454": "2026-12-17",
+    "43111080": "2026-12-17",
+    "43111079": "2026-12-17",
+    "43109849": "2026-12-17",
+    "43109841": "2026-12-17",
     "43120213": "2026-12-14",
     "43120207": "2026-12-02",
     "43120201": "2026-12-14",
@@ -1914,15 +1968,15 @@
     "43130614": "2026-12-16",
     "43127061": "2026-12-16",
     "43126980": "2026-12-16",
-    "43139976": "2026-12-13",
-    "43139960": "2026-12-13",
-    "43139947": "2026-12-13",
+    "43139976": "2026-12-17",
+    "43139960": "2026-12-17",
+    "43139947": "2026-12-17",
     "43137863": "2026-12-05",
-    "43137777": "2026-12-13",
-    "43137776": "2026-12-13",
-    "43137694": "2026-12-13",
-    "43132972": "2026-12-13",
-    "43132965": "2026-12-13",
+    "43137777": "2026-12-17",
+    "43137776": "2026-12-17",
+    "43137694": "2026-12-17",
+    "43132972": "2026-12-17",
+    "43132965": "2026-12-17",
     "43143191": "2026-12-14",
     "43142433": "2026-12-14",
     "43142430": "2026-12-06",
@@ -1952,13 +2006,13 @@
     "43147230": "2026-12-16",
     "43147229": "2026-12-16",
     "43153155": "2026-12-09",
-    "43152983": "2026-12-13",
-    "43152982": "2026-12-13",
-    "43152931": "2026-12-13",
+    "43152983": "2026-12-17",
+    "43152982": "2026-12-17",
+    "43152931": "2026-12-17",
     "43152882": "2026-12-09",
-    "43152828": "2026-12-13",
+    "43152828": "2026-12-17",
     "43149920": "2026-12-09",
-    "43149818": "2026-12-13",
+    "43149818": "2026-12-17",
     "43161190": "2026-12-14",
     "43161184": "2026-12-14",
     "43161183": "2026-12-14",
@@ -2022,6 +2076,36 @@
     "43190769": "2026-12-16",
     "43190767": "2026-12-16",
     "43190752": "2026-12-16",
-    "43190680": "2026-12-16"
+    "43190680": "2026-12-16",
+    "43200608": "2026-12-17",
+    "43199718": "2026-12-17",
+    "43199688": "2026-12-17",
+    "43197350": "2026-12-17",
+    "43197336": "2026-12-17",
+    "43197335": "2026-12-17",
+    "43197334": "2026-12-17",
+    "43197252": "2026-12-17",
+    "43197250": "2026-12-17",
+    "43197247": "2026-12-17",
+    "43197243": "2026-12-17",
+    "43197240": "2026-12-17",
+    "43197232": "2026-12-17",
+    "43197213": "2026-12-17",
+    "43197212": "2026-12-17",
+    "43197211": "2026-12-17",
+    "43197210": "2026-12-17",
+    "43197209": "2026-12-17",
+    "43197208": "2026-12-17",
+    "43197188": "2026-12-17",
+    "43197187": "2026-12-17",
+    "43197186": "2026-12-17",
+    "43197185": "2026-12-17",
+    "43197160": "2026-12-17",
+    "43197131": "2026-12-17",
+    "43197119": "2026-12-17",
+    "43193713": "2026-12-17",
+    "43192364": "2026-12-17",
+    "43192363": "2026-12-17",
+    "43192362": "2026-12-17"
   }
 }
