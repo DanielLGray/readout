@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "Medical Xpress Radiology",
-    "industry"
+    "ACR (via Medical Xpress)",
+    "societies"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -28484,8 +28484,8 @@
   "d46cc97cfb02": [
     "2026-12-11T16:20:04Z",
     "FAPI PET outperforms CT in detecting peritoneal tumors in ovarian cancer patients",
-    "Medical Xpress Radiology",
-    "industry"
+    "SNMMI (via Medical Xpress)",
+    "societies"
   ],
   "44eceb460f4e": [
     "2026-12-11T16:20:01Z",
@@ -32911,7 +32911,7 @@
   ],
   "a10aed2a3e1e": [
     "2026-12-15T10:00:00Z",
-    "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
+    "High hospital prices in this Red state inspired an unusual new law",
     "NPR Health",
     "health"
   ],
@@ -33038,8 +33038,8 @@
   "519f5c9a036e": [
     "2026-12-15T22:16:14Z",
     "F.D.A. Approves Blood Test to Detect Multiple Cancers",
-    "New York Times Science",
-    "science"
+    "New York Times Business",
+    "business"
   ],
   "a611d8614b33": [
     "2026-12-15T16:45:31Z",
@@ -34944,7 +34944,7 @@
     "business"
   ],
   "8cd5f78fc77a": [
-    "2026-12-16T14:37:19Z",
+    "2026-12-16T21:13:52Z",
     "China Fends Off Another Push to Curb Its Cheap Exports",
     "New York Times Business",
     "business"
@@ -35100,7 +35100,7 @@
     "general"
   ],
   "2031527f4f63": [
-    "2026-12-16T21:15:00Z",
+    "2026-12-17T18:01:00Z",
     "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
     "MarketWatch",
     "business"
@@ -35784,7 +35784,7 @@
     "business"
   ],
   "1f3a8ef67e3e": [
-    "2026-12-17T01:15:00Z",
+    "2026-12-17T18:15:00Z",
     "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
     "MarketWatch",
     "business"
@@ -36337,9 +36337,9 @@
   ],
   "b1fafd57f3fa": [
     "2026-12-17T12:00:00Z",
-    "How to stop trying to fix yourself and unlock contentment",
-    "NPR News",
-    "general"
+    "Forget the resolutions. 5 shifts to unlock joy",
+    "NPR Health",
+    "health"
   ],
   "eeb408b0b88e": [
     "2026-12-17T12:00:00Z",
@@ -36356,8 +36356,8 @@
   "1621ef9a742e": [
     "2026-12-17T11:45:05Z",
     "An mRNA Vaccine Shows Promise for Bladder Cancer",
-    "New York Times Business",
-    "business"
+    "New York Times Science",
+    "science"
   ],
   "2c4b472be00d": [
     "2026-12-17T11:45:00Z",
@@ -36416,8 +36416,8 @@
   "3747fa1c1347": [
     "2026-12-17T10:06:00Z",
     "'Walking soccer' keeps athletes on the field into old age",
-    "NPR News",
-    "general"
+    "NPR Health",
+    "health"
   ],
   "b0ad83edadc5": [
     "2026-12-17T10:02:36Z",
@@ -36457,7 +36457,7 @@
   ],
   "d9bcdcf19ba9": [
     "2026-12-17T10:00:00Z",
-    "WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
+    "Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
     "NPR Business",
     "business"
   ],
@@ -36562,5 +36562,437 @@
     "Companies Fear the ‘Patchpocalypse.’ This Startup Wants to Help Them Fight It.",
     "WSJ Business",
     "business"
+  ],
+  "85f50502dd45": [
+    "2026-12-17T19:20:04Z",
+    "GPU-accelerated 3D simulator models complex underground fluid flow in just over 10 minutes",
+    "Phys.org",
+    "science"
+  ],
+  "fc6fdf53bec5": [
+    "2026-12-17T19:20:01Z",
+    "A century of quantum spin: From probing protons to searching for dark matter",
+    "Phys.org",
+    "science"
+  ],
+  "b3e1eb6f2758": [
+    "2026-12-17T19:19:19Z",
+    "Lutnick Blames Bessent and Everyone but Himself for Nvidia Chips Sold to China",
+    "New York Times Business",
+    "business"
+  ],
+  "f91c9765cd16": [
+    "2026-12-17T19:19:00Z",
+    "RSNA: AI performance hinges on more than benchmark scores",
+    "AuntMinnie Europe",
+    "industry"
+  ],
+  "76c2dcb2760a": [
+    "2026-12-17T19:15:02Z",
+    "When Will New Epstein Files Be Released? It Could Take Awhile.",
+    "New York Times",
+    "general"
+  ],
+  "6daf1eb103ed": [
+    "2026-12-17T19:15:00Z",
+    "Cybersecurity stocks could see another huge year in 2027 — and these three are favored picks",
+    "MarketWatch",
+    "business"
+  ],
+  "a1895abb8b2e": [
+    "2026-12-17T19:09:20Z",
+    "Epstein Victims Sue Justice Department to Slow Down Release of More Files",
+    "New York Times Business",
+    "business"
+  ],
+  "cf039bb331e5": [
+    "2026-12-17T19:06:01Z",
+    "NYC Is Set to Approve Changes Aimed at Regulating Amazon Deliveries",
+    "New York Times",
+    "general"
+  ],
+  "b98284c21d1c": [
+    "2026-12-17T19:04:49Z",
+    "What to Know About the Historic Decline in U.S. Immigration",
+    "New York Times",
+    "general"
+  ],
+  "6f6bc3707744": [
+    "2026-12-17T19:04:18Z",
+    "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
+    "NPR News",
+    "general"
+  ],
+  "dada45a08930": [
+    "2026-12-17T19:02:32Z",
+    "Publishers Share Anthropic Settlement with Authors",
+    "Locus",
+    "sff"
+  ],
+  "c25b82618372": [
+    "2026-12-17T19:00:11Z",
+    "Shared set of genes influences boldness and social behavior in dogs and humans",
+    "Phys.org",
+    "science"
+  ],
+  "0242e490a54a": [
+    "2026-12-17T19:00:09Z",
+    "Climate shapes bedrock rivers more than tectonics do, global study finds",
+    "Phys.org",
+    "science"
+  ],
+  "bff520f28467": [
+    "2026-12-17T19:00:00Z",
+    "How Christmas church bells ring in hidden mathematical patterns",
+    "Scientific American",
+    "science"
+  ],
+  "8e3c3a6ac7ab": [
+    "2026-12-17T19:00:00Z",
+    "Humans settled in Arabia more than 100,000 years ago, stone tools suggest — but a climatic shift doomed them to fail",
+    "Live Science",
+    "science"
+  ],
+  "e4149bcc99a2": [
+    "2026-12-17T19:00:00Z",
+    "Gold Futures Bounce Back As U.S. Dollar Relents",
+    "WSJ Markets",
+    "business"
+  ],
+  "4b5f58f88601": [
+    "2026-12-17T19:00:00Z",
+    "A Web of Witchcraft and Friendship: Dreamweaving by O.O. Sangoyomi",
+    "Reactor",
+    "sff"
+  ],
+  "350772024409": [
+    "2026-12-17T18:57:49Z",
+    "Evan Gershkovich, U.S. Journalist Imprisoned in Russia, Joins The Atlantic",
+    "New York Times Business",
+    "business"
+  ],
+  "189e90c98222": [
+    "2026-12-17T18:55:00Z",
+    "Coal mining is sinking the Great Wall of China",
+    "Scientific American",
+    "science"
+  ],
+  "eee757a9a1a6": [
+    "2026-12-17T18:54:19Z",
+    "Physicists are planning a new, giant telescope beneath Antarctica to search for mysterious 'ghost' particles — and it's 8 times bigger than the last one",
+    "Live Science",
+    "science"
+  ],
+  "b37675d9a0f8": [
+    "2026-12-17T18:49:00Z",
+    "Last-Minute Import Surge Pushes Busiest U.S. Ports Toward Record Year",
+    "WSJ Business",
+    "business"
+  ],
+  "e3d7346ce673": [
+    "2026-12-17T18:48:54Z",
+    "Takeaways From Lutnick’s Senate Testimony on Nvidia and Megaspeed",
+    "New York Times",
+    "general"
+  ],
+  "5321d6feb6a6": [
+    "2026-12-17T18:42:29Z",
+    "Trump Fires Tammy Bruce as Deputy U.N. Ambassador",
+    "New York Times",
+    "general"
+  ],
+  "48cf2d5728e9": [
+    "2026-12-17T18:40:00Z",
+    "Jeep Maker Stellantis Was in Disarray. Now It’s Getting Even Worse.",
+    "WSJ Business",
+    "business"
+  ],
+  "9f3801a8ccbc": [
+    "2026-12-17T18:37:05Z",
+    "Blanche Vows to Fight New Epstein Law in Court If Trump Veto Is Overridden",
+    "New York Times",
+    "general"
+  ],
+  "f2ab40f58d3c": [
+    "2026-12-17T18:36:14Z",
+    "Key moments: Lutnick grilled in Senate over Nvidia chips",
+    "BBC News",
+    "general"
+  ],
+  "af8252ffa7e1": [
+    "2026-12-17T18:31:52Z",
+    "Comedian Rhod Gilbert paid off my overdraft, says BBC's Elis James",
+    "BBC Health",
+    "health"
+  ],
+  "645b9fe0ef5f": [
+    "2026-12-17T18:26:09Z",
+    "Analysis: Trump faces fresh Republican fury as Epstein backlash erupts again",
+    "BBC News",
+    "general"
+  ],
+  "f49b2b6b19a5": [
+    "2026-12-17T18:26:00Z",
+    "We used AI to plan a trip to Italy on our Social Security budget — and saved hundreds of dollars",
+    "MarketWatch",
+    "business"
+  ],
+  "3f07ba8b85f5": [
+    "2026-12-17T18:25:13Z",
+    "In combative Senate Banking Committee hearing, Lutnick defends his approach to Nvidia",
+    "NPR Business",
+    "business"
+  ],
+  "abe583889b70": [
+    "2026-12-17T18:23:24Z",
+    "Congress Sends Bill Banning Chinese Cars to Trump",
+    "New York Times Business",
+    "business"
+  ],
+  "4dc6d530b568": [
+    "2026-12-17T18:22:00Z",
+    "Learjet That Crashed in Florida Plunged at 50,000 Feet a Minute, Investigators Say",
+    "New York Times",
+    "general"
+  ],
+  "dcba0d836f3b": [
+    "2026-12-17T18:18:23Z",
+    "Immigration in Outright Decline, for First Time Since 1930s",
+    "New York Times",
+    "general"
+  ],
+  "e440abfc3c5c": [
+    "2026-12-17T18:06:00Z",
+    "U.S. Population Growth Stalls as More People Leave Nation Than Arrive",
+    "Wall Street Journal",
+    "general"
+  ],
+  "db73e1159313": [
+    "2026-12-17T18:06:00Z",
+    "The U.S. population just grew at the slowest pace in more than a century",
+    "WSJ Business",
+    "business"
+  ],
+  "f718c74ba757": [
+    "2026-12-17T18:01:18Z",
+    "Steven Spielberg's Sci-Fi Box Office Flop Gets a Second Life as an Awards Contender",
+    "Polygon",
+    "sff"
+  ],
+  "0a92613b3442": [
+    "2026-12-17T17:58:01Z",
+    "'Paradise' Season 3 Release Date, Cast, And Plot For The Sci-Fi Show's Final Season",
+    "Inverse",
+    "sff"
+  ],
+  "520f6c06212c": [
+    "2026-12-17T17:46:04Z",
+    "Nigeria hit by nationwide blackouts after power grid collapse",
+    "BBC News",
+    "general"
+  ],
+  "9ae5ac0f958e": [
+    "2026-12-17T17:45:10Z",
+    "Spartacus: House of Ashur Will Return for a Second Season After All—On a Different Streamer",
+    "Reactor",
+    "sff"
+  ],
+  "491f102fac71": [
+    "2026-12-17T17:35:36Z",
+    "Lucasfilm Quietly Pushes Star Wars Andor Prequel Back to 2028",
+    "Polygon",
+    "sff"
+  ],
+  "2de8319b38ec": [
+    "2026-12-17T17:33:48Z",
+    "Anthropic Releases a Trove of Hypotheses in Biology, Generated by A.I.",
+    "New York Times Science",
+    "science"
+  ],
+  "808b10fe40a3": [
+    "2026-12-17T17:29:07Z",
+    "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live",
+    "Space.com",
+    "science"
+  ],
+  "a4ce96f952ec": [
+    "2026-12-17T17:28:47Z",
+    "Federal watchdog finds safety lapses in CBP vehicle pursuits, dozens of which turned deadly",
+    "Stateline",
+    "general"
+  ],
+  "352153c2fc9f": [
+    "2026-12-17T17:20:08Z",
+    "Using machine learning to assess anchorage points for bone screws",
+    "Medical Xpress Radiology",
+    "industry"
+  ],
+  "c2ad49231e8f": [
+    "2026-12-17T17:13:58Z",
+    "Northern Coalsack Nebula",
+    "NASA",
+    "science"
+  ],
+  "c770d2e27f93": [
+    "2026-12-17T17:07:04Z",
+    "Nuclear fusion record smashed as Chinese company sustains superhot plasma for 5.5 hours",
+    "Live Science",
+    "science"
+  ],
+  "87291ebddb58": [
+    "2026-12-17T17:03:02Z",
+    "We've cracked the physics of flying cars — so why haven't they taken off?",
+    "Live Science",
+    "science"
+  ],
+  "882601d6c705": [
+    "2026-12-17T17:00:00Z",
+    "Judging the Fictional Books of Grand Theft Auto VI By Their Covers",
+    "Reactor",
+    "sff"
+  ],
+  "16ffc77b27cb": [
+    "2026-12-17T17:00:00Z",
+    "Frank Herbert Wrote a Sci-Fi Saga That Deserves the Same Treatment As Dune",
+    "Den of Geek",
+    "sff"
+  ],
+  "d2794cc38e65": [
+    "2026-12-17T16:54:29Z",
+    "STAT+: Kennedy gives health department employees extra days off for the holidays",
+    "STAT",
+    "health"
+  ],
+  "0b078c4e5cea": [
+    "2026-12-17T16:53:00Z",
+    "Canada’s Bank Regulator Maintains Capital Buffer for Country’s Big Banks",
+    "WSJ Markets",
+    "business"
+  ],
+  "6647ef55655b": [
+    "2026-12-17T16:52:46Z",
+    "NASA Updates Exploration Architecture to Align with Space Policy",
+    "NASA",
+    "science"
+  ],
+  "ed491010f21e": [
+    "2026-12-17T16:52:38Z",
+    "Fugitive Doc Caught; $99M Malpractice Award; Ob/Gyn Faces Perjury Charge",
+    "MedPage Today",
+    "health"
+  ],
+  "a8ed5e5a3b3a": [
+    "2026-12-17T16:34:58Z",
+    "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
+    "NPR News",
+    "general"
+  ],
+  "92faf9e71e8c": [
+    "2026-12-17T16:00:00Z",
+    "After taking abortion pills, most who go to the doctor want to know the drugs worked",
+    "NPR News",
+    "general"
+  ],
+  "afcb31c659e0": [
+    "2026-12-17T16:00:00Z",
+    "Excitement and career anxiety were mixed at a major AI conference",
+    "Science News",
+    "science"
+  ],
+  "52a2f53b44d3": [
+    "2026-12-17T16:00:00Z",
+    "Was the Star of Bethlehem real? A physicist rules out popular astronomical explanations",
+    "Scientific American",
+    "science"
+  ],
+  "f795cc8a9ac7": [
+    "2026-12-17T16:00:00Z",
+    "The Life and Adventures of Santa Claus: Santa’s High Fantasy Origin Story Is an Overlooked Classic",
+    "Reactor",
+    "sff"
+  ],
+  "7d5ec1e3834b": [
+    "2026-12-17T16:00:00Z",
+    "The DLC-ification of Blockbusters Like Avengers: Doomsday Needs to Stop",
+    "Den of Geek",
+    "sff"
+  ],
+  "b8e2f6b56716": [
+    "2026-12-17T15:51:54Z",
+    "Anti-Abortion Centers' Claims of Abortion Pill Reversals Are False, Judge Rules",
+    "MedPage Today",
+    "health"
+  ],
+  "c284be9c124b": [
+    "2026-12-17T15:36:38Z",
+    "The Spare Promises to Flip Fairy Tales on Their Heads",
+    "Reactor",
+    "sff"
+  ],
+  "427c2ae8cbc1": [
+    "2026-12-17T15:28:34Z",
+    "Multiple Sclerosis Burden Is Growing Throughout the U.S.",
+    "MedPage Today",
+    "health"
+  ],
+  "46f40ff88932": [
+    "2026-12-17T15:16:50Z",
+    "STAT+: CDC backs vaccines in measles fight",
+    "STAT",
+    "health"
+  ],
+  "43513b05a2ad": [
+    "2026-12-17T15:00:00Z",
+    "Satellites spot hidden wildfires in the Amazon | Space photo of the day for Dec. 17, 2026",
+    "Space.com",
+    "science"
+  ],
+  "9ea756b4c131": [
+    "2026-12-17T14:57:00Z",
+    "Micron to Invest $25 Billion in Advanced Packing Site in New York",
+    "WSJ Markets",
+    "business"
+  ],
+  "4b0361cbcd3b": [
+    "2026-12-17T14:42:27Z",
+    "States look to fine Walmart, Amazon for low-wage workers on Medicaid",
+    "Stateline",
+    "general"
+  ],
+  "bdff41538032": [
+    "2026-12-17T14:40:01Z",
+    "STAT+: GSK, RA Capital’s China ‘NewCo’ bet on competing lung disease molecules",
+    "STAT",
+    "health"
+  ],
+  "7cc40a2a33a8": [
+    "2026-12-17T14:37:15Z",
+    "Dr. Oz's Ethics Snafu; 20 Measles Deaths; Pioneering Cardiologist Dies",
+    "MedPage Today",
+    "health"
+  ],
+  "d2e7f82af38c": [
+    "2026-12-17T14:33:15Z",
+    "Trump administration doubles down on push to exclude some noncitizens from census count",
+    "Stateline",
+    "general"
+  ],
+  "c21e64df558a": [
+    "2026-12-17T09:12:00Z",
+    "99th Oscars Shortlists Announced for 12 Award Categories",
+    "File 770",
+    "sff"
+  ],
+  "a0257efc2287": [
+    "2026-12-17T01:25:00Z",
+    "U.S. company moves to fix sickle cell disease mutations directly in patients",
+    "Science",
+    "science"
+  ],
+  "aee47153059f": [
+    "2026-12-17T00:00:00Z",
+    "No oxygen? No problem! Simplifying the synthesis of anaerobic proteins",
+    "Nature",
+    "science"
   ]
 }
