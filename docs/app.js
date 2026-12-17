@@ -105,7 +105,8 @@ function fullTextOf(it) {
   return null;
 }
 const FT_WHERE = { PMC: "PubMed Central", publisher: "the journal’s free version", repository: "a free copy (Unpaywall)", library: "your library" };
-const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : (many || one + "s")}`;
+// (a count that isn't a number, from a damaged file, reads as 0 rather than stopping the page)
+const plural = (n, one, many) => { n = Number.isFinite(n) ? n : 0; return `${n.toLocaleString()} ${n === 1 ? one : (many || one + "s")}`; };
 
 let toastTimer;
 function toast(msg) {
@@ -481,15 +482,24 @@ function tidyItem(x, need) {
   for (const f of TIDY_LIST) if (x[f] != null && !(Array.isArray(x[f]) && (f === "extras" || x[f].every((v) => typeof v === "string")))) delete x[f];
   for (const f of TIDY_OBJ) if (x[f] != null && (typeof x[f] !== "object" || Array.isArray(x[f]))) delete x[f];
   if (x.conclusion && typeof x.conclusion.text !== "string") delete x.conclusion;
+  if (x.conclusion) for (const f of ["label", "kind"]) if (x.conclusion[f] != null && typeof x.conclusion[f] !== "string") delete x.conclusion[f];
   if (x.design) x.design.badges = Array.isArray(x.design.badges) ? x.design.badges.filter((b) => b && typeof b === "object" && typeof b.label === "string") : [];
   return x;
 }
 const tidyList = (l, need) => (Array.isArray(l) ? l.map((x) => tidyItem(x, need)).filter(Boolean) : []);
+// the entries of an object that pass ok(), as an object (nothing, if it isn't one)
+const keepWhere = (o, ok) => Object.fromEntries(Object.entries(o && typeof o === "object" && !Array.isArray(o) ? o : {}).filter(([, v]) => ok(v)));
+const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const tidyDict = (o, need) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).map(([k, x]) => [k, tidyItem(x, need)]).filter(([, x]) => x));
 function tidyData(path, d) {
   const name = (String(path).match(/(?:^|\/)data\/(\w+)\.json/) || [])[1];
   if (!d || typeof d !== "object" || !name) return d;
-  if (name === "feed") d.items = tidyList(d.items, ["pmid", "title"]);
+  if (name === "feed") {
+    d.items = tidyList(d.items, ["pmid", "title"]);
+    // the areas (NM, Body…) and the organ systems' names, which chips and labels show
+    if (d.areas != null) d.areas = keepWhere(d.areas, isObj);
+    if (d.systems != null) d.systems = keepWhere(d.systems, (v) => typeof v === "string" && v);
+  }
   else if (name === "news") {
     d.items = tidyList(d.items, ["id", "title", "link", "date"]);
     const story = (st) => st && typeof st === "object" && typeof st.title === "string" && st.title && Array.isArray(st.sources) && Array.isArray(st.items);
@@ -502,7 +512,48 @@ function tidyData(path, d) {
       }
     }
   }
-  else if (name === "horizon") d.events = tidyList(d.events, ["id", "start", "title"]);
+  else if (name === "horizon") {
+    d.events = tidyList(d.events, ["id", "start", "title"]);
+    if (d.sources != null) d.sources = keepWhere(d.sources, isObj);          // how each source's last update went
+  }
+  else if (name === "radar") {
+    const nums = (o, fs) => { for (const f of fs) if (o[f] != null && !Number.isFinite(o[f])) delete o[f]; };
+    const strs = (o, fs) => { for (const f of fs) if (o[f] != null && typeof o[f] !== "string") delete o[f]; };
+    const lists = (o, fs) => { for (const f of fs) if (o[f] != null && !Array.isArray(o[f])) delete o[f]; };
+    const obj = isObj;
+    // research counts: last year's papers and the growth on the year before, or nothing
+    const research = (r) => (obj(r) && Number.isFinite(r.last) && Number.isFinite(r.growth) && Array.isArray(r.years) && r.years.length
+      && r.years.every((y) => Array.isArray(y) && Number.isFinite(y[0]) && Number.isFinite(y[1])) ? r : null);       // (years: [year, papers])
+    d.topics = (Array.isArray(d.topics) ? d.topics : []).filter((t) => obj(t) && typeof t.id === "string" && t.id && typeof t.name === "string" && t.name);
+    for (const t of d.topics) {
+      strs(t, ["origin", "added", "why", "retire_on", "research_at"]);
+      lists(t, ["words"]);
+      // research papers and preprints on the topic: a title each, and text where text belongs
+      for (const f of ["papers", "preprints"]) if (t[f] != null) t[f] = tidyList(t[f], ["title"]).map((x) => { strs(x, ["venue"]); nums(x, ["cites"]); return x; });
+      if (t.momentum != null) {
+        if (!obj(t.momentum)) delete t.momentum;
+        else {
+          nums(t.momentum, ["month", "usual"]); strs(t.momentum, ["status"]); lists(t.momentum, ["weeks"]);
+          if (t.momentum.month == null) t.momentum.month = 0;
+          if (t.momentum.weeks && !t.momentum.weeks.every(Number.isFinite)) t.momentum.weeks = t.momentum.weeks.map((n) => (Number.isFinite(n) ? n : 0));
+        }
+      }
+      if (t.research != null) t.research = research(t.research);
+      // each development: a headline and the outlets that carried it
+      t.developments = tidyList(t.developments, ["id", "title"]).filter((x) => {
+        x.sources = Array.isArray(x.sources) ? x.sources.filter((y) => typeof y === "string" && y) : [];
+        strs(x, ["updated", "label"]); lists(x, ["items", "copies"]); nums(x, ["n"]);
+        return x.sources.length > 0;
+      });
+    }
+    d.spotted = (Array.isArray(d.spotted) ? d.spotted : []).filter((c) => obj(c) && typeof c.term === "string" && c.term && typeof c.key === "string" && c.key);
+    for (const c of d.spotted) {
+      nums(c, ["count", "prior", "publishers", "weeks", "need"]); strs(c, ["kind"]);
+      if (c.examples != null) c.examples = tidyList(c.examples, ["title", "date"]);         // headlines: a title and a date each
+      if (c.research != null) c.research = research(c.research);
+    }
+    if (d.settings != null && !obj(d.settings)) delete d.settings;
+  }
   else if (name === "watch") { d.events = tidyList(d.events, ["id", "title"]); if (d.dates != null) d.dates = tidyList(d.dates, ["id", "start", "title"]); }
   else if (name === "important" || name === "library" || name === "explore") {
     if (d.papers != null) d.papers = tidyDict(d.papers, ["pmid", "title"]);
@@ -510,7 +561,26 @@ function tidyData(path, d) {
       d.topics = (Array.isArray(d.topics) ? d.topics : []).filter((t) => t && typeof t === "object" && typeof t.id === "string" && typeof t.name === "string");
       for (const t of d.topics) {
         if (!t.windows || typeof t.windows !== "object" || Array.isArray(t.windows)) t.windows = {};
-        for (const w of Object.values(t.windows)) if (w && typeof w === "object") for (const f of ["top", "guidelines"]) if (w[f] != null && !Array.isArray(w[f])) delete w[f];
+        if (t.years != null && !Array.isArray(t.years)) delete t.years;
+        for (const w of Object.values(t.windows)) {
+          if (!w || typeof w !== "object") continue;
+          for (const f of ["top", "guidelines"]) if (w[f] != null && !Array.isArray(w[f])) delete w[f];
+          // counts and rates are numbers or nothing (a missing one reads as 0, or "no change" for growth)
+          for (const f of ["recent", "prior", "growth", "raw_growth", "influence", "cited_share", "high_rcr"]) if (w[f] != null && !Number.isFinite(w[f])) delete w[f];
+        }
+      }
+      // phrases rising and fading in titles, per window: each needs its words and its counts
+      for (const w of Object.values(d.terms && typeof d.terms === "object" ? d.terms : {})) {
+        if (!w || typeof w !== "object" || Array.isArray(w)) continue;          // (terms.years is the list of years)
+        for (const f of ["emerging", "fading"]) {
+          if (w[f] == null) continue;
+          w[f] = (Array.isArray(w[f]) ? w[f] : []).filter((t) => t && typeof t === "object" && typeof t.term === "string" && t.term
+            && Number.isFinite(t.recent) && Number.isFinite(t.prior) && Number.isFinite(t.ratio));
+          for (const t of w[f]) {
+            if (t.years != null && !Array.isArray(t.years)) delete t.years;
+            if (t.examples != null) t.examples = Array.isArray(t.examples) ? t.examples.filter((e) => e && typeof e === "object" && typeof e.pmid === "string" && e.pmid) : [];
+          }
+        }
       }
       for (const lists of Object.values(d.lists && typeof d.lists === "object" ? d.lists : {})) {      // each window's trend lists: topic ids
         if (lists && typeof lists === "object") for (const [k, v] of Object.entries(lists)) if (!Array.isArray(v)) delete lists[k];
@@ -2558,6 +2628,7 @@ function closeTopic() {
 
 // ── news ───────────────────────────────────────────────────────────────────
 function agoShort(iso) {
+  if (typeof iso !== "string" || !iso) return "";              // no date (a damaged file): nothing, rather than an error
   const h = (Date.now() - new Date(iso).getTime()) / 36e5;
   if (h < 1) return "now";
   if (h < 24) return `${Math.round(h)} h`;

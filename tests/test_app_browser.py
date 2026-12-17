@@ -232,6 +232,63 @@ def test_data_files_pass_the_tidier_unchanged(app):
     assert changed == []
 
 
+DEEP_STEPS = {
+    "explore": ["switchTab('explore')", "S.win = 1; renderExplore(true)", "S.win = 5; renderExplore(true)", "S.win = 2; renderExplore(true)",
+                "document.querySelectorAll('#view-explore .row button[aria-expanded]').forEach((b) => b.click())",
+                "(S.explore?.topics || []).slice(0, 3).forEach((t) => { openTopic(t.id); closeTopic(); })"],
+    "radar": ["openRadar()", "(S.radar?.topics || []).slice(0, 8).forEach((t) => openRadar(t.id))",
+              "(S.radar?.spotted || []).slice(0, 4).forEach((c) => openSpotted(c))", "closeSheet(); closeTopic()",
+              "S.kind = 'today'; switchTab('feed'); refreshFeed()"],
+    "feed": ["S.kind = 'papers'; refreshFeed()", "document.querySelector('#view-feed').scrollTop = 1e6",
+             "S.kind = 'important'; refreshFeed()", "S.system = 'liver'; refreshFeed()", "S.system = 'all'; S.kind = 'today'; refreshFeed()", "openInfo()"],
+}
+
+
+@pytest.mark.parametrize("name, seed", [(f, s) for f in ("explore", "radar", "feed") for s in (5003, 5011, 5024, 5049)])
+def test_damaged_file_deeper_views(browser, site, name, seed):
+    """One file with more damage (a field gone, or null, "", [], 0 or {} in its place), through the views that
+    read it most closely: Explore's windows, phrases and topics; Radar's topics and phrases; Papers in colour."""
+    import json
+    import random
+    rng = random.Random(seed)
+
+    def damage(x, depth=0):
+        if isinstance(x, dict):
+            if depth > 0 and x and rng.random() < 0.06:
+                k = rng.choice(list(x)); what = rng.choice(["del", None, "", [], 0, {}])
+                if what == "del":
+                    del x[k]
+                else:
+                    x[k] = what
+            for v in list(x.values()):
+                damage(v, depth + 1)
+        elif isinstance(x, list):
+            for v in x:
+                damage(v, depth + 1)
+        return x
+    body = json.dumps(damage(json.loads((DOCS / "data" / f"{name}.json").read_text())))
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def route(r):
+        u = r.request.url
+        if not u.startswith(site):
+            return r.abort()
+        if f"/data/{name}.json" in u:
+            return r.fulfill(status=200, content_type="application/json", body=body)
+        return r.continue_()
+    page.route("**/*", route)
+    page.goto(site, wait_until="networkidle")
+    page.wait_for_function("typeof S === 'object' && !!S.feed", timeout=20000)
+    for js in DEEP_STEPS[name]:
+        r = run(page, f"(() => {{ try {{ {js}; }} catch (e) {{ return String(e); }} }})()", 120)
+        assert not r, f"{js}: {r}"
+    ctx.close()
+    assert not errors, f"page errors: {errors[:3]}"
+
+
 def test_damaged_data_doesnt_blank_the_app(browser, site):
     """A few odd items in the news, papers and Coming up files (a title that isn't text, an event with no date)."""
     import json
