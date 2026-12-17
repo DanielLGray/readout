@@ -6,17 +6,6 @@ X-WR-CALNAME:Readout: Coming up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:oscar-shortlists-2026@readout
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Oscar shortlists announced
-DESCRIPTION:The first narrowing of the field in several categories. Source
- : The Academy.
-URL:https://press.oscars.org/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:rno-jfk-jetblue-2026-holidays@readout
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -272,6 +261,19 @@ DESCRIPTION:At 12:24 PM Reno time: the darkest nights of the month for sta
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:movie-1151265@readout
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Cloud Girl
+DESCRIPTION:Animation\, Adventure\, Fantasy The adventures of a young girl
+  named Providence\, who is entrusted with a magic quill that makes everyt
+ hing she writes come true. Faced with this incredible power\, she has to 
+ choose between living her dreams and saving the world. Source: TMDB.
+URL:https://www.imdb.com/title/tt20259240/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bls-jobs-report-2027-01-08@readout
 DTSTAMP:20270108T133000Z
 DTSTART:20270108T133000Z
@@ -482,21 +484,6 @@ URL:https://www.bea.gov/news/schedule
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:movie-920167@readout
-DTSTAMP:20270129T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:Witch on the Holy Night
-DESCRIPTION:Animation\, Fantasy\, Drama Aoko Aozaki\, an ordinary high sch
- ool girl\, is actually a Magician who lives in the modern world...though 
- she is still only an apprentice. As she spends her days living alongside 
- her housemate\, Alice Kuonji\, striving to become a full-fledged Magician
- ...she meets a boy\, beginning of one young girl's story — the tale of 
- a Witch. Source: TMDB.
-URL:https://www.imdb.com/title/tt31970593/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:launch-d3bd7fb2-fac6-49fc-ae52-cee07d2fde67@readout
 DTSTAMP:20270130T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -652,10 +639,10 @@ DTSTAMP:20270212T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Narnia: The Magician's Nephew
-DESCRIPTION:Fantasy\, Adventure\, Family Two children discover a wood full
-  of pools leading to other worlds. One takes them to a dead city beneath 
- a dying sun\, where they wake a queen who exterminated its population and
-  accidentally bring her back to London. Source: TMDB.
+DESCRIPTION:Action\, Fantasy\, Family Two children discover a wood full of
+  pools leading to other worlds. One takes them to a dead city beneath a d
+ ying sun\, where they wake a queen who exterminated its population and ac
+ cidentally bring her back to London. Source: TMDB.
 URL:https://www.imdb.com/title/tt9077514/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -2493,6 +2480,19 @@ DESCRIPTION:Last day for this year's 401(k) and 403(b) payroll contributio
  ns\, charitable gifts and required minimum distributions Deductible gifts
   have to be made (or mailed) by December 31. Check your FSA's own deadlin
  e: some plans give a grace period. Source: Calendar.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:buys-2028-01@readout
+DTSTAMP:20280101T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Good buys in January
+DESCRIPTION:TVs (last year's models\, before the Super Bowl)\, bedding and
+  linens\, fitness gear\, winter clothing on clearance The pattern consume
+ r sites (Consumer Reports\, NerdWallet and others) report year after year
+ : discounts follow new models\, holidays and the seasons. Source: Consume
+ r price patterns.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
