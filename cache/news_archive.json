@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "ACR (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -28484,8 +28484,8 @@
   "d46cc97cfb02": [
     "2026-12-11T16:20:04Z",
     "FAPI PET outperforms CT in detecting peritoneal tumors in ovarian cancer patients",
-    "SNMMI (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "44eceb460f4e": [
     "2026-12-11T16:20:01Z",
@@ -29528,8 +29528,8 @@
   "34b289443903": [
     "2026-12-10T21:49:53Z",
     "Can Parkinson’s Be Stopped When It First Starts?",
-    "New York Times Science",
-    "science"
+    "New York Times Health",
+    "health"
   ],
   "1b6a5960dc00": [
     "2026-12-10T17:50:00Z",
@@ -31652,8 +31652,8 @@
   "550e400b78bc": [
     "2026-12-14T18:07:08Z",
     "Will Congress Give Shelter Dogs and Cats a Treat for the Holidays?",
-    "New York Times Business",
-    "business"
+    "New York Times Health",
+    "health"
   ],
   "9d92b814ee11": [
     "2026-12-14T18:02:49Z",
@@ -32912,8 +32912,8 @@
   "a10aed2a3e1e": [
     "2026-12-15T10:00:00Z",
     "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
-    "NPR News",
-    "general"
+    "NPR Health",
+    "health"
   ],
   "92bbff822e36": [
     "2026-12-15T10:00:00Z",
@@ -34884,8 +34884,8 @@
     "business"
   ],
   "f1f82a8a2f79": [
-    "2026-12-16T15:24:44Z",
-    "US Supreme Court agrees to hear Trump's appeal in E Jean Carroll case",
+    "2026-12-16T21:50:42Z",
+    "US Supreme Court to review E Jean Carroll judgement against Trump",
     "BBC News",
     "general"
   ],
@@ -34962,7 +34962,7 @@
     "general"
   ],
   "fe11b5fa8fee": [
-    "2026-12-16T14:21:19Z",
+    "2026-12-16T21:19:07Z",
     "Proposed Legislation Would Prohibit Betting on Drug Trials and Approvals",
     "New York Times Business",
     "business"
@@ -35623,7 +35623,7 @@
   ],
   "10ec5b10369a": [
     "2026-12-17T06:10:50Z",
-    "Trump vetoes Epstein files bill minutes before deadline",
+    "Congress to vote on overriding Trump after he vetoes new Epstein bill",
     "BBC News",
     "general"
   ],
@@ -35695,7 +35695,7 @@
   ],
   "4023d58adef9": [
     "2026-12-17T04:18:39Z",
-    "Restaurants and Diners in Limbo as Online Reservation System Goes Dark",
+    "Restaurants and Diners Are Left in Limbo as Online Reservation System Goes Down",
     "New York Times Business",
     "business"
   ],
@@ -35767,7 +35767,7 @@
   ],
   "dbeef01c7dec": [
     "2026-12-17T01:58:00Z",
-    "The Extensive Efforts to Protect Immigration Agents Who Shoot Someone",
+    "Deporting Witnesses and Withholding Evidence: How ICE Agents Are Shielded From Scrutiny",
     "Wall Street Journal",
     "general"
   ],
@@ -36070,5 +36070,497 @@
     "Delivery driver tells of 'vulnerable' and 'stressful' conditions for women",
     "BBC Health",
     "health"
+  ],
+  "d38a4fe15d03": [
+    "2026-12-17T14:27:00Z",
+    "Missed RMDs cost Americans over $1 billion a year. Here’s an easy fix.",
+    "MarketWatch",
+    "business"
+  ],
+  "fdcb72a7a9b4": [
+    "2026-12-17T14:22:00Z",
+    "Clean Cooking Eclipses Climate Change for World Leaders",
+    "WSJ Business",
+    "business"
+  ],
+  "efa62bc53dae": [
+    "2026-12-17T14:20:08Z",
+    "DNA swabs hint at rainforest vultures' truly varied diets, from tiny opossums to sperm whales",
+    "Phys.org",
+    "science"
+  ],
+  "f623db926616": [
+    "2026-12-17T14:20:06Z",
+    "The first 90 seconds of the Manhattan Beach quake show how soft ground redirected shaking",
+    "Phys.org",
+    "science"
+  ],
+  "f023e7590f07": [
+    "2026-12-17T14:20:01Z",
+    "Personalized breast cancer screening could allow nearly 9 in 10 women to undergo fewer mammograms",
+    "Medical Xpress Radiology",
+    "industry"
+  ],
+  "f4adb6adecff": [
+    "2026-12-17T14:17:00Z",
+    "U.S. Jobless Claims Drop",
+    "WSJ Business",
+    "business"
+  ],
+  "d7d5260e65f5": [
+    "2026-12-17T14:15:54Z",
+    "European Central Bank Raises Rates for Third Time This Year",
+    "New York Times Business",
+    "business"
+  ],
+  "8c38c4cf65f5": [
+    "2026-12-17T14:15:01Z",
+    "What’s in the Epstein Bill Trump Vetoed?",
+    "New York Times",
+    "general"
+  ],
+  "7162d5a3530f": [
+    "2026-12-17T14:14:00Z",
+    "Oil Climbs 3% as Shipping Attacks Threaten Resilient Gulf Flows",
+    "WSJ Business",
+    "business"
+  ],
+  "2ce014eaeb7f": [
+    "2026-12-17T14:11:52Z",
+    "Dads learn how to do their daughters' hair",
+    "BBC Health",
+    "health"
+  ],
+  "339103b8e61d": [
+    "2026-12-17T14:09:00Z",
+    "The two months that could shape Jensen Huang’s future at Nvidia. Here’s why Lutnick’s testimony matters.",
+    "MarketWatch",
+    "business"
+  ],
+  "c87ce42d847a": [
+    "2026-12-17T14:04:00Z",
+    "Stellantis Recalls Nearly 88,000 Chrysler Vehicles Over Air Bag, Brake Issues, NHTSA Says",
+    "WSJ Business",
+    "business"
+  ],
+  "a8cde5b0fd0c": [
+    "2026-12-17T14:03:48Z",
+    "TikTok fined €1.9bn and told to stop 'addictive features'",
+    "BBC News",
+    "general"
+  ],
+  "ab4ecc79afed": [
+    "2026-12-17T14:03:00Z",
+    "Lutnick defends his handling of Nvidia’s advanced chips at Senate hearing, touting his ‘much, much stronger’ rules",
+    "MarketWatch",
+    "business"
+  ],
+  "eab902f8f558": [
+    "2026-12-17T14:02:00Z",
+    "U.S. Import Prices Increased in November",
+    "WSJ Markets",
+    "business"
+  ],
+  "d8c5fd0cb56c": [
+    "2026-12-17T14:01:48Z",
+    "UK Leader Burnham Vows to Abolish House of Lords and Replace With Elected Senate",
+    "New York Times",
+    "general"
+  ],
+  "35aa3c5872e0": [
+    "2026-12-17T14:00:01Z",
+    "Ready to move, but to where? Flood-weary coastal residents face few options",
+    "Phys.org",
+    "science"
+  ],
+  "152851dd811c": [
+    "2026-12-17T14:00:00Z",
+    "For a galactic getaway, build a stellar engine",
+    "Science News",
+    "science"
+  ],
+  "8519227aad2a": [
+    "2026-12-17T13:59:57Z",
+    "STAT+: Epic’s lobbying over AI laws in its home state",
+    "STAT",
+    "health"
+  ],
+  "ccd0551272c8": [
+    "2026-12-17T13:49:00Z",
+    "U.S. Stock Futures Rise, Putting Major Indexes Back on Course for 2026 Gains",
+    "WSJ Markets",
+    "business"
+  ],
+  "d3bc1ad66d5b": [
+    "2026-12-17T13:47:01Z",
+    "Tech failures are inevitable – the disruptions they cause don’t have to be",
+    "The Conversation Economy",
+    "business"
+  ],
+  "6bbdad4b725f": [
+    "2026-12-17T13:46:30Z",
+    "3 lifesaving things public health workers do that most people don’t know about",
+    "The Conversation",
+    "health"
+  ],
+  "d1503330acae": [
+    "2026-12-17T13:45:06Z",
+    "Economic crisis, rather than social media use, influenced adolescents’ eating habits in developing countries during the pandemic",
+    "The Conversation",
+    "health"
+  ],
+  "d1157021fb8b": [
+    "2026-12-17T13:44:55Z",
+    "What actually prevents school gun violence? Public health research points beyond door locks and security cameras",
+    "The Conversation",
+    "health"
+  ],
+  "05b7a6c82a46": [
+    "2026-12-17T13:44:42Z",
+    "Nearly 700 flu cases a week in Allegheny County: Why the holidays are sick season in Pittsburgh",
+    "The Conversation",
+    "health"
+  ],
+  "e746b0bcc7e9": [
+    "2026-12-17T13:43:00Z",
+    "The soup aisle is getting a makeover thanks to America’s unyielding quest for protein",
+    "MarketWatch",
+    "business"
+  ],
+  "2df5fdd71843": [
+    "2026-12-17T13:40:04Z",
+    "New stellar model makes sense of an 'impossible' galaxy",
+    "Phys.org",
+    "science"
+  ],
+  "d5e057dc17d9": [
+    "2026-12-17T13:34:55Z",
+    "How Nvidia’s Secretive, High-Pressure Influence Campaign Reshaped A.I. Rules",
+    "New York Times",
+    "general"
+  ],
+  "1d6d96c204bf": [
+    "2026-12-17T13:14:48Z",
+    "Howard Lutnick in the Hot Seat",
+    "New York Times Business",
+    "business"
+  ],
+  "3863608ce3fb": [
+    "2026-12-17T13:07:29Z",
+    "Fluctuating blood pressure may be more dangerous than previously thought",
+    "ScienceDaily",
+    "health"
+  ],
+  "8c62c72fa545": [
+    "2026-12-17T13:00:22Z",
+    "What to Know About Trump’s Epstein Files Veto and a Possible Override",
+    "New York Times",
+    "general"
+  ],
+  "8084e4454748": [
+    "2026-12-17T13:00:17Z",
+    "Dune: Does Dune Part Three Have a Post-credits Scene? What To Know Before You Leave",
+    "Polygon",
+    "sff"
+  ],
+  "c599312145e4": [
+    "2026-12-17T13:00:01Z",
+    "Science Corp. is making a \"living\" brain implant",
+    "Ars Technica",
+    "science"
+  ],
+  "981c32d9b0a5": [
+    "2026-12-17T13:00:00Z",
+    "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS",
+    "Space.com",
+    "science"
+  ],
+  "46d395d3dd7a": [
+    "2026-12-17T13:00:00Z",
+    "Inside the Top-Secret Production of Blackstone’s Wacky Holiday Video",
+    "WSJ Markets",
+    "business"
+  ],
+  "c76a3a5521dc": [
+    "2026-12-17T12:58:10Z",
+    "Vitamin B3 offers unexpected hope for children with a deadly genetic disease",
+    "ScienceDaily",
+    "health"
+  ],
+  "8348bf3452a7": [
+    "2026-12-17T12:55:51Z",
+    "Teacher fined for taping children's mouths in Swedish preschool class",
+    "BBC News",
+    "general"
+  ],
+  "171ea434ab0f": [
+    "2026-12-17T12:51:23Z",
+    "Radiology providers must pay more than $2M over alleged eye-care kickback scheme",
+    "Radiology Business",
+    "industry"
+  ],
+  "85559b6fccae": [
+    "2026-12-17T12:49:19Z",
+    "Your pet may not be the stress reliever you think it is",
+    "ScienceDaily",
+    "health"
+  ],
+  "96bc7f67f8b2": [
+    "2026-12-17T12:38:07Z",
+    "Telix Pharmaceuticals again seeks approval for kidney cancer PET imaging agent",
+    "Radiology Business",
+    "industry"
+  ],
+  "1a351fceffac": [
+    "2026-12-17T12:33:15Z",
+    "TikTok Fined a Record $2 Billion in Europe Over ‘Addictive Design’",
+    "New York Times Business",
+    "business"
+  ],
+  "0977c9c5ad6c": [
+    "2026-12-17T12:13:24Z",
+    "Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
+    "NPR News",
+    "general"
+  ],
+  "4e07d1be5093": [
+    "2026-12-17T12:10:27Z",
+    "While Hunting for a San Francisco Apartment, Optimism Quickly Turned to Despair",
+    "New York Times",
+    "general"
+  ],
+  "f4839d8f7f6b": [
+    "2026-12-17T12:00:52Z",
+    "Washoe County extends Axon contract despite calls to wait on new board, legislative action",
+    "Nevada Current",
+    "local"
+  ],
+  "b1fafd57f3fa": [
+    "2026-12-17T12:00:00Z",
+    "How to stop trying to fix yourself and unlock contentment",
+    "NPR News",
+    "general"
+  ],
+  "eeb408b0b88e": [
+    "2026-12-17T12:00:00Z",
+    "NASA telescope discovers a record-breaking pair of black holes in the early universe",
+    "Live Science",
+    "science"
+  ],
+  "32cc606e107e": [
+    "2026-12-17T12:00:00Z",
+    "Senate Report Alleges Billing Abuses by a Big Methadone Clinic Operator",
+    "Wall Street Journal",
+    "general"
+  ],
+  "1621ef9a742e": [
+    "2026-12-17T11:45:05Z",
+    "An mRNA Vaccine Shows Promise for Bladder Cancer",
+    "New York Times Business",
+    "business"
+  ],
+  "2c4b472be00d": [
+    "2026-12-17T11:45:00Z",
+    "STAT+: mRNA cancer vaccine from Merck and Moderna shows sign of efficacy in bladder cancer",
+    "STAT",
+    "health"
+  ],
+  "25f37d1be963": [
+    "2026-12-17T11:30:06Z",
+    "School screen time laws are evolving from ‘how much?’ to ‘what kind of content?’",
+    "Stateline",
+    "general"
+  ],
+  "2ed66969a793": [
+    "2026-12-17T11:08:45Z",
+    "The Lord of the Rings Is Coming to Fortnite, According to Leaks",
+    "Polygon",
+    "sff"
+  ],
+  "97e3516a99f2": [
+    "2026-12-17T11:00:00Z",
+    "Meet the 'mad scientist' headed to Congress",
+    "Science Friday",
+    "science"
+  ],
+  "d72d0763b5a8": [
+    "2026-12-17T11:00:00Z",
+    "Possible Viking ship buried beneath a Cuban beach could rewrite history",
+    "Live Science",
+    "science"
+  ],
+  "f4ec68361cb2": [
+    "2026-12-17T11:00:00Z",
+    "Astronomers discover a first-of-its-kind stellar partnership between a 'dead star' and a 'failed star'",
+    "Space.com",
+    "science"
+  ],
+  "20f67139e8db": [
+    "2026-12-17T10:30:00Z",
+    "Innocent People Are Getting Arrested Because of AI Facial-Recognition Flaws",
+    "Wall Street Journal",
+    "general"
+  ],
+  "37b6b4cd1605": [
+    "2026-12-17T10:22:33Z",
+    "Philippine senators find Sara Duterte guilty of having unexplained wealth",
+    "NPR News",
+    "general"
+  ],
+  "85abe9da1382": [
+    "2026-12-17T10:17:27Z",
+    "Ancient cave bear graveyard uncovered in the Alps could reveal lost ice-age ecosystem",
+    "Live Science",
+    "science"
+  ],
+  "3747fa1c1347": [
+    "2026-12-17T10:06:00Z",
+    "'Walking soccer' keeps athletes on the field into old age",
+    "NPR News",
+    "general"
+  ],
+  "b0ad83edadc5": [
+    "2026-12-17T10:02:36Z",
+    "Arm Race: Inside the Labs Trying to Build Intelligent Robots",
+    "New York Times Science",
+    "science"
+  ],
+  "a0a39cffa620": [
+    "2026-12-17T10:02:32Z",
+    "Chimp Once Rescued From a Lab Is First to Receive a Pacemaker",
+    "New York Times Science",
+    "science"
+  ],
+  "293af79ba561": [
+    "2026-12-17T10:00:05Z",
+    "Neuroimaging study suggests children's brains become more individualized as they age",
+    "Medical Xpress Radiology",
+    "industry"
+  ],
+  "f6512f7e209a": [
+    "2026-12-17T10:00:00Z",
+    "Parents’ Fight for Coverage of Puzzling Pediatric Conditions Gets a MAHA Boost",
+    "KFF Health News",
+    "health"
+  ],
+  "c85f3f110166": [
+    "2026-12-17T10:00:00Z",
+    "Planned Parenthood Sees ‘Redemption Arc’ as It Reopens Clinic in South",
+    "KFF Health News",
+    "health"
+  ],
+  "6b6c5f88db60": [
+    "2026-12-17T10:00:00Z",
+    "The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
+    "NPR News",
+    "general"
+  ],
+  "d9bcdcf19ba9": [
+    "2026-12-17T10:00:00Z",
+    "WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
+    "NPR Business",
+    "business"
+  ],
+  "b6f5d0f8235f": [
+    "2026-12-17T09:43:25Z",
+    "Severance star officially joins Star Wars: Starfighter",
+    "Polygon",
+    "sff"
+  ],
+  "40eb72388a31": [
+    "2026-12-17T09:30:00Z",
+    "Opinion: Family medicine is a lifestyle specialty. Why don’t medical schools see it that way?",
+    "STAT",
+    "health"
+  ],
+  "3ae38b4ad6f0": [
+    "2026-12-17T09:30:00Z",
+    "Opinion: I have MS. When I broke my leg, I learned something about chronic illness",
+    "STAT",
+    "health"
+  ],
+  "8ca6fd58f69f": [
+    "2026-12-17T09:30:00Z",
+    "STAT+: Truth-squadding or smearing? Experts see a ‘witch hunt’ in AI scientific sleuthing",
+    "STAT",
+    "health"
+  ],
+  "312c96f7d7c8": [
+    "2026-12-17T09:30:00Z",
+    "How health insurers built a system that ensures they come out ahead",
+    "STAT",
+    "health"
+  ],
+  "d10de468539e": [
+    "2026-12-17T09:30:00Z",
+    "STAT+: In cardiology, AI aims to cut unnecessary invasive procedures. Can it also cut costs?",
+    "STAT",
+    "health"
+  ],
+  "f13866cb436e": [
+    "2026-12-17T09:30:00Z",
+    "STAT+: The Worst Biopharma CEO of 2026 lost her job, and for good reason",
+    "STAT",
+    "health"
+  ],
+  "4393b9ac0f76": [
+    "2026-12-17T09:24:27Z",
+    "U.S. life expectancy hits another all-time high",
+    "NPR Health",
+    "health"
+  ],
+  "692cc2ee123d": [
+    "2026-12-17T09:00:00Z",
+    "STAT+: U.K. proceeds with registry for drug and device makers to report payments made to doctors",
+    "STAT",
+    "health"
+  ],
+  "afed30040e45": [
+    "2026-12-17T08:00:00Z",
+    "The year in tariff refunds, corporate campaign reform, and a cartoon coyote",
+    "Planet Money and The Indicator",
+    "business"
+  ],
+  "2238ac6b9952": [
+    "2026-12-17T03:46:19Z",
+    "Experts challenge recent commentary on CAC risk reclassification",
+    "Radiology Business",
+    "industry"
+  ],
+  "7dc3717cefb8": [
+    "2026-12-17T03:26:28Z",
+    "AI chatbot may help with technologist onboarding",
+    "Radiology Business",
+    "industry"
+  ],
+  "16eb969f6d4d": [
+    "2026-12-17T00:00:00Z",
+    "What does Jason Arday’s death mean for sociology?",
+    "Nature",
+    "science"
+  ],
+  "a21a21119bfe": [
+    "2026-12-17T00:00:00Z",
+    "Science in 2027: the discoveries to watch for in the coming year",
+    "Nature",
+    "science"
+  ],
+  "6b37329986e9": [
+    "2026-12-17T00:00:00Z",
+    "Retinas, robots and rainforests: experts explain a year of remarkable science",
+    "Nature",
+    "science"
+  ],
+  "4fcad486a53d": [
+    "2026-12-16T19:06:26Z",
+    "ACR warns against using thermal imaging for breast cancer screening",
+    "Radiology Business",
+    "industry"
+  ],
+  "d7f4e2d2e0dd": [
+    "2026-12-14T12:00:00Z",
+    "Companies Fear the ‘Patchpocalypse.’ This Startup Wants to Help Them Fight It.",
+    "WSJ Business",
+    "business"
   ]
 }
