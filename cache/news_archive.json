@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "ACR (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -28484,8 +28484,8 @@
   "d46cc97cfb02": [
     "2026-12-11T16:20:04Z",
     "FAPI PET outperforms CT in detecting peritoneal tumors in ovarian cancer patients",
-    "SNMMI (via Medical Xpress)",
-    "societies"
+    "Medical Xpress Radiology",
+    "industry"
   ],
   "44eceb460f4e": [
     "2026-12-11T16:20:01Z",
@@ -35580,8 +35580,8 @@
     "business"
   ],
   "2f016e409703": [
-    "2026-12-17T07:13:00Z",
-    "Dollar Could Weaken Against Peers in 2027",
+    "2026-12-17T22:53:00Z",
+    "WSJ Dollar Index Falls 0.39% to 100.47",
     "WSJ Markets",
     "business"
   ],
@@ -36428,8 +36428,8 @@
   "a0a39cffa620": [
     "2026-12-17T10:02:32Z",
     "Chimp Once Rescued From a Lab Is First to Receive a Pacemaker",
-    "New York Times Science",
-    "science"
+    "New York Times Health",
+    "health"
   ],
   "293af79ba561": [
     "2026-12-17T10:00:05Z",
@@ -36607,7 +36607,7 @@
   ],
   "cf039bb331e5": [
     "2026-12-17T19:06:01Z",
-    "NYC Is Set to Approve Changes Aimed at Regulating Amazon Deliveries",
+    "NYC Approves Bill Aimed at Regulating Amazon Deliveries",
     "New York Times",
     "general"
   ],
@@ -36993,6 +36993,408 @@
     "2026-12-17T00:00:00Z",
     "No oxygen? No problem! Simplifying the synthesis of anaerobic proteins",
     "Nature",
+    "science"
+  ],
+  "46efc84035f7": [
+    "2026-12-17T23:06:54Z",
+    "Andy Ogles Likely Violated Campaign Finance Laws, House Ethics Panel Finds",
+    "New York Times",
+    "general"
+  ],
+  "e9a5f86fed37": [
+    "2026-12-17T23:05:22Z",
+    "Arkansas Supreme Court Suspends Chief Justice for ‘Irreparable Harm’",
+    "New York Times",
+    "general"
+  ],
+  "d5639b782b16": [
+    "2026-12-17T23:00:25Z",
+    "Sand Spider? 'Dune 3's New Role For Chani Completely Changes The Story",
+    "Inverse",
+    "sff"
+  ],
+  "c183c222421a": [
+    "2026-12-17T23:00:04Z",
+    "One of the world's rarest sharks rediscovered on YouTube after a 100‑year mystery",
+    "Phys.org",
+    "science"
+  ],
+  "26e47f965208": [
+    "2026-12-17T23:00:01Z",
+    "A black hole with a smooth center can still be unstable inside at its inner horizon",
+    "Phys.org",
+    "science"
+  ],
+  "a705706abdf5": [
+    "2026-12-17T22:53:41Z",
+    "'Avengers: Doomsday's Rotten Tomatoes Score Is A Concerning Historic First For Marvel",
+    "Inverse",
+    "sff"
+  ],
+  "92ab4e3bebac": [
+    "2026-12-17T22:51:00Z",
+    "For the first time since the 1930s, more people left the U.S. than moved here. Here’s what it means for Social Security.",
+    "MarketWatch",
+    "business"
+  ],
+  "a28f0fe7a7cf": [
+    "2026-12-17T22:48:44Z",
+    "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+    "New York Times Business",
+    "business"
+  ],
+  "675d6039c49d": [
+    "2026-12-17T22:40:06Z",
+    "Why Christmas tree worms wear crowns and spiders give gifts all year round",
+    "Phys.org",
+    "science"
+  ],
+  "9896a3988963": [
+    "2026-12-17T22:40:02Z",
+    "Soft-bodied zooplankton are prime players in carbon flux",
+    "Phys.org",
+    "science"
+  ],
+  "d204739802f8": [
+    "2026-12-17T22:37:50Z",
+    "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+    "New York Times",
+    "general"
+  ],
+  "c74017536a03": [
+    "2026-12-17T22:27:00Z",
+    "Nike’s earnings test Wall Street’s patience with a turnaround that’s taking years to manifest",
+    "MarketWatch",
+    "business"
+  ],
+  "52158d95a391": [
+    "2026-12-17T22:25:41Z",
+    "Dan Bishop, Who Led Trump’s Election Fraud Inquiry, Resigns",
+    "New York Times",
+    "general"
+  ],
+  "a8be9dca3d30": [
+    "2026-12-17T22:23:22Z",
+    "Missing New Hampshire Pilot Has Left the U.S., Police Say",
+    "New York Times",
+    "general"
+  ],
+  "0717753853f4": [
+    "2026-12-17T22:22:42Z",
+    "STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk",
+    "STAT",
+    "health"
+  ],
+  "c90258c9f296": [
+    "2026-12-17T22:22:00Z",
+    "BlackBerry Lifts Outlook as Demand Fuels Jump in Profit, Revenue",
+    "WSJ Business",
+    "business"
+  ],
+  "e53ffe2366d7": [
+    "2026-12-17T22:21:37Z",
+    "New Epstein files bill becomes law after US Congress overrides Trump veto",
+    "BBC News",
+    "general"
+  ],
+  "d464029209df": [
+    "2026-12-17T22:19:00Z",
+    "NYC Council Passes Law That Changes How Amazon Delivers Packages",
+    "Wall Street Journal",
+    "general"
+  ],
+  "f6f756dea57d": [
+    "2026-12-17T22:17:00Z",
+    "See How Much Nvidia Stock Is Held by Members of Congress",
+    "WSJ Markets",
+    "business"
+  ],
+  "1c6a80512d56": [
+    "2026-12-17T22:14:12Z",
+    "James Taylor Says Fire at Massachusetts Home Was Most Likely Electrical",
+    "New York Times",
+    "general"
+  ],
+  "79686bb36987": [
+    "2026-12-17T22:13:02Z",
+    "Police sent to HQ of Spain's far-right Vox party in EU fraud inquiry",
+    "BBC News",
+    "general"
+  ],
+  "8930c3396818": [
+    "2026-12-17T22:12:00Z",
+    "FCC Eases Local Ownership Rules for Broadcasters",
+    "WSJ Business",
+    "business"
+  ],
+  "ed078a1cffb0": [
+    "2026-12-17T22:09:22Z",
+    "The EU fines TikTok $2 billion over its 'addictive' design",
+    "NPR Business",
+    "business"
+  ],
+  "2e4e616b9646": [
+    "2026-12-17T22:07:42Z",
+    "The Arkansas Supreme Court Is Deep in Scandal. Who Should Investigate?",
+    "New York Times",
+    "general"
+  ],
+  "850c5d828239": [
+    "2026-12-17T22:06:00Z",
+    "Epstein Victims Sue Todd Blanche Under New Epstein Files Law",
+    "Wall Street Journal",
+    "general"
+  ],
+  "a24f077cf66c": [
+    "2026-12-17T22:05:52Z",
+    "Curiosity Blog, Sols 5097–5103: Flaky Layers and a Sprinkling of Dark Pebbles",
+    "NASA",
+    "science"
+  ],
+  "3b3cd660643a": [
+    "2026-12-17T21:59:06Z",
+    "America’s death penalty faces a new reckoning in the states",
+    "Stateline",
+    "general"
+  ],
+  "6875ace3ee55": [
+    "2026-12-17T21:56:00Z",
+    "Kevin Feige Admits Marvel Studios Helped Create the MCU’s Homework Problem",
+    "Reactor",
+    "sff"
+  ],
+  "c8b671c9c6ac": [
+    "2026-12-17T21:53:42Z",
+    "STAT+: Trump administration will restrict 340B eligibility for clinics serving people with STDs and tuberculosis",
+    "STAT",
+    "health"
+  ],
+  "cc28e2280778": [
+    "2026-12-17T21:52:00Z",
+    "U.S. Stocks Surge as AI Optimism Rekindles",
+    "WSJ Markets",
+    "business"
+  ],
+  "c1718ed72269": [
+    "2026-12-17T21:50:37Z",
+    "Antibiotic Irrigation Reduces Risk of Implant Loss After Breast Reconstruction",
+    "MedPage Today",
+    "health"
+  ],
+  "2af00461a4c4": [
+    "2026-12-17T21:44:46Z",
+    "Top 10 Radiology Videos of 2026",
+    "The Imaging Wire",
+    "industry"
+  ],
+  "97fbbb5b411d": [
+    "2026-12-17T21:44:00Z",
+    "Tech Stocks Soar as Investors Rush Back in to AI",
+    "WSJ Markets",
+    "business"
+  ],
+  "8a4652cd885b": [
+    "2026-12-17T21:44:00Z",
+    "Nvidia’s stock books its biggest gain since the day of Jensen Huang’s return as CEO",
+    "MarketWatch",
+    "business"
+  ],
+  "7d1d625c1198": [
+    "2026-12-17T21:40:01Z",
+    "Better brain scans are changing how doctors spot multiple sclerosis—and sometimes overturning old diagnoses",
+    "Medical Xpress Radiology",
+    "industry"
+  ],
+  "b13abbb4ceee": [
+    "2026-12-17T21:34:57Z",
+    "Cryoablation promising in women over 70 with breast cancer",
+    "AuntMinnie",
+    "industry"
+  ],
+  "383132e87d23": [
+    "2026-12-17T21:32:55Z",
+    "Top 5 Things Doctors Should Know About Healthcare Cybersecurity",
+    "MedPage Today",
+    "health"
+  ],
+  "13ee4340b5db": [
+    "2026-12-17T21:28:00Z",
+    "Moderna’s stock rallies as vaccine developed with Merck shows ‘encouraging’ results in bladder cancer",
+    "MarketWatch",
+    "business"
+  ],
+  "713dcae22964": [
+    "2026-12-17T21:25:22Z",
+    "Michigan Passes Bill Binding Politicians to Disclose Payments to Influencers",
+    "New York Times Business",
+    "business"
+  ],
+  "40c3cf6b0ec3": [
+    "2026-12-17T21:20:29Z",
+    "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+    "BBC News",
+    "general"
+  ],
+  "b7d3eb2415c6": [
+    "2026-12-17T21:13:52Z",
+    "Stocks Rally After Weeks of Steep Losses",
+    "New York Times Business",
+    "business"
+  ],
+  "034f7eb287bb": [
+    "2026-12-17T21:11:41Z",
+    "Astronomer searches for true source of biblical 'Star of Bethlehem' in study of 1.5 billion orbits",
+    "Live Science",
+    "science"
+  ],
+  "7b49232bc2b3": [
+    "2026-12-17T21:01:23Z",
+    "School voucher program in GOP mega-bill faces federal suit 2 weeks before start date",
+    "Stateline",
+    "general"
+  ],
+  "db1bbea04909": [
+    "2026-12-17T21:00:00Z",
+    "'Dune: Part 3' wraps up Denis Villeneuve's trilogy, but it was nearly directed by another famous filmmaker",
+    "Space.com",
+    "science"
+  ],
+  "1d68d5891672": [
+    "2026-12-17T20:51:14Z",
+    "Celebrate the holidays with this nanoscale Christmas tree",
+    "Ars Technica",
+    "science"
+  ],
+  "3ff809fcd5a6": [
+    "2026-12-17T20:50:30Z",
+    "Senators Ask Nvidia’s Board and Others to Testify",
+    "New York Times Business",
+    "business"
+  ],
+  "f105baf4da65": [
+    "2026-12-17T20:43:03Z",
+    "'Tis the Season for Viruses; MD Questions Cancer Blood Test; $500 Testosterone?",
+    "MedPage Today",
+    "health"
+  ],
+  "2560f265b7b2": [
+    "2026-12-17T20:40:31Z",
+    "7,000-year-old skull reveals man was beaten and scalped in Stone Age Germany",
+    "Live Science",
+    "science"
+  ],
+  "75719ebf0486": [
+    "2026-12-17T20:39:04Z",
+    "Do Americans Trust Doctors Over AI Medical Advice? New Poll Weighs In.",
+    "MedPage Today",
+    "health"
+  ],
+  "36c308da343d": [
+    "2026-12-17T20:31:01Z",
+    "U.S. Life Expectancy Hit Another Record High in 2025",
+    "MedPage Today",
+    "health"
+  ],
+  "27d658a6ece2": [
+    "2026-12-17T20:30:00Z",
+    "Avengers: Doomsday Post-Credits Scene Explained",
+    "Den of Geek",
+    "sff"
+  ],
+  "f39f9165b09b": [
+    "2026-12-17T20:24:05Z",
+    "Inside Google’s Decision to Roll Out A.I. for Kids",
+    "New York Times Business",
+    "business"
+  ],
+  "3f673106bdd7": [
+    "2026-12-17T20:08:35Z",
+    "LDCT predicts 10-year vertebral fracture risk",
+    "AuntMinnie",
+    "industry"
+  ],
+  "0010c3cfb069": [
+    "2026-12-17T20:04:06Z",
+    "Do Breast Cancer Subtypes Influence Abemaciclib Benefit?",
+    "MedPage Today",
+    "health"
+  ],
+  "f840511c38b5": [
+    "2026-12-17T20:00:17Z",
+    "New Book Releases Video: December 15, 2026",
+    "Locus",
+    "sff"
+  ],
+  "a7f19ec7a48d": [
+    "2026-12-17T20:00:06Z",
+    "The Galleri Cancer Test and the 'Beyond a Reasonable Doubt' Standard",
+    "MedPage Today",
+    "health"
+  ],
+  "101a789cd5f9": [
+    "2026-12-17T20:00:00Z",
+    "Claude mined genetic data for possible discoveries—Anthropic is asking scientists to help test them",
+    "Scientific American",
+    "science"
+  ],
+  "79f5cf80760f": [
+    "2026-12-17T20:00:00Z",
+    "This stunning sci-fi short about an alien and an astronaut will break your heart in just 11 minutes (video)",
+    "Space.com",
+    "science"
+  ],
+  "3f884dbaaf68": [
+    "2026-12-17T19:44:48Z",
+    "Pain in IBD Patients; Top Colonoscopy Questions; Tongue's Stomach Cancer Clues",
+    "MedPage Today",
+    "health"
+  ],
+  "7bf2f89c41e7": [
+    "2026-12-17T19:44:18Z",
+    "Is the Drummer Curse From ‘Spinal Tap’ Real? The Science Says No.",
+    "New York Times Science",
+    "science"
+  ],
+  "6dbc85114c5a": [
+    "2026-12-17T19:10:57Z",
+    "Population growth at historic low; 17 states and DC saw losses",
+    "Stateline",
+    "general"
+  ],
+  "a0eb7a3405d6": [
+    "2026-12-17T18:57:35Z",
+    "Medtronic dips toe into competitive IVL market with $80M Spectrumedics investment",
+    "Cardiovascular Business",
+    "industry"
+  ],
+  "bea52e3be519": [
+    "2026-12-17T04:55:00Z",
+    "New brain-stimulation approach could create richer visual experiences for blind people",
+    "Science",
+    "science"
+  ],
+  "f722aa293875": [
+    "2026-12-17T04:05:00Z",
+    "Meet the scientists checking the health claims for RFK’s favorite peptides",
+    "Science",
+    "science"
+  ],
+  "57b3dc6b9256": [
+    "2026-12-17T02:00:00Z",
+    "Science ’s 2026 Breakthrough of the Year: AI transforms math",
+    "Science",
+    "science"
+  ],
+  "57468898c549": [
+    "2026-12-15T14:11:00Z",
+    "Canada Housing Starts Rise in November but Trend Remains Flat",
+    "WSJ Business",
+    "business"
+  ],
+  "b15269911edd": [
+    "2026-12-15T00:08:58Z",
+    "Snails are selective with their shell adornments",
+    "NPR Science",
     "science"
   ]
 }
