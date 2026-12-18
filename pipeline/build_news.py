@@ -429,6 +429,11 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
     items = {i["id"]: i for i in old.get("items", [])}
     compiled = news.compile_categories(cfg.get("categories", {}))
     local = news.compile_local(cfg.get("local"))
+    gear = news.compile_gear(cfg.get("gear"))
+    if gear["require"]:                        # gear outlets keep only stories naming a gear topic (unless they set their own)
+        for src in cfg.get("sources") or []:
+            if src.get("kind") in gear["kinds"] and not src.get("require"):
+                src["require"] = gear["require"]
     systems = compile_systems((load_yaml("feeds.yaml") or {}).get("systems", {}))
 
     statuses = []
@@ -543,6 +548,8 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         if it.get("summary"):                  # and summary clean-up changes (already a teaser: just tidy it)
             it["summary"] = news.clean_text(it["summary"])
         it["categories"] = news.categorize(it, compiled) if it.get("kind", "industry") == "industry" else []
+        if it.get("kind") in gear["kinds"]:    # Gear: the topics it names (macropads, mice, microphones, dictation)
+            it["categories"] = news.tag_gear(it, gear)
         it.pop("place", None)
         if it.get("kind") in local["kinds"]:   # Local: its topics, and where it is (an outlet's place: first)
             it["categories"], place = news.tag_local(it, local)
@@ -628,9 +635,11 @@ def run(http: Optional[Http] = None, now: Optional[datetime] = None) -> dict:
         "sources": statuses,
         "categories": {**{k: v["label"] for k, v in cfg.get("categories", {}).items()},
                        **{k: v["label"] for k, v in ((cfg.get("local") or {}).get("topics") or {}).items()},
-                       **({"nv_opinion": "Opinion & commentary"} if (cfg.get("local") or {}).get("opinion") else {})},
+                       **({"nv_opinion": "Opinion & commentary"} if (cfg.get("local") or {}).get("opinion") else {}),
+                       **gear["labels"]},
         "local": {"kinds": sorted(local["kinds"]), "topics": list(((cfg.get("local") or {}).get("topics") or {}).keys())
                   + (["nv_opinion"] if (cfg.get("local") or {}).get("opinion") else [])},
+        "gear": {"kinds": sorted(gear["kinds"]), "topics": list(gear["labels"])},
         "kinds": cfg.get("kinds") or {"industry": "Industry news", "science": "Science & health"},
         "deals": {"days": deals.days, "min_outlets": deals.min_outlets, "links": deals.links},
         "meetings": [{k: v for k, v in m.items() if not k.startswith("_")} for m in meetings],

@@ -1103,3 +1103,52 @@ def test_a_working_feed_with_nothing_matching_does_not_try_the_backup_address():
     got, st = build_news.fetch_source(http, {"name": "HCN", "require": "Reno", "home": "https://hcn.test",
                                              "urls": ["https://hcn.test/feed/", "https://hcn.test/feeds/rss/"]}, NOW)
     assert got == [] and st["ok"] and asked == ["https://hcn.test/feed/"]
+
+
+GEAR_CFG = {"kinds": ["gear"], "topics": {
+    "gear_keys": {"label": "Macropads & keypads", "words": ["macropad", "macro pad", "Stream Deck", "one-handed keypad"]},
+    "gear_mice": {"label": "MMO & many-button mice", "words": ["MMO mouse", "Razer Naga", "side buttons"]},
+    "gear_mics": {"label": "Microphones", "words": ["USB microphone", "Shure MV7"]},
+    "gear_dictation": {"label": "Dictation", "words": ["dictation", "SpeechMike"]}}}
+
+
+def test_gear_topics():
+    G = news.compile_gear(GEAR_CFG)
+    tag = lambda t, s="": news.tag_gear({"title": t, "summary": s}, G)
+    assert tag("Razer Naga V2 Pro review: 19 programmable buttons for MMO players") == ["gear_mice"]
+    assert tag("Elgato's Stream Deck XL gets new keys") == ["gear_keys"]
+    assert tag("Building a macro-pad with knobs") == tag("Our favorite macropads") == ["gear_keys"]   # hyphen, plural
+    assert tag("A one handed keypad from a Pico") == ["gear_keys"]                       # a hyphen in the word: optional
+    assert tag("Shure MV7+ is the USB microphone to beat", "for dictation too") == ["gear_mics", "gear_dictation"]
+    assert tag("Nvidia RTX 5090 Ti rumors") == tag("Faster dictionary lookups") == tag("The micro pad") == []
+    need = re.compile(G["require"], re.I)                    # what a gear outlet keeps: any topic's words
+    assert need.search("New SpeechMike") and need.search("eight side buttons") and not need.search("GPU prices fall")
+    assert news.compile_gear({})["require"] == "" and news.compile_gear(None)["topics"] == {}
+
+
+def test_gear_outlets_keep_only_their_topics(tmp_path, monkeypatch):
+    """A gear outlet keeps only stories naming a gear topic; each shows the topics it names; news.json carries
+    the topics' labels and order for the Gear chip's sub-chips."""
+    feed = """<?xml version="1.0"?><rss version="2.0"><channel><title>HW</title>
+      <item><title>Razer Naga V3 adds two more side buttons</title><link>https://hw.test/naga</link>
+        <pubDate>Sun, 22 Nov 2026 10:00:00 GMT</pubDate><description>An MMO mouse for MMO players.</description></item>
+      <item><title>Nvidia GPU prices fall again</title><link>https://hw.test/gpu</link>
+        <pubDate>Sun, 22 Nov 2026 11:00:00 GMT</pubDate><description>Graphics cards are cheaper.</description></item>
+      <item><title>Shure MV7 successor is a USB microphone for dictation and podcasts</title><link>https://hw.test/mv7</link>
+        <pubDate>Sat, 21 Nov 2026 09:00:00 GMT</pubDate><description>New mic.</description></item>
+    </channel></rss>"""
+    cfg = {"settings": {"keep_days": 120, "kind_keep_days": {"gear": 120}},
+           "kinds": {"industry": "Industry news", "gear": "Macropads, mice & mics"},
+           "gear": GEAR_CFG,
+           "sources": [{"name": "HW", "kind": "gear", "home": "https://hw.test", "urls": ["https://hw.test/feed"]}]}
+    monkeypatch.setattr(build_news, "load_yaml", lambda name: cfg if name == "news.yaml" else {})
+    monkeypatch.setattr(build_news, "DATA", tmp_path / "data")
+    monkeypatch.setattr(build_news, "CACHE", tmp_path / "cache")
+    http = Http(transport=lambda m, u, p: (200, feed) if u == "https://hw.test/feed" else (404, ""), sleep=lambda s: None, retries=1)
+    out = build_news.run(http, NOW)
+    got = {i["link"].rsplit("/", 1)[-1]: i for i in out["items"]}
+    assert set(got) == {"naga", "mv7"}                                     # the GPU story isn't gear
+    assert got["naga"]["kind"] == "gear" and got["naga"]["categories"] == ["gear_mice"]
+    assert got["mv7"]["categories"] == ["gear_mics", "gear_dictation"]
+    assert out["gear"] == {"kinds": ["gear"], "topics": ["gear_keys", "gear_mice", "gear_mics", "gear_dictation"]}
+    assert out["categories"]["gear_mice"] == "MMO & many-button mice"

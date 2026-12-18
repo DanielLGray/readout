@@ -587,6 +587,33 @@ def tag_local(item: dict, L: dict) -> "tuple[list[str], str]":
     return cats, place
 
 
+# ── Gear: hardware stories by what they're about (config/news.yaml gear:) ─────
+def any_word(words: list) -> str:
+    """One pattern for a list of words and phrases: whole words, plurals too, a space also matching a hyphen
+    (compile with re.I: any case). Longest first, so "Stream Deck XL" isn't cut short by "Stream Deck"."""
+    alts = sorted({re.escape(str(w)).replace(r"\ ", r"[\s-]").replace(r"\-", r"[\s-]?") for w in words or [] if str(w).strip()},
+                  key=len, reverse=True)
+    return r"(?<![A-Za-z0-9])(?:" + "|".join(alts) + r")(?:e?s)?(?![A-Za-z0-9])" if alts else ""
+
+
+def compile_gear(cfg: Optional[dict]) -> dict:
+    """config/news.yaml gear: → its kinds, a pattern per topic, and `require`, the pattern an outlet of those
+    kinds keeps stories by (any topic's words)."""
+    cfg = cfg or {}
+    pats = {k: any_word(v.get("words")) for k, v in (cfg.get("topics") or {}).items() if isinstance(v, dict)}
+    pats = {k: p for k, p in pats.items() if p}
+    return {"kinds": set(cfg.get("kinds") or ["gear"]),
+            "topics": {k: re.compile(p, re.I) for k, p in pats.items()},
+            "labels": {k: v.get("label", k) for k, v in (cfg.get("topics") or {}).items() if k in pats},
+            "require": "|".join(f"(?:{p})" for p in pats.values())}
+
+
+def tag_gear(item: dict, G: dict) -> list[str]:
+    """The gear topics a story's headline or summary names (gear_keys, gear_mice…), in the config's order."""
+    text = item["title"] + " " + item.get("summary", "")
+    return [k for k, p in G["topics"].items() if p.search(text)]
+
+
 _OPPOSITES = [tuple(p.split("/")) for p in """rise/fall rises/falls rising/falling rose/fell up/down gain/loss gains/losses gain/lose
 higher/lower high/low win/lose wins/loses won/lost win/loss approve/reject approves/rejects approved/rejected open/close
 opens/closes opened/closed more/less more/fewer increase/decrease increases/decreases boost/cut boosts/cuts raise/cut

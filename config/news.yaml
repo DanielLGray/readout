@@ -27,6 +27,7 @@ settings:
     local: 30
     business: 7
     deals: 10
+    gear: 120             # product news: few stories, and still worth reading months on
   max_items: 4000
   archive_days: 730       # headlines kept (titles only) for trend analysis
   top_stories:            # the first card in the feed
@@ -87,6 +88,7 @@ kinds:
   science: Science
   local: Reno & Tahoe
   sff: Sci-fi & fantasy
+  gear: Macropads, mice & mics
   deals: Deals
 
 # max_per_day: keep at most this many stories per day from an outlet
@@ -764,6 +766,79 @@ sources:
     urls:
       - http://strangehorizons.com/feed/
       - https://strangehorizons.com/feed/
+
+  # ── Gear (kind: gear): each keeps only stories naming a topic's words (gear: above) ─────
+  # Tom's Hardware welcomes its RSS feeds on "private and commercial websites", connected with its
+  # name and a link to its site (tomshardware.com/news/rss-feeds-content-syndication,37326.html):
+  # the app shows the outlet's name and links each story to it. PC Gamer is Future's, as Live
+  # Science and Space.com are; The Verge is Vox Media's, as Polygon is; Ars Technica's gadget
+  # feed is Condé Nast's, as its science feed is. Left out: TechPowerUp and Hackaday (no terms
+  # that allow showing their feeds elsewhere).
+  - name: Tom's Hardware
+    group: future
+    kind: gear
+    max_per_day: 4
+    merge: true                # the peripherals feed reaches further back than the all-stories one
+    home: https://www.tomshardware.com
+    urls:
+      - https://www.tomshardware.com/feeds/tag/peripherals
+      - https://www.tomshardware.com/feeds/all
+
+  - name: PC Gamer
+    group: future
+    kind: gear
+    max_per_day: 3
+    home: https://www.pcgamer.com
+    urls:
+      - https://www.pcgamer.com/rss/
+      - https://www.pcgamer.com/feeds.xml
+
+  - name: The Verge
+    kind: gear
+    max_per_day: 3
+    home: https://www.theverge.com
+    urls:
+      - https://www.theverge.com/rss/index.xml
+
+  - name: Ars Technica Gadgets
+    kind: gear
+    max_per_day: 3
+    home: https://arstechnica.com/gadgets/
+    urls:
+      - https://feeds.arstechnica.com/arstechnica/gadgets
+
+# ── Gear: gaming and PC hardware for reading and dictating ───────────────
+# Macropads and keypads (commands and hanging protocols at a keypress), many-button "MMO" mice
+# (PACS tools under the thumb) and microphones (dictation), found among gaming and PC hardware
+# news. An outlet of kind gear keeps only stories whose headline or summary names one of the
+# topics' words (any case, plurals too, a space also matching a hyphen); each story then shows
+# the topics it matched, and the Gear chip can show one topic at a time.
+gear:
+  kinds: [gear]
+  topics:
+    gear_keys:
+      label: Macropads & keypads
+      words: [macropad, macro pad, macro keypad, macro keyboard, macro keys, programmable keypad, programmable keys,
+              gaming keypad, one-handed keyboard, one-handed keypad, Stream Deck, Loupedeck, TourBox, MX Creative Console,
+              Tartarus, Azeron, Orbweaver, Logitech G13, Corsair Galleon, Work Louder, Keychron Q0]
+    gear_mice:
+      label: MMO & many-button mice
+      words: [MMO mouse, MMO mice, MMO gaming mouse, Razer Naga, Naga Pro, Naga V2, Naga X, Naga Trinity, Naga Left-Handed,
+              Logitech G600, Corsair Scimitar, Scimitar Elite, Scimitar RGB, Redragon M908, Utechsmart Venus, Roccat Nyth,
+              Swiftpoint, side buttons, thumb buttons, programmable buttons, programmable mouse, multi-button mouse,
+              12 side buttons, 12-button]
+    gear_mics:
+      label: Microphones
+      words: [USB microphone, USB mic, gaming microphone, gaming mic, streaming microphone, streaming mic, podcast microphone,
+              podcast mic, podcasting microphone, dynamic microphone, dynamic mic, condenser microphone, condenser mic,
+              XLR microphone, desktop microphone, desk mic, wireless microphone, wireless mic, mic arm, boom arm,
+              noise-cancelling microphone, noise-canceling microphone, Shure MV7, Shure MV6, Shure SM7B, SM7dB, Elgato Wave,
+              HyperX QuadCast, QuadCast, SoloCast, DuoCast, Blue Yeti, Yeti GX, Yeti Orb, Rode PodMic, PodMic, NT-USB,
+              Razer Seiren, AT2020USB, ATR2100x, Samson Q2U, Fifine, Maono, DJI Mic]
+    gear_dictation:
+      label: Dictation
+      words: [dictation, dictate, speech recognition, speech-to-text, voice typing, SpeechMike, PowerMic, Dragon Medical,
+              Dragon NaturallySpeaking, Dragon Professional, PowerScribe, RecMic, foot pedal, transcription pedal]
 
 # Business categories (chips in the News tab). A story gets every category
 # whose words appear in its headline or summary (case-insensitive, word start).

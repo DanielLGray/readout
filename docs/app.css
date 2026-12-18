@@ -48,6 +48,7 @@
   --k-local: #5ec4b6;       /* Reno & Nevada: turquoise, the state stone */
   --k-sky: #8fa3e8;         /* night sky: a soft twilight blue */
   --k-deal: #86c98a;        /* deals: a money green */
+  --k-gear: #e08ac0;        /* gear (macropads, mice, mics): a keyboard-backlight magenta, unlike every other kind */
   --hot-iron: linear-gradient(90deg, #000 0%, var(--h1) 22%, var(--h2) 42%, var(--h3) 62%, var(--h4) 80%, var(--h5) 100%);
 
   --serif: "Literata", "Iowan Old Style", Georgia, serif;
@@ -81,6 +82,7 @@
     --k-local: #1f7f73;
     --k-sky: #3f53a8;
     --k-deal: #2f7d3a;
+    --k-gear: #a8357a;
     color-scheme: light;
   }
 }
@@ -404,6 +406,7 @@ a { color: inherit; }
 .news-card .kind-label[data-kind="business"]::before { background: var(--k-biz); }
 .news-card .kind-label[data-kind="local"]::before { background: var(--k-local); }
 .news-card .kind-label[data-kind="deals"]::before { background: var(--k-deal); }
+.news-card .kind-label[data-kind="gear"]::before { background: var(--k-gear); }
 .player { display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 2px; border-top: 1px solid var(--line); position: relative;
   background: var(--panel); }
 .player .icon-btn { color: var(--ink); flex: none; }

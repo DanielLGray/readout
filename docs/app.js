@@ -232,7 +232,7 @@ const ALERT_GROUPS = {
 
 // ── tuning: the settings that drive the feed, kept on this phone (Tune tab) ──
 const TUNE_DEFAULTS = {
-  mix: { paper: 4, industry: 1, societies: 1, science: 1, health: 1, general: 3, local: 1, business: 3, sff: 0.5, deals: 1 },   // turns per round in Field and World (World: national and markets three each)
+  mix: { paper: 4, industry: 1, societies: 1, science: 1, health: 1, general: 3, local: 1, business: 3, sff: 0.5, gear: 0, deals: 1 },   // turns per round in Field and World (World: national and markets three each)
   dealsDay: 1,          // Deals in Everything: at most this many a day (the Deals chip has them all)
   areas: { body: 3, nm: 2, cardiac: 2, general: 1 },   // interest areas: 0 off, 1 less, 2 normal, 3 more
   follow: [],           // words and phrases you follow (the Following chip)
@@ -635,7 +635,7 @@ function topicName(id) {
   return S.feed?.topics?.[id]?.name || S.explore?.topics?.find((t) => t.id === id)?.name || id;
 }
 
-const MIX_ORDER = ["paper", "industry", "societies", "health", "general", "business", "science", "local", "sff"];   // ties go in this order (World: national and markets first)
+const MIX_ORDER = ["paper", "industry", "societies", "health", "general", "business", "science", "local", "sff", "gear"];   // ties go in this order (World: national and markets first)
 const WORLD_FOCUS = ["general", "business"];       // World is about national and market news first
 
 // Everything takes turns: a kind with weight w gets w turns per round, spread evenly.
@@ -847,10 +847,11 @@ const SRC_SHORT = { "New York Times": "NYT", "New York Times Business": "NYT Bus
   "FDA press releases": "FDA", "FDA safety alerts": "FDA safety", "NIH News": "NIH",
   "The Conversation Politics": "The Conversation", "The Conversation Economy": "The Conversation" };
 const srcName = (s) => SRC_SHORT[s] || String(s || "").replace(/ \(via ([^)]+)\)$/, " via $1");
-const KIND_SHORT = { industry: "Industry", health: "Health & Med", general: "U.S. & World", local: "Reno & Tahoe", business: "Business", sff: "Sci-fi", deals: "Deals" };
+const KIND_SHORT = { industry: "Industry", health: "Health & Med", general: "U.S. & World", local: "Reno & Tahoe", business: "Business", sff: "Sci-fi", gear: "Gear", deals: "Deals" };
 const CAT_SHORT = { policy: "Policy", ai_industry: "AI", deals: "Deals", regulatory: "FDA", technology: "Tech", nv_gov: "Gov & Politics",
   nv_health: "Health", nv_housing: "Housing", nv_env: "Environment", nv_schools: "Schools", nv_economy: "Economy",
-  nv_safety: "Courts & Safety", nv_culture: "Arts", nv_opinion: "Opinion" };
+  nv_safety: "Courts & Safety", nv_culture: "Arts", nv_opinion: "Opinion",
+  gear_keys: "Macropads", gear_mice: "MMO mice", gear_mics: "Mics", gear_dictation: "Dictation" };
 const catLabel = (c) => (S.news?.categories?.[c] ? CAT_SHORT[c] || S.news.categories[c] : "");
 let kindsMemo = [null, {}];
 function newsKinds() {
@@ -899,6 +900,14 @@ function renderChips() {
     }
   }
   box.append(sep(), ...Object.entries(newsKinds()).map(kindChip));
+  const gearTopics = (S.news?.gear?.topics || []).filter((t) => catLabel(t));
+  if (S.kind === "gear" && gearTopics.length > 1) {   // Gear: macropads, mice, microphones or dictation, one at a time
+    box.append(sep());
+    for (const t of ["all", ...gearTopics]) {
+      box.append(el("button", { class: "chip chip-sub", "aria-pressed": String((S.gearTopic || "all") === t),
+        onclick: () => { S.gearTopic = t; refreshFeed(); } }, t === "all" ? "All gear" : catLabel(t)));
+    }
+  }
   box.append(el("span", { class: "chip-sep", "aria-hidden": "true" }));
   box.append(el("button", { class: "chip", "aria-pressed": String(S.strong),
     onclick: () => { S.strong = !S.strong; if (S.strong && !["papers", "important"].includes(S.kind)) S.kind = "papers"; refreshFeed(); } }, "Strong evidence"));
@@ -1017,6 +1026,7 @@ function buildList(f = {}, report = null) {
   const story = new Set();                   // a deal several outlets ran: one card (the newest)
   const oneDeal = (i) => { if (i.kind !== "deals" || !i.story) return true; if (story.has(i.story)) { drop("dupes"); return false; } story.add(i.story); return true; };
   if (kind === "deals") return [{ type: "deals-head", key: "deals:head" }].concat(spreadOut(news.filter((i) => i.kind === "deals" && once(i) && oneDeal(i)), outletClash(1)));
+  if (kind === "gear" && S.gearTopic && S.gearTopic !== "all") news = news.filter((i) => (i.categories || []).includes(S.gearTopic));
   if (!group) return tops.concat(spreadOut(news.filter((i) => (i.kind === kind || (i.also || []).includes(kind)) && once(i)), outletClash(1)));
   // Everything: take turns by weight, each stream newest first (or ranked, for papers), so the
   // newest papers sit at the top even though news arrives hours sooner than PubMed records

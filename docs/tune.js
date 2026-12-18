@@ -38,7 +38,7 @@ const homeRun = (st, key) => (st?.id ? { id: st.id, status: st.status === "runni
 const TU = { pane: store.get("tunePane", "reading"), span: "30", armed: null, wordDraft: "", ruleEdit: null };
 
 const KIND_COLOR = { paper: "var(--ink)", industry: "var(--h3)", societies: "var(--k-soc)", health: "var(--h2)", science: "var(--h4)",
-  general: "var(--k-gen)", local: "var(--k-local)", business: "var(--k-biz)", sff: "var(--h5)", deals: "var(--k-deal)" };
+  general: "var(--k-gen)", local: "var(--k-local)", business: "var(--k-biz)", sff: "var(--h5)", gear: "var(--k-gear)", deals: "var(--k-deal)" };
 const kindColor = (k) => KIND_COLOR[k] || "var(--muted)";
 const kindLabel = (k) => (k === "paper" ? "Papers" : newsKinds()[k] || k);
 const pctOf = (n, d) => (d ? Math.round((n / d) * 100) : 0);
@@ -243,8 +243,7 @@ const TUNE_SUM = {
 // A short Tune: up front, the sections most people change (TUNE_CORE) and any you've opened in the last 60
 // days; the rest wait under More, which opens by itself when you go to one of them (search, a link).
 const TUNE_CORE = new Set(["tune-papers", "tune-areas", "tune-follow", "tune-taste", "tune-mute", "tune-x-feed-mix", "tune-today", "tune-display",
-  "tune-alerts", "tune-horizon", "tune-stats", "tune-practice", "tune-backup",
-  "tune-nyt"]);                                       // (up front while its test is new: see nytAppSection)
+  "tune-alerts", "tune-horizon", "tune-stats", "tune-practice", "tune-backup"]);
 let tuneUsed = store.get("tuneUsed", null);
 if (!tuneUsed || typeof tuneUsed !== "object" || Array.isArray(tuneUsed)) tuneUsed = {};
 const tuneUp = (id) => TUNE_CORE.has(id) || (typeof tuneUsed[id] === "string" && tuneUsed[id] >= localDay(daysAgo(60)));
@@ -415,7 +414,7 @@ function todayPane() {
 }
 // You: your reading, your copy, and the jobs that build Readout
 function youPane() {
-  return [statsSection(), typeof practiceSection === "function" ? practiceSection() : null, feedNowSection(), librarySection(), nytAppSection(), backupSection(), pipelinePane()];
+  return [statsSection(), typeof practiceSection === "function" ? practiceSection() : null, feedNowSection(), librarySection(), backupSection(), pipelinePane()];
 }
 
 // ── reading comfort, library access, your data ─────────────────────────────
@@ -437,14 +436,6 @@ function librarySection() {
       el("button", { class: "act", onclick: save }, "Save"),
       T.library ? el("button", { class: "act", onclick: () => { input.value = ""; save(); } }, "Remove") : null,
       T.library && sample ? el("a", { class: "act", href: libraryUrl(doiUrl(sample.doi)), target: "_blank", rel: "noopener" }, "Try it") : null));
-}
-
-// New York Times links in the NYT app: iOS decides, and how Readout opens a link changes its answer, so for now
-// a page that tries six ways on the phone (linktest.html); the one that works becomes how NYT links open
-function nytAppSection() {
-  return el("section", { class: "sect", id: "tune-nyt" }, el("h2", {}, "New York Times in its app"),
-    el("p", { class: "sub" }, "Whether a New York Times link opens the NYT app is up to iOS, and its answer depends on how the link is opened. This test tries six ways on your phone; the one that works will become how Readout opens NYT articles."),
-    el("div", { class: "link-row" }, el("a", { class: "act", href: "linktest.html?r=3" }, "Run the test")));
 }
 
 function backupSection() {
