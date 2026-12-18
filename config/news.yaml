@@ -770,8 +770,8 @@ sources:
   # ── Gear (kind: gear): each keeps only stories naming a topic's words (gear: above) ─────
   # Tom's Hardware welcomes its RSS feeds on "private and commercial websites", connected with its
   # name and a link to its site (tomshardware.com/news/rss-feeds-content-syndication,37326.html):
-  # the app shows the outlet's name and links each story to it. PC Gamer is Future's, as Live
-  # Science and Space.com are; The Verge is Vox Media's, as Polygon is; Ars Technica's gadget
+  # the app shows the outlet's name and links each story to it. PC Gamer, Tom's Guide and TechRadar
+  # are Future's, as Live Science and Space.com are; The Verge is Vox Media's, as Polygon is; Ars Technica's gadget
   # feed is Condé Nast's, as its science feed is. Left out: TechPowerUp and Hackaday (no terms
   # that allow showing their feeds elsewhere).
   - name: Tom's Hardware
@@ -792,6 +792,24 @@ sources:
     urls:
       - https://www.pcgamer.com/rss/
       - https://www.pcgamer.com/feeds.xml
+
+  - name: Tom's Guide
+    group: future
+    kind: gear
+    max_per_day: 3
+    home: https://www.tomsguide.com
+    urls:
+      - https://www.tomsguide.com/feeds/all
+      - https://www.tomsguide.com/feeds.xml
+
+  - name: TechRadar
+    group: future
+    kind: gear
+    max_per_day: 3
+    home: https://www.techradar.com
+    urls:
+      - https://www.techradar.com/rss
+      - https://www.techradar.com/feeds.xml
 
   - name: The Verge
     kind: gear
