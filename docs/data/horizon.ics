@@ -261,19 +261,6 @@ DESCRIPTION:At 12:24 PM Reno time: the darkest nights of the month for sta
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:movie-1151265@readout
-DTSTAMP:20270108T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:Cloud Girl
-DESCRIPTION:Animation\, Adventure\, Fantasy The adventures of a young girl
-  named Providence\, who is entrusted with a magic quill that makes everyt
- hing she writes come true. Faced with this incredible power\, she has to 
- choose between living her dreams and saving the world. Source: TMDB.
-URL:https://www.imdb.com/title/tt20259240/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:bls-jobs-report-2027-01-08@readout
 DTSTAMP:20270108T133000Z
 DTSTART:20270108T133000Z
@@ -307,24 +294,6 @@ DESCRIPTION:The year's biggest healthcare investor week. Imaging\, medtech
 LOCATION:Westin St. Francis\, San Francisco
 URL:https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferen
  ces-2027/832075/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:launch-07e945c1-2ec6-4d29-a500-1afbe920440f@readout
-DTSTAMP:20270113T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:Launch: Starliner-1
-DESCRIPTION:Atlas V N22 · United Launch Alliance Starliner-1 is the first
-  operational flight of a Starliner spacecraft to the International Space 
- Station as part of NASA's Commercial Crew Program. Due to problems with t
- he Starliner spacecraft's RCS attitude control system during the Crew Fli
- ght Test mission in 2024\, this mission has been re-scoped to not carry a
-  crew by NASA. It will instead deliver necessary cargo to the orbital lab
- oratory and  Source: Launch Library 2 (The Space Devs).
-LOCATION:Cape Canaveral SFS\, FL\, USA
-URL:https://ll.thespacedevs.com/2.3.0/launches/07e945c1-2ec6-4d29-a500-1af
- be920440f/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -400,6 +369,24 @@ URL:https://www.nyse.com/markets/hours-calendars
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:launch-07e945c1-2ec6-4d29-a500-1afbe920440f@readout
+DTSTAMP:20270119T193500Z
+DTSTART:20270119T193500Z
+DTEND:20270119T203500Z
+SUMMARY:Launch: Starliner-1
+DESCRIPTION:Atlas V N22 · United Launch Alliance Starliner-1 is the first
+  operational flight of a Starliner spacecraft to the International Space 
+ Station as part of NASA's Commercial Crew Program. Due to problems with t
+ he Starliner spacecraft's RCS attitude control system during the Crew Fli
+ ght Test mission in 2024\, this mission has been re-scoped to not carry a
+  crew by NASA. It will instead deliver necessary cargo to the orbital lab
+ oratory and  Source: Launch Library 2 (The Space Devs).
+LOCATION:Cape Canaveral SFS\, FL\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/07e945c1-2ec6-4d29-a500-1af
+ be920440f/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:oscar-noms-2027@readout
 DTSTAMP:20270121T000000Z
 DTSTART;VALUE=DATE:20270121
@@ -418,6 +405,19 @@ SUMMARY:Sundance Film Festival
 DESCRIPTION:The first edition in its new home Source: Sundance Institute.
 LOCATION:Boulder\, Colorado
 URL:https://www.sundance.org/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movie-1439881@readout
+DTSTAMP:20270122T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Imposters
+DESCRIPTION:Drama\, Horror\, Science Fiction After their baby mysteriously
+  disappears\, Marie and Paul’s lives become a living nightmare. But whe
+ n Marie discovers a mysterious cave in the woods\, she returns home with 
+ a baby that Paul suspects may not be their son. Source: TMDB.
+URL:https://www.imdb.com/title/tt37340919/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -498,25 +498,6 @@ DESCRIPTION:Falcon Heavy · SpaceX Demonstration flight of the Astrobotic
 LOCATION:Kennedy Space Center\, FL\, USA
 URL:https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee
  07d2fde67/
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:launch-a5e81552-ecdd-4d89-b6bd-b594e22ca891@readout
-DTSTAMP:20270130T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Launch: Raven-1
-DESCRIPTION:New Glenn · Blue Origin The first mission of Raven (formerly 
- known as Blue Ring)\, Blue Origin's all-in-one\, high-powered hybrid sola
- r electric and chemical propelled spacecraft\, will test the spacecraft's
-  operations in Geostationary Transfer Orbit (GTO)\, as well as subsequent
-  operations after reaching Geostationary Orbit (GEO). It will carry one o
- f Scout Space's flagship next-generation space domain awareness (SDA) Owl
-  s (no earlier than this date) Source: Launch Library 2 (The Space Devs).
-LOCATION:Cape Canaveral SFS\, FL\, USA
-URL:https://ll.thespacedevs.com/2.3.0/launches/a5e81552-ecdd-4d89-b6bd-b59
- 4e22ca891/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -717,6 +698,25 @@ SUMMARY:PCE inflation report
 DESCRIPTION:January 2027 numbers Personal income and spending\, with the P
  CE price index the Fed watches most closely. Source: BEA.
 URL:https://www.bea.gov/news/schedule
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:launch-a5e81552-ecdd-4d89-b6bd-b594e22ca891@readout
+DTSTAMP:20270227T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Launch: Raven-1
+DESCRIPTION:New Glenn · Blue Origin The first mission of Raven (formerly 
+ known as Blue Ring)\, Blue Origin's all-in-one\, high-powered hybrid sola
+ r electric and chemical propelled spacecraft\, will test the spacecraft's
+  operations in Geostationary Transfer Orbit (GTO)\, as well as subsequent
+  operations after reaching Geostationary Orbit (GEO). It will carry one o
+ f Scout Space's flagship next-generation space domain awareness (SDA) Owl
+  s (no earlier than this date) Source: Launch Library 2 (The Space Devs).
+LOCATION:Cape Canaveral SFS\, FL\, USA
+URL:https://ll.thespacedevs.com/2.3.0/launches/a5e81552-ecdd-4d89-b6bd-b59
+ 4e22ca891/
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2399,7 +2399,7 @@ DTEND;VALUE=DATE:20271218
 SUMMARY:Avengers: Secret Wars
 DESCRIPTION:Science Fiction\, Action\, Adventure An upcoming film in Phase
   Six of the Marvel Cinematic Universe (MCU) and the finale of The Multive
- rse Saga. Source: TMDB.
+ rse Saga. TBA. Source: TMDB.
 URL:https://www.imdb.com/title/tt21361444/
 TRANSP:TRANSPARENT
 END:VEVENT
