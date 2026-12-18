@@ -18,21 +18,20 @@
   li p { margin: 4px 0 10px; color: var(--muted); font-size: 14px; line-height: 1.45; }
   .lt-go { display: inline-block; padding: 9px 16px; border-radius: 9px; font-weight: 700; text-decoration: none;
     color: var(--bg); background: var(--ink); }
+  button.lt-go { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   .lt-back { display: inline-block; margin-top: 22px; }
 </style>
 </head>
 <body>
 <main>
   <a class="lt-back" href="./" style="margin-top:0">‹ Back to Readout</a>
-  <h1>Which way opens The New York Times app?</h1>
-  <p class="sub">Each button below opens the same New York Times article a different way. Try them in turn, coming back here
-    each time. Note the numbers of the ones that open the article <b>in the NYT app</b>, and tell Claude; Readout will then
-    use the best of them for every NYT link.</p>
+  <h1>Which way opens The New York Times app? Round 2</h1>
+  <p class="sub">In round 1, the links went to Firefox and the NYT app’s own link did nothing. These find out why, and try two
+    more ways. Go through them in order, coming back here each time, and tell Claude what each one did.</p>
   <div class="lt-article" id="lt-article">Finding a recent New York Times article…</div>
   <ol id="lt-tests"></ol>
   <p class="fine">Also try pressing and holding button 1: if the menu that appears offers “Open in NYTimes”, that is one more
-    way that works. If none of them open the app, iOS may have been told to keep NYT links in the browser; pressing and
-    holding a NYT link in Safari and choosing “Open in NYTimes” resets that.</p>
+    way that works.</p>
   <a class="lt-back" href="./">‹ Back to Readout</a>
 </main>
 <script src="linktest.js"></script>

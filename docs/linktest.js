@@ -1,30 +1,50 @@
 // Which way of opening a link gets a New York Times article into the NYT app, from Readout on the Home Screen?
 // iOS doesn't say, and it differs by how the link is opened, so this page lets you try each on your phone.
+// Round 1 (Dec 17): opening it as a link, in either window or through a page, went to Firefox (the default
+// browser), and the NYT app's own link (nytimes://) and Safari's (x-safari-https://) did nothing. Round 2: is
+// it the phone (Notes), or how Readout opens it (by script; another app's link), and does a Shortcut get through?
 (() => {
   const NYT = /^https:\/\/www\.nytimes\.com\/20\d\d\/[\w\-./%]+$/;     // an article: the year comes first in its address
   const box = document.getElementById("lt-tests"), about = document.getElementById("lt-article");
+  const SHORTCUT = "Open in NYT";
 
-  function row(n, title, what, attrs) {
+  function row(n, title, what, act) {
     const li = document.createElement("li");
     const b = document.createElement("b"); b.textContent = `${n}. ${title}`;
-    const p = document.createElement("p"); p.textContent = what;
-    const a = document.createElement("a"); a.className = "lt-go"; a.textContent = `Try ${n}`;
-    for (const [k, v] of Object.entries(attrs)) a.setAttribute(k, v);
-    li.append(b, p, a);
+    li.append(b);
+    for (const t of [].concat(what)) { const p = document.createElement("p"); p.textContent = t; li.append(p); }
+    li.append(act);
     return li;
   }
+  const link = (label, attrs) => {
+    const a = document.createElement("a"); a.className = "lt-go"; a.textContent = label;
+    for (const [k, v] of Object.entries(attrs)) a.setAttribute(k, v);
+    return a;
+  };
+  const button = (label, onclick) => {
+    const a = document.createElement("button"); a.type = "button"; a.className = "lt-go"; a.textContent = label;
+    a.addEventListener("click", onclick);
+    return a;
+  };
 
-  function build(link, title) {
+  function build(url, title) {
     about.textContent = title ? `The article: “${title}”` : "The article: the New York Times front page (no article was found in today’s news).";
-    const bare = link.replace(/^https:\/\//, "");
-    const handoff = `${new URL("handoff.html", location.href).href}?u=${encodeURIComponent(link)}`;
+    const copy = button("Copy the link", async (e) => {
+      try { await navigator.clipboard.writeText(url); e.target.textContent = "Copied"; } catch { e.target.textContent = "Couldn’t copy"; }
+    });
+    const run = `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT)}&input=text&text=${encodeURIComponent(url)}`;
     box.replaceChildren(
-      row(1, "As Readout opens it now", "In a new window: on the Home Screen, that’s Readout’s own browser sheet.", { href: link, target: "_blank", rel: "noopener" }),
-      row(2, "In the same window", "Replaces this page instead of opening a new window.", { href: link }),
-      row(3, "The NYT app’s own link, to this article", "A link only the NYT app answers to. iOS may first ask “Open in NYTimes?”", { href: `nytimes://${bare}` }),
-      row(4, "The NYT app’s own link, on its own", "Should simply open the NYT app (its front page): this shows whether it answers to its own link at all.", { href: "nytimes://" }),
-      row(5, "Through a Readout page in a new window", "Opens a page with one button; tap that button there.", { href: handoff, target: "_blank", rel: "noopener" }),
-      row(6, "Through Safari", "Opens that one-button page in Safari itself; tap the button there.", { href: `x-safari-${handoff}` }));
+      row(7, "In Notes, away from Readout", ["Copy the link, paste it into a note, and tap it there.",
+        "If it opens the NYT app: your iPhone is fine with NYT links, and it’s only how Readout opens them. If it opens Firefox: press and hold the link in the note and choose “Open in NYTimes” (iOS remembers that), then try 1 below again."], copy),
+      row(8, "Opened by Readout’s script", "The same link, opened the way Readout’s code opens a window rather than as a link you tap.",
+        button("Try 8", () => window.open(url, "_blank"))),
+      row(9, "Another app’s own link: Shortcuts", "Should open the Shortcuts app. If nothing happens, Readout can’t open any app by its own link, which would explain 3, 4 and 6.",
+        link("Try 9", { href: "shortcuts://" })),
+      row(10, "The NYT app’s own link, opened by script", "Like 4, but opened by Readout’s code. iOS may ask “Open in NYTimes?”",
+        button("Try 10", () => window.open("nytimes://", "_blank"))),
+      row(11, "Through a Shortcut you make once", [`Only if 9 opened Shortcuts. In the Shortcuts app: tap +, add the action “Open URLs”, tap its URL and choose Shortcut Input, then name the shortcut “${SHORTCUT}” and tap Done.`,
+        "Then tap below: Shortcuts runs it and hands the article to iOS, which may open it in the NYT app."], link("Try 11", { href: run })),
+      row(1, "As Readout opens it now", "To try again after fixing it in Notes (7).", link("Try 1", { href: url, target: "_blank", rel: "noopener" })));
   }
 
   fetch("data/news.json").then((r) => r.json()).then((d) => {
