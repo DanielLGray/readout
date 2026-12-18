@@ -444,7 +444,7 @@ function librarySection() {
 function nytAppSection() {
   return el("section", { class: "sect", id: "tune-nyt" }, el("h2", {}, "New York Times in its app"),
     el("p", { class: "sub" }, "Whether a New York Times link opens the NYT app is up to iOS, and its answer depends on how the link is opened. This test tries six ways on your phone; the one that works will become how Readout opens NYT articles."),
-    el("div", { class: "link-row" }, el("a", { class: "act", href: "linktest.html" }, "Run the test")));
+    el("div", { class: "link-row" }, el("a", { class: "act", href: "linktest.html?r=2" }, "Run the test")));
 }
 
 function backupSection() {
