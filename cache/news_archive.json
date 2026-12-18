@@ -36606,14 +36606,14 @@
     "business"
   ],
   "cf039bb331e5": [
-    "2026-12-17T19:06:01Z",
+    "2026-12-17T21:55:34Z",
     "NYC Approves Bill Aimed at Regulating Amazon Deliveries",
     "New York Times",
     "general"
   ],
   "b98284c21d1c": [
-    "2026-12-17T19:04:49Z",
-    "What to Know About the Historic Decline in U.S. Immigration",
+    "2026-12-18T00:12:24Z",
+    "Five Takeaways From the Census Report Showing a Historic Decline in U.S. Immigration",
     "New York Times",
     "general"
   ],
@@ -36666,7 +36666,7 @@
     "sff"
   ],
   "350772024409": [
-    "2026-12-17T18:57:49Z",
+    "2026-12-18T02:41:20Z",
     "Evan Gershkovich, U.S. Journalist Imprisoned in Russia, Joins The Atlantic",
     "New York Times Business",
     "business"
@@ -36740,8 +36740,8 @@
   "3f07ba8b85f5": [
     "2026-12-17T18:25:13Z",
     "In combative Senate Banking Committee hearing, Lutnick defends his approach to Nvidia",
-    "NPR News",
-    "general"
+    "NPR Business",
+    "business"
   ],
   "abe583889b70": [
     "2026-12-17T18:23:24Z",
@@ -36890,8 +36890,8 @@
   "92faf9e71e8c": [
     "2026-12-17T16:00:00Z",
     "After taking abortion pills, most who go to the doctor want to know the drugs worked",
-    "NPR News",
-    "general"
+    "NPR Health",
+    "health"
   ],
   "afcb31c659e0": [
     "2026-12-17T16:00:00Z",
@@ -37039,7 +37039,7 @@
   ],
   "a28f0fe7a7cf": [
     "2026-12-17T22:48:44Z",
-    "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+    "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
     "New York Times Business",
     "business"
   ],
@@ -37062,8 +37062,8 @@
     "general"
   ],
   "c74017536a03": [
-    "2026-12-17T22:27:00Z",
-    "Nike’s earnings test Wall Street’s patience with a turnaround that’s taking years to manifest",
+    "2026-12-18T02:46:00Z",
+    "Nike tests Wall Street’s patience with a turnaround that’s taking years to manifest",
     "MarketWatch",
     "business"
   ],
@@ -37130,8 +37130,8 @@
   "ed078a1cffb0": [
     "2026-12-17T22:09:22Z",
     "The EU fines TikTok $2 billion over its 'addictive' design",
-    "NPR News",
-    "general"
+    "NPR Business",
+    "business"
   ],
   "2e4e616b9646": [
     "2026-12-17T22:07:42Z",
@@ -37624,5 +37624,65 @@
     "These giant, sail-backed dinosaurs bit each other on the face",
     "Science",
     "science"
+  ],
+  "9d48ca5937b0": [
+    "2026-12-18T04:38:00Z",
+    "Elizabeth Holmes Asks Court to Vacate Fraud Conviction",
+    "Wall Street Journal",
+    "general"
+  ],
+  "c5065e87967e": [
+    "2026-12-18T04:00:01Z",
+    "Researcher takes second-ever eDNA sample at the North Pole",
+    "Phys.org",
+    "science"
+  ],
+  "f332a62b8373": [
+    "2026-12-18T03:32:00Z",
+    "Asia’s Tech-Related Currencies to Benefit From AI-Led U.S. Equity Rebound",
+    "WSJ Markets",
+    "business"
+  ],
+  "d6e78c808994": [
+    "2026-12-18T03:20:49Z",
+    "California Church Leader Spent $2 Million in Donations on Himself, U.S. Says",
+    "New York Times",
+    "general"
+  ],
+  "08f28be6d9b0": [
+    "2026-12-18T03:04:31Z",
+    "Japan Declares Its Deflationary Days Over",
+    "New York Times Business",
+    "business"
+  ],
+  "ad904d0020de": [
+    "2026-12-18T03:00:03Z",
+    "There's no way to 'de‑extinct' lost species—and it distracts from the urgency of saving living ones",
+    "Phys.org",
+    "science"
+  ],
+  "294177166c86": [
+    "2026-12-17T23:28:53Z",
+    "Why a military healthcare program is denying histotripsy, a new liver tumor treatment",
+    "NPR Health",
+    "health"
+  ],
+  "d3a3705f225b": [
+    "2026-12-17T23:27:42Z",
+    "New heart disease guidelines change how doctors calculate risk – and how you can lower it",
+    "The Conversation",
+    "health"
+  ],
+  "576cde970b2c": [
+    "2026-12-16T13:06:34Z",
+    "Expansive blueprint of neuronal circuitry reveals hidden rules of brain architecture",
+    "NIH News",
+    "health"
+  ],
+  "adc7c480e34b": [
+    "2026-12-11T12:22:27Z",
+    "U.S. teens continue to abstain from drug use at historically high levels, annual survey finds",
+    "NIH News",
+    "health"
   ]
 }
