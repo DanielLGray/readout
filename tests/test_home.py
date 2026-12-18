@@ -241,6 +241,28 @@ def test_runner_one_at_a_time(runner):
     assert not R.is_running("fake")
 
 
+def test_runner_takes_turns_on_a_small_machine(runner, monkeypatch):
+    """Under 1 GB of memory (a Pi 3A+), a job waits for the one running, says so, then runs; elsewhere it doesn't wait."""
+    import threading
+    monkeypatch.setenv("READOUT_ONE_AT_A_TIME", "1")
+    done = []
+    with R.lock("turns") as got:                                    # another job has the turn
+        assert got
+        t = threading.Thread(target=lambda: done.append(R.run_job("fake")))
+        t.start()
+        time.sleep(1.5)
+        assert not done and "take turns" in (R.STATE / "fake.log").read_text()
+        assert R.read_state("fake")["status"] == "running"          # the phone sees it started
+    t.join(30)
+    assert done == [0] and R.read_state("fake")["conclusion"] == "success"
+    assert "Its turn now" in (R.STATE / "fake.log").read_text()
+    monkeypatch.setenv("READOUT_ONE_AT_A_TIME", "0")
+    with R.lock("turns"):
+        assert R.run_job("fake") == 0                              # a bigger machine: no waiting
+    monkeypatch.delenv("READOUT_ONE_AT_A_TIME")
+    assert R.small_machine() == (int(open("/proc/meminfo").read().split("MemTotal:")[1].split()[0]) < R.SMALL_MB * 1024)
+
+
 def test_runner_failure_and_time_limit(runner, monkeypatch):
     (runner / "fake-mode").write_text("fail")
     assert R.run_job("fake") == 1

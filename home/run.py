@@ -106,6 +106,41 @@ def lock(name: str, wait: bool = False):
         f.close()
 
 
+SMALL_MB = 1000         # under this much memory (a Raspberry Pi 3A+ or Zero 2 W has 512 MB), jobs take turns
+
+
+def small_machine() -> bool:
+    """Too little memory for jobs side by side? READOUT_ONE_AT_A_TIME=1 or 0 decides; otherwise /proc/meminfo."""
+    forced = os.environ.get("READOUT_ONE_AT_A_TIME", "")
+    if forced in ("0", "1"):
+        return forced == "1"
+    try:
+        with open("/proc/meminfo", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("MemTotal:"):
+                    return int(line.split()[1]) < SMALL_MB * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return False
+
+
+@contextmanager
+def turn(log: "Log"):
+    """On a small machine, one job at a time: wait (as long as it takes) for the one running to finish. Elsewhere,
+    nothing. The job's own time limit starts once it has its turn."""
+    if not small_machine():
+        yield
+        return
+    with lock("turns") as got:
+        if got:
+            yield
+            return
+    log.line("Waiting for another job to finish: with under 1 GB of memory, jobs here take turns")
+    with lock("turns", wait=True):
+        log.line("Its turn now")
+        yield
+
+
 def is_running(job: str) -> bool:
     with lock(job) as got:
         return not got
@@ -261,31 +296,32 @@ def run_job(job: str, event: str = "manual", inputs: dict | None = None, run_job
                     st.update(status="completed", conclusion="skipped", finished=now_iso(), note=note)
                     write_state(job, st)
                     return 0
-            deadline = time.monotonic() + J.timeout * 60
-            out_file = None
-            for module, names in J.steps:
-                env = step_env(names, keys, inputs)
-                if job == "settings":                  # the jobs whose settings changed come back this way
-                    fd, out_file = tempfile.mkstemp(dir=STATE, prefix=".settings-out.")
-                    os.close(fd)
-                    env["GITHUB_OUTPUT"] = out_file
-                code = run_step(module, env, deadline, log)
-                if code:
-                    note = f"{module} failed" + (" (over its time limit)" if code == 124 else f" (exit {code})")
-                    break
-            if not code:
-                saved = save(job, log)
-                if saved and J.notify and push_setup():
-                    log.line("New alerts go out next")
-                    spawn("notify")
-                if saved and job == "settings" and run_jobs and out_file:
-                    m = re.search(r"^jobs=(.*)$", Path(out_file).read_text(encoding="utf-8"), re.M)
-                    for j in (m[1].split() if m else []):
-                        if j in AFTER_SETTINGS:
-                            log.line(f"Starting {j}, for its new settings")
-                            spawn(j)
-            if out_file:
-                Path(out_file).unlink(missing_ok=True)
+            with turn(log):                            # a small machine: after the job before it
+                deadline = time.monotonic() + J.timeout * 60
+                out_file = None
+                for module, names in J.steps:
+                    env = step_env(names, keys, inputs)
+                    if job == "settings":                  # the jobs whose settings changed come back this way
+                        fd, out_file = tempfile.mkstemp(dir=STATE, prefix=".settings-out.")
+                        os.close(fd)
+                        env["GITHUB_OUTPUT"] = out_file
+                    code = run_step(module, env, deadline, log)
+                    if code:
+                        note = f"{module} failed" + (" (over its time limit)" if code == 124 else f" (exit {code})")
+                        break
+                if not code:
+                    saved = save(job, log)
+                    if saved and J.notify and push_setup():
+                        log.line("New alerts go out next")
+                        spawn("notify")
+                    if saved and job == "settings" and run_jobs and out_file:
+                        m = re.search(r"^jobs=(.*)$", Path(out_file).read_text(encoding="utf-8"), re.M)
+                        for j in (m[1].split() if m else []):
+                            if j in AFTER_SETTINGS:
+                                log.line(f"Starting {j}, for its new settings")
+                                spawn(j)
+                if out_file:
+                    Path(out_file).unlink(missing_ok=True)
         except Exception as e:                         # noqa: BLE001 — any failure is the run's result, for the phone
             code, note = 1, f"{type(e).__name__}: {e}"
             log.line(note)

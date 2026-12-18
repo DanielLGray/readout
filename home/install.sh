@@ -58,7 +58,7 @@ model=""
 
 [ -n "$model" ] && echo "This is a $model ($arch)."
 mem=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo 2>/dev/null || echo 0)
-[ "$mem" -gt 0 ] && [ "$mem" -lt 900 ] && echo "Note: it has ${mem} MB of memory. Readout's jobs fit, but 1 GB or more is comfortable."
+[ "$mem" -gt 0 ] && [ "$mem" -lt 900 ] && echo "Note: it has ${mem} MB of memory, so Readout's jobs will take turns, one at a time (each fits on its own)."
 
 say "1/7  Packages: git, Python and curl"
 if [ -z "${READOUT_SKIP_APT:-}" ]; then

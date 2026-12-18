@@ -10,8 +10,10 @@ and when it's back, the jobs it missed run straight away.
 ## On a Raspberry Pi (the better choice)
 
 A Pi is the better home for Readout. It uses a few watts, makes no noise, stays on, and leaves your own
-computer free to sleep or be switched off. Any Pi that runs the 64-bit system will do: a Pi 3, 4, 5,
-400 or Zero 2 W. 1 GB of memory or more is comfortable.
+computer free to sleep or be switched off. Any Pi that runs the 64-bit system will do: a Pi 3 (3A+
+included), 4, 5, 400 or Zero 2 W. With less than 1 GB of memory (the 3A+ and Zero 2 W have 512 MB),
+Readout's jobs take turns, one at a time: each fits on its own, and a job that has to wait says so in
+its log.
 
 1. On your Mac, open **Raspberry Pi Imager**. Choose your Pi, then **Raspberry Pi OS Lite (64-bit)**
    (under Raspberry Pi OS (other)), then the card.
