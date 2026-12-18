@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Readout: opening The New York Times in its app</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  body { overflow: auto; }
+  main { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 40px); }
+  h1 { font: 700 22px/1.25 var(--sans); margin: 8px 0 6px; }
+  .lt-article { margin: 10px 0 18px; padding: 10px 12px; border-left: 3px solid var(--line); color: var(--muted); font-size: 15px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  li { padding: 12px 14px; border-radius: 12px; background: color-mix(in oklab, var(--ink) 5%, transparent); }
+  li b { font-size: 16px; }
+  li p { margin: 4px 0 10px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .lt-go { display: inline-block; padding: 9px 16px; border-radius: 9px; font-weight: 700; text-decoration: none;
+    color: var(--bg); background: var(--ink); }
+  .lt-back { display: inline-block; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="lt-back" href="./" style="margin-top:0">‹ Back to Readout</a>
+  <h1>Which way opens The New York Times app?</h1>
+  <p class="sub">Each button below opens the same New York Times article a different way. Try them in turn, coming back here
+    each time. Note the numbers of the ones that open the article <b>in the NYT app</b>, and tell Claude; Readout will then
+    use the best of them for every NYT link.</p>
+  <div class="lt-article" id="lt-article">Finding a recent New York Times article…</div>
+  <ol id="lt-tests"></ol>
+  <p class="fine">Also try pressing and holding button 1: if the menu that appears offers “Open in NYTimes”, that is one more
+    way that works. If none of them open the app, iOS may have been told to keep NYT links in the browser; pressing and
+    holding a NYT link in Safari and choosing “Open in NYTimes” resets that.</p>
+  <a class="lt-back" href="./">‹ Back to Readout</a>
+</main>
+<script src="linktest.js"></script>
+</body>
+</html>

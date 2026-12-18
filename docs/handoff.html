@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Open in The New York Times</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  body { overflow: auto; }
+  main { max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 48px) 22px 40px; text-align: center; }
+  #go { display: inline-block; margin: 18px 0 14px; padding: 16px 26px; border-radius: 12px; font: 700 18px/1.2 var(--sans);
+    text-decoration: none; color: var(--bg); background: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <p class="sub">Readout: one tap to hand the article to the New York Times app.</p>
+  <a id="go" href="https://www.nytimes.com/">Open in The New York Times</a>
+  <p class="fine">If it opens on this page instead of in the app, this way doesn’t work on your phone.</p>
+</main>
+<script src="handoff.js"></script>
+</body>
+</html>
