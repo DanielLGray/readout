@@ -11529,10 +11529,10 @@
   ],
   "d9bcdcf19ba9": [
     "2026-12-17T10:00:00Z",
-    "WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
+    "Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
     "NPR Business",
     "https://www.npr.org/2026/12/17/nx-s1-6071882/commerce-howard-lutnick-senate-hearing-nvidia",
-    "Lutnick will be questioned about how the Trump administration enforced export controls and what senior officials knew about chip smuggling to China, amid the ongoing scandal surrounding semiconductor giant Nvidia.",
+    "Lutnick was questioned about how the Trump administration enforced export controls and what senior officials knew about chip smuggling to China, amid the ongoing scandal surrounding semiconductor giant Nvidia.",
     "business"
   ],
   "c9b987eaec1e": [
@@ -11605,6 +11605,526 @@
     "Science",
     "https://www.science.org/content/article/ancient-peruvians-built-big-withstand-and-benefit-el-niño",
     "Dams, canals, and more helped ancient people survive and thrive amid extreme weather",
+    "science"
+  ],
+  "627a4fd0c7f0": [
+    "2026-12-18T12:00:06Z",
+    "A lens that cuts electron energy 50-fold could sharpen X-ray spectroscopy",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-lens-electron-energy-sharpen-ray.html",
+    "Researchers at the Institute for Molecular Science, Nagoya University and SOKENDAI have used ray-tracing calculations to design a compact electron spectrometer for experiments using tender and hard X-rays. Its key component is a specially designed wide-angle deceleration lens…",
+    "radar"
+  ],
+  "67f0c87ecd5b": [
+    "2026-12-17T20:10:03Z",
+    "Mimicking the sounds of the sea to send secret signals",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-mimicking-sea-secret.html",
+    "For underwater communication, electromagnetic waves—which are rapidly attenuated—are typically replaced by acoustic waves. However, because of their artificial characteristics, conventional underwater acoustic communication signals are often detectable by—and potentially…",
+    "radar"
+  ],
+  "85f50502dd45": [
+    "2026-12-17T19:20:04Z",
+    "GPU-accelerated 3D simulator models complex underground fluid flow in just over 10 minutes",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-gpu-3d-simulator-complex-underground.html",
+    "Injecting water into oil reservoirs is one of the most widely used techniques for pushing oil toward production wells. In practice, however, injected water rarely advances as a smooth front. Because of differences in mobility between water and viscous oil, the injected water…",
+    "radar"
+  ],
+  "15874995f8a0": [
+    "2026-12-18T14:40:06Z",
+    "Physicists discover a new way to control nuclear spins in silicon",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-physicists-nuclear-silicon.html",
+    "Researchers at the University of Rochester have found a new way to make qubits—the building blocks of quantum computers—work more reliably. The approach uses moving electrons to get thousands of tiny atomic magnets inside a silicon chip to line up and spin together, rather than…",
+    "radar"
+  ],
+  "a5cb54ea2ea3": [
+    "2026-12-17T22:00:04Z",
+    "Extreme cold advance paves the way for interconnected quantum computers",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-extreme-cold-advance-paves-interconnected.html",
+    "In the future, quantum computers are expected to contribute to breakthroughs in fields ranging from drug development and energy systems to artificial intelligence. However, to reach that point, quantum systems must become significantly larger than they are today. Researchers at…",
+    "radar"
+  ],
+  "fc6fdf53bec5": [
+    "2026-12-17T19:20:01Z",
+    "A century of quantum spin: From probing protons to searching for dark matter",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-century-quantum-probing-protons-dark.html",
+    "From the structure of the particles that make up every atom in the universe to the search for dark matter, the quantum property known as spin remains one of the most powerful tools in modern physics. Two physicists at Indiana University are helping chart that frontier. In a…",
+    "radar"
+  ],
+  "6e8f6e5c9a75": [
+    "2026-12-17T22:10:01Z",
+    "Q&A: How 40 years of loop quantum gravity have shaped astronomy and physics",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-qa-years-loop-quantum-gravity.html",
+    "For more than a century, two revolutionary theories have helped scientists understand not only the world but also the cosmos: Einstein's theory of general relativity—also known as Einstein's theory of gravity—and quantum mechanics. But because these theories have fundamentally…",
+    "radar"
+  ],
+  "1ce2a2ae141a": [
+    "2026-12-17T18:20:07Z",
+    "Hera closes in on worldlet in motion",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-hera-worldlet-motion.html",
+    "The smaller Dimorphos, 151 m (495 feet) in diameter, orbits about a kilometer (0.6 miles) away from the main body, Didymos, which is 730 m (2,400 feet) in diameter. ESA's Hera spacecraft was about 17 km (11 miles) away when it took this monochrome Asteroid Framing Camera image…",
+    "radar"
+  ],
+  "0ed14396baff": [
+    "2026-12-17T20:40:06Z",
+    "Tiny nanowires pave the way for ultrasensitive infrared imaging",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-tiny-nanowires-pave-ultrasensitive-infrared.html",
+    "Researchers from the ARC Center of Excellence for Transformative Meta-Optical Systems (TMOS) at the Australian National University (ANU) have developed a highly sensitive infrared detector using an array of nanowires, opening new possibilities for low-light imaging, night vision…",
+    "radar"
+  ],
+  "f1320d80b21a": [
+    "2026-12-18T13:40:03Z",
+    "Sound waves and milling turn zinc and water into nanoparticles at ultra-high concentrations",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-milling-zinc-nanoparticles-ultra-high.html",
+    "Zinc oxide nanoparticles are useful in everything from UV-blocking materials to electronics and sensors. Yet producing large quantities of these tiny particles can involve multiple chemical reagents and washing steps. Researchers at Tohoku University have developed a way to make…",
+    "radar"
+  ],
+  "885b80f21f99": [
+    "2026-12-18T17:40:01Z",
+    "To speed up muons, scientists have to make them sluggish first",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-muons-scientists-sluggish.html",
+    "Nagoya University physicists, part of a multi-institutional collaboration, have taken a step closer to building the world's first muon accelerator at the Japan Proton Accelerator Complex (J-PARC). Curiously, this process begins by making the muons ultra slow, to the point that…",
+    "radar"
+  ],
+  "cab21083aa75": [
+    "2026-12-18T16:40:01Z",
+    "Your cells coordinate using 'handshakes,' model suggests",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-cells-handshakes.html",
+    "Your cells are chatty. By swapping chemical signals, they communicate with their neighbors to coordinate their actions. Now, a new study illuminates a previously underexplored way cells talk it out: physical \"handshakes.\"",
+    "radar"
+  ],
+  "addd19793f55": [
+    "2026-12-18T15:40:06Z",
+    "Physics explains how breast tumors develop over years",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-physics-breast-tumors-years.html",
+    "An international research team led by Leipzig University has modeled for the first time how invasive breast tumors develop over many years and how this development relates to patients' prognosis. Drawing on histological data from over 2,000 breast cancer patients, the…",
+    "radar"
+  ],
+  "58b4798b1432": [
+    "2026-12-17T23:20:06Z",
+    "How swimming bacteria occupy confined spaces",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-bacteria-occupy-confined-spaces.html",
+    "Bacteria are ubiquitous in the environment, even occupying pores and channels barely wider than the cells themselves. Although crowding and frictional forces make these tight spaces hard to enter, some bacteria still find their way inside.",
+    "radar"
+  ],
+  "9a3828d02b42": [
+    "2026-12-17T19:40:01Z",
+    "Seeing empty electronic states more clearly than ever",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-electronic-states.html",
+    "Materials contain electrons that occupy different energy levels. Some levels are already occupied by electrons, while others are empty. Understanding a material's electronic structure helps researchers determine how it conducts electricity, absorbs light and accepts electrons…",
+    "radar"
+  ],
+  "5eb516e50e63": [
+    "2026-12-17T18:30:02Z",
+    "Scanning tunneling microscopy reveals quadruple spin-texture locking in an altermagnet",
+    "Phys.org research",
+    "https://phys.org/news/2026-12-scanning-tunneling-microscopy-reveals-quadruple.html",
+    "Altermagnets were discovered only a few years ago. Now, using new imaging, researchers in China have uncovered more details about how they work. Their new study, published in Nature, describes new evidence for four coupled spin-symmetry effects that may have implications for…",
+    "radar"
+  ],
+  "b2dbb49128cd": [
+    "2026-12-18T17:40:10Z",
+    "Modeling the future of hydropower on the Western grid",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-future-hydropower-western-grid.html",
+    "Summers in the American West have been scorching hot, and the demand for cooling homes, businesses and communities is at an all-time high. Meanwhile, the amount of water available to generate that electricity from hydropower is shrinking.",
+    "radar"
+  ],
+  "b7150f2b67dd": [
+    "2026-12-18T12:00:04Z",
+    "Which technology could turn Oman's waves into electricity at the lowest cost?",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-technology-oman-electricity-lowest.html",
+    "How should a coastal community choose a technology to turn waves into electricity? The answer depends on how much electricity a device can generate, how steadily it can produce it, how much it costs and how much electricity ultimately reaches the grid. Using the waters off Sur…",
+    "radar"
+  ],
+  "a1a07895ba18": [
+    "2026-12-18T10:00:06Z",
+    "AI infrastructure scaling without scientific guardrails risks undermining the energy transition",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-infrastructure-scaling-scientific-guardrails.html",
+    "As AI infrastructure expands, competition for critical minerals risks undermining the energy transition and locking in new mineral and energy dependencies. In a new comment in Nature Climate Change, researchers call for demand-oriented management of AI infrastructure, enabling…",
+    "radar"
+  ],
+  "36ea40759e19": [
+    "2026-12-17T20:20:08Z",
+    "Laser pulses reveal how electrons shed energy in working solar cells",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-laser-pulses-reveal-electrons-energy.html",
+    "What happens when sunlight is converted into electricity? Using ultrashort laser pulses and the solar cell's own electrical current, researchers in Lund have tracked what happens during the first trillionths of a second after a solar cell absorbs light.",
+    "radar"
+  ],
+  "37dfad62aef6": [
+    "2026-12-18T17:20:08Z",
+    "Faster than a snap: Robot leg reacts up to 1,000 times faster than nature",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-faster-snap-robot-leg-reacts.html",
+    "Snap your fingers. That took about 7 milliseconds. Now, if you blink your eyes, another 150 milliseconds will pass. In a fifth of a millisecond, a new robot leg from roboticists at the Max Planck Institute for Intelligent Systems (MPI-IS) uses bioinspired circuitry to decide how…",
+    "radar"
+  ],
+  "a6e16c263afe": [
+    "2026-12-18T16:20:08Z",
+    "Where should a robot keep its eyes? A smarter way to place LiDAR sensors",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-robot-eyes-smarter-lidar-sensors.html",
+    "A pavement-cleaning robot shares its workspace with pedestrians, cyclists, curbs and lampposts. To avoid them, many such robots use light detection and ranging (LiDAR), which sweeps laser pulses across their surroundings to measure distance. On a large robot, a single LiDAR…",
+    "radar"
+  ],
+  "872f20d3ed44": [
+    "2026-12-18T15:00:06Z",
+    "Tough hydrogels help soft robotic fish swim faster, more efficiently",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-tough-hydrogels-soft-robotic-fish.html",
+    "Jaws had sharp teeth. Flipper had a big brain. Now, a soft robotic fish has skin made of stiff-core patterned hydrogel. It may not sound as iconic, but the tough-yet-flexible material enables the robot to swim faster and more efficiently than other swimming machines that have…",
+    "radar"
+  ],
+  "f79b817e9aec": [
+    "2026-12-18T12:10:39Z",
+    "Looking to sheepdogs for lessons in controlling autonomous robot swarms",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-sheepdogs-lessons-autonomous-robot-swarms.html",
+    "When it comes to discovering new and efficient ways to control swarms of robotic drones in unpredictable environments, University of Florida researcher Eakta Jain looked to an unlikely source for inspiration—sheepdogs.",
+    "radar"
+  ],
+  "f9b83d50fc94": [
+    "2026-12-18T15:20:10Z",
+    "When this new tutoring algorithm asks better questions, simulated students score 18% higher",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-algorithm-simulated-students-score-higher.html",
+    "Students can ask an AI tutor almost anything. But unless they know what they do not understand, students may ask questions that waste time, reinforce confusion or fail to prepare them for an exam. What if the tutor knew which questions would help?",
+    "radar"
+  ],
+  "4977acb77115": [
+    "2026-12-18T14:40:02Z",
+    "How AI can help educators generate lesson videos with less production effort",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-generate-lesson-videos-production.html",
+    "Producing supplementary, pre-class and lecture videos requires considerable time and specialized skills, particularly for narration and recording. Artificial intelligence (AI) can help reduce this burden. However, fully automated content-generation solutions may lack the…",
+    "radar"
+  ],
+  "36b2ca66343c": [
+    "2026-12-18T14:20:05Z",
+    "AI recreates 500 million years of color vision evolution to inspire new cameras",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-recreates-million-years-vision.html",
+    "What if the best camera for artificial intelligence does not see the world as humans do? By revisiting more than 500 million years of color vision evolution, an international research team has developed a new way to investigate how animals adapted their vision—and to design a…",
+    "radar"
+  ],
+  "c558cdabd302": [
+    "2026-12-18T12:50:01Z",
+    "Typeface choice affects how quickly, accurately drivers read in-car screens",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-typeface-choice-affects-quickly-accurately.html",
+    "A brief glance at a vehicle's dashboard display can take a driver's attention away from the road. Researchers at the University of Central Florida have found that the typeface on a car's display can affect how quickly and accurately drivers process information.",
+    "radar"
+  ],
+  "b949b3e9d491": [
+    "2026-12-18T12:20:06Z",
+    "Self-driving cars could prompt other drivers to take greater risks on the road",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-cars-prompt-drivers-greater-road.html",
+    "Following too closely, passing dangerously and cutting in front of other vehicles. Self-driving cars are designed to make our roads safer, but they could also prompt other drivers to take greater risks. Researchers at Örebro University in Sweden have now developed a model to…",
+    "radar"
+  ],
+  "4b377cd690f2": [
+    "2026-12-18T12:00:01Z",
+    "Japan favored by AI models when tested on thousands of open-ended cultural questions, study finds",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-japan-favored-ai-thousands-cultural.html",
+    "AI models do not select cultural references evenly from around the world, favoring instead a small number of countries including Japan and the United States, a new study shows. The paper, \"Why are all LLMs Obsessed with Japanese Culture? On the Hidden Cultural and Regional…",
+    "radar"
+  ],
+  "f49c4785adf5": [
+    "2026-12-18T11:20:01Z",
+    "AI agents struggle to adapt to their communication partner in a conversation",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-agents-struggle-communication-partner.html",
+    "AI agents are increasingly relied on as communication partners and sounding boards for ideas. New research by the Max Planck Institute for Psycholinguistics in Nijmegen, the Netherlands, shows that, unlike humans, AI struggles to develop an efficient and shared way of…",
+    "radar"
+  ],
+  "702918b3912c": [
+    "2026-12-18T10:20:03Z",
+    "Anthropic offers up to $100 million in grants to help test hundreds of biology 'conjectures'",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-anthropic-million-grants-hundreds-biology.html",
+    "Anthropic on Thursday published hundreds of biological hypotheses it generated with the help of its AI model Claude and put out a call to scientists to help test them, offering up to $100 million in grant funding.",
+    "radar"
+  ],
+  "9752187e5803": [
+    "2026-12-18T09:45:04Z",
+    "Chinese researcher chips away at web encryption with AI",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-chinese-chips-web-encryption-ai.html",
+    "A researcher at China's top university says artificial intelligence helped him find a new way to attack encryption that underpins everything from online banking to bitcoin.",
+    "radar"
+  ],
+  "bccad5765c98": [
+    "2026-12-18T00:20:08Z",
+    "Where's AI heading in 2027? The trends that may shape the year ahead",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-trends-year.html",
+    "Artificial intelligence (AI) is moving beyond just answering questions. Increasingly, it is being designed to carry out tasks, make decisions and take action on people's behalf. That could transform how we work and live, but it also raises difficult questions about cost…",
+    "radar"
+  ],
+  "f3da2a439b0c": [
+    "2026-12-17T22:20:01Z",
+    "In an experiment, an AI model produced 52 citations. Only 2 were real",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-ai-citations-real.html",
+    "Earlier this year, consulting firm KPMG was forced to retract a report on artificial intelligence (AI) that contained false citations and fake case studies.",
+    "radar"
+  ],
+  "28d7f45ef042": [
+    "2026-12-17T18:20:04Z",
+    "New possibilities in 3D metal printing of architectured materials",
+    "Tech Xplore",
+    "https://techxplore.com/news/2026-12-possibilities-3d-metal-architectured-materials.html",
+    "A perspective, published in Nature, explores how new possibilities in metal 3D printing are being unlocked by exploiting a capability of powder bed fusion, one of the most popular forms of metal 3D printing.",
+    "radar"
+  ],
+  "97c07ee44451": [
+    "2026-12-18T17:40:08Z",
+    "Rare genetic variants may help improve prediction of obesity risk, study finds",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-rare-genetic-variants-obesity.html",
+    "A new study led by researchers at the University of Alabama at Birmingham found that rare genetic variants, many of which are not included in current genetic risk assessments, can improve scientists' ability to predict a person's risk of obesity and severe obesity. The findings…",
+    "radar"
+  ],
+  "bbf62433e39f": [
+    "2026-12-18T17:20:06Z",
+    "Lab-grown brain cells reveal new clue to genetic epilepsy",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-lab-grown-brain-cells-reveal.html",
+    "Researchers have developed a new way to study early brain development, revealing a potential clue as to how a genetic form of epilepsy disrupts brain activity. The Michigan Medicine team used human stem cells to grow small, three-dimensional models of developing brain tissue…",
+    "radar"
+  ],
+  "4906a62cab02": [
+    "2026-12-18T17:00:01Z",
+    "Patients with inherited vision loss retain 100-fold gain in light sensitivity 3 years after gene therapy",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-patients-inherited-vision-loss-retain.html",
+    "The majority of those who received an elevated dose of a gene therapy for a genetic form of blindness called Leber congenital amaurosis type 1 (LCA1) had a 100-fold improvement in light sensitivity that lasted at least three years after treatment, according to data from an…",
+    "radar"
+  ],
+  "0b815964a5b0": [
+    "2026-12-18T16:40:04Z",
+    "mRNAs change their own sequence to sense a key nutrient",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-mrnas-sequence-key-nutrient.html",
+    "Messenger RNA (mRNA) molecules, which carry genetic information from the genome to the rest of the cell, can change their sequence depending on the cellular environment, according to a study led by Weill Cornell Medicine investigators.",
+    "radar"
+  ],
+  "43c9bef31aad": [
+    "2026-12-18T15:20:08Z",
+    "Discovery reveals how two proteins fuel cancer, could alter treatment targets",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-discovery-reveals-proteins-fuel-cancer.html",
+    "Researchers at the University of Hawaiʻi Cancer Center have uncovered how two proteins work together to promote cancer growth, providing new insights into the relationship between genetics and asbestos exposure in mesothelioma. The findings could guide the development of new…",
+    "radar"
+  ],
+  "57ce2feca60a": [
+    "2026-12-18T02:20:01Z",
+    "New guidance on genetic testing for living kidney donor evaluation",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-guidance-genetic-kidney-donor.html",
+    "The American College of Medical Genetics and Genomics (ACMG) has published a new Points to Consider statement in Genetics in Medicine addressing the use of genetic and genomic testing in the evaluation of living kidney donor candidates, an area where the rapid expansion of…",
+    "radar"
+  ],
+  "e45867824a2b": [
+    "2026-12-17T20:00:04Z",
+    "Experimental gene therapy shows promise for a rare neurodevelopmental disorder",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-experimental-gene-therapy-rare-neurodevelopmental.html",
+    "Preclinical studies of a gene therapy developed in the labs of Robert Desimone and Guoping Feng at MIT's McGovern Institute have shown promising results, driving improvements in social behavior, cognitive performance and neural function associated with the severe…",
+    "radar"
+  ],
+  "1dd658eabc0b": [
+    "2026-12-18T17:40:05Z",
+    "Altered metabolism may explain why epilepsy medications fail—and how to make them work again",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-metabolism-epilepsy-medications.html",
+    "Epilepsy is one of the most common neurological disorders and affects approximately 65 million people worldwide. For 1 in 3 people with epilepsy, seizures cannot be adequately controlled, despite the availability of numerous antiseizure medications. Why these drugs fail in so…",
+    "radar"
+  ],
+  "551aaf0f8fec": [
+    "2026-12-18T16:00:01Z",
+    "Lighting up the brain: Two-color imaging captures how brain chemicals act together during behavior",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-brain-imaging-captures-chemicals-behavior.html",
+    "Until now, scientists have primarily imaged neurotransmitters in the brain one at a time, limiting understanding of neurotransmitter interactions and brain computation. Now, in a paper published in Cell, a team of scientists from the Max Planck Florida Institute for Neuroscience…",
+    "radar"
+  ],
+  "deeb2c11ada1": [
+    "2026-12-18T15:20:03Z",
+    "Swallowing quenches thirst more quickly than actually rehydrating the body",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-swallowing-quenches-thirst-quickly-rehydrating.html",
+    "It doesn't take long to quench your thirst. Within seconds of gulping a crisp, refreshing glass of water, you feel satiated—even though it will take the water several minutes to begin entering your bloodstream and up to two hours to be distributed throughout your body.",
+    "radar"
+  ],
+  "b46bc23b3f9c": [
+    "2026-12-18T12:40:04Z",
+    "Parents give intensive stroke rehabilitation high marks for young children",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-parents-intensive-high-young-children.html",
+    "For parents of babies and toddlers who have experienced a stroke, rehabilitation can bring hope for recovery—along with demanding schedules, fatigue and difficult decisions about treatment. A new study involving scientists at Virginia Tech's Fralin Biomedical Research Institute…",
+    "radar"
+  ],
+  "6d61029cc548": [
+    "2026-12-18T11:04:02Z",
+    "Q&A: What should people do to recover from a stroke?",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-qa-people-recover.html",
+    "The frequency of strokes in the U.S. is expected to nearly double in the next 25 years, according to the American Heart Association. Strokes occur when the brain stops getting oxygen because of a blood clot or bleeding in the brain. Additionally, 1 in 3 stroke survivors lose…",
+    "radar"
+  ],
+  "dac00d9a40fc": [
+    "2026-12-18T02:00:04Z",
+    "Neuron hyperactivity may contribute to muscle weakness",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-neuron-hyperactivity-contribute-muscle-weakness.html",
+    "Growing old is inevitable, but the effects of aging may not have to be. According to a new study from the University of Missouri School of Medicine, hyperactivity in one region of the brain may contribute to age-related weakness, making it a potential target for future therapies…",
+    "radar"
+  ],
+  "a75be77a22e3": [
+    "2026-12-17T23:20:04Z",
+    "Eating blueberries increases blood flow to brain regions linked to cognition, trial shows",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-blueberries-blood-brain-regions-linked.html",
+    "Could blueberries—known for their antioxidants, fiber and low glycemic index—help slow or prevent cognitive decline?",
+    "radar"
+  ],
+  "7d1d625c1198": [
+    "2026-12-17T21:40:01Z",
+    "Better brain scans are changing how doctors spot multiple sclerosis—and sometimes overturning old diagnoses",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-brain-scans-doctors-multiple-sclerosis.html",
+    "Multiple sclerosis (MS) is one of the most common causes of neurological disability in young adults in the U.K. So when people come to my clinic with tingling, numbness or pain, they often worry that they have MS.",
+    "radar"
+  ],
+  "40266034af68": [
+    "2026-12-17T21:10:01Z",
+    "The aging journey of a memory protein reveals a reversible mechanism of memory decline",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-aging-journey-memory-protein-reveals.html",
+    "Researchers from the School of Biomedical Sciences at the LKS Faculty of Medicine, the University of Hong Kong (HKUMed), have discovered that age-related memory decline is linked to a brain protein called Orb2. For the first time, the team tracked how this protein changes its…",
+    "radar"
+  ],
+  "da567d2d6fd8": [
+    "2026-12-17T20:40:08Z",
+    "Endometriosis affects 1 in 10 women—and its effects go far beyond the reproductive system",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-endometriosis-affects-women-effects-reproductive.html",
+    "Can you think of 10 women in your life? Odds are, one of them has endometriosis. That's about 190 million women of reproductive age worldwide.",
+    "radar"
+  ],
+  "c5e8f260a497": [
+    "2026-12-17T20:20:05Z",
+    "Brain development research finds an activity pattern that may be uniquely human",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-brain-pattern-uniquely-human.html",
+    "A study led by the Child Mind Institute and published in Science Advances highlights that patterns of human brain activity keep maturing through adolescence, while comparable patterns in macaque monkeys become adult-like within the first year of life.",
+    "radar"
+  ],
+  "6a76785abb13": [
+    "2026-12-17T19:40:04Z",
+    "AI system allows hospitals to share data on drug repurposing studies",
+    "Medical Xpress research",
+    "https://medicalxpress.com/news/2026-12-ai-hospitals-drug-repurposing.html",
+    "A unique AI-powered framework developed by Penn Medicine researchers allows scientists to use data from multiple health systems to mimic clinical trials without sharing private patient information or recruiting new patients. In a test of the system, the researchers were able to…",
+    "radar"
+  ],
+  "714e18690951": [
+    "2026-12-18T16:00:08Z",
+    "Submarine canyons threatened worldwide",
+    "Phys.org",
+    "https://phys.org/news/2026-12-submarine-canyons-threatened-worldwide.html",
+    "Climate change and human activities are increasingly threatening submarine canyons and continental slopes, sites critical for the conservation of marine biodiversity. Fishing, waste dumping, pollution from litter and plastics, hydrocarbon extraction, seabed infrastructure, noise…",
+    "science"
+  ],
+  "7a0f219a8ee0": [
+    "2026-12-18T13:04:53Z",
+    "The Costs of Lutnick’s Blame-Game Defense",
+    "New York Times Business",
+    "https://www.nytimes.com/2026/12/18/business/dealbook/lutnick-senate-testimony-blame.html",
+    "Commerce Secretary Howard Lutnick defiantly deflected blame in his Senate hearing on Thursday. Other Trump administration officials could take the heat.",
+    "business"
+  ],
+  "c5cdc11621df": [
+    "2026-12-18T10:00:00Z",
+    "Immigrant Families Fear Seeking Medical Care, Creating a Children’s Health Crisis",
+    "KFF Health News",
+    "https://kffhealthnews.org/race-and-health/immigrant-parent-fears-avoiding-medical-care-for-kids-children-ice-detentions/",
+    "The Trump administration’s immigration crackdown has made some parents afraid to seek medical care for their kids. Families fear that they’ll be arrested on their way to the doctor’s office or emergency room, or that health officials could share their whereabouts with ICE.",
+    "health"
+  ],
+  "b9a727c3fb5f": [
+    "2026-12-18T08:00:00Z",
+    "Holiday spending, Dunesday, and Trump Media goes nuclear",
+    "Planet Money and The Indicator",
+    "https://www.npr.org/2026/12/18/nx-s1-6083959/holiday-spending-dunesday-and-trump-media-goes-nuclear",
+    "On Indicators of the week we recap our favorite numbers from the news! Today, we discuss Trump Media’s merger with a nuclear fusion company, a troubling holiday spending trend and a blockbuster Christmas clash. Fact checking by Leyla Doss Your Next Listen – Trump’s new Truth…",
+    "business"
+  ],
+  "196fbe7aa7a3": [
+    "2026-12-17T23:11:51Z",
+    "NASA Leaders, Gene Kranz to Discuss Moon Base Mission Control",
+    "NASA",
+    "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/",
+    "During a fireside chat, NASA will share the vision to support the agency’s Moon Base and Artemis Programs at 10:30 a.m. EST on Monday, Dec. 21, live from the agency’s Johnson Space Center in Houston. As NASA prepares to send Artemis astronauts to live and work on the Moon Base…",
+    "science"
+  ],
+  "92ab4e3bebac": [
+    "2026-12-17T22:51:00Z",
+    "For the first time since the 1930s, more people left the U.S. than moved here. Here’s what it means for Social Security.",
+    "MarketWatch",
+    "https://www.marketwatch.com/story/census-data-flashes-a-warning-for-social-security-and-healthcare-ac8d193e?mod=mw_rss_topstories",
+    "Census data flash a warning sign for an aging America",
+    "business"
+  ],
+  "c8b671c9c6ac": [
+    "2026-12-17T21:53:42Z",
+    "STAT+: Trump administration will restrict 340B eligibility for clinics serving people with STDs and tuberculosis",
+    "STAT",
+    "https://www.statnews.com/pharmalot/2026/12/17/trump-administration-will-restrict-340b-eligibility-for-clinics-serving-people-with-stds-and-tb/",
+    "The Trump administration is tightening eligibility for a federal drug discount program after finding some clinics serving people with STD and tuberculosis “misused” it.",
+    "health"
+  ],
+  "7b49232bc2b3": [
+    "2026-12-17T21:01:23Z",
+    "School voucher program in GOP mega-bill faces federal suit 2 weeks before start date",
+    "Stateline",
+    "https://stateline.org/2026/12/17/repub/school-voucher-program-in-gop-mega-bill-faces-federal-suit-2-weeks-before-start-date/",
+    "WASHINGTON — A coalition of public school districts, advocates and families sued the Trump administration Thursday, aiming to effectively block the rollout of a federal school voucher program until the administration can fix regulatory issues. The diverse group of public school…",
+    "general"
+  ],
+  "d2794cc38e65": [
+    "2026-12-17T16:54:29Z",
+    "STAT+: Kennedy gives health department employees extra days off for the holidays",
+    "STAT",
+    "https://www.statnews.com/2026/12/17/kennedy-gives-hhs-workers-extra-days-off-holidays/",
+    "Health secretary Robert F. Kennedy Jr. is giving HHS employees extra days off for the holidays, a major shift from how the Trump administration has previously treated federal workers.",
+    "health"
+  ],
+  "a0257efc2287": [
+    "2026-12-17T01:25:00Z",
+    "U.S. company moves to fix sickle cell disease mutations directly in patients",
+    "Science",
+    "https://www.science.org/content/article/u-s-company-moves-fix-sickle-cell-disease-mutations-directly-patients",
+    "Tessera’s proposed clinical trial would test in vivo gene-editing method that could make cures for blood disorder cheaper and easier",
     "science"
   ]
 }
