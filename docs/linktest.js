@@ -3,6 +3,9 @@
 // Round 1 (Dec 17): opening it as a link, in either window or through a page, went to Firefox (the default
 // browser), and the NYT app's own link (nytimes://) and Safari's (x-safari-https://) did nothing. Round 2: is
 // it the phone (Notes), or how Readout opens it (by script; another app's link), and does a Shortcut get through?
+// Round 2 on the phone: from Notes (7) the article opens in the NYT app, so iOS is fine with NYT links and it's
+// Readout's handoff to the default browser that skips the app. 12: the same Shortcut from the share sheet,
+// which needs no app link from Readout at all.
 (() => {
   const NYT = /^https:\/\/www\.nytimes\.com\/20\d\d\/[\w\-./%]+$/;     // an article: the year comes first in its address
   const box = document.getElementById("lt-tests"), about = document.getElementById("lt-article");
@@ -42,8 +45,12 @@
         link("Try 9", { href: "shortcuts://" })),
       row(10, "The NYT app’s own link, opened by script", "Like 4, but opened by Readout’s code. iOS may ask “Open in NYTimes?”",
         button("Try 10", () => window.open("nytimes://", "_blank"))),
-      row(11, "Through a Shortcut you make once", [`Only if 9 opened Shortcuts. In the Shortcuts app: tap +, add the action “Open URLs”, tap its URL and choose Shortcut Input, then name the shortcut “${SHORTCUT}” and tap Done.`,
-        "Then tap below: Shortcuts runs it and hands the article to iOS, which may open it in the NYT app."], link("Try 11", { href: run })),
+      row(11, "Through a Shortcut you make once", [`Make it once, in the Shortcuts app: tap +, add the action “Open URLs”, tap its URL and choose Shortcut Input. Name the shortcut “${SHORTCUT}”. Then open its details (the ⓘ, or the name at the top) and turn on “Show in Share Sheet” (that’s for 12). Tap Done.`,
+        "Then tap below: if 9 opened Shortcuts, this runs the shortcut, which hands the article to iOS the way Notes does."], link("Try 11", { href: run })),
+      row(12, "The same Shortcut, from the share sheet", `Opens the share sheet with the article: choose “${SHORTCUT}” there (scroll the row of actions, or Edit Actions to put it near the top). Works even if 9 didn’t.`,
+        button("Try 12", async (e) => {
+          try { await navigator.share({ url }); } catch (err) { if (err?.name !== "AbortError") e.target.textContent = "This phone’s browser can’t share from here"; }
+        })),
       row(1, "As Readout opens it now", "To try again after fixing it in Notes (7).", link("Try 1", { href: url, target: "_blank", rel: "noopener" })));
   }
 
