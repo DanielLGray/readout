@@ -24398,8 +24398,8 @@
   "d672285b8bde": [
     "2026-12-08T17:00:01Z",
     "How AI may reshape radiology liability and governance",
-    "Medical Xpress Radiology",
-    "industry"
+    "ACR (via Medical Xpress)",
+    "societies"
   ],
   "671bc54890c1": [
     "2026-12-08T17:00:00Z",
@@ -28484,8 +28484,8 @@
   "d46cc97cfb02": [
     "2026-12-11T16:20:04Z",
     "FAPI PET outperforms CT in detecting peritoneal tumors in ovarian cancer patients",
-    "Medical Xpress Radiology",
-    "industry"
+    "SNMMI (via Medical Xpress)",
+    "societies"
   ],
   "44eceb460f4e": [
     "2026-12-11T16:20:01Z",
@@ -33038,8 +33038,8 @@
   "519f5c9a036e": [
     "2026-12-15T22:16:14Z",
     "F.D.A. Approves Blood Test to Detect Multiple Cancers",
-    "New York Times Business",
-    "business"
+    "New York Times Science",
+    "science"
   ],
   "a611d8614b33": [
     "2026-12-15T16:45:31Z",
@@ -33350,8 +33350,8 @@
   "4dbeb85bee4b": [
     "2026-12-15T19:43:55Z",
     "This Blood Test Promises Early Cancer Detection. For Many Patients, It Sows Confusion",
-    "New York Times Business",
-    "business"
+    "New York Times Science",
+    "science"
   ],
   "e08a27277d40": [
     "2026-12-15T19:40:11Z",
@@ -33398,8 +33398,8 @@
   "b1aec12d2e49": [
     "2026-12-15T19:23:02Z",
     "Judge Dismisses Medicare Fraud Lawsuit Against UnitedHealth",
-    "New York Times Business",
-    "business"
+    "New York Times Health",
+    "health"
   ],
   "a6fd109c15a1": [
     "2026-12-15T19:23:00Z",
@@ -36416,8 +36416,8 @@
   "3747fa1c1347": [
     "2026-12-17T10:06:00Z",
     "'Walking soccer' keeps athletes on the field into old age",
-    "NPR Health",
-    "health"
+    "NPR News",
+    "general"
   ],
   "b0ad83edadc5": [
     "2026-12-17T10:02:36Z",
@@ -36890,8 +36890,8 @@
   "92faf9e71e8c": [
     "2026-12-17T16:00:00Z",
     "After taking abortion pills, most who go to the doctor want to know the drugs worked",
-    "NPR Health",
-    "health"
+    "NPR News",
+    "general"
   ],
   "afcb31c659e0": [
     "2026-12-17T16:00:00Z",
@@ -37639,7 +37639,7 @@
   ],
   "f332a62b8373": [
     "2026-12-18T03:32:00Z",
-    "Asia’s Tech-Related Currencies to Benefit From AI-Led U.S. Equity Rebound",
+    "Dollar Turns Higher as Markets Bet on Further U.S. Rate Rises",
     "WSJ Markets",
     "business"
   ],
@@ -37684,5 +37684,599 @@
     "U.S. teens continue to abstain from drug use at historically high levels, annual survey finds",
     "NIH News",
     "health"
+  ],
+  "9bcfcba3eb24": [
+    "2026-12-18T13:52:00Z",
+    "U.S. Natural Gas Futures Extend Selling",
+    "WSJ Markets",
+    "business"
+  ],
+  "f1320d80b21a": [
+    "2026-12-18T13:40:03Z",
+    "Sound waves and milling turn zinc and water into nanoparticles at ultra-high concentrations",
+    "Phys.org",
+    "science"
+  ],
+  "25786e7865dd": [
+    "2026-12-18T13:40:01Z",
+    "Prostate cancer: Combining imaging and liquid biopsy could better predict the risk of recurrence",
+    "Medical Xpress Radiology",
+    "industry"
+  ],
+  "9da313a4905a": [
+    "2026-12-18T13:32:57Z",
+    "When a loved one has misophonia, holiday gatherings around the table can leave the whole family feeling on edge",
+    "The Conversation",
+    "health"
+  ],
+  "7ae634862616": [
+    "2026-12-18T13:31:45Z",
+    "Experiences of racism are linked to depression and suicidal thoughts among Colorado teens",
+    "The Conversation",
+    "health"
+  ],
+  "f9382e183ef1": [
+    "2026-12-18T13:16:00Z",
+    "2026 in review | A look back with FiRST",
+    "SCCT",
+    "societies"
+  ],
+  "83c2bb3933a7": [
+    "2026-12-18T13:15:00Z",
+    "U.S. Stock Futures Mixed as Micron Earnings Pull Nasdaq Lower",
+    "WSJ Markets",
+    "business"
+  ],
+  "b5613691af47": [
+    "2026-12-18T13:15:00Z",
+    "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+    "MarketWatch",
+    "business"
+  ],
+  "42986ae64e40": [
+    "2026-12-18T13:12:39Z",
+    "Remembering artist, writer and filmmaker Frank Miller",
+    "NPR News",
+    "general"
+  ],
+  "a23ede57b57a": [
+    "2026-12-18T13:12:29Z",
+    "Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
+    "BBC News",
+    "general"
+  ],
+  "4b323f24216f": [
+    "2026-12-18T13:10:52Z",
+    "Colossal Biosciences Said Recreated Extinct Dire Wolves. Here’s What Really Happened.",
+    "New York Times Business",
+    "business"
+  ],
+  "985b46605b00": [
+    "2026-12-18T13:09:48Z",
+    "Germany Gives Vast New Powers to Intelligence Agencies",
+    "New York Times",
+    "general"
+  ],
+  "b82add0f9a53": [
+    "2026-12-18T13:09:37Z",
+    "Scientists reveal the hidden cost of losing weight too quickly",
+    "ScienceDaily",
+    "health"
+  ],
+  "f1f8259a0cd3": [
+    "2026-12-18T13:07:59Z",
+    "Luigi Mangione faces up to life in prison at Friday sentencing",
+    "BBC News",
+    "general"
+  ],
+  "7a0f219a8ee0": [
+    "2026-12-18T13:04:53Z",
+    "The Costs of Lutnick’s Blame-Game Defense",
+    "New York Times Business",
+    "business"
+  ],
+  "e6045eabd9be": [
+    "2026-12-18T13:03:38Z",
+    "The organization Charlie Kirk founded looks to a post-Trump future",
+    "NPR News",
+    "general"
+  ],
+  "da7b67dfdcc5": [
+    "2026-12-18T13:03:06Z",
+    "‘It Just Exploded’: Big Turnout in Liang Jiecai Protests Stuns Activists",
+    "New York Times",
+    "general"
+  ],
+  "49e465d47f1f": [
+    "2026-12-18T13:01:59Z",
+    "Warby Parker’s Next Big Bet: Smart Glasses",
+    "New York Times Business",
+    "business"
+  ],
+  "d7c1f35758f6": [
+    "2026-12-18T13:00:55Z",
+    "JAMA expresses concern over ‘Havana syndrome’ investigations",
+    "STAT",
+    "health"
+  ],
+  "9f89b234a6ac": [
+    "2026-12-18T13:00:36Z",
+    "Money for Girls: Amortized",
+    "Strange Horizons",
+    "sff"
+  ],
+  "0968a33e10d2": [
+    "2026-12-18T13:00:06Z",
+    "How a Pacific Ocean oscillation drives mangrove forest diebacks",
+    "Phys.org",
+    "science"
+  ],
+  "c52aa84088fe": [
+    "2026-12-18T13:00:00Z",
+    "Join in All the Reindeer Games With These 15 Glorious Photographs of the Antlered Mammals, Just in Time for Christmas",
+    "Smithsonian",
+    "science"
+  ],
+  "f7c154bb9c95": [
+    "2026-12-18T13:00:00Z",
+    "Mystery radio signal from nearby star could be coming from a hidden planet",
+    "Space.com",
+    "science"
+  ],
+  "50a90c2d0cd6": [
+    "2026-12-18T13:00:00Z",
+    "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
+    "NASA",
+    "science"
+  ],
+  "d918560b752e": [
+    "2026-12-18T13:00:00Z",
+    "Schumer Demands StubHub Reverse New Arbitration Rules",
+    "WSJ Business",
+    "business"
+  ],
+  "c180f2141ae7": [
+    "2026-12-18T12:57:48Z",
+    "‘Dune: Part Three’ Review: From Hero to Despot, Across Stars and Sand",
+    "New York Times",
+    "general"
+  ],
+  "10739cdbab99": [
+    "2026-12-18T12:57:00Z",
+    "GM to Make Tomahawk Missile Parts in Latest Defense Expansion",
+    "WSJ Business",
+    "business"
+  ],
+  "fccaee7d8921": [
+    "2026-12-18T12:54:00Z",
+    "Darden Restaurants Sales Gain on Olive Garden Strength",
+    "WSJ Business",
+    "business"
+  ],
+  "bb05b56bdcd6": [
+    "2026-12-18T12:53:19Z",
+    "AI could spot early signs of Alzheimer’s in under a minute",
+    "ScienceDaily",
+    "health"
+  ],
+  "ed1af532a82c": [
+    "2026-12-18T12:44:35Z",
+    "German states back commission to assess possible AfD ban",
+    "BBC News",
+    "general"
+  ],
+  "c5aa8fab9e3f": [
+    "2026-12-18T12:44:02Z",
+    "115-physician teleradiology firm opts for employee ownership instead of private equity",
+    "Radiology Business",
+    "industry"
+  ],
+  "6083f5ebed2f": [
+    "2026-12-18T12:40:02Z",
+    "A hidden food shortage may limit young lobster survival",
+    "Phys.org",
+    "science"
+  ],
+  "7b72e3a39b23": [
+    "2026-12-18T12:36:41Z",
+    "HHS orders Kentucky radiology practice to pay fine, make corrections following cyberattack",
+    "Radiology Business",
+    "industry"
+  ],
+  "3901d1241edb": [
+    "2026-12-18T12:31:03Z",
+    "Interventional radiology chain Elmnt IR expands into new market",
+    "Radiology Business",
+    "industry"
+  ],
+  "af581b936312": [
+    "2026-12-18T12:24:39Z",
+    "Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing",
+    "NPR News",
+    "general"
+  ],
+  "c99479ceef26": [
+    "2026-12-18T12:13:00Z",
+    "How Friday’s record $9 trillion ‘triple witching’ could clear a path for a monster year-end rally",
+    "MarketWatch",
+    "business"
+  ],
+  "92ef0a24971d": [
+    "2026-12-18T12:08:57Z",
+    "Ancient Romans may have loved this mysterious plant into extinction",
+    "ScienceDaily",
+    "health"
+  ],
+  "422b74653e1f": [
+    "2026-12-18T12:00:57Z",
+    "Nevada lands bill advances without contentious amendment",
+    "Nevada Current",
+    "local"
+  ],
+  "c78680b39285": [
+    "2026-12-18T12:00:25Z",
+    "Let's Unpack 'Yellowjackets' Game-Changing Twist",
+    "Inverse",
+    "sff"
+  ],
+  "627a4fd0c7f0": [
+    "2026-12-18T12:00:06Z",
+    "A lens that cuts electron energy 50-fold could sharpen X-ray spectroscopy",
+    "Phys.org",
+    "science"
+  ],
+  "93fd293d2839": [
+    "2026-12-18T12:00:00Z",
+    "The best quotes Scientific American heard all year in 2026",
+    "Scientific American",
+    "science"
+  ],
+  "e6324236bda2": [
+    "2026-12-18T12:00:00Z",
+    "How does parental leave affect consumption habits?",
+    "NPR Business",
+    "business"
+  ],
+  "98ff49013623": [
+    "2026-12-18T11:58:00Z",
+    "Man Truck & Bus Eyes $1.1 Billion Germany Investment Following Labor Deal",
+    "WSJ Markets",
+    "business"
+  ],
+  "4b7249f615fe": [
+    "2026-12-18T11:54:01Z",
+    "CoreWeave Is Propping Up the A.I. Boom. What if It Collapses?",
+    "New York Times Business",
+    "business"
+  ],
+  "0ecd3d6f624c": [
+    "2026-12-18T11:52:58Z",
+    "Inside Colossal Biosciences’ Push to Revive Extinct Species",
+    "New York Times Business",
+    "business"
+  ],
+  "47f1d288ba56": [
+    "2026-12-18T11:45:00Z",
+    "Is the Milky Way–Andromeda collision canceled? Not so fast",
+    "Scientific American",
+    "science"
+  ],
+  "46af5c4cc2cd": [
+    "2026-12-18T11:39:06Z",
+    "What to Cook",
+    "New York Times",
+    "general"
+  ],
+  "00de68d91ca1": [
+    "2026-12-18T11:38:56Z",
+    "What to Know About Luigi Mangione’s Federal Sentencing",
+    "New York Times",
+    "general"
+  ],
+  "77c8952d427e": [
+    "2026-12-18T11:30:22Z",
+    "From AI to affordability, state attorneys general set to tackle top voter concerns",
+    "Stateline",
+    "general"
+  ],
+  "5a52f19e9935": [
+    "2026-12-18T11:30:00Z",
+    "The 11 most incredible nature images of 2026, according to Scientific American",
+    "Scientific American",
+    "science"
+  ],
+  "2b4a9023d272": [
+    "2026-12-18T11:06:00Z",
+    "The Ex-CEO Who Saved Marvel From Doomsday",
+    "WSJ Business",
+    "business"
+  ],
+  "e11921a13109": [
+    "2026-12-18T11:01:18Z",
+    "When to Take a Bathroom Break During 'Dune: Part Three'",
+    "Polygon",
+    "sff"
+  ],
+  "b30dddb4ad71": [
+    "2026-12-18T11:00:00Z",
+    "Elf on the Shelf and the new normal of childhood under surveillance",
+    "Scientific American",
+    "science"
+  ],
+  "54e9f92b9eaa": [
+    "2026-12-18T11:00:00Z",
+    "What 'Galileo' on Broadway says about our political moment",
+    "Science Friday",
+    "science"
+  ],
+  "885af2b75d04": [
+    "2026-12-18T11:00:00Z",
+    "Watch out, this bird can spit acid up to 10 feet!",
+    "Live Science",
+    "science"
+  ],
+  "fd4fc6d1f3c5": [
+    "2026-12-18T11:00:00Z",
+    "December's full moon is the biggest of 2026 — but will you notice the difference?",
+    "Space.com",
+    "science"
+  ],
+  "917a8d243bb9": [
+    "2026-12-18T11:00:00Z",
+    "Secretary-General António Guterres bids farewell to the U.N. 'deeply troubled'",
+    "NPR News",
+    "general"
+  ],
+  "03f484348eb7": [
+    "2026-12-18T10:57:16Z",
+    "With Wary Eye on China, Japan Increases Military Spending to Record $410 Billion",
+    "New York Times",
+    "general"
+  ],
+  "6c0f5ffbbce0": [
+    "2026-12-18T10:47:39Z",
+    "Your voice may reveal how fast your brain and body are aging",
+    "ScienceDaily",
+    "health"
+  ],
+  "c17bd827bc5c": [
+    "2026-12-18T10:36:25Z",
+    "The Batman Star and Director Officially Team Up Again for Cult 1980s Sci-Fi Horror Remake",
+    "Polygon",
+    "sff"
+  ],
+  "ef9c986b5868": [
+    "2026-12-18T10:30:00Z",
+    "America’s Suburbs Are Locked in an Epic Battle Over Leaf Blowers",
+    "Wall Street Journal",
+    "general"
+  ],
+  "01b3c25def2d": [
+    "2026-12-18T10:30:00Z",
+    "See How the Massive Population Slowdown Played Out Across America",
+    "Wall Street Journal",
+    "general"
+  ],
+  "7a7198e18ed2": [
+    "2026-12-18T10:22:03Z",
+    "Girlfriend choosing my new eyes, says blind BBC journalist after rare surgery",
+    "BBC Health",
+    "health"
+  ],
+  "4c4bdc27dfdf": [
+    "2026-12-18T10:03:12Z",
+    "Takeaways From The Times’s Investigation of Colossal Biosciences",
+    "New York Times Science",
+    "science"
+  ],
+  "6b6ef9063bb9": [
+    "2026-12-18T10:02:40Z",
+    "The Tug of War Between A.I. and Interest Rates",
+    "New York Times Business",
+    "business"
+  ],
+  "c18b30fd054d": [
+    "2026-12-18T10:02:12Z",
+    "Five Stunning Prices Approved by Medical Arbitrators",
+    "New York Times Health",
+    "health"
+  ],
+  "c41026868579": [
+    "2026-12-18T10:00:50Z",
+    "How Arbitration Firms Are Setting Sky-High Prices for Medical Care",
+    "New York Times Health",
+    "health"
+  ],
+  "7db57d336479": [
+    "2026-12-18T10:00:00Z",
+    "Inside Deloitte’s ‘Wizard of Oz’ Playbook To Deploy AI in Tennessee Medicaid",
+    "KFF Health News",
+    "health"
+  ],
+  "53e77bfbee7d": [
+    "2026-12-18T10:00:00Z",
+    "On Democrats’ To-Do List: Turn Promises Into Health Policy",
+    "KFF Health News",
+    "health"
+  ],
+  "62686edd3822": [
+    "2026-12-18T10:00:00Z",
+    "Democrats Who Hyped ‘Medicare for All’ Now Face Financial and Political Hurdles",
+    "KFF Health News",
+    "health"
+  ],
+  "c5cdc11621df": [
+    "2026-12-18T10:00:00Z",
+    "Immigrant Families Fear Seeking Medical Care, Creating a Children’s Health Crisis",
+    "KFF Health News",
+    "health"
+  ],
+  "f952caf51502": [
+    "2026-12-18T10:00:00Z",
+    "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026",
+    "NPR Health",
+    "health"
+  ],
+  "67cc5b1eea1f": [
+    "2026-12-18T09:30:00Z",
+    "Opinion: STAT+: Patrick J. Kennedy: We must measure mental health care by whether people get better",
+    "STAT",
+    "health"
+  ],
+  "c00b80756910": [
+    "2026-12-18T09:30:00Z",
+    "Opinion: I’m a radiologist. Before you upload your MRI to an AI chatbot, read this",
+    "STAT",
+    "health"
+  ],
+  "612ec66ab53b": [
+    "2026-12-18T09:30:00Z",
+    "STAT+: Experiments show AI agents currently lack the ability to reason about science",
+    "STAT",
+    "health"
+  ],
+  "ebf97a29ae8d": [
+    "2026-12-18T09:30:00Z",
+    "‘We have to fly off island for radiation and chemotherapy’",
+    "STAT",
+    "health"
+  ],
+  "0f3f5002abe8": [
+    "2026-12-18T09:30:00Z",
+    "In Hawaiʻi, a dire shortage of clinical trials leaves some cancer patients with few options",
+    "STAT",
+    "health"
+  ],
+  "c6e094d01fbf": [
+    "2026-12-18T09:30:00Z",
+    "How influencers twisted the ‘sunscreen paradox’ into a false cancer scare",
+    "STAT",
+    "health"
+  ],
+  "eecbe723eb76": [
+    "2026-12-18T09:10:37Z",
+    "How to manage stress over the holidays?",
+    "NPR Health",
+    "health"
+  ],
+  "efd01547de60": [
+    "2026-12-18T08:00:00Z",
+    "How realistic is Dune? Scientists weigh in",
+    "NPR Short Wave",
+    "science"
+  ],
+  "b9a727c3fb5f": [
+    "2026-12-18T08:00:00Z",
+    "Holiday spending, Dunesday, and Trump Media goes nuclear",
+    "Planet Money and The Indicator",
+    "business"
+  ],
+  "d6253a3c15a9": [
+    "2026-12-18T07:00:00Z",
+    "When the suggestion appears: what a night-shift study can tell a radiology department",
+    "AuntMinnie Europe",
+    "industry"
+  ],
+  "7ac3820801da": [
+    "2026-12-18T06:12:30Z",
+    "Perseverance Update: The Martian Graffiti Artist",
+    "NASA",
+    "science"
+  ],
+  "3c8f20c79299": [
+    "2026-12-18T05:05:00Z",
+    "APOD: 2026 December 18 – Candidate GRB Lens Pair",
+    "NASA",
+    "science"
+  ],
+  "d5cb9f858ff0": [
+    "2026-12-18T04:48:39Z",
+    "A few days of high-fat eating could fuel inflammation for weeks",
+    "ScienceDaily",
+    "health"
+  ],
+  "f680607589a6": [
+    "2026-12-18T03:23:00Z",
+    "Pixel Scroll 12/17/26 How Do You Polish A Scroll? With Pixels Of Course",
+    "File 770",
+    "sff"
+  ],
+  "373974405aa2": [
+    "2026-12-18T00:41:36Z",
+    "Antibiotic use from childhood linked to higher odds of IBS in young adulthood",
+    "ScienceDaily",
+    "health"
+  ],
+  "cacba889dddb": [
+    "2026-12-18T00:27:40Z",
+    "New stroke guidelines highlight MRI’s role in assessing Alzheimer’s treatment-related bleeds",
+    "Radiology Business",
+    "industry"
+  ],
+  "e3582dc37ca5": [
+    "2026-12-18T00:07:00Z",
+    "Voting Begins in 2027 GUFF Race",
+    "File 770",
+    "sff"
+  ],
+  "2be89507df07": [
+    "2026-12-18T00:06:40Z",
+    "Personalized risk model could reduce mammography frequency for most women under 50",
+    "Radiology Business",
+    "industry"
+  ],
+  "845532c7a8b9": [
+    "2026-12-18T00:00:00Z",
+    "Magical leaves and dug-up poetry: Books in brief",
+    "Nature",
+    "science"
+  ],
+  "5826b3604fe1": [
+    "2026-12-18T00:00:00Z",
+    "The nostalgia trap",
+    "Nature",
+    "science"
+  ],
+  "3fde582b9bd4": [
+    "2026-12-18T00:00:00Z",
+    "Developing your grant-proposal playbook",
+    "Nature",
+    "science"
+  ],
+  "db77046e4500": [
+    "2026-12-18T00:00:00Z",
+    "Five AI discoveries from the world’s biggest machine-learning conference",
+    "Nature",
+    "science"
+  ],
+  "8adc473e4b9b": [
+    "2026-12-18T00:00:00Z",
+    "Speed up retractions — or slow down publication",
+    "Nature",
+    "science"
+  ],
+  "3a652b3cea56": [
+    "2026-12-17T23:21:00Z",
+    "Future Worlds Prize Announces Judging Panel For 2027",
+    "File 770",
+    "sff"
+  ],
+  "e70b3b144013": [
+    "2026-12-17T22:41:04Z",
+    "Watch: Why is the US population growing at its lowest rate in history?",
+    "BBC News",
+    "general"
+  ],
+  "5f016b7b7a46": [
+    "2026-12-17T19:36:36Z",
+    "New York bill would eliminate cost-sharing for image-guided breast biopsies",
+    "Radiology Business",
+    "industry"
+  ],
+  "76df466ecf5e": [
+    "2026-12-17T19:24:00Z",
+    "Spotlight on Prashant Nagpal",
+    "SCCT",
+    "societies"
   ]
 }
