@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Readout//Coming up//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Werwulf
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:movie-1421903@readout
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Werwulf
+DESCRIPTION:Horror\, Fantasy In medieval England\, a mute peasant leads a 
+ quiet life raising a family on their farm\, but he's cursed to transform 
+ into a murderous werewolf with each full moon. When a hunting party\, cha
+ rged by the king to cull the land of wolves\, arrives and forces the man 
+ to join them\, he struggles to conceal his transformations\, all the whil
+ e fighting to save his… Source: TMDB.
+URL:https://www.imdb.com/title/tt35514120/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
